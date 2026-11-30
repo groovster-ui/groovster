@@ -9,7 +9,7 @@
     "test:responsive": "node src/responsive.mjs"
   },
   "devDependencies": {
-    "@axe-core/playwright": "^4.10.1",
+    "@axe-core/playwright": "^4.14.1",
     "playwright": "^1.49.1"
   },
   "license": "MIT"
