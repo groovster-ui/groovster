@@ -37,8 +37,8 @@ Class 1 is a recolored conventional UI. Class 2 is ornament pasted on a conventi
 | neon | 8 | 8 | 7 | 8 | 7 | | 8.4 | 3 |
 | memphis | 7 | 7 | 7 | 7 | 8 | | 7.8 | 3 |
 | mcm-atomic | 7 | 7 | 6 | 7 | 8 | | 7.6 | 2–3, starburst still sits beside the copy |
-| swiss | 7 | 6 | 6 | 5 | 3 | | 6.1 | 3 in intent, broken in this hero |
-| art-nouveau | 7 | 5 | 5 | 6 | 3 | | 5.8 | ornament collides with the title and the button |
+| swiss | — | — | — | — | — | | — | not scored; the frame was invalid lab markup |
+| art-nouveau | — | — | — | — | — | | — | not scored; the frame was invalid lab markup |
 | futurist | 6 | 5 | 6 | 7 | 8 | 7 | 6.3 | 2 |
 | folklore | 5 | 5 | 6 | 6 | 8 | 7 | 5.9 | 2 |
 | nordic | 5 | 4 | 6 | 5 | 8 | 7 | 5.5 | 2 |
@@ -47,14 +47,16 @@ Evidence, weakest first:
 
 - Nordic, Futurist, and Folklore share one hero: cream or dark text column, illustration in a right-hand slab, same eyebrow, same overview cards. Phone stacks that slab under the copy. Whisper correctly removes the slab. Identity is the picture, not the geometry. Nordic and Bauhaus both use League Spartan. Folklore asks for Bodoni Moda, which is not in `FONT_FILES` and has no shipped WOFF2, so other machines fall back to a local face.
 - Nordic dark mode paints the text column and the flower plate the same green, so the split disappears.
-- Art Nouveau draws the medallion through the title. The primary button is a clipped green strip on the medallion. The left side of the hero is empty.
-- Swiss sets the title as a cropped vertical word and the subtitle runs through those letters.
+- The Art Nouveau and Swiss frames in this pass used a Style Lab hero that put `ew-hero__panel` and `ew-hero__content` on the same element. Anatomy nests them. Combined, Art Nouveau placed the title on the medallion and Swiss broke the title into a one-column stack. Those rows are withdrawn. The nested markup is on `quality/era-craft`, and that branch's screenshots show the title beside the medallion and the Swiss title as horizontal display type.
 
 Deco, Bauhaus, Groovy, Neon, and Memphis change alignment, frame, type, and ornament together. They are the reference for the three newer families. Those families should not be redesigned into copies of the older ones.
 
 ## Next
 
-1. Give Nordic, Futurist, and Folklore different compositions, and ship a real display face for Folklore.
-2. Stop the Art Nouveau hero from covering the title and the button.
-3. Stop the Swiss hero from running body text through the vertical title.
-4. Re-shoot the same Style Lab frames and compare.
+The baseline above is this branch. The follow-up is `quality/era-craft`:
+
+1. Nordic flowers sit on the page color, in Josefin Sans. Futurist uses a diagonal wedge and a costume button offset. Folklore opens with a night band in Fraunces, which is the shipped face. Bodoni Moda was never packaged.
+2. Style Lab nests the hero panel and content. Art Nouveau and Swiss were re-shot after that and no longer collide.
+3. Bundle gzip on that branch is 80719 bytes, against a baseline of 80353 and a guard of 96424.
+
+Still open: component galleries were not reviewed frame by frame. Phone layouts of the older eras were not captured. No new era was added. Agent token experiments were not run.
