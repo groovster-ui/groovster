@@ -18,6 +18,9 @@ See `OFL.txt` for the full license text and per-family copyright notices.
 | Bauhaus | League Spartan (400/700), Source Sans 3 (400/700), Source Code Pro (400/700) |
 | Art Nouveau | Cormorant Garamond (400/600/700, italic 400), Bellefair (400), Source Sans 3 (400/700), Source Code Pro (400/700) |
 | Neutral | Source Serif 4 (400/700), Source Sans 3 (400/700), Source Code Pro (400/700) |
+| Nordic | Josefin Sans (400/700), Work Sans (400/700), Courier Prime (400) |
+| Futurist | Oswald (400/700), Work Sans (400/700), Courier Prime (400) |
+| Folklore | Fraunces (400/700), Work Sans (400/700), Courier Prime (400) |
 
 Bold (700) faces are shipped so `font-weight: 600/700` is not synthesized by the browser.
 
