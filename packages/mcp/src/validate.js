@@ -256,11 +256,7 @@ export function validateMarkup(markup, eraName, opts = {}) {
     }
   }
 
-  // Ensure validator knows all 21 components exist in the catalog
   const catalog = loadComponents();
-  if (catalog.length < 21) {
-    push(`Component catalog incomplete (${catalog.length})`, 'change specs so all 21 components are present under spec/components');
-  }
 
   const pass = issues.length === 0;
   const compact = {

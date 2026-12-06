@@ -1,14 +1,4 @@
-const ERAS = [
-  ['neutral', 'Neutral'],
-  ['deco', 'Deco'],
-  ['groovy', 'Groovy'],
-  ['mcm-atomic', 'Atomic'],
-  ['memphis', 'Memphis'],
-  ['neon', 'Neon'],
-  ['swiss', 'Swiss'],
-  ['bauhaus', 'Bauhaus'],
-  ['art-nouveau', 'Art Nouveau'],
-];
+const ERAS = [["art-nouveau","Art Nouveau"],["bauhaus","Bauhaus"],["deco","Deco"],["folklore","Folklore"],["futurist","Futurist"],["groovy","Groovy"],["mcm-atomic","Atomic"],["memphis","Memphis"],["neon","Neon"],["neutral","Neutral"],["nordic","Nordic"],["swiss","Swiss International"]];
 
 const root = document.querySelector('[data-groovster-root]');
 const bar = document.querySelector('[data-era-switch]');
