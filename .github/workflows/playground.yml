@@ -1,0 +1,137 @@
+name: Playground image
+
+on:
+  workflow_run:
+    workflows: ["era-widgets-check"]
+    types: [completed]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  packages: write
+
+concurrency:
+  group: groovster-playground-${{ github.event.workflow_run.head_branch || github.ref_name }}
+  cancel-in-progress: true
+
+jobs:
+  image:
+    if: >-
+      github.event_name == 'workflow_dispatch' ||
+      (github.event.workflow_run.conclusion == 'success' &&
+       github.event.workflow_run.event == 'push' &&
+       github.event.workflow_run.head_branch == 'main')
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      BUILD_SHA: ${{ github.event.workflow_run.head_sha || github.sha }}
+      BUILD_BRANCH: ${{ github.event.workflow_run.head_branch || github.ref_name }}
+      IMAGE: ghcr.io/groovster-ui/groovster-playground
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.event.workflow_run.head_sha || github.sha }}
+
+      - name: Record build time
+        id: meta
+        run: echo "date=$(git show -s --format=%cI HEAD)" >> "$GITHUB_OUTPUT"
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+
+      - name: Setup Node.js
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Resolve Playwright version
+        id: playwright-version
+        run: |
+          version="$(node -e "
+            const fs = require('fs');
+            const lock = fs.readFileSync('pnpm-lock.yaml', 'utf8');
+            const match = lock.match(/^ {2}playwright@([^:]+):/m);
+            if (!match) throw new Error('playwright version not found in pnpm-lock.yaml');
+            process.stdout.write(match[1]);
+          ")"
+          echo "version=${version}" >> "$GITHUB_OUTPUT"
+
+      - name: Cache Playwright browsers
+        id: playwright-cache
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ~/.cache/ms-playwright
+          key: ${{ runner.os }}-playwright-${{ steps.playwright-version.outputs.version }}
+
+      - name: Install Playwright browsers
+        if: steps.playwright-cache.outputs.cache-hit != 'true'
+        run: pnpm exec playwright install --with-deps chromium
+
+      - name: Install Playwright OS dependencies
+        if: steps.playwright-cache.outputs.cache-hit == 'true'
+        run: pnpm exec playwright install-deps chromium
+
+      - name: Log in to GHCR
+        uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550 # v4.8.0
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Setup Buildx
+        uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069 # v4.4.1
+
+      - name: Build image
+        uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc # v7.4.0
+        with:
+          context: .
+          load: true
+          push: false
+          provenance: false
+          sbom: false
+          platforms: linux/amd64
+          tags: groovster-playground:ci
+          build-args: |
+            GIT_SHA=${{ env.BUILD_SHA }}
+            GIT_BRANCH=${{ env.BUILD_BRANCH }}
+            SOURCE_DATE=${{ steps.meta.outputs.date }}
+          labels: |
+            org.opencontainers.image.source=https://github.com/groovster-ui/groovster
+            org.opencontainers.image.revision=${{ env.BUILD_SHA }}
+            org.opencontainers.image.created=${{ steps.meta.outputs.date }}
+            org.opencontainers.image.licenses=MIT
+          cache-from: type=gha
+          cache-to: type=gha,mode=max
+
+      - name: Start container
+        run: docker run -d --name playground -p 8085:8080 groovster-playground:ci
+
+      - name: Confirm the container is unprivileged
+        run: test "$(docker exec playground id -u)" != "0"
+
+      - name: Smoke and browser tests
+        env:
+          PLAYGROUND_BASE: http://127.0.0.1:8085
+          EXPECT_SHA: ${{ env.BUILD_SHA }}
+        run: |
+          node scripts/playground-smoke.mjs
+          node scripts/playground-browser.mjs
+
+      - name: Publish image
+        run: |
+          set -eu
+          git fetch origin main --depth=1
+          tip="$(git rev-parse origin/main)"
+          docker tag groovster-playground:ci "$IMAGE:sha-$BUILD_SHA"
+          docker push "$IMAGE:sha-$BUILD_SHA"
+          if [ "$BUILD_BRANCH" = "main" ] && [ "$BUILD_SHA" = "$tip" ]; then
+            docker tag groovster-playground:ci "$IMAGE:main"
+            docker push "$IMAGE:main"
+          else
+            echo "Skipping main tag; branch=$BUILD_BRANCH tip=$tip sha=$BUILD_SHA"
+          fi

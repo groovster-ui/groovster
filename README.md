@@ -28,6 +28,7 @@ Five reference sites and an every-era preview:
 - `demos/recipes/editorial/`, `event/`, `commerce/`, `hospitality/`, `dashboard/`
 - `demos/launch/` — one page, every era
 - `demos/showcase/style-lab.html` — catalog-driven era/dialect, fidelity, mode and density preview (serve repo after generation)
+- `playground/` — catalog and comparison workspace for every demonstration. See [docs/playground.md](docs/playground.md).
 - Agent skill: `skills/groovster/SKILL.md`
 - Install notes: `docs/agents.md`
 

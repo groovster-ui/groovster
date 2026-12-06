@@ -1,0 +1,13 @@
+.git
+.github
+**/node_modules
+**/.DS_Store
+*.log
+playground/shots
+playground/thumbs
+playground/catalog.json
+playground/deploy.json
+test-results
+playwright-report
+generated/eval
+tests/react/.tmp
