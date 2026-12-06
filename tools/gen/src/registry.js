@@ -94,7 +94,7 @@ export function generateRegistry(components) {
     path.join(regRoot, 'README.md'),
     `# Era Widgets registry
 
-shadcn-compatible registry items for the six hero widgets.
+shadcn-compatible registry items, one per component spec.
 
 \`\`\`bash
 # After hosting registry/ (or using a local static server):
