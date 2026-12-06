@@ -32,7 +32,7 @@ Hard widgets (tabs, select, menu, popover, tooltip, toast, slider) need `package
 
 ## MCP
 
-Optional. The server is `packages/mcp/src/server.js` over stdio. `recommend` returns an era, a fidelity band, and a recipe card path. It does not return full component specs unless you call `get_component`.
+Optional. The server is `packages/mcp/src/server.js` over stdio. The tool names are `list_eras`, `get_era_spec`, `get_component`, `install`, `recommend`, `find_recipe`, and `validate`. `recommend` returns an era, a fidelity band, and a recipe card path. `find_recipe` ranks recipes. Neither returns full component specs; call `get_component` for the widget you are about to write.
 
 ## Limits
 

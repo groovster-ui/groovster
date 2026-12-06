@@ -13,7 +13,8 @@
       "memphis",
       "mcm-atomic",
       "neon",
-      "art-nouveau"
+      "art-nouveau",
+      "nordic"
     ],
     "avoid": []
   },
