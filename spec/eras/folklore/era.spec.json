@@ -22,18 +22,18 @@
     "surface": "Parchment, matte pigments and twilight",
     "elevation": "Soft restrained lift",
     "ornament": "Leaf sprigs, crescent and star details at focal surfaces",
-    "typeVoice": "Warm readable serif display, humanist body",
+    "typeVoice": "Fraunces, a warm old-style serif, for display; humanist body",
     "motion": "Gentle, restrained ease",
     "density": "Comfortable reading density",
     "iconography": "Rounded, hand-cut natural silhouettes"
   },
   "fonts": {
-    "display": "Bodoni Moda",
+    "display": "Fraunces",
     "body": "Work Sans",
     "mono": "Courier Prime",
     "license": "OFL-1.1",
     "sources": [
-      "https://fonts.google.com/specimen/Bodoni+Moda",
+      "https://fonts.google.com/specimen/Fraunces",
       "https://fonts.google.com/specimen/Work+Sans",
       "https://fonts.google.com/specimen/Courier+Prime"
     ]
@@ -105,7 +105,7 @@
       "shape: Soft uneven-looking corners on surfaces, stable controls",
       "edge: Fine ink contours and inset botanical rules",
       "ornament: Leaf sprigs, crescent and star details at focal surfaces",
-      "type: Bodoni Moda + Work Sans + Courier Prime",
+      "type: Fraunces + Work Sans + Courier Prime",
       "fidelity: whisper | standard | costume (default)",
       "modes: light, dark",
       "dialects: woodland | cottage | traditional",
