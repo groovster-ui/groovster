@@ -109,7 +109,11 @@ jobs:
           cache-to: type=gha,mode=max
 
       - name: Start container
-        run: docker run -d --name playground -p 8085:8080 groovster-playground:ci
+        run: |
+          docker run -d --name playground -p 8085:8080 groovster-playground:ci
+          sleep 1
+          docker logs playground || true
+          docker ps -a --filter name=playground
 
       - name: Confirm the container is unprivileged
         run: docker exec playground sh -c 'test "$(id -u)" != 0'
