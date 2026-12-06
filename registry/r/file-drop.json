@@ -1,0 +1,33 @@
+{
+  "name": "ew-file-drop",
+  "type": "registry:ui",
+  "title": "Era Widgets — File drop",
+  "description": "Native file input with a drop target. ew-file-drop lists chosen names.",
+  "dependencies": [],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "era-widgets/file-drop.css",
+      "content": "/* GENERATED FILE — do not edit. Source: spec/. Run: pnpm gen */\n\n@layer components {\n  .ew-file-drop {\n    /* anatomy: root, label, control, hint, files */\n  }\n  .ew-file-drop {\n    display: grid; gap: 6px; min-width: 0; padding: 12px;\n    border: 1px dashed var(--ew-color-border-strong); background: var(--ew-color-bg-surface);\n  }\n  .ew-file-drop__label { font-weight: 700; }\n  .ew-file-drop__control { max-width: 100%; }\n  .ew-file-drop__hint { margin: 0; color: var(--ew-color-fg-muted); }\n  .ew-file-drop__files { margin: 0; padding-inline-start: 1.2rem; }\n  .ew-file-drop[data-drag=\"true\"] { outline: 2px solid var(--ew-color-action-bg); outline-offset: 2px; }\n  .ew-file-drop[data-size=\"sm\"] { padding: 8px; }\n  /* spec variant variant=default */\n  .ew-file-drop[data-variant=\"default\"] { --ew-spec-variant-variant: default; }\n  .ew-file-drop:not([data-variant]) { --ew-spec-variant-variant: default; }\n  .ew-file-drop[data-size=\"sm\"] { --ew-spec-size: sm; }\n  .ew-file-drop[data-size=\"md\"] { --ew-spec-size: md; }\n  .ew-file-drop:not([data-size]) { --ew-spec-size: md; }\n  @media (prefers-reduced-motion: reduce) {\n    .ew-file-drop, .ew-file-drop *, .ew-file-drop *::before, .ew-file-drop *::after {\n      transition: none !important;\n      animation: none !important;\n    }\n  }\n}\n",
+      "type": "registry:file",
+      "target": "styles/era-widgets/file-drop.css"
+    },
+    {
+      "path": "era-widgets/ew-file-drop.js",
+      "content": "/* ew-file-drop.js — Era Widgets light-DOM WC. Generated/copied by scripts/bundle-elements.mjs. Must import nothing. */\n/**\n * <ew-file-drop> — drop target around a native file input. No imports.\n * Drop assigns input.files, fires change, and lists the names.\n */\n(() => {\n  const TAG = 'ew-file-drop';\n  if (customElements.get(TAG)) return;\n\n  class EwFileDrop extends HTMLElement {\n    #input = null;\n    #list = null;\n\n    connectedCallback() {\n      this.classList.add('ew-file-drop');\n      this.#input = this.querySelector('input[type=\"file\"]');\n      this.#list = this.querySelector('.ew-file-drop__files');\n      if (!this.#input) return;\n      this.#input.addEventListener('change', this.#render);\n      this.addEventListener('dragenter', this.#over);\n      this.addEventListener('dragover', this.#over);\n      this.addEventListener('dragleave', this.#leave);\n      this.addEventListener('drop', this.#drop);\n    }\n\n    disconnectedCallback() {\n      this.#input?.removeEventListener('change', this.#render);\n      this.removeEventListener('dragenter', this.#over);\n      this.removeEventListener('dragover', this.#over);\n      this.removeEventListener('dragleave', this.#leave);\n      this.removeEventListener('drop', this.#drop);\n    }\n\n    #over = (event) => {\n      event.preventDefault();\n      this.dataset.drag = 'true';\n    };\n\n    #leave = (event) => {\n      if (!this.contains(event.relatedTarget)) delete this.dataset.drag;\n    };\n\n    #drop = (event) => {\n      event.preventDefault();\n      delete this.dataset.drag;\n      if (!this.#input || !event.dataTransfer) return;\n      const incoming = [...event.dataTransfer.files];\n      const files = this.#input.multiple ? incoming : incoming.slice(0, 1);\n      const transfer = new DataTransfer();\n      for (const file of files) transfer.items.add(file);\n      this.#input.files = transfer.files;\n      this.#input.dispatchEvent(new Event('change', { bubbles: true }));\n    };\n\n    #render = () => {\n      if (!this.#list || !this.#input) return;\n      this.#list.replaceChildren();\n      for (const file of this.#input.files || []) {\n        const item = document.createElement('li');\n        item.textContent = file.name;\n        this.#list.append(item);\n      }\n    };\n  }\n\n  customElements.define(TAG, EwFileDrop);\n})();\n",
+      "type": "registry:file",
+      "target": "components/era-widgets/ew-file-drop.js"
+    },
+    {
+      "path": "era-widgets/file-drop.example.html",
+      "content": "<!-- Era Widgets File drop — set data-era on an ancestor -->\n<div class=\"ew-file-drop\"><label class=\"ew-file-drop__label\" for=\"policy\">Policy</label><input id=\"policy\" class=\"ew-file-drop__control\" type=\"file\"><p class=\"ew-file-drop__hint\">Drop a file or browse.</p><ul class=\"ew-file-drop__files\"></ul></div>\n",
+      "type": "registry:file",
+      "target": "components/era-widgets/file-drop.example.html"
+    }
+  ],
+  "meta": {
+    "className": "ew-file-drop",
+    "canonicalHtml": "<div class=\"ew-file-drop\"><label class=\"ew-file-drop__label\" for=\"policy\">Policy</label><input id=\"policy\" class=\"ew-file-drop__control\" type=\"file\"><p class=\"ew-file-drop__hint\">Drop a file or browse.</p><ul class=\"ew-file-drop__files\"></ul></div>",
+    "cssPackage": "@groovster/css/file-drop.css"
+  }
+}

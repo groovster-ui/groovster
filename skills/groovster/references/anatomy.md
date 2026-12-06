@@ -5,7 +5,7 @@ GENERATED FILE — do not edit. Source: spec/recipes/. Run: pnpm gen
 Canonical HTML only. Load the section you are writing. Full notes are in references/llms/<id>.md.
 Set data-era on a root. Fidelity bands: whisper, standard, costume.
 One hero tree for every era. Era CSS places the backdrop, stage, and panel.
-Hard widgets need @groovster/elements/era-elements.js: ew-tabs, ew-select, ew-menu, ew-popover, ew-tooltip, ew-toast-region, ew-slider.
+Hard widgets need @groovster/elements/era-elements.js: ew-tabs, ew-select, ew-menu, ew-popover, ew-tooltip, ew-toast-region, ew-slider, ew-tree, ew-combobox, ew-number-field, ew-file-drop, ew-split.
 
 ## hero
 
@@ -25,6 +25,11 @@ Hard widgets need @groovster/elements/era-elements.js: ew-tabs, ew-select, ew-me
 </section>
 ```
 
+## accordion
+
+```html
+<div class="ew-accordion"><details class="ew-accordion__item" open><summary class="ew-accordion__trigger">Access</summary><div class="ew-accordion__panel"><p>Admins invite people.</p></div></details><details class="ew-accordion__item"><summary class="ew-accordion__trigger">Billing</summary><div class="ew-accordion__panel"><p>Seats renew monthly.</p></div></details></div>
+```
 ## alert
 
 ```html
@@ -89,6 +94,11 @@ Hard widgets need @groovster/elements/era-elements.js: ew-tabs, ew-select, ew-me
 ```html
 <pre class="ew-code"><code>npm test</code><button type="button" class="ew-button ew-code__copy">Copy</button></pre>
 ```
+## combobox
+
+```html
+<div class="ew-combobox"><label class="ew-combobox__label" for="who">Assignee</label><input id="who" class="ew-combobox__control" type="text" role="combobox" aria-autocomplete="list" aria-expanded="false"><ul class="ew-combobox__list" role="listbox" hidden><li class="ew-combobox__option" role="option">Ada Lovelace</li></ul></div>
+```
 ## countdown
 
 ```html
@@ -112,6 +122,11 @@ Hard widgets need @groovster/elements/era-elements.js: ew-tabs, ew-select, ew-me
 
 ```html
 <div class="ew-empty-state"><h2 class="ew-empty-state__title ew-title--panel">Nothing here</h2><p class="ew-empty-state__body">No messages match.</p></div>
+```
+## file-drop
+
+```html
+<div class="ew-file-drop"><label class="ew-file-drop__label" for="policy">Policy</label><input id="policy" class="ew-file-drop__control" type="file"><p class="ew-file-drop__hint">Drop a file or browse.</p><ul class="ew-file-drop__files"></ul></div>
 ```
 ## filter-group
 
@@ -161,6 +176,11 @@ Hard widgets need @groovster/elements/era-elements.js: ew-tabs, ew-select, ew-me
 ```html
 <nav class="ew-nav-rail" aria-label="Mail"><a class="ew-nav-rail__item" href="#inbox" aria-current="page"><span class="ew-nav-rail__label">Inbox</span><span class="ew-badge">8</span></a></nav>
 ```
+## number-field
+
+```html
+<div class="ew-number-field"><label class="ew-number-field__label" for="seats">Seats</label><button type="button" class="ew-number-field__step" data-step="down" aria-label="Decrease seats">-</button><input id="seats" class="ew-number-field__control" type="number" min="1" max="20" value="4"><button type="button" class="ew-number-field__step" data-step="up" aria-label="Increase seats">+</button></div>
+```
 ## ornament-divider
 
 ```html
@@ -190,6 +210,11 @@ Hard widgets need @groovster/elements/era-elements.js: ew-tabs, ew-select, ew-me
 
 ```html
 <div class="ew-product-card"></div>
+```
+## progress
+
+```html
+<div class="ew-progress"><label class="ew-progress__label" for="job">Import</label><progress id="job" class="ew-progress__bar" max="100" value="40">40%</progress></div>
 ```
 ## radio
 
@@ -260,6 +285,11 @@ Hard widgets need @groovster/elements/era-elements.js: ew-tabs, ew-select, ew-me
 ```html
 <div class="ew-stat"><p class="ew-stat__label">Watched</p><p class="ew-stat__value">128</p><p class="ew-stat__delta" data-dir="up">12%</p></div>
 ```
+## stepper
+
+```html
+<ol class="ew-stepper" aria-label="Invite"><li class="ew-stepper__step" data-state="complete">Account</li><li class="ew-stepper__step" aria-current="step">Role</li><li class="ew-stepper__step">Review</li></ol>
+```
 ## switch
 
 ```html
@@ -302,6 +332,11 @@ Hard widgets need @groovster/elements/era-elements.js: ew-tabs, ew-select, ew-me
   <textarea id="bio" class="ew-textarea__control" rows="4"></textarea>
 </div>
 ```
+## timeline
+
+```html
+<ol class="ew-timeline"><li class="ew-timeline__item"><time class="ew-timeline__time" datetime="2026-12-01">Dec 1</time><p class="ew-timeline__title">Role changed</p><p class="ew-timeline__body">Ada became an admin.</p></li></ol>
+```
 ## toast
 
 ```html
@@ -320,6 +355,11 @@ Hard widgets need @groovster/elements/era-elements.js: ew-tabs, ew-select, ew-me
   <button type="button" class="ew-button" aria-describedby="tip-1">Info</button>
   <span id="tip-1" class="ew-tooltip__tip" role="tooltip">More detail</span>
 </ew-tooltip>
+```
+## tree
+
+```html
+<div class="ew-tree" role="tree" aria-label="Organization"><div class="ew-tree__item" role="treeitem" aria-expanded="true" aria-selected="false" aria-labelledby="org"><span class="ew-tree__label" id="org">Acme</span><div class="ew-tree__group" role="group"><div class="ew-tree__item" role="treeitem" aria-selected="true">Studio</div></div></div></div>
 ```
 ## typing-indicator
 

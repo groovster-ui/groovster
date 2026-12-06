@@ -28,6 +28,7 @@ Load only needed sections; avoid full-library context.
 - Costume heroes use `.ew-hero__stage` and `.ew-hero__panel`; see era cards.
 
 ## Components (one file each)
+- accordion: generated/llms/accordion.md
 - alert: generated/llms/alert.md
 - avatar: generated/llms/avatar.md
 - badge: generated/llms/badge.md
@@ -37,10 +38,12 @@ Load only needed sections; avoid full-library context.
 - checkbox: generated/llms/checkbox.md
 - chip: generated/llms/chip.md
 - code: generated/llms/code.md
+- combobox: generated/llms/combobox.md
 - countdown: generated/llms/countdown.md
 - density: generated/llms/density.md
 - dialog: generated/llms/dialog.md
 - empty-state: generated/llms/empty-state.md
+- file-drop: generated/llms/file-drop.md
 - filter-group: generated/llms/filter-group.md
 - icon-button: generated/llms/icon-button.md
 - link: generated/llms/link.md
@@ -49,11 +52,13 @@ Load only needed sections; avoid full-library context.
 - menu: generated/llms/menu.md
 - meter: generated/llms/meter.md
 - nav-rail: generated/llms/nav-rail.md
+- number-field: generated/llms/number-field.md
 - ornament-divider: generated/llms/ornament-divider.md
 - pagination: generated/llms/pagination.md
 - popover: generated/llms/popover.md
 - price: generated/llms/price.md
 - product-card: generated/llms/product-card.md
+- progress: generated/llms/progress.md
 - radio: generated/llms/radio.md
 - rating: generated/llms/rating.md
 - search: generated/llms/search.md
@@ -65,14 +70,17 @@ Load only needed sections; avoid full-library context.
 - slider: generated/llms/slider.md
 - split: generated/llms/split.md
 - stat: generated/llms/stat.md
+- stepper: generated/llms/stepper.md
 - switch: generated/llms/switch.md
 - table: generated/llms/table.md
 - tabs: generated/llms/tabs.md
 - text-field: generated/llms/text-field.md
 - textarea: generated/llms/textarea.md
+- timeline: generated/llms/timeline.md
 - toast: generated/llms/toast.md
 - toolbar: generated/llms/toolbar.md
 - tooltip: generated/llms/tooltip.md
+- tree: generated/llms/tree.md
 - typing-indicator: generated/llms/typing-indicator.md
 
 ## Recipes (cards: generated/llms/recipe-<id>.card.txt)

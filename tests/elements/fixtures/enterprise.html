@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Enterprise primitives</title>
+<link rel="stylesheet" href="../../../packages/css/dist/era-widgets.css">
+<script src="../../../packages/elements/dist/era-elements.js"></script>
+</head>
+<body>
+<div class="ew-root" data-era="neutral" data-mode="light" data-fidelity-band="whisper" data-density="compact">
+  <div class="ew-accordion">
+    <details class="ew-accordion__item" open>
+      <summary class="ew-accordion__trigger">Access</summary>
+      <div class="ew-accordion__panel"><p>Admins invite people.</p></div>
+    </details>
+    <details class="ew-accordion__item">
+      <summary class="ew-accordion__trigger">Billing</summary>
+      <div class="ew-accordion__panel"><p>Seats renew monthly.</p></div>
+    </details>
+  </div>
+  <ew-tree class="ew-tree" role="tree" aria-label="Organization">
+    <div class="ew-tree__item" role="treeitem" aria-expanded="false" aria-selected="false" aria-labelledby="org-label">
+      <span class="ew-tree__label" id="org-label">Acme</span>
+      <div class="ew-tree__group" role="group">
+        <div class="ew-tree__item" role="treeitem" aria-selected="false">Studio</div>
+        <div class="ew-tree__item" role="treeitem" aria-selected="false">Field</div>
+      </div>
+    </div>
+  </ew-tree>
+  <ew-combobox class="ew-combobox">
+    <label class="ew-combobox__label" for="who">Assignee</label>
+    <input id="who" class="ew-combobox__control" type="text">
+    <ul class="ew-combobox__list" role="listbox" hidden>
+      <li class="ew-combobox__option" role="option">Ada Lovelace</li>
+      <li class="ew-combobox__option" role="option">Grace Hopper</li>
+    </ul>
+  </ew-combobox>
+  <ew-number-field class="ew-number-field">
+    <label class="ew-number-field__label" for="seats">Seats</label>
+    <button type="button" class="ew-number-field__step" data-step="down" aria-label="Decrease seats">-</button>
+    <input id="seats" class="ew-number-field__control" type="number" min="1" max="3" value="1">
+    <button type="button" class="ew-number-field__step" data-step="up" aria-label="Increase seats">+</button>
+  </ew-number-field>
+  <ew-file-drop class="ew-file-drop">
+    <label class="ew-file-drop__label" for="policy">Policy</label>
+    <input id="policy" class="ew-file-drop__control" type="file">
+    <p class="ew-file-drop__hint">Drop a file or browse.</p>
+    <ul class="ew-file-drop__files"></ul>
+  </ew-file-drop>
+  <ol class="ew-stepper" aria-label="Invite">
+    <li class="ew-stepper__step" data-state="complete">Account</li>
+    <li class="ew-stepper__step" aria-current="step">Role</li>
+    <li class="ew-stepper__step">Review</li>
+  </ol>
+  <ol class="ew-timeline">
+    <li class="ew-timeline__item">
+      <time class="ew-timeline__time" datetime="2026-12-01">Dec 1</time>
+      <p class="ew-timeline__title">Role changed</p>
+    </li>
+  </ol>
+  <div class="ew-progress">
+    <label class="ew-progress__label" for="job">Import</label>
+    <progress id="job" class="ew-progress__bar" max="100" value="40">40%</progress>
+  </div>
+  <div class="ew-progress" data-variant="indeterminate">
+    <label class="ew-progress__label" for="wait">Waiting</label>
+    <progress id="wait" class="ew-progress__bar">Working</progress>
+  </div>
+  <ew-split class="ew-split" style="width: 400px">
+    <div class="ew-split__side">Side</div>
+    <div class="ew-split__separator" role="separator" aria-label="Resize panes" tabindex="0" aria-valuemin="20" aria-valuemax="80" aria-valuenow="32"></div>
+    <div class="ew-split__main">Main</div>
+  </ew-split>
+</div>
+</body>
+</html>

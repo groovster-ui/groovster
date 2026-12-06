@@ -218,7 +218,7 @@
 }
 @layer decorators {
 
-  [data-era="futurist"] :is(.ew-badge, .ew-chip, .ew-nav-rail__item, .ew-pagination__page, .ew-segmented__item, .ew-search, .ew-table, .ew-list-item, .ew-toolbar, .ew-stat, .ew-meter, .ew-empty-state, .ew-code, .ew-media-card, .ew-split, .ew-sheet, .ew-shelf) {
+  [data-era="futurist"] :is(.ew-badge, .ew-chip, .ew-nav-rail__item, .ew-pagination__page, .ew-segmented__item, .ew-search, .ew-table, .ew-list-item, .ew-toolbar, .ew-stat, .ew-meter, .ew-empty-state, .ew-code, .ew-media-card, .ew-split, .ew-sheet, .ew-shelf, .ew-accordion, .ew-tree, .ew-combobox, .ew-number-field, .ew-stepper, .ew-file-drop, .ew-timeline, .ew-progress) {
     font-family: var(--ew-font-body, system-ui, sans-serif);
   }
   [data-era="futurist"] .ew-table { border-collapse: collapse; }
@@ -230,7 +230,8 @@
   [data-era="futurist"] .ew-code, [data-era="futurist"] .ew-code code { font-family: var(--ew-font-mono, ui-monospace, monospace); }
   [data-era="futurist"] .ew-skeleton { background: color-mix(in oklch, var(--ew-color-fg-muted) 18%, var(--ew-color-bg-surface)); }
   [data-era="futurist"] .ew-empty-state { border: 1px dashed var(--ew-color-border-subtle); }
-  [data-era="futurist"] .ew-meter__bar { border-radius: 999px; }
+  [data-era="futurist"] .ew-meter__bar, [data-era="futurist"] .ew-progress__bar { border-radius: 999px; }
+  [data-era="futurist"] .ew-tree [aria-selected="true"], [data-era="futurist"] .ew-stepper__step[aria-current="step"] { font-weight: 700; }
 
   [data-era="futurist"] { --ew-expansion-art: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20320%20160%22%3E%3Cpath%20fill%3D%22%23a62936%22%20d%3D%22M0%20130L320%2017V54L0%20160Z%22%2F%3E%3Cpath%20fill%3D%22%23247b92%22%20d%3D%22M0%2070L320%200V12L0%2089ZM62%20160L320%2072V88L102%20160Z%22%2F%3E%3Cpath%20fill%3D%22%23283338%22%20d%3D%22M0%20148L320%2043V50L0%20155Z%22%2F%3E%3Cg%20transform%3D%22translate(172%2083)%20rotate(-16)%22%3E%3Ccircle%20r%3D%2261%22%20fill%3D%22%23263238%22%2F%3E%3Ccircle%20r%3D%2248%22%20fill%3D%22%23f4e7c9%22%2F%3E%3Ccircle%20r%3D%2242%22%20fill%3D%22%23247b92%22%2F%3E%3Cpath%20fill%3D%22%23263238%22%20d%3D%22M-8-43H8L13-14L43-8V8L14%2013L8%2043H-8L-13%2014L-43%208V-8L-14-13Z%22%2F%3E%3Ccircle%20r%3D%2213%22%20fill%3D%22%23a62936%22%2F%3E%3Ccircle%20r%3D%225%22%20fill%3D%22%23f4e7c9%22%2F%3E%3Cpath%20d%3D%22M-32-31L-18-43M31%2032L43%2018%22%20stroke%3D%22%23f4e7c9%22%20stroke-width%3D%223%22%2F%3E%3C%2Fg%3E%3Cpath%20d%3D%22M0%20112L100%2080M0%20122L105%2088M231%20133L320%20104M243%20143L320%20118%22%20stroke%3D%22%23263238%22%20stroke-width%3D%223%22%2F%3E%3C%2Fsvg%3E"); --ew-expansion-radius: 2px; --ew-expansion-rule: 4px; --ew-print-ink: #e7dbc4; }
   [data-era="futurist"] .ew-hero { position: relative; isolation: isolate; display: grid; align-items: center; min-height: min(42vh, 350px); padding: clamp(24px, 5vw, 64px); background: var(--ew-color-bg-surface); border-bottom: var(--ew-expansion-rule) solid var(--ew-color-border-strong); }

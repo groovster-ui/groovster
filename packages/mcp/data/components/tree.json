@@ -1,0 +1,78 @@
+{
+  "$schema": "../schema/component.schema.json",
+  "id": "tree",
+  "name": "Tree",
+  "summary": "Single-select tree for hierarchical navigation. ew-tree adds arrow keys.",
+  "className": "ew-tree",
+  "nativeElement": "div (custom element later: ew-tree)",
+  "behavior": "web-component",
+  "anatomy": [
+    {
+      "part": "root",
+      "required": true,
+      "selector": ".ew-tree",
+      "description": "Tree widget."
+    },
+    {
+      "part": "item",
+      "required": true,
+      "selector": ".ew-tree__item",
+      "description": "Tree item."
+    },
+    {
+      "part": "group",
+      "required": false,
+      "selector": ".ew-tree__group",
+      "description": "Child group."
+    },
+    {
+      "part": "label",
+      "required": false,
+      "selector": ".ew-tree__label",
+      "description": "Item name when the item also contains a group."
+    }
+  ],
+  "variants": {
+    "variant": {
+      "attribute": "data-variant",
+      "values": ["default"],
+      "default": "default",
+      "description": "Visual."
+    }
+  },
+  "sizes": {
+    "attribute": "data-size",
+    "values": ["sm", "md"],
+    "default": "md"
+  },
+  "states": [
+    { "name": "hover", "selector": ":hover", "description": "Pointer hover." },
+    { "name": "focus-visible", "selector": ":focus-visible", "description": "Keyboard focus." },
+    { "name": "disabled", "selector": ":disabled, [aria-disabled=true]", "description": "Non-interactive." },
+    { "name": "busy", "selector": "[aria-busy=true]", "description": "Loading." },
+    { "name": "empty", "selector": ".is-empty", "description": "No content yet." }
+  ],
+  "aria": {
+    "role": "tree",
+    "requiredAttributes": ["aria-label"],
+    "optionalAttributes": ["aria-expanded", "aria-selected", "aria-labelledby"],
+    "notes": [
+      "Parents use aria-expanded. Point aria-labelledby at the label so the name excludes child text."
+    ]
+  },
+  "keyboard": [
+    { "keys": "ArrowDown / ArrowUp", "action": "Move to the next or previous visible item." },
+    { "keys": "ArrowRight", "action": "Expand a parent or move to its first child." },
+    { "keys": "ArrowLeft", "action": "Collapse a parent or move to its parent." },
+    { "keys": "Home / End", "action": "Move to the first or last visible item." },
+    { "keys": "Enter or Space", "action": "Select the focused item." }
+  ],
+  "slots": [
+    { "name": "default", "kind": "content", "description": "Tree items." }
+  ],
+  "canonicalHtml": "<div class=\"ew-tree\" role=\"tree\" aria-label=\"Organization\"><div class=\"ew-tree__item\" role=\"treeitem\" aria-expanded=\"true\" aria-selected=\"false\" aria-labelledby=\"org\"><span class=\"ew-tree__label\" id=\"org\">Acme</span><div class=\"ew-tree__group\" role=\"group\"><div class=\"ew-tree__item\" role=\"treeitem\" aria-selected=\"true\">Studio</div></div></div></div>",
+  "imports": ["@groovster/css/tree.css", "@groovster/css/eras/<era>.css"],
+  "do": ["Load era-elements.js and use ew-tree for keyboard navigation."],
+  "dont": ["Do not build a tree from nested buttons without treeitem roles."],
+  "tokenDeps": ["color.fg.*", "color.bg.*", "color.action.*", "type.body"]
+}

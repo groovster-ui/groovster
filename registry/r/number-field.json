@@ -1,0 +1,33 @@
+{
+  "name": "ew-number-field",
+  "type": "registry:ui",
+  "title": "Era Widgets — Number field",
+  "description": "Native number input with decrease and increase buttons.",
+  "dependencies": [],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "era-widgets/number-field.css",
+      "content": "/* GENERATED FILE — do not edit. Source: spec/. Run: pnpm gen */\n\n@layer components {\n  .ew-number-field {\n    /* anatomy: root, label, control, step */\n  }\n  .ew-number-field { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; min-width: 0; }\n  .ew-number-field__label { flex: 1 0 100%; font-weight: 700; }\n  .ew-number-field__control {\n    width: 5.5rem; font: inherit; font-variant-numeric: tabular-nums; padding: 6px 8px;\n    border: 1px solid var(--ew-color-field-border, var(--ew-color-border-strong));\n    background: var(--ew-color-field-bg, var(--ew-color-bg-surface)); color: inherit;\n  }\n  .ew-number-field__step {\n    min-width: 32px; min-height: 32px; border: 1px solid var(--ew-color-border-strong);\n    background: var(--ew-color-bg-surface); color: inherit; font: inherit; cursor: pointer;\n  }\n  .ew-number-field__control:focus-visible, .ew-number-field__step:focus-visible { outline: 2px solid var(--ew-color-field-focus, Highlight); outline-offset: 2px; }\n  .ew-number-field__step:disabled { opacity: 0.45; cursor: not-allowed; }\n  .ew-number-field[data-size=\"sm\"] .ew-number-field__step { min-width: 28px; min-height: 28px; }\n  /* spec variant variant=default */\n  .ew-number-field[data-variant=\"default\"] { --ew-spec-variant-variant: default; }\n  .ew-number-field:not([data-variant]) { --ew-spec-variant-variant: default; }\n  .ew-number-field[data-size=\"sm\"] { --ew-spec-size: sm; }\n  .ew-number-field[data-size=\"md\"] { --ew-spec-size: md; }\n  .ew-number-field:not([data-size]) { --ew-spec-size: md; }\n  @media (prefers-reduced-motion: reduce) {\n    .ew-number-field, .ew-number-field *, .ew-number-field *::before, .ew-number-field *::after {\n      transition: none !important;\n      animation: none !important;\n    }\n  }\n}\n",
+      "type": "registry:file",
+      "target": "styles/era-widgets/number-field.css"
+    },
+    {
+      "path": "era-widgets/ew-number-field.js",
+      "content": "/* ew-number-field.js — Era Widgets light-DOM WC. Generated/copied by scripts/bundle-elements.mjs. Must import nothing. */\n/**\n * <ew-number-field> — step buttons for a native number input. No imports.\n * Arrow keys stay on the input. Buttons call stepDown and stepUp.\n */\n(() => {\n  const TAG = 'ew-number-field';\n  if (customElements.get(TAG)) return;\n\n  class EwNumberField extends HTMLElement {\n    #input = null;\n\n    connectedCallback() {\n      this.classList.add('ew-number-field');\n      this.#input = this.querySelector('input[type=\"number\"]');\n      if (!this.#input) return;\n      this.addEventListener('click', this.#onClick);\n      this.#input.addEventListener('input', this.#sync);\n      this.#sync();\n    }\n\n    disconnectedCallback() {\n      this.removeEventListener('click', this.#onClick);\n      this.#input?.removeEventListener('input', this.#sync);\n    }\n\n    #onClick = (event) => {\n      const button = event.target.closest?.('[data-step]');\n      if (!button || !this.contains(button) || !this.#input || button.disabled) return;\n      const dir = button.getAttribute('data-step');\n      if (dir === 'up' || dir === '1') this.#input.stepUp();\n      else this.#input.stepDown();\n      this.#input.dispatchEvent(new Event('input', { bubbles: true }));\n      this.#input.dispatchEvent(new Event('change', { bubbles: true }));\n      this.#sync();\n    };\n\n    #sync = () => {\n      if (!this.#input) return;\n      const value = this.#input.value === '' ? NaN : Number(this.#input.value);\n      const min = this.#input.min === '' ? null : Number(this.#input.min);\n      const max = this.#input.max === '' ? null : Number(this.#input.max);\n      for (const button of this.querySelectorAll('[data-step]')) {\n        const dir = button.getAttribute('data-step');\n        const decrease = dir === 'down' || dir === '-1';\n        const atMin = min != null && !Number.isNaN(value) && value <= min;\n        const atMax = max != null && !Number.isNaN(value) && value >= max;\n        button.disabled = decrease ? atMin : atMax;\n      }\n    };\n  }\n\n  customElements.define(TAG, EwNumberField);\n})();\n",
+      "type": "registry:file",
+      "target": "components/era-widgets/ew-number-field.js"
+    },
+    {
+      "path": "era-widgets/number-field.example.html",
+      "content": "<!-- Era Widgets Number field — set data-era on an ancestor -->\n<div class=\"ew-number-field\"><label class=\"ew-number-field__label\" for=\"seats\">Seats</label><button type=\"button\" class=\"ew-number-field__step\" data-step=\"down\" aria-label=\"Decrease seats\">-</button><input id=\"seats\" class=\"ew-number-field__control\" type=\"number\" min=\"1\" max=\"20\" value=\"4\"><button type=\"button\" class=\"ew-number-field__step\" data-step=\"up\" aria-label=\"Increase seats\">+</button></div>\n",
+      "type": "registry:file",
+      "target": "components/era-widgets/number-field.example.html"
+    }
+  ],
+  "meta": {
+    "className": "ew-number-field",
+    "canonicalHtml": "<div class=\"ew-number-field\"><label class=\"ew-number-field__label\" for=\"seats\">Seats</label><button type=\"button\" class=\"ew-number-field__step\" data-step=\"down\" aria-label=\"Decrease seats\">-</button><input id=\"seats\" class=\"ew-number-field__control\" type=\"number\" min=\"1\" max=\"20\" value=\"4\"><button type=\"button\" class=\"ew-number-field__step\" data-step=\"up\" aria-label=\"Increase seats\">+</button></div>",
+    "cssPackage": "@groovster/css/number-field.css"
+  }
+}

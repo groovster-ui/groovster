@@ -1,0 +1,82 @@
+{
+  "$schema": "../schema/component.schema.json",
+  "id": "file-drop",
+  "name": "File drop",
+  "summary": "Native file input with a drop target. ew-file-drop lists chosen names.",
+  "className": "ew-file-drop",
+  "nativeElement": "div (custom element later: ew-file-drop)",
+  "behavior": "web-component",
+  "anatomy": [
+    {
+      "part": "root",
+      "required": true,
+      "selector": ".ew-file-drop",
+      "description": "Drop target."
+    },
+    {
+      "part": "label",
+      "required": true,
+      "selector": ".ew-file-drop__label",
+      "description": "Visible label for the input."
+    },
+    {
+      "part": "control",
+      "required": true,
+      "selector": ".ew-file-drop__control",
+      "description": "Native file input."
+    },
+    {
+      "part": "hint",
+      "required": false,
+      "selector": ".ew-file-drop__hint",
+      "description": "Accepted types."
+    },
+    {
+      "part": "files",
+      "required": false,
+      "selector": ".ew-file-drop__files",
+      "description": "Chosen file names."
+    }
+  ],
+  "variants": {
+    "variant": {
+      "attribute": "data-variant",
+      "values": ["default"],
+      "default": "default",
+      "description": "Visual."
+    }
+  },
+  "sizes": {
+    "attribute": "data-size",
+    "values": ["sm", "md"],
+    "default": "md"
+  },
+  "states": [
+    { "name": "hover", "selector": ":hover", "description": "Pointer hover." },
+    { "name": "focus-visible", "selector": ":focus-visible", "description": "Keyboard focus." },
+    { "name": "disabled", "selector": ":disabled, [aria-disabled=true]", "description": "Non-interactive." },
+    { "name": "busy", "selector": "[aria-busy=true]", "description": "Reading a file." },
+    { "name": "drag", "selector": "[data-drag=true]", "description": "A file is over the target." }
+  ],
+  "aria": {
+    "role": "group",
+    "requiredAttributes": [],
+    "optionalAttributes": ["multiple", "accept"],
+    "notes": [
+      "The file input keeps its label. Dropping a file assigns input.files and fires change."
+    ]
+  },
+  "keyboard": [
+    { "keys": "Tab", "action": "Focus the file input." },
+    { "keys": "Enter or Space", "action": "Open the native file dialog." }
+  ],
+  "slots": [
+    { "name": "label", "kind": "content", "description": "Field label." },
+    { "name": "default", "kind": "content", "description": "Hint and file list." }
+  ],
+  "canonicalHtml": "<div class=\"ew-file-drop\"><label class=\"ew-file-drop__label\" for=\"policy\">Policy</label><input id=\"policy\" class=\"ew-file-drop__control\" type=\"file\"><p class=\"ew-file-drop__hint\">Drop a file or browse.</p><ul class=\"ew-file-drop__files\"></ul></div>",
+  "imports": ["@groovster/css/file-drop.css", "@groovster/css/eras/<era>.css"],
+  "do": ["Keep the native file input so choosing a file works without script."],
+  "dont": ["Do not upload the file. This control only holds a local FileList."],
+  "tokenDeps": ["color.fg.*", "color.bg.*", "color.border.*", "type.body"]
+}

@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Directory admin</title>
+<link rel="stylesheet" href="../../../packages/css/dist/era-widgets.css">
+<link rel="stylesheet" href="../shared/layout.css">
+<link rel="stylesheet" href="./admin.css">
+<script src="../../../packages/elements/dist/era-elements.js" defer></script>
+<script src="../shared/switch.js" defer></script>
+<script src="./admin.js" defer></script>
+</head>
+<body>
+<div class="ew-root ew-app" data-groovster-root data-era="swiss" data-mode="light" data-fidelity-band="whisper" data-density="compact">
+  <a class="ew-link" href="#content">Skip to content</a>
+  <div data-era-switch></div>
+  <header class="ew-toolbar" data-sticky="true" role="toolbar" aria-label="Directory">
+    <div class="ew-toolbar__start"><h1 class="ew-title--page">Directory</h1></div>
+    <div class="ew-toolbar__end">
+      <button type="button" class="ew-button" data-variant="secondary" id="open-command">Commands</button>
+      <ew-popover class="ew-popover">
+        <button type="button" class="ew-button ew-popover__trigger" id="open-notices" popovertarget="notice-panel">
+          Notices <span class="ew-badge" id="notice-count">2</span>
+        </button>
+        <div id="notice-panel" class="ew-popover__panel" popover>
+          <h2 class="ew-title--panel">Notifications</h2>
+          <ul class="ew-list" id="notice-list">
+            <li><button type="button" class="ew-list-item" data-notice="import"><span class="ew-list-item__primary">Import finished</span></button></li>
+            <li><button type="button" class="ew-list-item" data-notice="role"><span class="ew-list-item__primary">Role change pending</span></button></li>
+          </ul>
+        </div>
+      </ew-popover>
+    </div>
+  </header>
+  <div class="admin">
+    <nav class="ew-nav-rail" aria-label="Directory sections">
+      <a class="ew-nav-rail__item" href="#people" aria-current="page"><span class="ew-nav-rail__label">People</span></a>
+      <a class="ew-nav-rail__item" href="#activity"><span class="ew-nav-rail__label">Activity</span></a>
+      <a class="ew-nav-rail__item" href="#settings"><span class="ew-nav-rail__label">Settings</span></a>
+    </nav>
+    <main id="content" class="admin-main">
+      <section class="admin-panel" data-panel="people" aria-labelledby="people-title">
+        <h2 id="people-title" class="ew-title--section">People</h2>
+        <ew-split class="ew-split">
+          <div class="ew-split__side">
+            <ew-tree class="ew-tree" role="tree" aria-label="Departments" id="dept-tree">
+              <div class="ew-tree__item" role="treeitem" data-dept="" aria-selected="true">All</div>
+              <div class="ew-tree__item" role="treeitem" aria-expanded="true" aria-selected="false" aria-labelledby="dept-org">
+                <span class="ew-tree__label" id="dept-org">Organization</span>
+                <div class="ew-tree__group" role="group">
+                  <div class="ew-tree__item" role="treeitem" data-dept="Studio" aria-selected="false">Studio</div>
+                  <div class="ew-tree__item" role="treeitem" data-dept="Field" aria-selected="false">Field</div>
+                  <div class="ew-tree__item" role="treeitem" data-dept="Ops" aria-selected="false">Ops</div>
+                </div>
+              </div>
+            </ew-tree>
+          </div>
+          <div class="ew-split__separator" role="separator" aria-orientation="vertical" aria-label="Resize departments" tabindex="0" aria-valuemin="20" aria-valuemax="70" aria-valuenow="28"></div>
+          <div class="ew-split__main stack">
+            <div class="admin-bar">
+              <search class="ew-search" role="search">
+                <input class="ew-text-field__control ew-search__control" type="search" aria-label="Filter people" id="people-filter">
+                <button type="button" class="ew-icon-button ew-search__clear" aria-label="Clear people filter">×</button>
+              </search>
+              <button type="button" class="ew-button" id="open-invite">Invite</button>
+              <button type="button" class="ew-button" data-variant="danger" id="bulk-suspend" disabled>Suspend selected</button>
+            </div>
+            <table class="ew-table" id="user-table" data-responsive="stack">
+              <caption>Directory members</caption>
+              <thead>
+                <tr>
+                  <th scope="col">
+                    <label class="ew-checkbox">
+                      <input class="ew-checkbox__control" type="checkbox" id="select-page" aria-label="Select this page">
+                      <span class="ew-checkbox__box" aria-hidden="true"></span>
+                    </label>
+                  </th>
+                  <th scope="col" aria-sort="ascending" data-sort="name"><button type="button" class="ew-button" data-variant="ghost" data-size="sm">Name</button></th>
+                  <th scope="col" aria-sort="none" data-sort="role"><button type="button" class="ew-button" data-variant="ghost" data-size="sm">Role</button></th>
+                  <th scope="col" aria-sort="none" data-sort="dept"><button type="button" class="ew-button" data-variant="ghost" data-size="sm">Department</button></th>
+                  <th scope="col" aria-sort="none" data-sort="status"><button type="button" class="ew-button" data-variant="ghost" data-size="sm">Status</button></th>
+                </tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+            <div class="ew-empty-state" id="people-empty" hidden>
+              <p class="ew-empty-state__title">No people</p>
+              <p class="ew-empty-state__body">Try another department or search.</p>
+            </div>
+            <nav class="ew-pagination" id="user-pager" aria-label="People pages"></nav>
+            <article class="admin-detail" aria-labelledby="detail-title">
+              <h3 id="detail-title" class="ew-title--panel">Select a person</h3>
+              <p id="detail-meta"></p>
+              <ew-combobox class="ew-combobox" id="role-field" hidden>
+                <label class="ew-combobox__label" for="role-input">Role</label>
+                <input id="role-input" class="ew-combobox__control" type="text" role="combobox" aria-autocomplete="list" aria-expanded="false">
+                <ul class="ew-combobox__list" role="listbox" hidden>
+                  <li class="ew-combobox__option" role="option">Admin</li>
+                  <li class="ew-combobox__option" role="option">Editor</li>
+                  <li class="ew-combobox__option" role="option">Viewer</li>
+                </ul>
+              </ew-combobox>
+            </article>
+          </div>
+        </ew-split>
+      </section>
+      <section class="admin-panel" data-panel="activity" hidden aria-labelledby="activity-title">
+        <h2 id="activity-title" class="ew-title--section">Activity</h2>
+        <div class="ew-progress">
+          <label class="ew-progress__label" for="sync-job">Directory sync</label>
+          <progress id="sync-job" class="ew-progress__bar" max="100" value="64">64%</progress>
+        </div>
+        <ol class="ew-timeline">
+          <li class="ew-timeline__item"><time class="ew-timeline__time" datetime="2026-12-01">Dec 1</time><p class="ew-timeline__title">Role changed</p><p class="ew-timeline__body">Ada Lovelace became an admin.</p></li>
+          <li class="ew-timeline__item"><time class="ew-timeline__time" datetime="2026-12-03">Dec 3</time><p class="ew-timeline__title">Invite sent</p><p class="ew-timeline__body">Katherine Johnson was invited to Studio.</p></li>
+          <li class="ew-timeline__item"><time class="ew-timeline__time" datetime="2026-12-05">Dec 5</time><p class="ew-timeline__title">Access suspended</p><p class="ew-timeline__body">Radia Perlman was suspended.</p></li>
+        </ol>
+      </section>
+      <section class="admin-panel" data-panel="settings" hidden aria-labelledby="settings-title">
+        <h2 id="settings-title" class="ew-title--section">Settings</h2>
+        <search class="ew-search" role="search">
+          <input class="ew-text-field__control ew-search__control" type="search" aria-label="Search settings" id="settings-filter">
+          <button type="button" class="ew-icon-button ew-search__clear" aria-label="Clear settings search">×</button>
+        </search>
+        <div class="ew-accordion" id="settings-accordion">
+          <details class="ew-accordion__item" data-setting="access" open>
+            <summary class="ew-accordion__trigger">Access</summary>
+            <div class="ew-accordion__panel"><p>Admins can invite people and suspend accounts.</p></div>
+          </details>
+          <details class="ew-accordion__item" data-setting="billing">
+            <summary class="ew-accordion__trigger">Billing</summary>
+            <div class="ew-accordion__panel">
+              <ew-number-field class="ew-number-field">
+                <label class="ew-number-field__label" for="seat-cap">Seat cap</label>
+                <button type="button" class="ew-number-field__step" data-step="down" aria-label="Decrease seat cap">-</button>
+                <input id="seat-cap" class="ew-number-field__control" type="number" min="1" max="20" value="6">
+                <button type="button" class="ew-number-field__step" data-step="up" aria-label="Increase seat cap">+</button>
+              </ew-number-field>
+            </div>
+          </details>
+          <details class="ew-accordion__item" data-setting="import">
+            <summary class="ew-accordion__trigger">Import</summary>
+            <div class="ew-accordion__panel">
+              <ew-file-drop class="ew-file-drop">
+                <label class="ew-file-drop__label" for="import-file">CSV import</label>
+                <input id="import-file" class="ew-file-drop__control" type="file" accept=".csv,text/csv">
+                <p class="ew-file-drop__hint">Drop a CSV or browse. Nothing is uploaded.</p>
+                <ul class="ew-file-drop__files"></ul>
+              </ew-file-drop>
+            </div>
+          </details>
+        </div>
+      </section>
+    </main>
+  </div>
+  <p id="status" aria-live="polite"></p>
+  <dialog id="command-dialog" class="ew-dialog" aria-labelledby="command-title">
+    <header class="ew-dialog__header"><h2 id="command-title">Commands</h2></header>
+    <div class="ew-dialog__body">
+      <ew-combobox class="ew-combobox" id="command-box">
+        <label class="ew-combobox__label" for="command-input">Search commands</label>
+        <input id="command-input" class="ew-combobox__control" type="text" role="combobox" aria-autocomplete="list" aria-expanded="false">
+        <ul class="ew-combobox__list" role="listbox" hidden>
+          <li class="ew-combobox__option" role="option" data-command="people">Go to people</li>
+          <li class="ew-combobox__option" role="option" data-command="activity">Go to activity</li>
+          <li class="ew-combobox__option" role="option" data-command="settings">Go to settings</li>
+          <li class="ew-combobox__option" role="option" data-command="invite">Invite a person</li>
+        </ul>
+      </ew-combobox>
+    </div>
+    <footer class="ew-dialog__footer">
+      <form method="dialog"><button type="submit" class="ew-button" data-variant="ghost">Close</button></form>
+    </footer>
+  </dialog>
+  <dialog id="invite-dialog" class="ew-dialog" aria-labelledby="invite-title">
+    <header class="ew-dialog__header"><h2 id="invite-title">Invite</h2></header>
+    <div class="ew-dialog__body stack">
+      <ol class="ew-stepper" id="invite-steps" aria-label="Invite">
+        <li class="ew-stepper__step" data-state="current" aria-current="step">Name</li>
+        <li class="ew-stepper__step">Role</li>
+        <li class="ew-stepper__step">Review</li>
+      </ol>
+      <div data-invite-step="0">
+        <div class="ew-text-field">
+          <label class="ew-text-field__label" for="invite-name">Name</label>
+          <input id="invite-name" class="ew-text-field__control" type="text" autocomplete="name">
+        </div>
+      </div>
+      <div data-invite-step="1" hidden>
+        <ew-combobox class="ew-combobox">
+          <label class="ew-combobox__label" for="invite-role">Role</label>
+          <input id="invite-role" class="ew-combobox__control" type="text" role="combobox" aria-autocomplete="list" aria-expanded="false" value="Editor">
+          <ul class="ew-combobox__list" role="listbox" hidden>
+            <li class="ew-combobox__option" role="option">Admin</li>
+            <li class="ew-combobox__option" role="option">Editor</li>
+            <li class="ew-combobox__option" role="option">Viewer</li>
+          </ul>
+        </ew-combobox>
+      </div>
+      <div data-invite-step="2" hidden>
+        <p id="invite-review"></p>
+      </div>
+    </div>
+    <footer class="ew-dialog__footer">
+      <button type="button" class="ew-button" data-variant="ghost" id="invite-back">Back</button>
+      <button type="button" class="ew-button" id="invite-next">Next</button>
+      <form method="dialog"><button type="submit" class="ew-button" data-variant="ghost">Close</button></form>
+    </footer>
+  </dialog>
+</div>
+</body>
+</html>

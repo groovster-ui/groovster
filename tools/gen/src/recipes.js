@@ -61,7 +61,7 @@ function anatomyDoc(components) {
     'Canonical HTML only. Load the section you are writing. Full notes are in references/llms/<id>.md.',
     'Set data-era on a root. Fidelity bands: whisper, standard, costume.',
     'One hero tree for every era. Era CSS places the backdrop, stage, and panel.',
-    'Hard widgets need @groovster/elements/era-elements.js: ew-tabs, ew-select, ew-menu, ew-popover, ew-tooltip, ew-toast-region, ew-slider.',
+    'Hard widgets need @groovster/elements/era-elements.js: ew-tabs, ew-select, ew-menu, ew-popover, ew-tooltip, ew-toast-region, ew-slider, ew-tree, ew-combobox, ew-number-field, ew-file-drop, ew-split.',
     '',
     '## hero',
     '',

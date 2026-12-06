@@ -1,0 +1,83 @@
+{
+  "$schema": "../schema/component.schema.json",
+  "id": "combobox",
+  "name": "Combobox",
+  "summary": "Text input that filters a listbox. Select remains the closed native list.",
+  "className": "ew-combobox",
+  "nativeElement": "div (custom element later: ew-combobox)",
+  "behavior": "web-component",
+  "anatomy": [
+    {
+      "part": "root",
+      "required": true,
+      "selector": ".ew-combobox",
+      "description": "Combobox field."
+    },
+    {
+      "part": "label",
+      "required": true,
+      "selector": ".ew-combobox__label",
+      "description": "Visible label."
+    },
+    {
+      "part": "control",
+      "required": true,
+      "selector": ".ew-combobox__control",
+      "description": "Text input."
+    },
+    {
+      "part": "list",
+      "required": true,
+      "selector": ".ew-combobox__list",
+      "description": "Filtered listbox."
+    },
+    {
+      "part": "option",
+      "required": true,
+      "selector": ".ew-combobox__option",
+      "description": "One suggestion."
+    }
+  ],
+  "variants": {
+    "variant": {
+      "attribute": "data-variant",
+      "values": ["default"],
+      "default": "default",
+      "description": "Visual."
+    }
+  },
+  "sizes": {
+    "attribute": "data-size",
+    "values": ["sm", "md"],
+    "default": "md"
+  },
+  "states": [
+    { "name": "hover", "selector": ":hover", "description": "Pointer hover." },
+    { "name": "focus-visible", "selector": ":focus-visible", "description": "Keyboard focus." },
+    { "name": "disabled", "selector": ":disabled, [aria-disabled=true]", "description": "Non-interactive." },
+    { "name": "busy", "selector": "[aria-busy=true]", "description": "Loading." },
+    { "name": "empty", "selector": ".is-empty", "description": "No matches." }
+  ],
+  "aria": {
+    "role": "combobox",
+    "requiredAttributes": ["aria-autocomplete", "aria-expanded", "aria-controls"],
+    "optionalAttributes": ["aria-activedescendant"],
+    "notes": [
+      "Focus stays on the input. ew-combobox filters options and sets aria-activedescendant."
+    ]
+  },
+  "keyboard": [
+    { "keys": "ArrowDown / ArrowUp", "action": "Open the list and move the active option." },
+    { "keys": "Enter", "action": "Commit the active option." },
+    { "keys": "Escape", "action": "Close the list." }
+  ],
+  "slots": [
+    { "name": "label", "kind": "content", "description": "Field label." },
+    { "name": "default", "kind": "content", "description": "Options." }
+  ],
+  "canonicalHtml": "<div class=\"ew-combobox\"><label class=\"ew-combobox__label\" for=\"who\">Assignee</label><input id=\"who\" class=\"ew-combobox__control\" type=\"text\" role=\"combobox\" aria-autocomplete=\"list\" aria-expanded=\"false\"><ul class=\"ew-combobox__list\" role=\"listbox\" hidden><li class=\"ew-combobox__option\" role=\"option\">Ada Lovelace</li></ul></div>",
+  "imports": ["@groovster/css/combobox.css", "@groovster/css/eras/<era>.css"],
+  "do": ["Use a closed ew-select when the user must pick from a fixed list."],
+  "dont": ["Do not use a combobox for a command palette without a dialog around it."],
+  "tokenDeps": ["color.fg.*", "color.bg.*", "color.field.*", "type.body"]
+}
