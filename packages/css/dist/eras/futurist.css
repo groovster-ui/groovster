@@ -325,5 +325,8 @@
   [data-era="futurist"] .ew-stat__label { font-weight: 700; text-transform: uppercase; letter-spacing: .07em; }
   [data-era="futurist"][data-fidelity-band="whisper"] .ew-stat,
   [data-fidelity-band="whisper"] [data-era="futurist"] .ew-stat { border-inline-start-width: 1px; }
+  [data-era="futurist"] .ew-hero__stage { width: 56%; clip-path: polygon(22% 0, 100% 0, 100% 100%, 0 100%); }
+  [data-era="futurist"]:not([data-fidelity-band="whisper"]):not([data-fidelity-band="standard"]):not([data-fidelity-band="default"]):not([data-fidelity-band="signature"]):not([data-fidelity-band="whisper"] *):not([data-fidelity-band="standard"] *):not([data-fidelity-band="default"] *):not([data-fidelity-band="signature"] *) .ew-button:not([data-variant="ghost"]),
+  [data-fidelity-band="costume"] [data-era="futurist"] .ew-button:not([data-variant="ghost"]) { box-shadow: 4px 4px 0 var(--ew-color-fg-default); }
 
 }

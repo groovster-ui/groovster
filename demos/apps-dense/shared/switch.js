@@ -1,8 +1,46 @@
 const ERAS = [["art-nouveau","Art Nouveau"],["arts-and-crafts","Arts & Crafts"],["bauhaus","Bauhaus"],["deco","Deco"],["folklore","Folklore"],["futurist","Futurist"],["groovy","Groovy"],["mcm-atomic","Atomic"],["memphis","Memphis"],["neon","Neon"],["neutral","Neutral"],["nordic","Nordic"],["swiss","Swiss International"]];
 
+const slug = (value) => typeof value === 'string' && /^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(value);
 const root = document.querySelector('[data-groovster-root]');
+const params = new URLSearchParams(location.search);
+if (params.get('embed') === '1') document.documentElement.dataset.embed = '1';
+
+function applyExternal(data) {
+  if (!root || !data) return;
+  if (slug(data.era)) root.dataset.era = data.era;
+  if (data.mode === 'light' || data.mode === 'dark') root.dataset.mode = data.mode;
+  if (data.band === 'whisper' || data.band === 'standard' || data.band === 'costume') root.dataset.fidelityBand = data.band;
+  if ('dialect' in data) {
+    if (slug(data.dialect)) root.dataset.dialect = data.dialect;
+    else delete root.dataset.dialect;
+  }
+  if (data.density === 'compact' || data.density === 'comfortable') root.dataset.density = data.density;
+}
+
+const external = {};
+if (params.get('era')) external.era = params.get('era');
+if (params.get('mode')) external.mode = params.get('mode');
+const band = params.get('band') || params.get('fidelity');
+if (band) external.band = band;
+if (params.has('dialect')) external.dialect = params.get('dialect') || '';
+if (params.get('density')) external.density = params.get('density');
+applyExternal(external);
+
+window.addEventListener('message', (event) => {
+  const trusted = location.origin === 'null' ? event.origin === 'null' || event.origin === '' : event.origin === location.origin;
+  if (!trusted || !event.data || event.data.type !== 'groovster-skin') return;
+  const data = {
+    era: event.data.era,
+    mode: event.data.mode,
+    band: event.data.band || event.data.fidelity,
+  };
+  if ('dialect' in event.data) data.dialect = event.data.dialect;
+  if (event.data.density) data.density = event.data.density;
+  applyExternal(data);
+});
+
 const bar = document.querySelector('[data-era-switch]');
-if (root && bar) {
+if (root && bar && document.documentElement.dataset.embed !== '1') {
   const eraBox = document.createElement('div');
   eraBox.className = 'dense-switch';
   for (const [id, name] of ERAS) {
@@ -33,6 +71,8 @@ if (root && bar) {
     if (button.dataset.setEra) root.dataset.era = button.dataset.setEra;
     if (button.dataset.setMode) root.dataset.mode = button.dataset.setMode;
   });
+} else {
+  bar?.remove();
 }
 
 document.querySelectorAll('[role="listbox"]').forEach((box) => {

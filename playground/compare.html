@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Compare · Groovster Playground</title>
+  <link rel="stylesheet" href="../packages/css/dist/era-widgets.css">
+  <link rel="stylesheet" href="./playground.css">
+  <script type="module" src="./playground.js"></script>
+</head>
+<body>
+  <div class="ew-root pg-app" data-era="swiss" data-mode="light" data-fidelity-band="whisper" data-page="compare">
+    <a class="ew-link pg-skip" href="#content">Skip to content</a>
+    <header class="pg-header">
+      <div>
+        <p class="pg-kicker">Groovster</p>
+        <h1>Compare</h1>
+        <p class="pg-lead">Controls stay outside the preview. Each demonstration keeps the appearance settings it actually supports.</p>
+      </div>
+      <nav class="pg-nav" aria-label="Playground">
+        <a class="ew-button" data-variant="secondary" href="./index.html">Catalog</a>
+        <a class="ew-button" href="./compare.html" aria-current="page">Compare</a>
+        <a class="ew-button" data-variant="secondary" href="../demos/showcase/style-lab.html">Style Lab</a>
+        <button type="button" class="ew-button" data-variant="ghost" id="pg-mode" aria-pressed="false">Dark portal</button>
+      </nav>
+    </header>
+    <div id="pg-update" class="pg-update" hidden>
+      <p>A newer deployment is available.</p>
+      <button type="button" class="ew-button" id="pg-refresh">Refresh</button>
+    </div>
+    <form id="pg-workspace">
+      <div class="pg-controls" id="content">
+        <label class="pg-field">Left demonstration
+          <select class="ew-select__control" id="pg-demo"></select>
+        </label>
+        <label class="pg-field">Right demonstration
+          <select class="ew-select__control" id="pg-demo-b"></select>
+        </label>
+        <fieldset class="pg-choice">
+          <legend>Layout</legend>
+          <label class="pg-check"><input type="radio" name="layout" id="pg-layout-single" value="single" checked> Single</label>
+          <label class="pg-check"><input type="radio" name="layout" id="pg-layout-split" value="split"> Side by side</label>
+        </fieldset>
+        <label class="pg-check" for="pg-link"><input type="checkbox" id="pg-link" checked> Same appearance on both panes</label>
+        <label class="pg-field">Viewport
+          <select class="ew-select__control" id="pg-viewport"></select>
+        </label>
+        <label class="pg-field pg-size">Width
+          <input class="ew-text-field__control" id="pg-width" type="number" min="240" max="2400" inputmode="numeric">
+        </label>
+        <label class="pg-field pg-size">Height
+          <input class="ew-text-field__control" id="pg-height" type="number" min="240" max="2400" inputmode="numeric">
+        </label>
+      </div>
+      <fieldset class="pg-appearance" id="pg-look">
+        <legend>Appearance</legend>
+        <label class="pg-field">Era <select class="ew-select__control" id="pg-era"></select></label>
+        <label class="pg-field">Dialect <select class="ew-select__control" id="pg-dialect"></select></label>
+        <label class="pg-field">Mode <select class="ew-select__control" id="pg-mode-look"></select></label>
+        <label class="pg-field">Fidelity <select class="ew-select__control" id="pg-band"></select></label>
+        <label class="pg-field">Density <select class="ew-select__control" id="pg-density"></select></label>
+      </fieldset>
+      <p id="pg-note" class="pg-note" role="status"></p>
+      <fieldset class="pg-appearance" id="pg-look-b" hidden>
+        <legend>Right appearance</legend>
+        <label class="pg-field">Era <select class="ew-select__control" id="pg-era-b"></select></label>
+        <label class="pg-field">Dialect <select class="ew-select__control" id="pg-dialect-b"></select></label>
+        <label class="pg-field">Mode <select class="ew-select__control" id="pg-mode-b"></select></label>
+        <label class="pg-field">Fidelity <select class="ew-select__control" id="pg-band-b"></select></label>
+        <label class="pg-field">Density <select class="ew-select__control" id="pg-density-b"></select></label>
+      </fieldset>
+      <p id="pg-note-b" class="pg-note"></p>
+    </form>
+    <div class="pg-stage" id="pg-stage" data-layout="single">
+      <section class="pg-pane" aria-label="Left preview">
+        <div class="pg-actions">
+          <a class="ew-button" data-variant="secondary" id="pg-open" href="./" target="_blank" rel="noopener">Open</a>
+          <a class="ew-button" data-variant="secondary" id="pg-full" href="./frame.html">Full screen</a>
+        </div>
+        <div class="pg-viewport"><iframe id="pg-left" title="Left demonstration"></iframe></div>
+      </section>
+      <section class="pg-pane" id="pg-pane-b" aria-label="Right preview" hidden>
+        <div class="pg-actions">
+          <a class="ew-button" data-variant="secondary" id="pg-open-b" href="./" target="_blank" rel="noopener">Open</a>
+          <a class="ew-button" data-variant="secondary" id="pg-full-b" href="./frame.html">Full screen</a>
+        </div>
+        <div class="pg-viewport"><iframe id="pg-right" title="Right demonstration"></iframe></div>
+      </section>
+    </div>
+    <footer class="pg-meta"><p id="pg-meta">Deployment details load with the catalog.</p></footer>
+  </div>
+</body>
+</html>

@@ -7,6 +7,7 @@
   const ERAS = [["art-nouveau","Art Nouveau"],["arts-and-crafts","Arts & Crafts"],["bauhaus","Bauhaus"],["deco","Deco"],["folklore","Folklore"],["futurist","Futurist"],["groovy","Groovy"],["mcm-atomic","Atomic"],["memphis","Memphis"],["neon","Neon"],["neutral","Neutral"],["nordic","Nordic"],["swiss","Swiss International"]];
   const MODES = [['light', 'Light'], ['dark', 'Dark']];
   const BANDS = [['whisper', 'Whisper'], ['standard', 'Standard'], ['costume', 'Costume']];
+  const slug = (value) => typeof value === 'string' && /^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(value);
   const root = document.querySelector('[data-groovster-root]');
   if (!root) return;
   const cart = [];
@@ -17,7 +18,12 @@
     root.dataset.era = state.era;
     root.dataset.mode = state.mode;
     root.dataset.fidelityBand = state.band;
-    if (persist && document.documentElement.dataset.embed !== '1') localStorage.setItem(storageKey(), JSON.stringify(state));
+    if ('dialect' in state) {
+      if (state.dialect) root.dataset.dialect = state.dialect;
+      else delete root.dataset.dialect;
+    }
+    if (state.density === 'comfortable' || state.density === 'compact') root.dataset.density = state.density;
+    if (persist && document.documentElement.dataset.embed !== '1') localStorage.setItem(storageKey(), JSON.stringify({ era: state.era, mode: state.mode, band: state.band }));
     for (const button of root.querySelectorAll('[data-skin-era]')) button.setAttribute('aria-pressed', button.dataset.skinEra === state.era ? 'true' : 'false');
     for (const button of root.querySelectorAll('[data-skin-mode]')) button.setAttribute('aria-pressed', button.dataset.skinMode === state.mode ? 'true' : 'false');
     for (const button of root.querySelectorAll('[data-skin-band]')) button.setAttribute('aria-pressed', button.dataset.skinBand === state.band ? 'true' : 'false');
@@ -27,13 +33,17 @@
     const embed = params.get('embed') === '1';
     if (embed) document.documentElement.dataset.embed = '1';
     const authored = current();
-    const fromQuery = params.has('era') || params.has('mode') || params.has('band') || params.has('fidelity');
+    const fromQuery = params.has('era') || params.has('mode') || params.has('band') || params.has('fidelity') || params.has('dialect') || params.has('density');
     if (fromQuery) {
-      return {
+      const state = {
         era: pick(ERA_IDS, params.get('era'), authored.era),
         mode: pick(['light', 'dark'], params.get('mode'), authored.mode),
         band: pick(['whisper', 'standard', 'costume'], params.get('band') || params.get('fidelity'), authored.band),
       };
+      if (params.has('dialect')) state.dialect = slug(params.get('dialect') || '') ? params.get('dialect') : '';
+      const density = params.get('density');
+      if (density === 'comfortable' || density === 'compact') state.density = density;
+      return state;
     }
     if (!embed) {
       try {
@@ -221,11 +231,14 @@
     const data = event.data;
     if (!data || data.type !== 'groovster-skin') return;
     const state = current();
-    apply({
+    const next = {
       era: data.era ? pick(ERA_IDS, data.era, state.era) : state.era,
       mode: data.mode ? pick(['light', 'dark'], data.mode, state.mode) : state.mode,
       band: data.band ? pick(['whisper', 'standard', 'costume'], data.band, state.band) : state.band,
-    }, false);
+    };
+    if ('dialect' in data) next.dialect = slug(data.dialect || '') ? data.dialect : '';
+    if (data.density === 'comfortable' || data.density === 'compact') next.density = data.density;
+    apply(next, false);
   });
   apply(bootState(), false);
   mountSwitcher();
