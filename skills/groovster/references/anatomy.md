@@ -92,7 +92,7 @@ Hard widgets need @groovster/elements/era-elements.js: ew-tabs, ew-select, ew-me
 ## countdown
 
 ```html
-<div class="ew-countdown"></div>
+<div class="ew-countdown">02:14</div>
 ```
 ## density
 
@@ -116,7 +116,7 @@ Hard widgets need @groovster/elements/era-elements.js: ew-tabs, ew-select, ew-me
 ## filter-group
 
 ```html
-<div class="ew-filter-group"></div>
+<details class="ew-filter-group" open><summary>Color</summary><div class="ew-filter-group__row"><span>Red</span><span>4</span></div></details>
 ```
 ## icon-button
 
@@ -184,7 +184,7 @@ Hard widgets need @groovster/elements/era-elements.js: ew-tabs, ew-select, ew-me
 ## price
 
 ```html
-<div class="ew-price"></div>
+<div class="ew-price"><span class="ew-price__was">$48</span> $36 <span class="ew-price__note">Member</span></div>
 ```
 ## product-card
 
@@ -253,7 +253,7 @@ Hard widgets need @groovster/elements/era-elements.js: ew-tabs, ew-select, ew-me
 ## split
 
 ```html
-<div class="ew-split"><div class="ew-split__side"></div><div class="ew-split__main"></div></div>
+<div class="ew-split"><div class="ew-split__side"><p>Notes</p></div><div class="ew-split__main"><p>The piece on the table.</p></div></div>
 ```
 ## stat
 
@@ -305,8 +305,7 @@ Hard widgets need @groovster/elements/era-elements.js: ew-tabs, ew-select, ew-me
 ## toast
 
 ```html
-<ew-toast-region class="ew-toast-region" aria-live="polite"></ew-toast-region>
-<!-- region.show({ title, body, variant }) -->
+<ew-toast-region class="ew-toast-region" aria-live="polite"><div class="ew-toast" role="status" data-variant="info"><strong class="ew-toast__title">Saved</strong><p class="ew-toast__body">Draft stored on this device.</p></div></ew-toast-region>
 ```
 ## toolbar
 

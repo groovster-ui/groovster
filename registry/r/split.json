@@ -14,14 +14,14 @@
     },
     {
       "path": "era-widgets/split.example.html",
-      "content": "<!-- Era Widgets Split pane — set data-era on an ancestor -->\n<div class=\"ew-split\"><div class=\"ew-split__side\"></div><div class=\"ew-split__main\"></div></div>\n",
+      "content": "<!-- Era Widgets Split pane — set data-era on an ancestor -->\n<div class=\"ew-split\"><div class=\"ew-split__side\"><p>Notes</p></div><div class=\"ew-split__main\"><p>The piece on the table.</p></div></div>\n",
       "type": "registry:file",
       "target": "components/era-widgets/split.example.html"
     }
   ],
   "meta": {
     "className": "ew-split",
-    "canonicalHtml": "<div class=\"ew-split\"><div class=\"ew-split__side\"></div><div class=\"ew-split__main\"></div></div>",
+    "canonicalHtml": "<div class=\"ew-split\"><div class=\"ew-split__side\"><p>Notes</p></div><div class=\"ew-split__main\"><p>The piece on the table.</p></div></div>",
     "cssPackage": "@groovster/css/split.css"
   }
 }

@@ -14,14 +14,14 @@
     },
     {
       "path": "era-widgets/filter-group.example.html",
-      "content": "<!-- Era Widgets Filter group — set data-era on an ancestor -->\n<div class=\"ew-filter-group\"></div>\n",
+      "content": "<!-- Era Widgets Filter group — set data-era on an ancestor -->\n<details class=\"ew-filter-group\" open><summary>Color</summary><div class=\"ew-filter-group__row\"><span>Red</span><span>4</span></div></details>\n",
       "type": "registry:file",
       "target": "components/era-widgets/filter-group.example.html"
     }
   ],
   "meta": {
     "className": "ew-filter-group",
-    "canonicalHtml": "<div class=\"ew-filter-group\"></div>",
+    "canonicalHtml": "<details class=\"ew-filter-group\" open><summary>Color</summary><div class=\"ew-filter-group__row\"><span>Red</span><span>4</span></div></details>",
     "cssPackage": "@groovster/css/filter-group.css"
   }
 }

@@ -536,10 +536,10 @@ function selectCss(cls) {
 }
 
 function sliderCss(cls) {
-  return `  .${cls}, ew-slider.${cls}, ew-slider { display: grid; gap: 8px; font-family: var(--ew-font-body, system-ui, sans-serif); }
+  return `  .${cls}, ew-slider.${cls}, ew-slider { display: grid; gap: 8px; min-width: 0; max-width: 100%; font-family: var(--ew-font-body, system-ui, sans-serif); }
   .${cls}__label { font-size: 14px; font-weight: 600; color: var(--ew-color-fg-default); }
   .${cls}__control {
-    width: 100%;
+    width: 100%; min-width: 0; max-width: 100%;
     accent-color: var(--ew-color-action-bg);
     height: var(--ew-structure-slider-track-height, 6px);
     border-radius: var(--ew-structure-slider-track-radius, 999px);

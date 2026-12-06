@@ -4,7 +4,7 @@ Collapsible filter with counts and a show-more control.
 
 HTML:
 ```html
-<div class="ew-filter-group"></div>
+<details class="ew-filter-group" open><summary>Color</summary><div class="ew-filter-group__row"><span>Red</span><span>4</span></div></details>
 ```
 
 CSS: @groovster/css/filter-group.css + @groovster/css/eras/<era>.css

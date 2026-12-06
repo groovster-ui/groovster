@@ -4,7 +4,7 @@
   "name": "Filter group",
   "summary": "Collapsible filter with counts and a show-more control.",
   "className": "ew-filter-group",
-  "nativeElement": "div",
+  "nativeElement": "details",
   "behavior": "css-only",
   "anatomy": [
     {
@@ -80,7 +80,7 @@
       "description": "Content."
     }
   ],
-  "canonicalHtml": "<div class=\"ew-filter-group\"></div>",
+  "canonicalHtml": "<details class=\"ew-filter-group\" open><summary>Color</summary><div class=\"ew-filter-group__row\"><span>Red</span><span>4</span></div></details>",
   "imports": [
     "@groovster/css/filter-group.css",
     "@groovster/css/eras/<era>.css"

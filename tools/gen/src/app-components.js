@@ -474,7 +474,7 @@ function ratingCss(cls) {
 }
 
 function countdownCss(cls) {
-  return `  .${cls} { font-variant-numeric: tabular-nums; font-weight: 700; }
+  return `  .${cls} { font-variant-numeric: tabular-nums; font-weight: 700; font-family: var(--ew-font-body, system-ui, sans-serif); }
   .${cls}[data-urgent="true"] { font-weight: 800; }
   .${cls}[data-urgent="true"]::before { content: "\\25B6\\00a0"; }`;
 }
