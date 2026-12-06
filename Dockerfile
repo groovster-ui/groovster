@@ -41,7 +41,7 @@ RUN find /usr/share/nginx/html/demos -type d -name baselines -prune -exec rm -rf
  && chown -R nginx:nginx /usr/share/nginx/html /var/cache/nginx /var/log/nginx \
       /tmp/nginx-client /tmp/nginx-proxy /tmp/nginx-fastcgi /tmp/nginx-uwsgi /tmp/nginx-scgi
 USER nginx
-RUN nginx & pid=$!; sleep 1; \
+RUN nginx -g 'daemon off;' & pid=$!; sleep 1; \
     if ! kill -0 "$pid"; then echo "nginx exited during image build"; exit 1; fi; \
     kill "$pid"; wait "$pid" || true; rm -f /var/cache/nginx/nginx.pid
 EXPOSE 8080
