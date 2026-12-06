@@ -125,7 +125,7 @@
     "display": {
       "$type": "fontFamily",
       "$value": [
-        "League Spartan",
+        "Josefin Sans",
         "sans-serif"
       ]
     },
