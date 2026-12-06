@@ -28,6 +28,7 @@ if (!location.endsWith('/playground/')) throw new Error(`redirect location ${loc
 const checks = [
   ['/playground/', 'text/html'],
   ['/playground/playground.js', 'javascript'],
+  ['/playground/preview-url.mjs', 'javascript'],
   ['/playground/catalog.json', 'json'],
   ['/playground/deploy.json', 'json'],
   ['/packages/css/dist/era-widgets.css', 'text/css'],
