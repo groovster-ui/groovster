@@ -43,7 +43,7 @@ RUN find /usr/share/nginx/html/demos -type d -name baselines -prune -exec rm -rf
 USER nginx
 RUN nginx & pid=$!; sleep 1; \
     if ! kill -0 "$pid"; then echo "nginx exited during image build"; exit 1; fi; \
-    kill "$pid"; wait "$pid" || true; rm -f /tmp/nginx.pid
+    kill "$pid"; wait "$pid" || true; rm -f /var/cache/nginx/nginx.pid
 EXPOSE 8080
 HEALTHCHECK --interval=30s --timeout=3s --start-period=5s --retries=3 CMD wget -q -O - http://127.0.0.1:8080/healthz || exit 1
 ENTRYPOINT ["nginx"]
