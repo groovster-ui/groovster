@@ -37,6 +37,7 @@ test('recommendTool keyword routing', () => {
     ['editorial grid for a museum', 'swiss'],
     ['bauhaus design school furniture exhibition', 'bauhaus'],
     ['art nouveau hotel poster', 'art-nouveau'],
+    ['william morris workshop', 'arts-and-crafts'],
     ['scandinavian botanical pop', 'nordic'],
     ['futurist mechanical poster', 'futurist'],
     ['woodland storybook journal', 'folklore'],
@@ -48,6 +49,9 @@ test('recommendTool keyword routing', () => {
     const out = recommendTool({ description });
     assert.equal(out.era, era, `expected ${era} for "${description}", got ${out.era}`);
   }
+  const book = recommendTool({ description: 'kelmscott press reading page' });
+  assert.equal(book.era, 'arts-and-crafts');
+  assert.equal(book.dialect, 'book');
 });
 
 test('recommendTool attaches a recipe without changing era routes', () => {

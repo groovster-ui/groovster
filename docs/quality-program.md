@@ -12,7 +12,7 @@ Shots from this pass: `/tmp/groovster-audit/before/` (local, not committed).
 
 | Problem | Status |
 |---|---|
-| Skill listed 9 eras and 5 recipes | Fixed. `skills/groovster/SKILL.md` names all 12 eras and 10 recipes. Platform copies are symlinks to that file. |
+| Skill listed 9 eras and 5 recipes | Fixed. `skills/groovster/SKILL.md` names every era in `spec/eras` and all 10 recipes. Platform copies are symlinks to that file. |
 | Dense switcher hardcoded 9 eras | Fixed. `pnpm gen` stamps `demos/apps-dense/shared/switch.js` from `spec/eras`. |
 | README said 21 components and six MCP tools | Fixed. README, MCP readme, `docs/agents.md`, `llms.txt`, and the registry readme match the spec and `TOOL_DEFS`. |
 | Validator floor still said 21 | Removed. Drift check already guards the packaged catalog. |
@@ -59,4 +59,10 @@ The baseline above is this branch. The follow-up is `quality/era-craft`:
 2. Style Lab nests the hero panel and content. Art Nouveau and Swiss were re-shot after that and no longer collide.
 3. Bundle gzip on that branch is 80719 bytes, against a baseline of 80353 and a guard of 96424.
 
-Still open: component galleries were not reviewed frame by frame. Phone layouts of the older eras were not captured. No new era was added. Agent token experiments were not run.
+Still open on the older eras: component galleries were not reviewed frame by frame, and phone layouts were not captured. Agent token experiments were not run.
+
+## Arts & Crafts
+
+Added on `quality/arts-and-crafts`. Id `arts-and-crafts`. Costume hero is a solid panel inside a repeating textile frame. Whisper and standard drop the tile. The `book` dialect drops it in costume and uses an olive action color. Display is Source Serif 4, already packaged. No new font files.
+
+Style Lab, this branch, inspected in the browser: light costume, dark costume, dark whisper (tile gone), book dialect (tile gone, olive button), 390px light costume, and the component gallery (square fields, serif titles, no pattern behind controls). Gzip of `era-widgets.css` is 81860, guard 96424. Editorial card is 2186 characters, budget 2200. Contrast passed light and dark.

@@ -71,6 +71,40 @@ const palette = (s, light, dark) => {
 };
 const variant = (s, art, radius, rule, tracking) => '  '+s+' { --ew-expansion-art: '+art+'; --ew-expansion-radius: '+radius+'; --ew-expansion-rule: '+rule+'; --ew-structure-button-letter-spacing: '+tracking+'; }\n';
 
+const acTile = (body) => 'url("data:image/svg+xml,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">'+body+'</svg>') + '")';
+const acLight = acTile('<rect width="64" height="64" fill="#1E3A4C"/><path fill="#C6A15A" d="M30 2h4v10h-4zM30 52h4v10h-4zM2 30h10v4H2zM52 30h10v4H52z"/><circle cx="32" cy="32" r="4" fill="#8C3A42"/><path fill="#6E8F62" d="M6 14c7 0 10 6 7 11-6-1-9-6-7-11zM58 50c-7 0-10-6-7-11 6 1 9 6 7 11z"/>');
+const acDark = acTile('<rect width="64" height="64" fill="#101A22"/><path fill="#E6D0A0" d="M30 2h4v10h-4zM30 52h4v10h-4zM2 30h10v4H2zM52 30h10v4H52z"/><circle cx="32" cy="32" r="4" fill="#E7B8B8"/><path fill="#B7CDB4" d="M6 14c7 0 10 6 7 11-6-1-9-6-7-11zM58 50c-7 0-10-6-7-11 6 1 9 6 7 11z"/>');
+
+function artsAndCraftsCss(id) {
+  const e = scope(id);
+  const book = scope(id, 'book');
+  const quietHero = muteBandSel(id, ' .ew-hero');
+  const quietRule = muteBandSel(id, ' .ew-ornament-divider[data-variant="ornament"]');
+  const whisperHead = bandSel(id, 'whisper', ' :is(.ew-card__header,.ew-dialog__header)');
+  return [
+    '  '+e+' { --ew-ac-tile: '+acLight+'; }',
+    '  '+e+'[data-mode="dark"] { --ew-ac-tile: '+acDark+'; }',
+    '  '+e+' .ew-hero { display: block; min-height: 0; padding: 22px; background-color: var(--ew-color-border-strong); background-image: var(--ew-ac-tile); background-size: 64px 64px; border: 0; }',
+    '  '+e+' :is(.ew-hero__stage,.ew-hero__backdrop) { display: none; }',
+    '  '+e+' .ew-hero__panel { background: var(--ew-color-bg-surface); border: 3px double var(--ew-color-border-strong); padding: clamp(24px, 4vw, 56px); }',
+    '  '+e+' .ew-hero__title { font-family: var(--ew-font-display); font-weight: 600; font-size: clamp(2.4rem, 5vw, 4.4rem); line-height: 1.05; letter-spacing: -0.02em; max-width: 18ch; }',
+    '  '+e+' .ew-hero__subtitle { max-width: 42ch; }',
+    '  '+e+' :is(.ew-card,.ew-dialog,.ew-stat,.ew-sheet,.ew-media-card) { border-radius: 0; box-shadow: none; }',
+    '  '+e+' :is(.ew-button,.ew-icon-button,.ew-text-field__control,.ew-textarea__control,.ew-select__control,.ew-select__trigger,.ew-badge,.ew-chip) { border-radius: 0; }',
+    '  '+e+' :is(.ew-card__header,.ew-dialog__header) { border-block-end: 3px double var(--ew-color-border-strong); }',
+    '  '+e+' :is(.ew-card__title,.ew-card__header h3,.ew-section-heading,.ew-stat__value) { font-family: var(--ew-font-display); font-weight: 600; }',
+    '  '+e+' .ew-table th { border-block-end: 2px solid var(--ew-color-border-strong); letter-spacing: 0.04em; }',
+    '  '+e+' .ew-ornament-divider[data-variant="ornament"] { height: 16px; border: 0; background: var(--ew-ac-tile) center / 64px 64px repeat-x; }',
+    '  '+quietHero+' { background-image: none; background-color: var(--ew-color-bg-page); padding: clamp(24px, 5vw, 48px); }',
+    '  '+quietRule+' { height: 1px; background: var(--ew-color-border-subtle); }',
+    '  '+whisperHead+' { border-block-end-width: 1px; border-block-end-style: solid; }',
+    '  '+book+' .ew-hero { background-image: none; background-color: var(--ew-color-bg-page); }',
+    '  '+book+' .ew-ornament-divider[data-variant="ornament"] { height: 1px; background: var(--ew-color-border-strong); }',
+    '  '+palette(book, ['#3E5C46', '#FBF6EC'], ['#C5D7C0', '#1A2422']).trim(),
+    '  @media (max-width: 620px) { '+e+' .ew-hero { padding: 12px; } '+e+' .ew-hero__panel { padding: 20px 16px; } }',
+  ].join('\n');
+}
+
 export function additionalEraCss(id) {
   const e = scope(id);
   if (id === 'nordic') {
@@ -168,5 +202,6 @@ export function additionalEraCss(id) {
       + '  '+s+' .ew-table { box-shadow: none; }\n'
       + '  '+muted(id,'new-wave',' .ew-hero__stage')+' { background: none; }\n';
   }
+  if (id === 'arts-and-crafts') return artsAndCraftsCss(id);
   return '';
 }

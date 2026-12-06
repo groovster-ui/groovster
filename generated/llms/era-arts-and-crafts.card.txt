@@ -1,0 +1,11 @@
+era: arts-and-crafts
+voice: Workshop printing: a repeating textile frame, double rules, and a quiet book page.
+shape: Rectangles. Controls and cards are square.
+edge: Double rules and a tiled frame on costume heroes
+ornament: One repeating textile tile, used as a border
+type: Source Serif 4 + Source Sans 3 + Source Code Pro
+fidelity: whisper | standard | costume (default)
+modes: light, dark
+dialects: book
+use: Press and guild sites, Craft workshops, Long-form reading
+never: Do not draw whiplash stems or a storybook landscape.
