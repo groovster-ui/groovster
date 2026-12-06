@@ -112,14 +112,18 @@ jobs:
         run: docker run -d --name playground -p 8085:8080 groovster-playground:ci
 
       - name: Confirm the container is unprivileged
-        run: test "$(docker exec playground id -u)" != "0"
+        run: docker exec playground sh -c 'test "$(id -u)" != 0'
 
       - name: Smoke and browser tests
         env:
           PLAYGROUND_BASE: http://127.0.0.1:8085
           EXPECT_SHA: ${{ env.BUILD_SHA }}
         run: |
-          node scripts/playground-smoke.mjs
+          if ! node scripts/playground-smoke.mjs; then
+            docker ps -a
+            docker logs playground
+            exit 1
+          fi
           node scripts/playground-browser.mjs
 
       - name: Publish image
