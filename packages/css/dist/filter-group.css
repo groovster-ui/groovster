@@ -2,7 +2,7 @@
 
 @layer components {
   .ew-filter-group {
-    /* anatomy: root */
+    /* anatomy: root, summary */
   }
   .ew-filter-group { margin: 0 0 8px; min-width: 0; border-bottom: 1px solid var(--ew-color-border-subtle); }
   .ew-filter-group summary { cursor: pointer; font-weight: 700; padding: 8px 0; }

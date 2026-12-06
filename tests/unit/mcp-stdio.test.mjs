@@ -29,7 +29,7 @@ test('stdio tools/list', async () => {
     const listed = await client.listTools();
     assert.ok(Array.isArray(listed.tools));
     const names = listed.tools.map((t) => t.name);
-    for (const n of ['list_eras', 'get_era_spec', 'get_component', 'install', 'recommend', 'validate']) {
+    for (const n of ['list_eras', 'get_era_spec', 'get_component', 'install', 'recommend', 'find_recipe', 'validate']) {
       assert.ok(names.includes(n), `missing tool ${n}`);
     }
   });

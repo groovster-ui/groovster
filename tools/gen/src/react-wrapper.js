@@ -13,6 +13,7 @@ const TAG_RE = /^[a-z][a-z0-9-]*$/;
 const ELEMENT_TYPES = {
   a: 'HTMLAnchorElement',
   button: 'HTMLButtonElement',
+  details: 'HTMLDetailsElement',
   dialog: 'HTMLDialogElement',
   div: 'HTMLDivElement',
   hr: 'HTMLHRElement',

@@ -846,11 +846,11 @@
         "budget": "mcp.defaultReply"
       },
       "llms.section:filter-group": {
-        "chars": 538,
+        "chars": 537,
         "budget": "llms.section"
       },
       "mcp.defaultReply:filter-group": {
-        "chars": 342,
+        "chars": 394,
         "budget": "mcp.defaultReply"
       },
       "llms.section:icon-button": {
@@ -1122,7 +1122,7 @@
         "budget": "mcp.eraCard"
       },
       "mcp.eraCard:folklore": {
-        "chars": 586,
+        "chars": 583,
         "budget": "mcp.eraCard"
       },
       "mcp.eraCard:futurist": {
@@ -1150,7 +1150,7 @@
         "budget": "mcp.eraCard"
       },
       "mcp.eraCard:nordic": {
-        "chars": 597,
+        "chars": 595,
         "budget": "mcp.eraCard"
       },
       "mcp.eraCard:swiss": {
@@ -1158,7 +1158,7 @@
         "budget": "mcp.eraCard"
       },
       "llms.index": {
-        "chars": 3753,
+        "chars": 3792,
         "budget": "llms.index"
       },
       "llms.recipeCard:chat": {
@@ -1166,23 +1166,23 @@
         "budget": "llms.recipeCard"
       },
       "llms.recipeCard:commerce": {
-        "chars": 2018,
+        "chars": 2036,
         "budget": "llms.recipeCard"
       },
       "llms.recipeCard:dashboard": {
-        "chars": 2092,
+        "chars": 2110,
         "budget": "llms.recipeCard"
       },
       "llms.recipeCard:editorial": {
-        "chars": 2151,
+        "chars": 2169,
         "budget": "llms.recipeCard"
       },
       "llms.recipeCard:event": {
-        "chars": 2103,
+        "chars": 2113,
         "budget": "llms.recipeCard"
       },
       "llms.recipeCard:hospitality": {
-        "chars": 2093,
+        "chars": 2111,
         "budget": "llms.recipeCard"
       },
       "llms.recipeCard:mail": {
@@ -1190,15 +1190,15 @@
         "budget": "llms.recipeCard"
       },
       "llms.recipeCard:marketplace": {
-        "chars": 1595,
+        "chars": 1603,
         "budget": "llms.recipeCard"
       },
       "llms.recipeCard:personal": {
-        "chars": 1532,
+        "chars": 1550,
         "budget": "llms.recipeCard"
       },
       "llms.recipeCard:streaming": {
-        "chars": 1526,
+        "chars": 1536,
         "budget": "llms.recipeCard"
       }
     }

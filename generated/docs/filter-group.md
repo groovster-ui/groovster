@@ -21,8 +21,8 @@ Collapsible filter with counts and a show-more control.
 
 ## ARIA
 
-- Role: region
-- Filter group uses the shared app class. Pair a written label with any icon.
+- Role: group
+- Use native details and summary semantics. The summary supplies the disclosure label; do not add a separate aria-expanded state.
 
 ## Do
 
