@@ -269,6 +269,8 @@ export function recommendTool({ description } = {}) {
     { test: /(liquid psychedelic|groovy liquid|psychedelic marbling)/, era: 'groovy', fidelityBand: 'standard', dialect: 'liquid' },
     { test: /(new wave typography|postmodern new wave)/, era: 'memphis', fidelityBand: 'standard', dialect: 'new-wave' },
     { test: /(swiss|international|architecture|museum|editorial[- ]grid)/, era: 'swiss', fidelityBand: 'standard', dialect: null },
+    { test: /(victorian parlor|parlor reading)/, era: 'victorian', fidelityBand: 'standard', dialect: 'parlor' },
+    { test: /(victorian|gothic revival)/, era: 'victorian', fidelityBand: 'costume', dialect: null },
     { test: /(kelmscott|craftsman book)/, era: 'arts-and-crafts', fidelityBand: 'standard', dialect: 'book' },
     { test: /(arts and crafts|arts-and-crafts|william morris)/, era: 'arts-and-crafts', fidelityBand: 'costume', dialect: null },
     { test: /(art nouveau|art-nouveau|whiplash)/, era: 'art-nouveau', fidelityBand: 'standard', dialect: null },

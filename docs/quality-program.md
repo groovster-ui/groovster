@@ -65,4 +65,10 @@ Still open on the older eras: component galleries were not reviewed frame by fra
 
 Added on `quality/arts-and-crafts`. Id `arts-and-crafts`. Costume hero is a solid panel inside a repeating textile frame. Whisper and standard drop the tile. The `book` dialect drops it in costume and uses an olive action color. Display is Source Serif 4, already packaged. No new font files.
 
-Style Lab, this branch, inspected in the browser: light costume, dark costume, dark whisper (tile gone), book dialect (tile gone, olive button), 390px light costume, and the component gallery (square fields, serif titles, no pattern behind controls). Gzip of `era-widgets.css` is 81860, guard 96424. Editorial card is 2186 characters, budget 2200. Contrast passed light and dark.
+Style Lab, inspected in the browser: light costume, dark costume, dark whisper (tile gone), book dialect (tile gone, olive button), 390px light costume, and the component gallery (square fields, serif titles, no pattern behind controls). Gzip of `era-widgets.css` on that branch is 81860, guard 96424. Editorial card was 2186 characters, budget 2200. Contrast passed light and dark.
+
+## Victorian
+
+Added on `quality/victorian`, stacked on the Arts and Crafts branch. Costume centers the title in a gilt double frame with ink corner blocks. Whisper left-aligns and drops the frame. The `parlor` dialect stays left-aligned in costume and uses a forest action. Display is Cormorant Garamond, already packaged for Art Nouveau. The frame is the difference.
+
+Style Lab, inspected: light costume, dark costume, dark whisper, parlor (frame and centering gone, forest button), and 390px light costume. Gzip of `era-widgets.css` is 83382, guard 96424. Editorial card is 2197 characters, budget 2200.
