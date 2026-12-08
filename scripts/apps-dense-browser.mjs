@@ -20,8 +20,8 @@ const TYPES = {
   '.woff2': 'font/woff2',
   '.svg': 'image/svg+xml',
 };
-const APPS = ['mail', 'market', 'chat', 'stream', 'site', 'home'];
-const NARROW = new Set(['mail', 'chat', 'home']);
+const APPS = ['mail', 'market', 'chat', 'stream', 'site', 'home', 'admin'];
+const NARROW = new Set(['mail', 'chat', 'home', 'admin']);
 const ERAS = eraSwitchEntries(root).map(([id]) => id);
 const MODES = ['light', 'dark'];
 

@@ -14,14 +14,14 @@
     },
     {
       "path": "era-widgets/sheet.example.html",
-      "content": "<!-- Era Widgets Sheet — set data-era on an ancestor -->\n<div class=\"ew-sheet\"><div class=\"ew-sheet__head\"></div><div class=\"ew-sheet__body\"></div></div>\n",
+      "content": "<!-- Era Widgets Sheet — set data-era on an ancestor -->\n<div class=\"ew-sheet\"><div class=\"ew-sheet__head\"><strong>Details</strong></div><div class=\"ew-sheet__body\"><p>The piece on the table.</p></div></div>\n",
       "type": "registry:file",
       "target": "components/era-widgets/sheet.example.html"
     }
   ],
   "meta": {
     "className": "ew-sheet",
-    "canonicalHtml": "<div class=\"ew-sheet\"><div class=\"ew-sheet__head\"></div><div class=\"ew-sheet__body\"></div></div>",
+    "canonicalHtml": "<div class=\"ew-sheet\"><div class=\"ew-sheet__head\"><strong>Details</strong></div><div class=\"ew-sheet__body\"><p>The piece on the table.</p></div></div>",
     "cssPackage": "@groovster/css/sheet.css"
   }
 }

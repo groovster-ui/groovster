@@ -38,6 +38,11 @@ const ORDER = [
   'ew-code.js',
   'ew-shelf.js',
   'ew-pagination.js',
+  'ew-tree.js',
+  'ew-combobox.js',
+  'ew-number-field.js',
+  'ew-file-drop.js',
+  'ew-split.js',
 ];
 
 const IMPORT_RE =
@@ -68,7 +73,7 @@ for (const file of ORDER) {
 
 const bundle =
   banner('era-elements.js') +
-  '/* Bundle of Tabs, Select, Menu, Popover, Tooltip, Toast, Slider, Search, Segmented, Chip, Code, Shelf, Pagination. Zag.js not used. */\n' +
+  '/* Bundle of Tabs, Select, Menu, Popover, Tooltip, Toast, Slider, Search, Segmented, Chip, Code, Shelf, Pagination, Tree, Combobox, Number field, File drop, and Split. Zag.js not used. */\n' +
   parts.join('\n');
 if (IMPORT_RE.test(bundle)) {
   console.error('Bundle unexpectedly contains imports');

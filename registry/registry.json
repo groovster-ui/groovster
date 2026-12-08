@@ -4,6 +4,25 @@
   "homepage": "https://groovsterui.com",
   "items": [
     {
+      "name": "ew-accordion",
+      "type": "registry:ui",
+      "title": "Era Widgets — Accordion",
+      "description": "Stacked disclosures built from native details and summary.",
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "era-widgets/accordion.css",
+          "type": "registry:file",
+          "target": "styles/era-widgets/accordion.css"
+        },
+        {
+          "path": "era-widgets/accordion.example.html",
+          "type": "registry:file",
+          "target": "components/era-widgets/accordion.example.html"
+        }
+      ]
+    },
+    {
       "name": "ew-alert",
       "type": "registry:ui",
       "title": "Era Widgets — Alert",
@@ -175,6 +194,30 @@
       ]
     },
     {
+      "name": "ew-combobox",
+      "type": "registry:ui",
+      "title": "Era Widgets — Combobox",
+      "description": "Text input that filters a listbox. Select remains the closed native list.",
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "era-widgets/combobox.css",
+          "type": "registry:file",
+          "target": "styles/era-widgets/combobox.css"
+        },
+        {
+          "path": "era-widgets/ew-combobox.js",
+          "type": "registry:file",
+          "target": "components/era-widgets/ew-combobox.js"
+        },
+        {
+          "path": "era-widgets/combobox.example.html",
+          "type": "registry:file",
+          "target": "components/era-widgets/combobox.example.html"
+        }
+      ]
+    },
+    {
       "name": "ew-countdown",
       "type": "registry:ui",
       "title": "Era Widgets — Countdown",
@@ -247,6 +290,30 @@
           "path": "era-widgets/empty-state.example.html",
           "type": "registry:file",
           "target": "components/era-widgets/empty-state.example.html"
+        }
+      ]
+    },
+    {
+      "name": "ew-file-drop",
+      "type": "registry:ui",
+      "title": "Era Widgets — File drop",
+      "description": "Native file input with a drop target. ew-file-drop lists chosen names.",
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "era-widgets/file-drop.css",
+          "type": "registry:file",
+          "target": "styles/era-widgets/file-drop.css"
+        },
+        {
+          "path": "era-widgets/ew-file-drop.js",
+          "type": "registry:file",
+          "target": "components/era-widgets/ew-file-drop.js"
+        },
+        {
+          "path": "era-widgets/file-drop.example.html",
+          "type": "registry:file",
+          "target": "components/era-widgets/file-drop.example.html"
         }
       ]
     },
@@ -408,6 +475,30 @@
       ]
     },
     {
+      "name": "ew-number-field",
+      "type": "registry:ui",
+      "title": "Era Widgets — Number field",
+      "description": "Native number input with decrease and increase buttons.",
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "era-widgets/number-field.css",
+          "type": "registry:file",
+          "target": "styles/era-widgets/number-field.css"
+        },
+        {
+          "path": "era-widgets/ew-number-field.js",
+          "type": "registry:file",
+          "target": "components/era-widgets/ew-number-field.js"
+        },
+        {
+          "path": "era-widgets/number-field.example.html",
+          "type": "registry:file",
+          "target": "components/era-widgets/number-field.example.html"
+        }
+      ]
+    },
+    {
       "name": "ew-ornament-divider",
       "type": "registry:ui",
       "title": "Era Widgets — OrnamentDivider",
@@ -504,6 +595,25 @@
           "path": "era-widgets/product-card.example.html",
           "type": "registry:file",
           "target": "components/era-widgets/product-card.example.html"
+        }
+      ]
+    },
+    {
+      "name": "ew-progress",
+      "type": "registry:ui",
+      "title": "Era Widgets — Progress",
+      "description": "Task progress using the native progress element, including indeterminate.",
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "era-widgets/progress.css",
+          "type": "registry:file",
+          "target": "styles/era-widgets/progress.css"
+        },
+        {
+          "path": "era-widgets/progress.example.html",
+          "type": "registry:file",
+          "target": "components/era-widgets/progress.example.html"
         }
       ]
     },
@@ -692,13 +802,18 @@
       "name": "ew-split",
       "type": "registry:ui",
       "title": "Era Widgets — Split pane",
-      "description": "Two-column app split that stacks under 800px.",
+      "description": "Two-column app split that stacks under 800px. An optional separator resizes the panes.",
       "registryDependencies": [],
       "files": [
         {
           "path": "era-widgets/split.css",
           "type": "registry:file",
           "target": "styles/era-widgets/split.css"
+        },
+        {
+          "path": "era-widgets/ew-split.js",
+          "type": "registry:file",
+          "target": "components/era-widgets/ew-split.js"
         },
         {
           "path": "era-widgets/split.example.html",
@@ -723,6 +838,25 @@
           "path": "era-widgets/stat.example.html",
           "type": "registry:file",
           "target": "components/era-widgets/stat.example.html"
+        }
+      ]
+    },
+    {
+      "name": "ew-stepper",
+      "type": "registry:ui",
+      "title": "Era Widgets — Stepper",
+      "description": "Ordered steps for a workflow. The current step uses aria-current.",
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "era-widgets/stepper.css",
+          "type": "registry:file",
+          "target": "styles/era-widgets/stepper.css"
+        },
+        {
+          "path": "era-widgets/stepper.example.html",
+          "type": "registry:file",
+          "target": "components/era-widgets/stepper.example.html"
         }
       ]
     },
@@ -827,6 +961,25 @@
       ]
     },
     {
+      "name": "ew-timeline",
+      "type": "registry:ui",
+      "title": "Era Widgets — Timeline",
+      "description": "Chronological list of events with a time and a title.",
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "era-widgets/timeline.css",
+          "type": "registry:file",
+          "target": "styles/era-widgets/timeline.css"
+        },
+        {
+          "path": "era-widgets/timeline.example.html",
+          "type": "registry:file",
+          "target": "components/era-widgets/timeline.example.html"
+        }
+      ]
+    },
+    {
       "name": "ew-toast",
       "type": "registry:ui",
       "title": "Era Widgets — Toast",
@@ -890,6 +1043,30 @@
           "path": "era-widgets/tooltip.example.html",
           "type": "registry:file",
           "target": "components/era-widgets/tooltip.example.html"
+        }
+      ]
+    },
+    {
+      "name": "ew-tree",
+      "type": "registry:ui",
+      "title": "Era Widgets — Tree",
+      "description": "Single-select tree for hierarchical navigation. ew-tree adds arrow keys.",
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "era-widgets/tree.css",
+          "type": "registry:file",
+          "target": "styles/era-widgets/tree.css"
+        },
+        {
+          "path": "era-widgets/ew-tree.js",
+          "type": "registry:file",
+          "target": "components/era-widgets/ew-tree.js"
+        },
+        {
+          "path": "era-widgets/tree.example.html",
+          "type": "registry:file",
+          "target": "components/era-widgets/tree.example.html"
         }
       ]
     },

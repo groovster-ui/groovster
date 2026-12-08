@@ -440,7 +440,8 @@ function genEraCss(era) {
     border-radius: var(--ew-structure-tooltip-radius, 6px);
     box-shadow: var(--ew-structure-tooltip-shadow, none);
   }
-  [data-era="neutral"] .ew-slider__control {
+  [data-era="neutral"] .ew-slider__control::-webkit-slider-runnable-track,
+  [data-era="neutral"] .ew-slider__control::-moz-range-track {
     height: var(--ew-structure-slider-track-height, 6px);
   }
   /* Off-state switch: knob + track edge ≥3:1 against the card surface */
@@ -536,7 +537,7 @@ function genLlmsIndex(components, eras, recipes = []) {
     '',
     '## Quick start',
     '- CSS: @groovster/css/era-widgets.css',
-    '- MCP: list_eras | get_era_spec | get_component | install | recommend | find_recipe | validate',
+    '- MCP: recommend | get_component | list_components | validate. list_eras and find_recipe are optional.',
     '- Rules: generated/rules/era-widgets.mdc',
     '',
     '## Eras (cards: generated/llms/era-<id>.card.txt)',
@@ -546,8 +547,8 @@ function genLlmsIndex(components, eras, recipes = []) {
     '- Bands: `whisper|standard|costume` (costume default; `default`/`signature` → standard).',
     '- Costume heroes use `.ew-hero__stage` and `.ew-hero__panel`; see era cards.',
     '',
-    '## Components (one file each)',
-    ...components.map((c) => `- ${c.id}: generated/llms/${c.id}.md`),
+    '## Components (files: generated/llms/<id>.md)',
+    `${components.map((c) => c.id).join(', ')}.`,
     '',
     ...recipeIndexLines(recipes),
     '## Rules',

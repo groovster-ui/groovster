@@ -36,7 +36,54 @@ export function recipeCard(recipe) {
     `Deviations: ${deviations}`,
     `Demo: ${recipe.demo.path} (${recipe.demo.era}, ${recipe.demo.mode}, ${recipe.demo.fidelity}).`,
     'Same HTML for every era. Set data-era, data-mode, and data-fidelity-band on the root.',
-    'Anatomy: references/anatomy.md. Component notes: references/llms/<component>.md.',
+    'Read references/llms/<id>.md per component. Hero: references/hero.md unless whisper. Do not open anatomy.md.',
+    '',
+  ].join('\n');
+}
+
+export const HERO_SNIPPET = `<section class="ew-hero">
+  <div class="ew-hero__backdrop" aria-hidden="true"></div>
+  <div class="ew-hero__stage" aria-hidden="true"></div>
+  <div class="ew-hero__panel">
+    <div class="ew-hero__rays" aria-hidden="true"></div>
+    <div class="ew-hero__content">
+      <div class="ew-hero__fan" aria-hidden="true"></div>
+      <p class="ew-script">Kicker</p>
+      <h1 class="ew-hero__title">Title</h1>
+      <p class="ew-hero__subtitle">Subtitle</p>
+    </div>
+  </div>
+</section>`;
+
+export function recipeIndex(recipes) {
+  return recipes
+    .map((recipe) => {
+      const sections = recipe.sections.required.map((section) => section.id).join(',');
+      const keys = recipe.keywords.slice(0, 5).join(',');
+      return `${recipe.id} | ${recipe.name} | ${keys} | era ${recipe.eras.recommended[0]} | ${recipe.fidelity.page} | ${sections}`;
+    })
+    .join('\n')
+    .concat('\n');
+}
+
+function componentIndex(components) {
+  return components
+    .slice()
+    .sort((a, b) => a.id.localeCompare(b.id))
+    .map((component) => `${component.id} | ${component.className} | ${component.summary}`)
+    .join('\n')
+    .concat('\n');
+}
+
+function heroDoc() {
+  return [
+    '# Hero',
+    '',
+    'One tree for every era. Era CSS places the backdrop, stage, and panel. Omit this when page fidelity is whisper.',
+    '',
+    '```html',
+    HERO_SNIPPET,
+    '```',
     '',
   ].join('\n');
 }
@@ -58,27 +105,15 @@ function anatomyDoc(components) {
   return [
     '# Component anatomy',
     '',
-    'Canonical HTML only. Load the section you are writing. Full notes are in references/llms/<id>.md.',
+    'Full catalog, kept for reference. Read references/llms/<id>.md for one component, or references/hero.md for the hero.',
     'Set data-era on a root. Fidelity bands: whisper, standard, costume.',
     'One hero tree for every era. Era CSS places the backdrop, stage, and panel.',
-    'Hard widgets need dist/era-elements.js (export @groovster/elements/era-elements.js): ew-tabs, ew-select, ew-menu, ew-popover, ew-tooltip, ew-toast-region, ew-slider.',
+    'Hard widgets need dist/era-elements.js (export @groovster/elements/era-elements.js): ew-tabs, ew-select, ew-menu, ew-popover, ew-tooltip, ew-toast-region, ew-slider, ew-tree, ew-combobox, ew-number-field, ew-file-drop, ew-split.',
     '',
     '## hero',
     '',
     '```html',
-    '<section class="ew-hero">',
-    '  <div class="ew-hero__backdrop" aria-hidden="true"></div>',
-    '  <div class="ew-hero__stage" aria-hidden="true"></div>',
-    '  <div class="ew-hero__panel">',
-    '    <div class="ew-hero__rays" aria-hidden="true"></div>',
-    '    <div class="ew-hero__content">',
-    '      <div class="ew-hero__fan" aria-hidden="true"></div>',
-    '      <p class="ew-script">Kicker</p>',
-    '      <h1 class="ew-hero__title">Title</h1>',
-    '      <p class="ew-hero__subtitle">Subtitle</p>',
-    '    </div>',
-    '  </div>',
-    '</section>',
+    HERO_SNIPPET,
     '```',
     '',
     ...blocks,
@@ -98,7 +133,18 @@ export function writeRecipeDocs({ recipes, components, outputs }) {
     writeText(skillPath, card);
     outputs.push(rel(outRoot, cardPath), rel(outRoot, docPath), rel(outRoot, skillPath));
   }
+  const recipeIndexPath = outPath('skills/groovster/references/recipes.txt');
+  writeText(recipeIndexPath, `${HEADER}${recipeIndex(recipes)}`);
+  outputs.push(rel(outRoot, recipeIndexPath));
+  const heroPath = outPath('skills/groovster/references/hero.md');
+  const heroTextPath = outPath('generated/llms/hero.txt');
+  writeText(heroPath, HEADER + heroDoc());
+  writeText(heroTextPath, `${HERO_SNIPPET}\n`);
+  outputs.push(rel(outRoot, heroPath), rel(outRoot, heroTextPath));
   if (!components.length) return;
+  const componentIndexPath = outPath('skills/groovster/references/components.txt');
+  writeText(componentIndexPath, `GENERATED FILE — do not edit. Source: spec/components/.\n\n${componentIndex(components)}`);
+  outputs.push(rel(outRoot, componentIndexPath));
   const anatomyPath = outPath('skills/groovster/references/anatomy.md');
   writeText(anatomyPath, HEADER + anatomyDoc(components));
   outputs.push(rel(outRoot, anatomyPath));

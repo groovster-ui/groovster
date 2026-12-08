@@ -1,0 +1,75 @@
+{
+  "$schema": "../schema/component.schema.json",
+  "id": "accordion",
+  "name": "Accordion",
+  "summary": "Stacked disclosures built from native details and summary.",
+  "className": "ew-accordion",
+  "nativeElement": "div",
+  "behavior": "css-only",
+  "anatomy": [
+    {
+      "part": "root",
+      "required": true,
+      "selector": ".ew-accordion",
+      "description": "Group of disclosures."
+    },
+    {
+      "part": "item",
+      "required": true,
+      "selector": ".ew-accordion__item",
+      "description": "One details element."
+    },
+    {
+      "part": "trigger",
+      "required": true,
+      "selector": ".ew-accordion__trigger",
+      "description": "Summary that toggles the panel."
+    },
+    {
+      "part": "panel",
+      "required": true,
+      "selector": ".ew-accordion__panel",
+      "description": "Content shown while the item is open."
+    }
+  ],
+  "variants": {
+    "variant": {
+      "attribute": "data-variant",
+      "values": ["multiple", "single"],
+      "default": "multiple",
+      "description": "Single shares one name on every details element."
+    }
+  },
+  "sizes": {
+    "attribute": "data-size",
+    "values": ["sm", "md"],
+    "default": "md"
+  },
+  "states": [
+    { "name": "hover", "selector": ":hover", "description": "Pointer hover." },
+    { "name": "focus-visible", "selector": ":focus-visible", "description": "Keyboard focus." },
+    { "name": "disabled", "selector": ":disabled, [aria-disabled=true]", "description": "Non-interactive." },
+    { "name": "busy", "selector": "[aria-busy=true]", "description": "Loading." },
+    { "name": "empty", "selector": ".is-empty", "description": "No content yet." }
+  ],
+  "aria": {
+    "role": "group",
+    "requiredAttributes": [],
+    "optionalAttributes": ["name"],
+    "notes": [
+      "Use details and summary. Give each details the same name to keep one panel open."
+    ]
+  },
+  "keyboard": [
+    { "keys": "Tab", "action": "Move between summaries." },
+    { "keys": "Enter or Space", "action": "Toggle the focused summary." }
+  ],
+  "slots": [
+    { "name": "default", "kind": "content", "description": "Disclosure items." }
+  ],
+  "canonicalHtml": "<div class=\"ew-accordion\"><details class=\"ew-accordion__item\" open><summary class=\"ew-accordion__trigger\">Access</summary><div class=\"ew-accordion__panel\"><p>Admins invite people.</p></div></details><details class=\"ew-accordion__item\"><summary class=\"ew-accordion__trigger\">Billing</summary><div class=\"ew-accordion__panel\"><p>Seats renew monthly.</p></div></details></div>",
+  "imports": ["@groovster/css/accordion.css", "@groovster/css/eras/<era>.css"],
+  "do": ["Keep markup era-neutral and set data-era on an ancestor."],
+  "dont": ["Do not replace details with a custom disclosure widget."],
+  "tokenDeps": ["color.fg.*", "color.bg.*", "color.border.*", "type.body"]
+}
