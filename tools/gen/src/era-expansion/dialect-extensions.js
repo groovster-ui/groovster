@@ -32,8 +32,10 @@ export function atomicDialectCss(id) {
 export function decoDialectCss(id) {
   const s=scope(id,'riviera');
   return palette(s,['#245c85','#fff5df'],['#f2ca73','#223a4b'])
-    + '  '+s+' .ew-hero__backdrop { background: '+riviera+' right center / min(58%, 560px) auto no-repeat; }\n'
-    + '  '+s+' .ew-hero__fan { display: none; }\n'
+    + '  '+s+' .ew-hero { display: flex; flex-direction: column; padding: 0; min-height: 0; }\n'
+    + '  '+s+' .ew-hero__backdrop { position: relative; inset: auto; width: 100%; height: clamp(120px,24vw,280px); transform: none; mask: none; background: '+riviera+' center / cover; }\n'
+    + '  '+s+' .ew-hero__panel { width: 100%; border: 0; box-shadow: none; background: none; }\n'
+    + '  '+s+' :is(.ew-hero__fan,.ew-hero__rays), '+s+' .ew-hero__panel::after { display: none; }\n'
     + '  '+s+' :is(.ew-card,.ew-dialog,.ew-media-card) { border-radius: 4px; }\n'
     + '  '+s+' .ew-card__header { border-block-end: 3px double var(--ew-color-border-strong); }\n'
     + '  '+s+' .ew-table th { letter-spacing: .08em; }\n'

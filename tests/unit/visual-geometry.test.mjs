@@ -452,3 +452,25 @@ test('MCM and Organic artwork is not covered by Atomic hero layers', async () =>
     }
   });
 });
+
+test('De Stijl editorial title preserves complete words at narrow and desktop widths', async () => {
+  await withServer(async (port, browser) => {
+    const page = await browser.newPage();
+    try {
+      for (const width of [320, 390, 768, 1280, 1920]) {
+        await page.setViewportSize({ width, height: 900 });
+        await page.goto(`http://127.0.0.1:${port}/demos/recipes/editorial/index.html?embed=1&era=de-stijl&mode=light&band=costume`, { waitUntil: 'load' });
+        await page.evaluate(() => document.fonts.ready);
+        const intact = await page.locator('.ew-hero__title').evaluate(el => {
+          const node = el.firstChild;
+          const range = document.createRange();
+          const start = node.textContent.indexOf('Lantern');
+          range.setStart(node, start);
+          range.setEnd(node, start + 7);
+          return range.getClientRects().length === 1;
+        });
+        assert.ok(intact, `Lantern fragmented at ${width}px`);
+      }
+    } finally { await page.close(); }
+  });
+});
