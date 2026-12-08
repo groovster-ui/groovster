@@ -11,6 +11,7 @@ Do not publish from this checklist. Nothing here uploads a package or a marketpl
 - [ ] `pnpm test:a11y`
 - [ ] `pnpm test:sites`
 - [ ] `pnpm test:packages`
+- [ ] `pnpm test:consumers`
 - [ ] `pnpm mcp:smoke`
 - [ ] `pnpm eval`
 - [ ] `pnpm eval:sites`

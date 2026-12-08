@@ -153,6 +153,10 @@ jobs:
         timeout-minutes: 10
         run: pnpm test:packages
 
+      - name: Verify external consumer installs
+        timeout-minutes: 15
+        run: pnpm test:consumers
+
       - name: Registry e2e
         timeout-minutes: 5
         run: pnpm registry:e2e

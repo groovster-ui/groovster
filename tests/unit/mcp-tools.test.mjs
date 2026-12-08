@@ -161,6 +161,8 @@ test('installTool hard widget paths resolve under repo', () => {
   assert.ok(paths.length >= 2, `expected multiple repo paths, got ${JSON.stringify(paths)}`);
   assert.ok(paths.includes('packages/css/dist/era-widgets.css'));
   assert.ok(paths.includes('packages/elements/dist/era-elements.js'));
+  assert.match(joined, /install-app\.mjs/);
+  assert.match(joined, /dist\/fonts/);
   for (const rel of paths) {
     const abs = path.join(REPO, rel);
     assert.ok(fs.existsSync(abs), `missing file for suggested path: ${rel}`);
@@ -184,6 +186,7 @@ test('installTool button paths resolve under repo', () => {
 test('installTool copy + registry targets still work', () => {
   const copy = installTool({ name: 'tabs', target: 'copy' });
   assert.ok(copy.steps.some((s) => s.includes('packages/css/dist/era-widgets.css')));
+  assert.ok(copy.steps.some((s) => s.includes('packages/css/dist/fonts')));
   assert.ok(copy.steps.some((s) => s.includes('packages/elements/dist/era-elements.js')));
   for (const rel of extractRepoPaths(copy.steps)) {
     assert.ok(fs.existsSync(path.join(REPO, rel)), `missing: ${rel}`);
