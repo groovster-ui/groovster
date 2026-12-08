@@ -1108,6 +1108,6 @@
   [data-era="deco"][data-dialect="riviera"] .ew-card__header { border-block-end: 3px double var(--ew-color-border-strong); }
   [data-era="deco"][data-dialect="riviera"] .ew-table th { letter-spacing: .08em; }
   [data-era="deco"]:is([data-fidelity-band="whisper"], [data-fidelity-band="standard"], [data-fidelity-band="default"], [data-fidelity-band="signature"])[data-dialect="riviera"] .ew-hero__backdrop,
-  :is([data-fidelity-band="whisper"], [data-fidelity-band="standard"], [data-fidelity-band="default"], [data-fidelity-band="signature"]) [data-era="deco"][data-dialect="riviera"] .ew-hero__backdrop { background: none; }
+  :is([data-fidelity-band="whisper"], [data-fidelity-band="standard"], [data-fidelity-band="default"], [data-fidelity-band="signature"]) [data-era="deco"][data-dialect="riviera"] .ew-hero__backdrop { background: none; display: none; }
 
 }
