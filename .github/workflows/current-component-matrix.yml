@@ -1,0 +1,37 @@
+name: Current component visual matrix (audit branch only)
+on:
+  push:
+    branches: [audit/current-component-matrix-20261208]
+    paths: ['.github/workflows/current-component-matrix.yml']
+permissions:
+  contents: write
+jobs:
+  capture:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm exec playwright install --with-deps chromium
+      - name: Measure all 24 axes and render seven contact sheet groups
+        run: |
+          node --input-type=module <<'JS'
+          import fs from 'node:fs';
+          const p='scripts/component-coverage.mjs';
+          const original=fs.readFileSync(p,'utf8');
+          const changed=original.replace("path: path.join(dir, `${component.id}.png`)", "path: path.join(dir, component.id + '.jpg'), type: 'jpeg', quality: 75");
+          if(original===changed) throw new Error('contact sheet format replacement failed');
+          fs.writeFileSync(p,changed);
+          JS
+          node scripts/component-coverage.mjs current-component-matrix
+          git restore scripts/component-coverage.mjs
+      - name: Preserve evidence on audit branch only
+        run: |
+          git add -f current-component-matrix
+          git -c user.name='groovster-audit[bot]' -c user.email='groovster-audit[bot]@users.noreply.github.com' commit -m 'Full component matrix and contact sheets from remediation candidate 1e53693'
+          git push origin HEAD:refs/heads/audit/current-component-matrix-20261208
