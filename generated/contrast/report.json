@@ -52,6 +52,19 @@
       },
       "pass": true
     },
+    "de-stijl": {
+      "modes": {
+        "light": {
+          "pass": true,
+          "issues": []
+        },
+        "dark": {
+          "pass": true,
+          "issues": []
+        }
+      },
+      "pass": true
+    },
     "deco": {
       "modes": {
         "light": {
@@ -157,6 +170,19 @@
       "pass": true
     },
     "nordic": {
+      "modes": {
+        "light": {
+          "pass": true,
+          "issues": []
+        },
+        "dark": {
+          "pass": true,
+          "issues": []
+        }
+      },
+      "pass": true
+    },
+    "pop-art": {
       "modes": {
         "light": {
           "pass": true,
