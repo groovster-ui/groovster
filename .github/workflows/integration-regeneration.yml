@@ -7,7 +7,7 @@ permissions:
 jobs:
   regenerate:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 40
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
       - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115
@@ -31,6 +31,17 @@ jobs:
       - name: Lint and typecheck
         if: always()
         run: pnpm lint && pnpm react:build && pnpm react:typecheck
+      - name: Install browser for coverage audit
+        run: pnpm exec playwright install --with-deps chromium
+      - name: Refresh measured coverage report
+        run: node scripts/component-coverage.mjs --report-only
+      - name: Commit measured report
+        run: |
+          git add docs/quality-audit/component-coverage/report.json
+          if ! git diff --cached --quiet; then
+            git -c user.name='groovster-build[bot]' -c user.email='groovster-build[bot]@users.noreply.github.com' commit -m 'Refresh measured component coverage report'
+            git push origin HEAD:refs/heads/repair/integration-build
+          fi
       - name: Unit tests
         if: always()
         run: pnpm test:unit

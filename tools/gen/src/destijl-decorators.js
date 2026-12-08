@@ -198,7 +198,7 @@ export function destijlDecoratorCss() {
   ${e} .ew-switch__control:checked + .ew-switch__track .ew-switch__thumb { background: var(--ew-color-action-fg); }
   ${e} .ew-checkbox__box { border-radius: 0; box-shadow: none; }
   ${e} .ew-checkbox__box::after {
-    width: 8px; height: 8px; border: 0; background: var(--ew-color-bg-page); transform: scale(0);
+    width: 8px; height: 8px; border: 0 solid var(--ew-color-action-fg); background: var(--ew-color-action-fg); transform: scale(0);
   }
   ${e} .ew-checkbox__control:checked + .ew-checkbox__box::after { transform: scale(1); }
   ${e} .ew-radio__disc, ${e} .ew-radio__disc::after { border-radius: 0; }

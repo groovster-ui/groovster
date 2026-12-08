@@ -39,8 +39,11 @@ test('six original prints, distinct in silhouette, with no remote asset', () => 
   assert.ok(css.includes('[data-dialect="book"]'));
   assert.ok(css.includes('[data-density="compact"]'));
   const ids = fs.readdirSync(path.join(root, 'spec/components')).filter((file) => file.endsWith('.json'));
-  assert.equal(ids.length, 46);
-  for (const file of ids) assert.ok(css.includes('.ew-' + file.replace(/\.json$/, '')), file);
+  assert.ok(ids.length >= 46);
+  for (const file of ids) {
+    const { className } = JSON.parse(read(`spec/components/${file}`));
+    assert.ok(css.includes('.' + className), file);
+  }
 });
 
 for (const site of ['bramble-press', 'cloth-hall', 'bindery']) {

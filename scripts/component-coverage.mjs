@@ -183,7 +183,7 @@ async function focusCheck(page) {
   return missing;
 }
 
-export async function runCoverage(outDir = path.join(root, 'docs/quality-audit/component-coverage')) {
+export async function runCoverage(outDir = path.join(root, 'docs/quality-audit/component-coverage'), { reportOnly = false } = {}) {
   const eras = loadEraCatalog(root);
   const components = loadComponents(root);
   const skins = skinsFor(eras);
@@ -203,7 +203,7 @@ export async function runCoverage(outDir = path.join(root, 'docs/quality-audit/c
       await reveal(page);
       const measured = await measure(page);
       for (const row of measured) cells.push({ ...row, viewport: axis.width });
-      if (sheet) {
+      if (sheet && !reportOnly) {
         const dir = path.join(outDir, 'sheets', sheet.name);
         fs.mkdirSync(dir, { recursive: true });
         for (const component of components) {
@@ -251,7 +251,8 @@ export async function runCoverage(outDir = path.join(root, 'docs/quality-audit/c
 
 const isMain = process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url);
 if (isMain) {
-  runCoverage(process.argv[2] ? path.resolve(process.argv[2]) : undefined).catch((error) => {
+  const output = process.argv.slice(2).find((arg) => !arg.startsWith('--'));
+  runCoverage(output ? path.resolve(output) : undefined, { reportOnly: process.argv.includes('--report-only') }).catch((error) => {
     console.error(error);
     process.exit(1);
   });

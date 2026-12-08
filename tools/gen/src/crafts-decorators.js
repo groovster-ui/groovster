@@ -203,6 +203,7 @@ ${ERA} .ew-link{text-underline-offset:.18em;text-decoration-thickness:1px;}
 ${ERA} :is(.ew-alert,.ew-toast){border-inline-start:8px solid var(--ew-color-action-bg);}
 ${ERA} .ew-ornament-divider[data-variant="ornament"]{height:36px;border:0;background:var(--ew-ac-frieze) center / auto 36px repeat-x;}
 ${ERA} :is(.ew-breadcrumb,.ew-list,.ew-list-item,.ew-filter-group,.ew-rating,.ew-shelf,.ew-split,.ew-sheet,.ew-toolbar,.ew-code,.ew-density,.ew-empty-state,.ew-menu__item,.ew-popover__panel){border-radius:0;}
+${ERA} :is(.ew-accordion,.ew-agenda,.ew-calendar,.ew-chart,.ew-combobox,.ew-date-picker,.ew-date-range,.ew-file-drop,.ew-number-field,.ew-progress,.ew-stepper,.ew-time-picker,.ew-timeline,.ew-tree,.ew-week){border-radius:0;box-shadow:none;}
 ${quietHero}{background-image:none;background-color:var(--ew-color-bg-page);padding:clamp(24px,5vw,48px);}
 ${quietPanel}{background-image:none;border:3px double var(--ew-color-border-strong);padding:clamp(20px,4vw,40px);}
 ${quietDevice}{display:none;}
