@@ -6,7 +6,7 @@ Load only needed sections; avoid full-library context.
 
 ## Quick start
 - CSS: @groovster/css/era-widgets.css
-- MCP: list_eras | get_era_spec | get_component | install | recommend | find_recipe | validate
+- MCP: recommend | get_component | list_components | validate. list_eras and find_recipe are optional.
 - Rules: generated/rules/era-widgets.mdc
 
 ## Eras (cards: generated/llms/era-<id>.card.txt)
@@ -33,7 +33,7 @@ Load only needed sections; avoid full-library context.
 accordion, alert, avatar, badge, breadcrumb, button, card, checkbox, chip, code, combobox, countdown, density, dialog, empty-state, file-drop, filter-group, icon-button, link, list, media-card, menu, meter, nav-rail, number-field, ornament-divider, pagination, popover, price, product-card, progress, radio, rating, search, segmented, select, sheet, shelf, skeleton, slider, split, stat, stepper, switch, table, tabs, text-field, textarea, timeline, toast, toolbar, tooltip, tree, typing-indicator.
 
 ## Recipes (cards: generated/llms/recipe-<id>.card.txt)
-chat, commerce, dashboard, editorial, event, hospitality, mail, marketplace, personal, streaming. Composition, not a new era.
+chat, commerce, dashboard, editorial, event, hospitality, mail, marketing, marketplace, personal, streaming. Composition, not a new era.
 
 ## Rules
 - Prefer native elements. Zero attrs = defaults. Glow ≠ contrast.

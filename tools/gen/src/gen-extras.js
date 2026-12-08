@@ -29,7 +29,7 @@ function publishMcpData(outputs) {
   fs.mkdirSync(cardDest, { recursive: true });
   if (fs.existsSync(cardDir)) {
     for (const name of fs.readdirSync(cardDir)) {
-      if (!/^recipe-[a-z0-9-]+\.card\.txt$/.test(name)) continue;
+      if (!/^recipe-[a-z0-9-]+\.card\.txt$/.test(name) && name !== 'hero.txt') continue;
       const dest = path.join(cardDest, name);
       fs.copyFileSync(path.join(cardDir, name), dest);
       outputs.push(rel(getOutRoot(), dest));
@@ -112,8 +112,8 @@ The band may be on the era element or an ancestor.
 
 Ornament: Neon \`.ew-hero\` with required \`.ew-hero__stage\` (sun/mountains/grid) plus \`.ew-chrome\` / \`.ew-script\`; Deco \`.ew-hero__panel\` / stepped frames — documented in \`llms.txt\` and era cards.
 
-MCP tools: list_eras, get_era_spec, get_component, install, recommend, find_recipe, validate.
-\`recommend\` names a recipe when the description is a website. Load only that card.
+MCP tools: list_eras, list_components, get_era_spec, get_component, install, recommend, find_recipe, validate.
+\`recommend\` returns the era, fidelity, sections, components, layout, and accessibility rules. Do not open the card after that. Call \`get_component\` for the widget you are about to write.
 Load only the llms section you need from \`generated/llms/\`.
 Portable skill: \`skills/groovster/SKILL.md\`.
 `
