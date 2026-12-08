@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import path from 'node:path';
+import fs from 'node:fs';
 import test from 'node:test';
 import { fileURLToPath } from 'node:url';
 import { chromium } from 'playwright';
@@ -124,5 +125,61 @@ test('date range and time picker reconnect without duplicate change events', asy
   } finally {
     await browser.close();
     await new Promise((resolve) => server.close(resolve));
+  }
+});
+
+test('narrow calendars preserve navigation and seven date columns across registered skins', async () => {
+  const specs = path.join(root, 'spec/eras');
+  const skins = fs.readdirSync(specs, { withFileTypes: true }).filter(entry => entry.isDirectory())
+    .flatMap(entry => {
+      const specPath = path.join(specs, entry.name, 'era.spec.json');
+      if (!fs.existsSync(specPath)) return [];
+      const spec = JSON.parse(fs.readFileSync(specPath, 'utf8'));
+      return [null, ...(spec.dialects || []).map(dialect => dialect.id)].map(dialect => ({ era: spec.id, dialect }));
+    });
+  assert.ok(skins.length >= 43, 'all registered skins included');
+  const server = await serveFixtures(root);
+  const browser = await chromium.launch();
+  try {
+    const page = await browser.newPage({ viewport: { width: 390, height: 844 } });
+    await page.goto(`http://127.0.0.1:${server.address().port}/tests/elements/fixtures/calendar.html`);
+    await page.waitForSelector('#leap .ew-calendar__day');
+    const failures = await page.evaluate(async skins => {
+      const root = document.querySelector('.ew-root');
+      const calendar = document.querySelector('#leap');
+      const failures = [];
+      calendar.style.boxSizing = 'border-box';
+      for (const { era, dialect } of skins) {
+        root.dataset.era = era;
+        if (dialect) root.dataset.dialect = dialect;
+        else delete root.dataset.dialect;
+        for (const mode of ['light', 'dark']) for (const band of ['whisper', 'standard', 'costume']) {
+          root.dataset.mode = mode;
+          root.dataset.fidelityBand = band;
+          for (const width of [220, 360]) {
+            calendar.style.width = width + 'px';
+            const box = calendar.getBoundingClientRect();
+            await document.fonts.ready;
+            const rect = el => el.getBoundingClientRect();
+            const header = calendar.querySelector('.ew-calendar__header');
+            const nav = [...header.querySelectorAll('.ew-calendar__nav')].map(rect);
+            const period = rect(header.querySelector('.ew-calendar__period'));
+            const headings = [...calendar.querySelectorAll('thead th')];
+            const cells = [...calendar.querySelectorAll('tbody td')];
+            const inside = b => b.left >= box.left - 1 && b.right <= box.right + 1;
+            const issues = [];
+            if (nav.length !== 2 || !nav.every(inside) || !inside(period) || nav[0].right > period.left + 1 || period.right > nav[1].left + 1) issues.push('navigation');
+            if (headings.length !== 7 || !headings.every(el => inside(rect(el)))) issues.push('weekday columns');
+            if (!cells.length || cells.some(el => !inside(rect(el)) || rect(el.querySelector('button')).width < 16)) issues.push('date columns');
+            if (issues.length) failures.push([era,dialect || 'default',mode,band,width,issues.join(', ')].join(' / '));
+          }
+        }
+      }
+      return failures;
+    }, skins);
+    assert.deepEqual(failures, [], failures.join('\n'));
+  } finally {
+    await browser.close();
+    await new Promise(resolve => server.close(resolve));
   }
 });
