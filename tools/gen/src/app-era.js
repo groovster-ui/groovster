@@ -16,7 +16,6 @@ export function appEraCss(eraId) {
   ${e} .ew-code, ${e} .ew-code code { font-family: var(--ew-font-mono, ui-monospace, monospace); }
   ${e} .ew-skeleton { background: color-mix(in oklch, var(--ew-color-fg-muted) 18%, var(--ew-color-bg-surface)); }
   ${e} .ew-empty-state { border: 1px dashed var(--ew-color-border-subtle); }
-  ${e} .ew-meter__bar, ${e} .ew-progress__bar { border-radius: ${eraId === 'pop-art' ? '0' : '999px'}; }
   ${e} .ew-tree [aria-selected="true"], ${e} .ew-stepper__step[aria-current="step"] { font-weight: 700; }`;
   const look = {
     deco: `

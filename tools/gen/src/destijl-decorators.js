@@ -202,7 +202,7 @@ export function destijlDecoratorCss() {
     width: 8px; height: 8px; border: 0 solid var(--ew-color-action-fg); background: var(--ew-color-action-fg); transform: scale(0);
   }
   ${e} .ew-checkbox__control:checked + .ew-checkbox__box::after { transform: scale(1); }
-  ${e} .ew-radio__disc, ${e} .ew-radio__disc::after { border-radius: 0; }
+  ${e} .ew-radio__disc, ${e} .ew-radio__disc::after { border-radius: 50%; }
   ${e} .ew-slider__control {
     appearance: none; height: 4px; border-radius: 0; background: var(--ew-color-fg-default); accent-color: var(--ew-color-primary-red);
   }
