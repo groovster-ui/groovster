@@ -66,7 +66,7 @@ export function destijlDecoratorCss() {
     background: var(--ew-color-bg-page);
     border-right: var(--stijl-thick) solid var(--ew-color-fg-default);
   }
-  ${e} .ew-hero__content { min-width: 0; max-width: 38rem; }
+  ${e} .ew-hero__content { min-width: 0; width: 100%; max-width: 38rem; container-type: inline-size; }
   ${e} .ew-hero__content::before {
     content: "";
     display: block;
@@ -77,9 +77,9 @@ export function destijlDecoratorCss() {
     box-shadow: 0 2px 0 var(--ew-color-fg-default);
   }
   ${e} .ew-hero__title {
-    max-width: 7.2ch;
+    max-width: 100%;
     margin: 0.08em 0 0.28em;
-    font-size: clamp(2.7rem, 6vw, 5.4rem);
+    font-size: clamp(1.75rem, 14cqi, 5.4rem);
     overflow-wrap: anywhere;
   }
   ${e} .ew-hero__subtitle { max-width: 36ch; margin: 0 0 1.1rem; font-size: 1.05rem; line-height: 1.5; }
@@ -202,7 +202,7 @@ export function destijlDecoratorCss() {
     width: 8px; height: 8px; border: 0 solid var(--ew-color-action-fg); background: var(--ew-color-action-fg); transform: scale(0);
   }
   ${e} .ew-checkbox__control:checked + .ew-checkbox__box::after { transform: scale(1); }
-  ${e} .ew-radio__disc, ${e} .ew-radio__disc::after { border-radius: 0; }
+  ${e} .ew-radio__disc, ${e} .ew-radio__disc::after { border-radius: 50%; }
   ${e} .ew-slider__control {
     appearance: none; height: 4px; border-radius: 0; background: var(--ew-color-fg-default); accent-color: var(--ew-color-primary-red);
   }
@@ -342,7 +342,7 @@ export function destijlDecoratorCss() {
   ${e} .ew-media-card__progress { height: 6px; background: var(--ew-color-primary-red); }
   ${e} .ew-nav-rail__item[aria-current="page"] {
     background: transparent;
-    box-shadow: inset var(--stijl-thick) 0 0 var(--ew-color-fg-default);
+    box-shadow: inset var(--stijl-mid) 0 0 var(--ew-color-fg-default);
   }
   ${e} .ew-pagination__page[aria-current="page"] { background: var(--ew-color-primary-yellow); color: #141413; box-shadow: none; }
   ${e} .ew-ornament-divider { height: var(--stijl-hair); background: var(--ew-color-fg-default); }
@@ -416,7 +416,6 @@ export function destijlDecoratorCss() {
     ${e} .ew-hero { grid-template-columns: minmax(0, 1fr); min-height: 0; }
     ${e} .ew-hero__panel { margin-top: 0; border-right: 0; border-bottom: var(--stijl-mid) solid var(--ew-color-fg-default); }
     ${e} .ew-hero__stage { min-height: 148px; }
-    ${e} .ew-hero__title { font-size: clamp(2.4rem, 12vw, 4rem); }
     ${e} .ew-table :is(th, td):first-child { border-right: 0; }
   }
   @media (forced-colors: active) {

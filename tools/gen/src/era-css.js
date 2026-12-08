@@ -228,7 +228,8 @@ export function genEraCss(era) {
   } else if (era.id === 'swiss' || era.id === 'bauhaus') {
     blocks.push(modernistDecoratorCss(era.id));
   } else if (era.id === 'neutral') {
-    blocks.push(`  [data-era="neutral"] .ew-button {
+    blocks.push(`  [data-era="neutral"] .ew-checkbox__box { border-radius: 4px; }
+  [data-era="neutral"] .ew-button {
     border-radius: var(--ew-structure-control-radius, 8px);
   }
   [data-era="neutral"] .ew-card {

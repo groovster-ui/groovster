@@ -452,3 +452,55 @@ test('MCM and Organic artwork is not covered by Atomic hero layers', async () =>
     }
   });
 });
+
+test('De Stijl editorial title preserves complete words at narrow and desktop widths', async () => {
+  await withServer(async (port, browser) => {
+    const page = await browser.newPage();
+    try {
+      for (const width of [320, 390, 768, 1280, 1920]) {
+        await page.setViewportSize({ width, height: 900 });
+        await page.goto(`http://127.0.0.1:${port}/demos/recipes/editorial/index.html?embed=1&era=de-stijl&mode=light&band=costume`, { waitUntil: 'load' });
+        await page.evaluate(() => document.fonts.ready);
+        const intact = await page.locator('.ew-hero__title').evaluate(el => {
+          const node = el.firstChild;
+          const range = document.createRange();
+          const start = node.textContent.indexOf('Lantern');
+          range.setStart(node, start);
+          range.setEnd(node, start + 7);
+          return range.getClientRects().length === 1;
+        });
+        assert.ok(intact, `Lantern fragmented at ${width}px`);
+      }
+    } finally { await page.close(); }
+  });
+});
+
+test('Selection controls retain distinct shapes and dropdown affordances', async () => {
+  await withServer(async (port, browser) => {
+    const page = await browser.newPage();
+    try {
+      const url = `http://127.0.0.1:${port}`;
+      await page.goto(url + '/demos/recipes/editorial/index.html?embed=1&era=neutral&mode=light&band=costume', { waitUntil: 'load' });
+      await page.addStyleTag({ url: url + '/packages/css/dist/era-widgets.css' });
+      await page.evaluate(() => {
+        const host = document.createElement('div');
+        host.id = 'control-probe';
+        host.innerHTML = '<select class="ew-select__control"><option>Native</option></select><button class="ew-select__trigger" aria-expanded="false">Enhanced</button><span class="ew-checkbox__box"></span><span class="ew-radio__disc"></span>';
+        document.querySelector('[data-groovster-root]').append(host);
+      });
+      for (const era of ['neutral', 'de-stijl', 'deco', 'neon', 'memphis', 'mcm-atomic']) {
+        const info = await page.evaluate(era => {
+          const root = document.querySelector('[data-groovster-root]');
+          root.dataset.era = era;
+          const host = document.querySelector('#control-probe');
+          const style = selector => getComputedStyle(host.querySelector(selector));
+          const arrow = getComputedStyle(host.querySelector('.ew-select__trigger'), '::after');
+          return { native: style('select').appearance, arrow: arrow.borderBottomWidth, checkbox: style('.ew-checkbox__box').borderTopLeftRadius, radio: style('.ew-radio__disc').borderTopLeftRadius };
+        }, era);
+        assert.notEqual(info.native, 'none', era + ' native arrow');
+        assert.equal(info.arrow, '2px', era + ' enhanced chevron');
+        if (era === 'neutral' || era === 'de-stijl') assert.notEqual(info.checkbox, info.radio, era + ' selection geometry');
+      }
+    } finally { await page.close(); }
+  });
+});

@@ -10,8 +10,8 @@
   }
   .ew-select__label { font-size: 14px; font-weight: 600; color: var(--ew-color-fg-default); }
   .ew-select__control {
-    appearance: none;
-    padding: var(--ew-field-padding-y, 8px) 36px var(--ew-field-padding-y, 8px) var(--ew-field-padding-x, 12px);
+    appearance: auto;
+    padding-block: var(--ew-field-padding-y, 8px); padding-inline: var(--ew-field-padding-x, 12px) 36px;
     border: var(--ew-structure-field-border-width, 1px) var(--ew-structure-field-border-style, solid) var(--ew-color-field-border);
     border-radius: var(--ew-structure-field-radius, 8px);
     background: var(--ew-color-field-bg);
@@ -19,14 +19,16 @@
     min-width: 0; max-width: 100%; width: 100%; box-sizing: border-box;
   }
   .ew-select__trigger {
-    appearance: none; text-align: start; cursor: pointer; font: inherit;
-    padding: var(--ew-field-padding-y, 8px) 36px var(--ew-field-padding-y, 8px) var(--ew-field-padding-x, 12px);
+    appearance: none; position: relative; text-align: start; cursor: pointer; font: inherit;
+    padding-block: var(--ew-field-padding-y, 8px); padding-inline: var(--ew-field-padding-x, 12px) 36px;
     border: var(--ew-structure-field-border-width, 1px) var(--ew-structure-field-border-style, solid) var(--ew-color-field-border);
     border-radius: var(--ew-structure-field-radius, 8px);
     background: var(--ew-color-field-bg); color: var(--ew-color-fg-default);
     min-width: 0; max-width: 100%; width: 100%; box-sizing: border-box;
     anchor-name: --ew-select-trigger;
   }
+  .ew-select__trigger::after { content: ""; position: absolute; inset-inline-end: 14px; inset-block-start: 50%; width: 8px; height: 8px; border: solid currentColor; border-width: 0 2px 2px 0; transform: translateY(-75%) rotate(45deg); pointer-events: none; }
+  .ew-select__trigger[aria-expanded="true"]::after { transform: translateY(-25%) rotate(225deg); }
   .ew-select__trigger:hover, .ew-select__control:hover { border-color: color-mix(in oklch, var(--ew-color-action-bg) 45%, var(--ew-color-field-border, currentColor)); }
   .ew-select__trigger:focus-visible, .ew-select__control:focus-visible {
     outline: 2px solid var(--ew-color-field-focus); outline-offset: 1px;

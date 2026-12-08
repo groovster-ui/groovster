@@ -245,7 +245,6 @@
   [data-era="victorian"] .ew-code, [data-era="victorian"] .ew-code code { font-family: var(--ew-font-mono, ui-monospace, monospace); }
   [data-era="victorian"] .ew-skeleton { background: color-mix(in oklch, var(--ew-color-fg-muted) 18%, var(--ew-color-bg-surface)); }
   [data-era="victorian"] .ew-empty-state { border: 1px dashed var(--ew-color-border-subtle); }
-  [data-era="victorian"] .ew-meter__bar, [data-era="victorian"] .ew-progress__bar { border-radius: 999px; }
   [data-era="victorian"] .ew-tree [aria-selected="true"], [data-era="victorian"] .ew-stepper__step[aria-current="step"] { font-weight: 700; }
 
   [data-era="victorian"] { --ew-vic-line: #6B4F1E; }
@@ -273,9 +272,9 @@
   :is([data-fidelity-band="whisper"], [data-fidelity-band="standard"], [data-fidelity-band="default"], [data-fidelity-band="signature"]) [data-era="victorian"] .ew-hero__panel { border: 0; box-shadow: none; background-image: none; }
   [data-era="victorian"]:is([data-fidelity-band="whisper"], [data-fidelity-band="standard"], [data-fidelity-band="default"], [data-fidelity-band="signature"]) .ew-ornament-divider[data-variant="ornament"],
   :is([data-fidelity-band="whisper"], [data-fidelity-band="standard"], [data-fidelity-band="default"], [data-fidelity-band="signature"]) [data-era="victorian"] .ew-ornament-divider[data-variant="ornament"] { height: 1px; background: var(--ew-color-border-subtle); }
-  [data-era="victorian"][data-dialect="parlor"] :is(.ew-hero,.ew-hero__title,.ew-hero__subtitle) { text-align: start; }
-  [data-era="victorian"][data-dialect="parlor"] :is(.ew-hero__title,.ew-hero__subtitle) { margin-inline: 0; }
-  [data-era="victorian"][data-dialect="parlor"] .ew-hero__panel { border: 1px solid var(--ew-color-border-strong); box-shadow: none; background-image: none; }
+  [data-era="victorian"][data-dialect="parlor"] .ew-hero { text-align: start; }
+  [data-era="victorian"][data-dialect="parlor"] :is(.ew-hero__title,.ew-hero__subtitle) { margin: 0 0 .6em; text-align: start; }
+  [data-era="victorian"][data-dialect="parlor"] .ew-hero__panel { border: 1px solid var(--ew-color-border-strong); box-shadow: none; background-image: none; padding: clamp(24px,4vw,48px); }
   [data-era="victorian"][data-dialect="parlor"] .ew-ornament-divider[data-variant="ornament"] { height: 1px; background: var(--ew-color-border-strong); }
   [data-era="victorian"][data-dialect="parlor"] { --ew-color-action-bg: #1E3F36; --ew-color-action-fg: #FBF7F0; --ew-color-track-on: #1E3F36; --ew-color-action-hover: color-mix(in oklch, #1E3F36 90%, var(--ew-color-bg-page)); }
   [data-era="victorian"][data-dialect="parlor"][data-mode="dark"] { --ew-color-action-bg: #C9D5CC; --ew-color-action-fg: #1C1214; --ew-color-track-on: #C9D5CC; --ew-color-action-hover: color-mix(in oklch, #C9D5CC 90%, var(--ew-color-bg-page)); }

@@ -231,7 +231,6 @@
   [data-era="arts-and-crafts"] .ew-code, [data-era="arts-and-crafts"] .ew-code code { font-family: var(--ew-font-mono, ui-monospace, monospace); }
   [data-era="arts-and-crafts"] .ew-skeleton { background: color-mix(in oklch, var(--ew-color-fg-muted) 18%, var(--ew-color-bg-surface)); }
   [data-era="arts-and-crafts"] .ew-empty-state { border: 1px dashed var(--ew-color-border-subtle); }
-  [data-era="arts-and-crafts"] .ew-meter__bar, [data-era="arts-and-crafts"] .ew-progress__bar { border-radius: 999px; }
   [data-era="arts-and-crafts"] .ew-tree [aria-selected="true"], [data-era="arts-and-crafts"] .ew-stepper__step[aria-current="step"] { font-weight: 700; }
 
 

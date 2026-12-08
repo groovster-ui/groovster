@@ -627,7 +627,6 @@
   [data-era="memphis"] .ew-code, [data-era="memphis"] .ew-code code { font-family: var(--ew-font-mono, ui-monospace, monospace); }
   [data-era="memphis"] .ew-skeleton { background: color-mix(in oklch, var(--ew-color-fg-muted) 18%, var(--ew-color-bg-surface)); }
   [data-era="memphis"] .ew-empty-state { border: 1px dashed var(--ew-color-border-subtle); }
-  [data-era="memphis"] .ew-meter__bar, [data-era="memphis"] .ew-progress__bar { border-radius: 999px; }
   [data-era="memphis"] .ew-tree [aria-selected="true"], [data-era="memphis"] .ew-stepper__step[aria-current="step"] { font-weight: 700; }
 
   [data-era="memphis"] .ew-badge, [data-era="memphis"] .ew-chip { border-radius: 0; background: var(--ew-color-yellow, #EACC56); color: #1A1408; box-shadow: 3px 3px 0 0 #1A1408; }

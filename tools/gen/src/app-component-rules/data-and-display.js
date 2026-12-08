@@ -48,13 +48,13 @@ export function meterCss(cls) {
   return `  .${cls}, .ew-progress { display: grid; gap: 4px; min-width: 0; }
   .${cls}__label, .ew-progress__label { font: 600 0.85rem/1.3 var(--ew-font-body, system-ui, sans-serif); }
   .${cls}__bar, progress.ew-progress__bar {
-    appearance: none; width: 100%; height: 8px; border: 0; border-radius: 999px;
+    appearance: none; width: 100%; height: 8px; border: 0; border-radius: var(--ew-structure-slider-track-radius, 999px);
     background: var(--ew-color-border-subtle); color: var(--ew-color-action-bg);
   }
-  .${cls}__bar::-webkit-meter-bar { background: var(--ew-color-border-subtle); border-radius: 999px; }
-  .${cls}__bar::-webkit-meter-optimum-value { background: var(--ew-color-action-bg); }
-  progress.ew-progress__bar::-webkit-progress-bar { background: var(--ew-color-border-subtle); border-radius: 999px; }
-  progress.ew-progress__bar::-webkit-progress-value { background: var(--ew-color-action-bg); border-radius: 999px; }
+  .${cls}__bar::-webkit-meter-bar { background: var(--ew-color-border-subtle); border-radius: var(--ew-structure-slider-track-radius, 999px); }
+  .${cls}__bar::-webkit-meter-optimum-value { background: var(--ew-color-action-bg); border-radius: var(--ew-structure-slider-track-radius, 999px); }
+  progress.ew-progress__bar::-webkit-progress-bar { background: var(--ew-color-border-subtle); border-radius: var(--ew-structure-slider-track-radius, 999px); }
+  progress.ew-progress__bar::-webkit-progress-value { background: var(--ew-color-action-bg); border-radius: var(--ew-structure-slider-track-radius, 999px); }
   progress.ew-progress__bar::-moz-progress-bar { background: var(--ew-color-action-bg); }
   .${cls}__radial {
     width: 36px; height: 36px; border-radius: 50%;
@@ -63,10 +63,10 @@ export function meterCss(cls) {
 }
 
 export function statCss(cls) {
-  return `  .${cls} { display: grid; gap: 4px; min-width: 0; }
+  return `  .${cls} { display: grid; gap: 4px; align-content: start; min-width: 0; }
   .${cls}__value { font: 700 clamp(1.4rem, 2vw, 2rem)/1.1 var(--ew-font-body, system-ui, sans-serif); margin: 0; font-variant-numeric: tabular-nums; }
   .${cls}__label { color: var(--ew-color-fg-muted); margin: 0; }
-  .${cls}__delta { font-weight: 700; }
+  .${cls}__delta { font-weight: 700; font-variant-numeric: tabular-nums; }
   .${cls}__delta[data-dir="up"]::before { content: "\\25B2\\00a0"; }
   .${cls}__delta[data-dir="down"]::before { content: "\\25BC\\00a0"; }
   .${cls}__spark { min-width: 0; height: 28px; }`;
@@ -142,12 +142,12 @@ export function progressCss(cls) {
   return `  .${cls} { display: grid; gap: 4px; min-width: 0; }
   .${cls}__label { font: 600 0.85rem/1.3 var(--ew-font-body, system-ui, sans-serif); }
   .${cls}__bar {
-    appearance: none; width: 100%; height: 8px; border: 0; border-radius: 999px;
+    appearance: none; width: 100%; height: 8px; border: 0; border-radius: var(--ew-structure-slider-track-radius, 999px);
     background: var(--ew-color-border-subtle); color: var(--ew-color-action-bg);
   }
-  .${cls}__bar::-webkit-progress-bar { background: var(--ew-color-border-subtle); border-radius: 999px; }
-  .${cls}__bar::-webkit-progress-value { background: var(--ew-color-action-bg); border-radius: 999px; }
-  .${cls}__bar::-moz-progress-bar { background: var(--ew-color-action-bg); }
+  .${cls}__bar::-webkit-progress-bar { background: var(--ew-color-border-subtle); border-radius: var(--ew-structure-slider-track-radius, 999px); }
+  .${cls}__bar::-webkit-progress-value { background: var(--ew-color-action-bg); border-radius: var(--ew-structure-slider-track-radius, 999px); }
+  .${cls}__bar::-moz-progress-bar { background: var(--ew-color-action-bg); border-radius: var(--ew-structure-slider-track-radius, 999px); }
   .${cls}[data-size="sm"] .${cls}__bar { height: 6px; }
   .${cls}[data-variant="indeterminate"] .${cls}__bar, .${cls}__bar:indeterminate {
     background: linear-gradient(90deg, var(--ew-color-border-subtle), var(--ew-color-action-bg), var(--ew-color-border-subtle));

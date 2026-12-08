@@ -10,9 +10,9 @@ function folkloreComposition(id) {
   const plate = costumeSel(id, ' .ew-hero__stage');
   return '  '+e+' .ew-hero { display: flex; flex-direction: column; align-items: stretch; justify-content: flex-start; min-height: 0; padding: 0; }\n'
     + '  '+e+' .ew-hero__stage { position: relative; inset: auto; width: 100%; height: 0; }\n'
-    + '  '+e+' .ew-hero__content, '+e+' .ew-hero:has(.ew-hero__stage) .ew-hero__content { max-width: 40rem; padding: clamp(20px, 4vw, 48px); }\n'
-    + '  '+plate+' { height: 220px; background-color: var(--ew-print-ink); background-position: center 18%; background-size: cover; }\n'
-    + '  @media (max-width: 620px) { '+e+' .ew-hero__stage { position: relative; inset: auto; width: 100%; height: 0; } '+e+' .ew-hero:has(.ew-hero__stage) { padding-bottom: 0; } '+plate+' { height: 148px; background-position: center 30%; } }\n';
+    + '  '+e+' .ew-hero__content, '+e+' .ew-hero:has(.ew-hero__stage) .ew-hero__content { max-width: 40rem; padding: clamp(20px, 3vw, 36px); }\n'
+    + '  '+plate+' { height: clamp(148px,18vw,220px); background-color: var(--ew-print-ink); background-position: center; background-size: auto 100%; }\n'
+    + '  @media (max-width: 620px) { '+e+' .ew-hero:has(.ew-hero__stage) { padding-bottom: 0; } }\n';
 }
 
 export function folkloreCss(id) {
