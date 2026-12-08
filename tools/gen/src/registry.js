@@ -22,6 +22,11 @@ function itemFor(comp) {
     tooltip: 'ew-tooltip.js',
     toast: 'ew-toast.js',
     slider: 'ew-slider.js',
+    tree: 'ew-tree.js',
+    combobox: 'ew-combobox.js',
+    'number-field': 'ew-number-field.js',
+    'file-drop': 'ew-file-drop.js',
+    split: 'ew-split.js',
   };
   const wcFile = wcByComp[comp.id];
   if (wcFile) {

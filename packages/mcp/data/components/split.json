@@ -2,7 +2,7 @@
   "$schema": "../schema/component.schema.json",
   "id": "split",
   "name": "Split pane",
-  "summary": "Two-column app split that stacks under 800px.",
+  "summary": "Two-column app split that stacks under 800px. An optional separator resizes the panes.",
   "className": "ew-split",
   "nativeElement": "div",
   "behavior": "css-only",
@@ -12,6 +12,12 @@
       "required": true,
       "selector": ".ew-split",
       "description": "Root element."
+    },
+    {
+      "part": "separator",
+      "required": false,
+      "selector": ".ew-split__separator",
+      "description": "Optional resize handle. ew-split wires pointer and arrow keys."
     }
   ],
   "variants": {
@@ -64,13 +70,23 @@
     "requiredAttributes": [],
     "optionalAttributes": [],
     "notes": [
-      "The side and main regions need their own labels when they are navigation or main."
+      "The side and main regions need their own labels when they are navigation or main. A separator uses role=separator and aria-valuenow."
     ]
   },
   "keyboard": [
     {
       "keys": "Tab",
-      "action": "Move focus."
+      "action": "Move focus, including onto the separator when it is present."
+    },
+    {
+      "keys": "ArrowLeft / ArrowRight",
+      "action": "Resize the side pane by two percent when focus is on the separator.",
+      "when": "ew-split separator"
+    },
+    {
+      "keys": "Home / End",
+      "action": "Set the side pane to its minimum or maximum.",
+      "when": "ew-split separator"
     }
   ],
   "slots": [
@@ -86,7 +102,8 @@
     "@groovster/css/eras/<era>.css"
   ],
   "do": [
-    "Keep markup era-neutral and set data-era on an ancestor."
+    "Keep markup era-neutral and set data-era on an ancestor.",
+    "Use ew-split with a separator when the panes should resize. A plain div stays static."
   ],
   "dont": [
     "Do not restyle this with a display face or uppercase tracking."

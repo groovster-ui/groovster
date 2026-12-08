@@ -102,7 +102,7 @@ export function Demo() {
 
 `fidelityBand` is `whisper`, `standard`, or `costume`. React 18 and 19 are peer-compatible: wrappers use `forwardRef` and do not rely on React 19-only APIs. The package does not bundle React.
 
-Tabs, select, menu, popover, tooltip, toast, and slider render custom elements. Load `@groovster/elements` before those behaviors run:
+Tabs, select, menu, popover, tooltip, toast, slider, tree, combobox, number field, file drop, and a resizable split render custom elements. Load `@groovster/elements` before those behaviors run:
 
 ```html
 <script src="node_modules/@groovster/elements/dist/era-elements.js"></script>
@@ -150,14 +150,14 @@ pnpm sizes              # uncompressed, gzip, and brotli sizes
 
 ## Known limits
 
-- Era skins are the ids in `spec/eras`. Component specs are the JSON files in `spec/components` (46). Recipe ids are the files in `spec/recipes` (11). `generated/manifest.json` lists the same catalogs after `pnpm gen`.
+- Era skins are the ids in `spec/eras`. Component specs are the JSON files in `spec/components` (54). Recipe ids are the files in `spec/recipes` (11). `generated/manifest.json` lists the same catalogs after `pnpm gen`.
 - Vue and Svelte wrappers are not implemented.
 - Real-model evaluation is optional and is not a release gate.
 - Era spec files still store legacy numeric fidelity ranges because the era schema requires them. Public HTML, React, MCP, and examples use bands.
 
 ## Tradeoffs
 
-Groovster stays a CSS-first skin system. React and MCP call the same specs; they are not second implementations of the visuals. JavaScript is limited to widgets whose behavior is not native (tabs, select, menu, popover, tooltip, toast, slider). That keeps the agent-facing markup stable and the published CSS free of a bundler. The cost is that rich widgets need a small element script, and fidelity is three named bands rather than a continuous scale.
+Groovster stays a CSS-first skin system. React and MCP call the same specs; they are not second implementations of the visuals. JavaScript is limited to widgets whose behavior is not native (tabs, select, menu, popover, tooltip, toast, slider, tree, combobox, number field, file drop, and a resizable split). That keeps the agent-facing markup stable and the published CSS free of a bundler. The cost is that rich widgets need a small element script, and fidelity is three named bands rather than a continuous scale.
 
 Which agent setup is most efficient — docs, MCP, or hybrid — is an empirical question. The deterministic harness compares all three on the same tasks. A live leaderboard requires `pnpm eval -- --live` and is not claimed here.
 

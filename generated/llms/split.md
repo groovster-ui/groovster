@@ -1,6 +1,6 @@
 ## Split pane (`ew-split`)
 
-Two-column app split that stacks under 800px.
+Two-column app split that stacks under 800px. An optional separator resizes the panes.
 
 HTML:
 ```html

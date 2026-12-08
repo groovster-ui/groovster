@@ -173,6 +173,30 @@ function componentRules(html, push) {
     if (comp.id === 'slider' && !/type=["']range["']/i.test(html)) {
       push('Slider missing range input', 'change to include <input type="range" class="ew-slider__control">');
     }
+    if (comp.id === 'accordion' && !/<details\b/i.test(html)) {
+      push('Accordion missing details', 'change items to <details class="ew-accordion__item"><summary class="ew-accordion__trigger">');
+    }
+    if (comp.id === 'tree' && !/role=["']tree["']/.test(html)) {
+      push('Tree missing role=tree', 'change the root to role="tree" with role="treeitem" children');
+    }
+    if (comp.id === 'combobox' && !/role=["']combobox["']/.test(html)) {
+      push('Combobox missing input', 'change to include <input class="ew-combobox__control" role="combobox">');
+    }
+    if (comp.id === 'number-field' && !/type=["']number["']/i.test(html)) {
+      push('Number field missing input', 'change to include <input type="number" class="ew-number-field__control">');
+    }
+    if (comp.id === 'file-drop' && !/type=["']file["']/i.test(html)) {
+      push('File drop missing input', 'change to include <input type="file" class="ew-file-drop__control">');
+    }
+    if (comp.id === 'progress' && !/<progress\b/i.test(html)) {
+      push('Progress missing progress', 'change the bar to <progress class="ew-progress__bar">');
+    }
+    if (comp.id === 'stepper' && !/<ol\b/i.test(html)) {
+      push('Stepper missing list', 'change the root to <ol class="ew-stepper">');
+    }
+    if (comp.id === 'timeline' && !/<ol\b/i.test(html)) {
+      push('Timeline missing list', 'change the root to <ol class="ew-timeline">');
+    }
     if (comp.id === 'link' && !/<a\b/i.test(html)) {
       push('Link not on <a>', 'change to <a class="ew-link" href="…">');
     }
