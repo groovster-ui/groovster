@@ -49,11 +49,12 @@ export function groovyDialectCss(id) {
   const s=scope(id,'liquid');
   return palette(s,['#83345c','#fff2dc'],['#f3a878','#342039'])
     + '  '+s+' :is(.ew-hero__stage,.ew-hero__backdrop) { background: '+liquid+' center bottom / 100% auto no-repeat; }\n'
-    + '  '+s+' .ew-card::before { background-image: '+liquid+'; background-size: cover; }\n'
+    + '  '+s+' .ew-hero__fan { display: none; }\n'
+    + '  '+s+' .ew-card::after { background: none; }\n'
     + '  '+s+' :is(.ew-card,.ew-stat) { border-radius: 30px 14px 30px 14px; }\n'
     + '  '+s+' :is(.ew-chip,.ew-badge) { border-radius: 18px 5px; }\n'
     + '  '+muted(id,'liquid',' .ew-hero__stage')+', '+muted(id,'liquid',' .ew-hero__backdrop')+' { background: none; }\n'
-    + '  '+muted(id,'liquid',' .ew-card::before')+' { background-image: none; }\n';
+    + '  '+s+' .ew-card__header { border-radius: 30px 14px; }\n';
 }
 
 export function memphisDialectCss(id) {

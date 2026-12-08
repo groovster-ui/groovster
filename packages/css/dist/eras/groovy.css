@@ -37,8 +37,7 @@
 }
 /* Repeated SVG ornaments, declared once and inherited. */
 [data-era="groovy"] {
-  --ew-shared-svg-1: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20320%20160%22%3E%3Cpath%20fill%3D%22%23d1456d%22%20d%3D%22M0%2023C75%20-16%2061%20122%20146%2065S249%20-2%20320%2022V160H0Z%22%2F%3E%3Cpath%20fill%3D%22%23f29d38%22%20d%3D%22M0%2042C80%205%2064%20142%20153%2085S252%2017%20320%2042V160H0Z%22%2F%3E%3Cpath%20fill%3D%22%23e2c44b%22%20d%3D%22M0%2061C80%2024%2068%20161%20160%20105S258%2036%20320%2062V160H0Z%22%2F%3E%3Cpath%20fill%3D%22%23248679%22%20d%3D%22M0%2081C84%2045%2071%20180%20166%20126S260%2058%20320%2082V160H0Z%22%2F%3E%3Cpath%20fill%3D%22%2344345e%22%20d%3D%22M0%20103C88%2066%2075%20201%20173%20146S267%2079%20320%20103V160H0Z%22%2F%3E%3C%2Fsvg%3E");
-  --ew-shared-svg-2: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20760%2038%22%3E%3Cpath%20d%3D%22M-20%2018%20C90%20-12%20140%2048%20240%2018%20S390%20-12%20500%2018%20S650%2048%20780%2018%22%20fill%3D%22none%22%20stroke%3D%22%23972d56%22%20stroke-width%3D%2214%22%2F%3E%3Cpath%20d%3D%22M-20%2018%20C90%20-12%20140%2048%20240%2018%20S390%20-12%20500%2018%20S650%2048%20780%2018%22%20fill%3D%22none%22%20stroke%3D%22%23f0bc4c%22%20stroke-width%3D%225%22%2F%3E%3C%2Fsvg%3E");
+  --ew-shared-svg-1: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20760%2038%22%3E%3Cpath%20d%3D%22M-20%2018%20C90%20-12%20140%2048%20240%2018%20S390%20-12%20500%2018%20S650%2048%20780%2018%22%20fill%3D%22none%22%20stroke%3D%22%23972d56%22%20stroke-width%3D%2214%22%2F%3E%3Cpath%20d%3D%22M-20%2018%20C90%20-12%20140%2048%20240%2018%20S390%20-12%20500%2018%20S650%2048%20780%2018%22%20fill%3D%22none%22%20stroke%3D%22%23f0bc4c%22%20stroke-width%3D%225%22%2F%3E%3C%2Fsvg%3E");
 }
 @layer tokens {
   [data-era="groovy"], [data-era="groovy"][data-mode="light"] {
@@ -244,7 +243,7 @@
     --ew-groovy-inset: inset 0 0 0 3px var(--ew-color-bg-surface), inset 0 0 0 4px var(--ew-color-border-strong);
     --ew-groovy-heading-bg: var(--ew-groovy-ink); --ew-groovy-heading-fg: var(--ew-groovy-paper);
     --ew-groovy-heading-pad: 10px 16px 12px; --ew-groovy-heading-margin: -10px -10px 0;
-    --ew-groovy-header-rule: var(--ew-shared-svg-2); --ew-groovy-frame: url("data:image/svg+xml,%3Csvg%20preserveAspectRatio%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20400%20250%22%3E%3Cpath%20d%3D%22M30%206%20C140%2016%20260%20-4%20370%206%20C392%208%20394%2030%20392%2052%20C386%20110%20402%20180%20391%20226%20C386%20246%20364%20246%20340%20242%20C240%20230%20140%20256%2036%20242%20C10%20238%204%20224%208%20192%20C16%20130%20-2%2072%208%2034%20C12%2014%2016%208%2030%206Z%22%20fill%3D%22none%22%20stroke%3D%22%23972d56%22%20stroke-width%3D%224%22%20vector-effect%3D%22non-scaling-stroke%22%2F%3E%3C%2Fsvg%3E");
+    --ew-groovy-header-rule: var(--ew-shared-svg-1); --ew-groovy-frame: url("data:image/svg+xml,%3Csvg%20preserveAspectRatio%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20400%20250%22%3E%3Cpath%20d%3D%22M30%206%20C140%2016%20260%20-4%20370%206%20C392%208%20394%2030%20392%2052%20C386%20110%20402%20180%20391%20226%20C386%20246%20364%20246%20340%20242%20C240%20230%20140%20256%2036%20242%20C10%20238%204%20224%208%20192%20C16%20130%20-2%2072%208%2034%20C12%2014%2016%208%2030%206Z%22%20fill%3D%22none%22%20stroke%3D%22%23972d56%22%20stroke-width%3D%224%22%20vector-effect%3D%22non-scaling-stroke%22%2F%3E%3C%2Fsvg%3E");
     --ew-groovy-figure-rim: inset 0 0 0 2px var(--ew-groovy-gold);
   }
   [data-era="groovy"][data-fidelity-band="whisper"],
@@ -422,7 +421,7 @@
   [data-era="groovy"] .ew-ornament-divider::before { content: none; }
   [data-era="groovy"]:not(:is([data-fidelity-band="whisper"], [data-fidelity-band="standard"], [data-fidelity-band="default"], [data-fidelity-band="signature"])):not(:is([data-fidelity-band="whisper"], [data-fidelity-band="standard"], [data-fidelity-band="default"], [data-fidelity-band="signature"]) *) .ew-ornament-divider[data-variant="ornament"],
   [data-fidelity-band="costume"] [data-era="groovy"] .ew-ornament-divider[data-variant="ornament"] {
-    height: 32px; background: var(--ew-shared-svg-2) center / 100% 32px no-repeat;
+    height: 32px; background: var(--ew-shared-svg-1) center / 100% 32px no-repeat;
   }
   [data-era="groovy"] .ew-hero {
     position: relative; isolation: isolate; overflow: hidden; min-height: 0;
@@ -504,14 +503,14 @@
   [data-era="groovy"]:not([data-density="compact"]) .ew-shelf__row > * { border-radius: 20px; }
   [data-era="groovy"][data-dialect="liquid"] { --ew-color-action-bg: #83345c; --ew-color-action-fg: #fff2dc; --ew-color-track-on: #83345c; --ew-color-action-hover: color-mix(in oklch, #83345c 90%, var(--ew-color-bg-page)); }
   [data-era="groovy"][data-dialect="liquid"][data-mode="dark"] { --ew-color-action-bg: #f3a878; --ew-color-action-fg: #342039; --ew-color-track-on: #f3a878; --ew-color-action-hover: color-mix(in oklch, #f3a878 90%, var(--ew-color-bg-page)); }
-  [data-era="groovy"][data-dialect="liquid"] :is(.ew-hero__stage,.ew-hero__backdrop) { background: var(--ew-shared-svg-1) center bottom / 100% auto no-repeat; }
-  [data-era="groovy"][data-dialect="liquid"] .ew-card::before { background-image: var(--ew-shared-svg-1); background-size: cover; }
+  [data-era="groovy"][data-dialect="liquid"] :is(.ew-hero__stage,.ew-hero__backdrop) { background: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20320%20160%22%3E%3Cpath%20fill%3D%22%23d1456d%22%20d%3D%22M0%2023C75%20-16%2061%20122%20146%2065S249%20-2%20320%2022V160H0Z%22%2F%3E%3Cpath%20fill%3D%22%23f29d38%22%20d%3D%22M0%2042C80%205%2064%20142%20153%2085S252%2017%20320%2042V160H0Z%22%2F%3E%3Cpath%20fill%3D%22%23e2c44b%22%20d%3D%22M0%2061C80%2024%2068%20161%20160%20105S258%2036%20320%2062V160H0Z%22%2F%3E%3Cpath%20fill%3D%22%23248679%22%20d%3D%22M0%2081C84%2045%2071%20180%20166%20126S260%2058%20320%2082V160H0Z%22%2F%3E%3Cpath%20fill%3D%22%2344345e%22%20d%3D%22M0%20103C88%2066%2075%20201%20173%20146S267%2079%20320%20103V160H0Z%22%2F%3E%3C%2Fsvg%3E") center bottom / 100% auto no-repeat; }
+  [data-era="groovy"][data-dialect="liquid"] .ew-hero__fan { display: none; }
+  [data-era="groovy"][data-dialect="liquid"] .ew-card::after { background: none; }
   [data-era="groovy"][data-dialect="liquid"] :is(.ew-card,.ew-stat) { border-radius: 30px 14px 30px 14px; }
   [data-era="groovy"][data-dialect="liquid"] :is(.ew-chip,.ew-badge) { border-radius: 18px 5px; }
   [data-era="groovy"]:is([data-fidelity-band="whisper"], [data-fidelity-band="standard"], [data-fidelity-band="default"], [data-fidelity-band="signature"])[data-dialect="liquid"] .ew-hero__stage,
   :is([data-fidelity-band="whisper"], [data-fidelity-band="standard"], [data-fidelity-band="default"], [data-fidelity-band="signature"]) [data-era="groovy"][data-dialect="liquid"] .ew-hero__stage, [data-era="groovy"]:is([data-fidelity-band="whisper"], [data-fidelity-band="standard"], [data-fidelity-band="default"], [data-fidelity-band="signature"])[data-dialect="liquid"] .ew-hero__backdrop,
   :is([data-fidelity-band="whisper"], [data-fidelity-band="standard"], [data-fidelity-band="default"], [data-fidelity-band="signature"]) [data-era="groovy"][data-dialect="liquid"] .ew-hero__backdrop { background: none; }
-  [data-era="groovy"]:is([data-fidelity-band="whisper"], [data-fidelity-band="standard"], [data-fidelity-band="default"], [data-fidelity-band="signature"])[data-dialect="liquid"] .ew-card::before,
-  :is([data-fidelity-band="whisper"], [data-fidelity-band="standard"], [data-fidelity-band="default"], [data-fidelity-band="signature"]) [data-era="groovy"][data-dialect="liquid"] .ew-card::before { background-image: none; }
+  [data-era="groovy"][data-dialect="liquid"] .ew-card__header { border-radius: 30px 14px; }
 
 }

@@ -54,11 +54,13 @@ export function appEraCss(eraId) {
   ${e} .ew-badge { box-shadow: inset 4px 0 0 var(--ew-color-action-bg); }
   ${e} .ew-price { color: #9E1018; font-weight: 800; }
   ${e}[data-mode="dark"] .ew-price { color: #FF9B94; }
-  ${e} .ew-stat__value { font-weight: 800; }
+  ${e} .ew-stat__value { font-weight: 800; letter-spacing: -.04em; }
   ${e} .ew-table th { border-bottom: 3px solid var(--ew-color-fg-default); }`,
     swiss: `
   ${e} :is(.ew-chip, .ew-badge, .ew-segmented, .ew-search, .ew-toolbar, .ew-code, .ew-table) { border-radius: 0; }
   ${e} .ew-table th { border-bottom: 2px solid var(--ew-color-fg-default); }
+  ${e} .ew-stat { border-block-start: 1px solid var(--ew-color-border-strong); }
+  ${e} .ew-stat__value { font-weight: 700; letter-spacing: -.045em; }
   ${e} :is(.ew-stat__value, .ew-price, .ew-pagination__page[aria-current="page"]) { color: var(--ew-color-action-bg); }`,
     neutral: `
   ${e} .ew-hero { min-height: min(42vh, 420px); display: grid; align-items: center; padding: clamp(28px, 5vw, 64px); background: linear-gradient(var(--ew-color-bg-surface),var(--ew-color-bg-page)); border-bottom: 1px solid var(--ew-color-border-subtle); }
