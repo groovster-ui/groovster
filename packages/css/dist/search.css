@@ -13,6 +13,7 @@
   .ew-search__control { min-width: 0; flex: 1 1 8rem; width: 100%; }
   .ew-search__clear, .ew-search__scope { flex: 0 0 auto; }
   .ew-search__clear[hidden] { display: none; }
+  .ew-search__clear { color: var(--ew-color-fg-default); }
   @media (prefers-reduced-motion: reduce) {
     .ew-search, .ew-search *, .ew-search *::before, .ew-search *::after {
       transition: none !important;

@@ -215,16 +215,16 @@
   [data-era="nordic"] :is(.ew-badge, .ew-chip, .ew-nav-rail__item, .ew-pagination__page, .ew-segmented__item, .ew-search, .ew-table, .ew-list-item, .ew-toolbar, .ew-stat, .ew-meter, .ew-empty-state, .ew-code, .ew-media-card, .ew-split, .ew-sheet, .ew-shelf, .ew-accordion, .ew-tree, .ew-combobox, .ew-number-field, .ew-stepper, .ew-file-drop, .ew-timeline, .ew-progress) {
     font-family: var(--ew-font-body, system-ui, sans-serif);
   }
-  [data-era="nordic"] .ew-table { border-collapse: collapse; }
+
   [data-era="nordic"] .ew-table tbody tr:nth-child(even) { background: color-mix(in oklch, var(--ew-color-fg-default) 5%, transparent); }
-  [data-era="nordic"] .ew-list-item + .ew-list-item { border-top: 1px solid var(--ew-color-border-subtle); }
+
   [data-era="nordic"] .ew-nav-rail__item[aria-current="page"], [data-era="nordic"] .ew-list-item[aria-current="true"] { font-weight: 700; box-shadow: inset 3px 0 0 var(--ew-color-action-bg); }
   [data-era="nordic"] .ew-pagination__page[aria-current="page"] { font-weight: 700; box-shadow: inset 0 -2px 0 var(--ew-color-action-bg); }
   [data-era="nordic"] .ew-stat { background: var(--ew-color-bg-surface); padding: var(--ew-card-pad, 12px); }
-  [data-era="nordic"] .ew-code, [data-era="nordic"] .ew-code code { font-family: var(--ew-font-mono, ui-monospace, monospace); }
+
   [data-era="nordic"] .ew-skeleton { background: color-mix(in oklch, var(--ew-color-fg-muted) 18%, var(--ew-color-bg-surface)); }
   [data-era="nordic"] .ew-empty-state { border: 1px dashed var(--ew-color-border-subtle); }
-  [data-era="nordic"] .ew-tree [aria-selected="true"], [data-era="nordic"] .ew-stepper__step[aria-current="step"] { font-weight: 700; }
+
 
   [data-era="nordic"] { --ew-expansion-art: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20320%20160%22%3E%3Cpath%20fill%3D%22%23c1a67f%22%20d%3D%22M30%20160V95Q30%2052%2069%2052T108%2095V160Z%22%2F%3E%3Cpath%20fill%3D%22%23506b5b%22%20d%3D%22M107%20160V51Q107%209%20148%209T189%2051V160Z%22%2F%3E%3Cpath%20fill%3D%22%23d8c9a7%22%20d%3D%22M188%20160V109Q188%2070%20228%2070T268%20109V160Z%22%2F%3E%3Cpath%20stroke%3D%22%23f3e7ce%22%20stroke-width%3D%222%22%20d%3D%22M148%2020V160M125%2071L148%2099L174%2054M125%20121L148%20142L173%20106%22%2F%3E%3C%2Fsvg%3E"); --ew-expansion-radius: 22px 12px 22px 12px; --ew-expansion-rule: 3px; --ew-print-ink: #194633; }
   [data-era="nordic"] .ew-hero { position: relative; isolation: isolate; display: grid; align-items: center; min-height: min(42vh, 350px); padding: clamp(24px, 5vw, 64px); background: var(--ew-color-bg-surface); border-bottom: var(--ew-expansion-rule) solid var(--ew-color-border-strong); }

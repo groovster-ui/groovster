@@ -13,10 +13,9 @@
     border-radius: var(--ew-structure-surface-radius, 12px);
     font-family: var(--ew-font-body, system-ui, sans-serif);
   }
-  .ew-calendar { display: grid; gap: 8px; padding: 12px; }
-  .ew-calendar__header, .ew-calendar__period { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; min-width: 0; }
-  .ew-calendar__header { justify-content: space-between; }
-  .ew-calendar__period { flex: 1 1 auto; justify-content: center; }
+  .ew-calendar { display: grid; gap: 8px; padding: 12px; container-type: inline-size; font-variant-numeric: tabular-nums; }
+  .ew-calendar__header { display: grid; grid-template-columns: auto minmax(0,1fr) auto; align-items: center; gap: 4px; }
+  .ew-calendar__period { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,6rem),1fr)); gap: 4px; min-width: 0; }
   .ew-calendar__nav, .ew-calendar__month, .ew-calendar__year {
     min-height: 44px;
     border: 1px solid var(--ew-color-border-strong, currentColor);
@@ -26,9 +25,11 @@
     font: inherit;
   }
   .ew-calendar__nav { min-width: 44px; cursor: pointer; }
-  .ew-calendar__month, .ew-calendar__year { padding: 0 8px; }
+  .ew-calendar__month, .ew-calendar__year { padding: 0 4px; width: 100%; min-width: 0; font-size: .875rem; }
   .ew-calendar__grid { width: 100%; border-collapse: collapse; table-layout: fixed; }
-  .ew-calendar__grid th { font-size: 0.75rem; font-weight: 700; text-align: center; padding: 4px 0; }
+  .ew-calendar__grid th { font-size: clamp(.625rem,3.5cqi,.75rem); font-weight: 700; text-align: center; padding: 4px 0; }
+  .ew-calendar__grid td { padding: 0; }
+  @container (max-width: 240px) { .ew-calendar__nav { min-width: 32px; } .ew-calendar__day { font-size: .875rem; } }
   .ew-calendar__day {
     display: flex;
     flex-direction: column;

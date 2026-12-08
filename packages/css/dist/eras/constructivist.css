@@ -217,16 +217,16 @@
   [data-era="constructivist"] :is(.ew-badge, .ew-chip, .ew-nav-rail__item, .ew-pagination__page, .ew-segmented__item, .ew-search, .ew-table, .ew-list-item, .ew-toolbar, .ew-stat, .ew-meter, .ew-empty-state, .ew-code, .ew-media-card, .ew-split, .ew-sheet, .ew-shelf, .ew-accordion, .ew-tree, .ew-combobox, .ew-number-field, .ew-stepper, .ew-file-drop, .ew-timeline, .ew-progress) {
     font-family: var(--ew-font-body, system-ui, sans-serif);
   }
-  [data-era="constructivist"] .ew-table { border-collapse: collapse; }
+
   [data-era="constructivist"] .ew-table tbody tr:nth-child(even) { background: color-mix(in oklch, var(--ew-color-fg-default) 5%, transparent); }
-  [data-era="constructivist"] .ew-list-item + .ew-list-item { border-top: 1px solid var(--ew-color-border-subtle); }
+
   [data-era="constructivist"] .ew-nav-rail__item[aria-current="page"], [data-era="constructivist"] .ew-list-item[aria-current="true"] { font-weight: 700; box-shadow: inset 3px 0 0 var(--ew-color-action-bg); }
   [data-era="constructivist"] .ew-pagination__page[aria-current="page"] { font-weight: 700; box-shadow: inset 0 -2px 0 var(--ew-color-action-bg); }
   [data-era="constructivist"] .ew-stat { background: var(--ew-color-bg-surface); padding: var(--ew-card-pad, 12px); }
-  [data-era="constructivist"] .ew-code, [data-era="constructivist"] .ew-code code { font-family: var(--ew-font-mono, ui-monospace, monospace); }
+
   [data-era="constructivist"] .ew-skeleton { background: color-mix(in oklch, var(--ew-color-fg-muted) 18%, var(--ew-color-bg-surface)); }
   [data-era="constructivist"] .ew-empty-state { border: 1px dashed var(--ew-color-border-subtle); }
-  [data-era="constructivist"] .ew-tree [aria-selected="true"], [data-era="constructivist"] .ew-stepper__step[aria-current="step"] { font-weight: 700; }
+
 
 
   [data-era="constructivist"] {
@@ -403,7 +403,7 @@
     box-shadow: inset 0 -7px 0 var(--ew-color-action-bg);
   }
   [data-era="constructivist"] .ew-stat__label { font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; }
-  [data-era="constructivist"] :is(.ew-table th, th) {
+  [data-era="constructivist"] table:not(.ew-calendar__grid) th {
     background: var(--ew-color-fg-default);
     color: var(--ew-color-fg-inverse);
     border-block-end: 0;
@@ -484,8 +484,8 @@
   [data-fidelity-band="whisper"] [data-era="constructivist"] .ew-dialog { border-top-width: 2px; border-top-color: var(--ew-color-fg-default); }
   [data-era="constructivist"][data-fidelity-band="whisper"] .ew-stat,
   [data-fidelity-band="whisper"] [data-era="constructivist"] .ew-stat { box-shadow: none; border-width: 1px; }
-  [data-era="constructivist"][data-fidelity-band="whisper"] th,
-  [data-fidelity-band="whisper"] [data-era="constructivist"] th {
+  [data-era="constructivist"][data-fidelity-band="whisper"] table:not(.ew-calendar__grid) th,
+  [data-fidelity-band="whisper"] [data-era="constructivist"] table:not(.ew-calendar__grid) th {
     background: transparent;
     color: inherit;
     border-bottom: 1px solid var(--ew-color-border-strong);
