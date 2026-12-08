@@ -5,7 +5,7 @@ description: >-
   and website recipes. Use when the user asks for a website, landing page,
   magazine, festival, shop, hotel, booking flow, dashboard, or a visual era
   such as art deco, synthwave, Memphis, mid-century, groovy, Nordic,
-  Futurist, Folklore, Bauhaus, Swiss, or Art Nouveau. Works without
+  Futurist, Folklore, Bauhaus, Swiss, Art Nouveau, Arts and Crafts, or Victorian. Works without
   an account, API key, or frontend framework.
 ---
 
@@ -21,14 +21,14 @@ Groovster skins HTML. Do not add React, Tailwind, or a component library. One HT
 4. Set fidelity from the card. Dashboards and tables default to `whisper`.
 5. Write the required sections in order.
 6. Mark up controls from `references/anatomy.md` or `references/llms/<component>.md`. Copy one component at a time.
-7. Add the smallest vanilla script for filters, dialogs, and fictional submits. Load `@groovster/elements/era-elements.js` for tabs, select, menu, popover, tooltip, toast, slider, tree, combobox, number field, file drop, or a resizable split.
+7. Add the smallest vanilla script for filters, dialogs, and fictional submits. Load `dist/era-elements.js` (`@groovster/elements/era-elements.js`) for tabs, select, menu, popover, tooltip, toast, slider, tree, combobox, number field, file drop, or a resizable split.
 8. Stack below 800px. Do not set `outline: none`.
 9. Check: one `h1`, visible labels, native buttons and dialogs, hero hooks for costume neon/atomic/deco, no remote images or fonts, fictional payments labeled as fictional.
 10. Switch `data-era` across the eras. Do not fork the HTML per era.
 
 ## Era and fidelity
 
-Eras: `art-nouveau`, `bauhaus`, `deco`, `folklore`, `futurist`, `groovy`, `mcm-atomic`, `memphis`, `neon`, `neutral`, `nordic`, `swiss`.
+Eras: `art-nouveau`, `arts-and-crafts`, `bauhaus`, `deco`, `folklore`, `futurist`, `groovy`, `mcm-atomic`, `memphis`, `neon`, `neutral`, `nordic`, `swiss`, `victorian`.
 
 Bands: `whisper`, `standard`, `costume`. Costume is the default when the attribute is absent. Optional `data-dialect` selects a substyle named on that era's card. Omit it for the default.
 
@@ -36,7 +36,7 @@ Costume heroes keep one structure: backdrop, stage, and panel, as in `references
 
 ## CSS
 
-Link `base.css`, the components you use, and each era the page can switch to. A page that switches every era may link `era-widgets.css`. Fonts are OFL WOFF2 beside the CSS.
+Link `base.css`, the components you use, and each era the page can switch to. A page that switches every era may link `era-widgets.css`. In the installed package those files live under `dist/` (`dist/era-widgets.css`, `dist/era-elements.js`, `dist/fonts/`).
 
 ## MCP
 

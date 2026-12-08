@@ -27,6 +27,7 @@ import { groovyDecoratorCss } from './groovy-decorators.js';
 import { appEraCss } from './app-era.js';
 import { loadRecipes, recipeIndexLines, writeRecipeDocs } from './recipes.js';
 import { additionalEraCss } from './additional-era-decorators.js';
+import { craftsDecoratorCss } from './crafts-decorators.js';
 import { loadEraCatalog } from './era-catalog.js';
 import { matrixDocument } from '../../../tests/a11y/matrix-html.mjs';
 
@@ -453,6 +454,7 @@ function genEraCss(era) {
   }
   blocks.push(appEraCss(era.id));
   blocks.push(additionalEraCss(era.id));
+  if (era.id === 'arts-and-crafts') blocks.push(craftsDecoratorCss());
   blocks.push(`}`);
   return blocks.join('\n') + '\n';
 }
@@ -540,8 +542,8 @@ function genLlmsIndex(components, eras, recipes = []) {
     '- Bands: `whisper|standard|costume` (costume default; `default`/`signature` → standard).',
     '- Costume heroes use `.ew-hero__stage` and `.ew-hero__panel`; see era cards.',
     '',
-    '## Components (one file each)',
-    ...components.map((c) => `- ${c.id}: generated/llms/${c.id}.md`),
+    '## Components (files: generated/llms/<id>.md)',
+    `${components.map((c) => c.id).join(', ')}.`,
     '',
     ...recipeIndexLines(recipes),
     '## Rules',

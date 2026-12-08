@@ -1,0 +1,45 @@
+/* Layout for the Arts & Crafts reference pages. The era skin lives in the generated CSS. */
+.ac-skip{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0;}
+.ac-skip:focus{width:auto;height:auto;margin:0;clip:auto;left:8px;top:8px;z-index:2;background:var(--ew-color-bg-surface);color:var(--ew-color-fg-default);padding:8px 12px;}
+.ac-wrap{width:min(1120px,calc(100% - 32px));margin-inline:auto;}
+.ac-header{display:flex;flex-wrap:wrap;gap:12px 28px;align-items:center;justify-content:space-between;padding:18px 0;}
+.ac-brand{font-family:var(--ew-font-display);font-size:1.35rem;letter-spacing:-.02em;}
+.ac-nav{display:flex;flex-wrap:wrap;gap:8px 18px;}
+.ac-nav a{color:inherit;text-underline-offset:.18em;}
+.ac-settings{display:grid;grid-template-columns:repeat(4,max-content);gap:8px 12px;align-items:end;}
+.ac-settings label{display:grid;gap:4px;font-size:.68rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;}
+.ac-settings select{text-transform:none;letter-spacing:0;font-size:.95rem;font-weight:500;}
+.ac-settings select,.ac-field input,.ac-field select,.ac-toolbar input{font:inherit;color:inherit;background:var(--ew-color-bg-surface);border:2px solid var(--ew-color-border-strong);padding:8px 10px;border-radius:0;}
+.ac-section{padding:28px 0 8px;}
+.ac-kicker{font-size:.75rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;margin:0 0 .4rem;}
+.ac-heading{font-family:var(--ew-font-display);font-weight:600;font-size:clamp(1.8rem,3vw,2.6rem);line-height:1.05;margin:.1em 0 .4em;}
+.ac-lead{max-width:42rem;line-height:1.5;}
+.ac-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;}
+.ac-card{display:grid;gap:8px;padding:16px;}
+.ac-card[hidden],.ac-table tr[hidden]{display:none !important;}
+.ac-card h3{font-family:var(--ew-font-display);margin:0;}
+.ac-price{font-family:var(--ew-font-display);font-size:1.25rem;margin:0;}
+.ac-two{display:grid;grid-template-columns:1.2fr .8fr;gap:28px;align-items:start;}
+.ac-form,.ac-controls{display:flex;flex-wrap:wrap;gap:12px;align-items:end;margin:16px 0;}
+.ac-field{display:grid;gap:4px;}
+.ac-field label{font-size:.85rem;}
+.ac-note{font-size:.9rem;}
+.ac-footer{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between;padding:28px 0 40px;border-top:3px double var(--ew-color-border-strong);margin-top:28px;}
+.ac-status{min-height:1.4em;}
+.ac-dash{display:grid;grid-template-columns:220px minmax(0,1fr);gap:20px;padding-bottom:32px;}
+.ac-side{display:grid;align-content:start;gap:8px;}
+.ac-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;}
+.ac-table{width:100%;border-collapse:collapse;}
+.ac-table th,.ac-table td{text-align:start;padding:8px 10px;}
+.ac-toolbar{display:flex;flex-wrap:wrap;gap:12px;align-items:end;margin:12px 0;}
+.ac-swatch{height:72px;border:2px solid var(--ew-color-border-strong);background:var(--ew-ac-ground) var(--ew-ac-cloth) center / 72px 72px;}
+[data-dialect="book"] .ac-swatch,[data-fidelity-band="whisper"] .ac-swatch,[data-fidelity-band="standard"] .ac-swatch{display:none;}
+.ac-dialog{max-width:28rem;width:calc(100% - 32px);padding:20px;border:3px double var(--ew-color-border-strong);background:var(--ew-color-bg-surface);color:var(--ew-color-fg-default);}
+.ac-dialog::backdrop{background:color-mix(in oklch, var(--ew-color-fg-default) 35%, transparent);}
+.ac-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;}
+@media (max-width:800px){
+  .ac-grid,.ac-stats,.ac-two,.ac-dash{grid-template-columns:1fr;}
+  .ac-header{align-items:stretch;}
+  .ac-settings{grid-template-columns:repeat(2,minmax(0,1fr));width:100%;}
+  .ac-settings select{width:100%;}
+}

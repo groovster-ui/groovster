@@ -12,13 +12,13 @@ The same folder works in each environment:
 | Claude Code | `.claude/skills/groovster` | `~/.claude/skills/groovster` |
 | Codex | `.agents/skills/groovster` | `~/.codex/skills/groovster` |
 
-From a project that can see this repo:
+From a project that can see this repo, install the packed library and the skill together:
 
 ```bash
-node /path/to/groovster/scripts/install-skill.mjs --all
+node /path/to/groovster/scripts/install-app.mjs --into ../my-app --skill all
 ```
 
-That copies `skills/groovster` into the three project paths. If a destination is already a link to the source, the script leaves it.
+`--skill` is `cursor`, `claude`, `codex`, or `all`. That copies `skills/groovster` into the project paths below. It does not publish and does not install globally. `scripts/install-skill.mjs` still copies the skill alone.
 
 Codex also reads `AGENTS.md`. Point a separate app at the skill folder. Do not paste every component document into the prompt.
 
@@ -26,11 +26,16 @@ Codex also reads `AGENTS.md`. Point a separate app at the skill folder. Do not p
 
 Copy `packages/css/dist/era-widgets.css` together with `packages/css/dist/fonts/`. The stylesheet loads those fonts with a relative URL.
 
-A page that switches every era can link the full bundle. A page fixed to one era can link `base.css`, the component files it uses, and `eras/<id>.css`.
+After `install-app.mjs`, link the installed files:
 
-Hard widgets (tabs, select, menu, popover, tooltip, toast, slider, tree, combobox, number field, file drop, and a resizable split) need `packages/elements/dist/era-elements.js`. Published CSS and that script import no packages.
+```html
+<link rel="stylesheet" href="node_modules/@groovster/css/dist/era-widgets.css" />
+<script src="node_modules/@groovster/elements/dist/era-elements.js"></script>
+```
 
-Accordion, stepper, timeline, and progress stay on native `details`, `ol`, and `progress`. A command palette is a dialog around a combobox. A notification center is a popover, list, and badge. Sortable tables, bulk selection, and pagination compose the existing table, checkbox, search, and pagination components.
+A page fixed to one era can link `dist/base.css`, the component files it uses, and `dist/eras/<id>.css` instead of the bundle. Era ids are the filenames in `dist/eras/`. Published CSS and the element script import no packages.
+
+Hard widgets (tabs, select, menu, popover, tooltip, toast, slider, tree, combobox, number field, file drop, and a resizable split) need `packages/elements/dist/era-elements.js`. Accordion, stepper, timeline, and progress stay on native `details`, `ol`, and `progress`. A command palette is a dialog around a combobox. A notification center is a popover, list, and badge. Sortable tables, bulk selection, and pagination compose the existing table, checkbox, search, and pagination components.
 
 ## MCP
 
