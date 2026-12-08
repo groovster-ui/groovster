@@ -108,7 +108,7 @@ function anatomyDoc(components) {
     'Full catalog, kept for reference. Read references/llms/<id>.md for one component, or references/hero.md for the hero.',
     'Set data-era on a root. Fidelity bands: whisper, standard, costume.',
     'One hero tree for every era. Era CSS places the backdrop, stage, and panel.',
-    'Hard widgets need dist/era-elements.js (export @groovster/elements/era-elements.js): ew-tabs, ew-select, ew-menu, ew-popover, ew-tooltip, ew-toast-region, ew-slider, ew-tree, ew-combobox, ew-number-field, ew-file-drop, ew-split.',
+    'Hard widgets need dist/era-elements.js (export @groovster/elements/era-elements.js): ew-tabs, ew-select, ew-menu, ew-popover, ew-tooltip, ew-toast-region, ew-slider, ew-tree, ew-combobox, ew-number-field, ew-file-drop, ew-split, ew-calendar, ew-date-picker, ew-date-range, ew-time-picker, ew-week, ew-agenda.',
     '',
     '## hero',
     '',

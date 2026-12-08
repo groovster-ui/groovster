@@ -1,3 +1,4 @@
+import { scheduleBody } from './schedule-css.js';
 import { appComponentCss, densityDecoratorCss, isAppComponent } from './app-components.js';
 
 const HEADER = '/* GENERATED FILE — do not edit. Source: spec/. Run: pnpm gen */\n';
@@ -47,7 +48,10 @@ export function genComponentCss(comp) {
 
   if (body) lines.push(body(cls));
   else if (isAppComponent(comp.id)) lines.push(appComponentCss(comp.id, cls));
-  else lines.push(`  /* stub styles for ${comp.id} */`);
+  else {
+    const scheduled = scheduleBody(comp.id, cls);
+    lines.push(scheduled || `  /* stub styles for ${comp.id} */`);
+  }
 
   lines.push(reducedMotionBlock(cls));
 

@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Calendar fixture</title>
+  <link rel="stylesheet" href="../../../packages/css/dist/era-widgets.css" />
+  <script src="../../../packages/elements/dist/era-elements.js"></script>
+</head>
+<body>
+  <div class="ew-root" data-era="neutral" data-mode="light">
+    <ew-calendar id="cal" class="ew-calendar" locale="en-US" value="2026-12-06" month="2026-12" disabled-dates="2026-12-07" unavailable-dates="2026-12-24">
+      <ul class="ew-calendar__sources">
+        <li data-date="2026-12-06">Studio visit</li>
+        <li data-date="2026-12-06">Kiln</li>
+      </ul>
+    </ew-calendar>
+    <ew-calendar id="leap" class="ew-calendar" month="2024-02" value="2024-02-29"></ew-calendar>
+    <ew-calendar id="common" class="ew-calendar" month="2023-02" value="2023-02-28"></ew-calendar>
+    <ew-calendar id="monday" class="ew-calendar" month="2026-12" week-start="1" value="2026-12-06"></ew-calendar>
+    <ew-date-range id="range" class="ew-date-range" locale="en-US" month="2026-12">
+      <label for="from">Start</label>
+      <input id="from" class="ew-date-range__start" type="date" value="">
+      <label for="to">End</label>
+      <input id="to" class="ew-date-range__end" type="date">
+    </ew-date-range>
+    <ew-time-picker id="time" class="ew-time-picker" locale="en-US">
+      <label for="clock">Time</label>
+      <input id="clock" class="ew-time-picker__control" type="time" value="09:00">
+      <div class="ew-time-picker__slots" role="listbox" aria-label="Times">
+        <button type="button" class="ew-time-picker__slot" data-time="09:00">9:00 AM</button>
+        <button type="button" class="ew-time-picker__slot" data-time="10:30">10:30 AM</button>
+      </div>
+    </ew-time-picker>
+    <ew-agenda id="agenda" class="ew-agenda" locale="fr-FR" value="2026-12-09">
+      <ul class="ew-agenda__sources">
+        <li data-date="2026-12-08" data-time="09:30">Cut</li>
+      </ul>
+    </ew-agenda>
+    <ew-week id="week" class="ew-week" locale="en-US" week-start="0" value="2026-12-06">
+      <ul class="ew-week__sources">
+        <li data-date="2026-12-06" data-time="09:30">Visit</li>
+      </ul>
+    </ew-week>
+    <ew-calendar id="fr" class="ew-calendar" locale="fr-FR" month="2026-01" value="2026-01-01"></ew-calendar>
+  </div>
+</body>
+</html>

@@ -1,0 +1,53 @@
+/* GENERATED FILE — do not edit. Source: spec/. Run: pnpm gen */
+
+@layer components {
+  .ew-date-picker {
+    /* anatomy: root, label, native, open, panel */
+  }
+  .ew-date-picker { display: grid; gap: 6px; min-width: 0; max-width: 100%; font-family: var(--ew-font-body, system-ui, sans-serif); }
+  .ew-date-picker__label, .ew-date-picker__legend { color: var(--ew-color-fg-default, inherit); font-size: 14px; font-weight: 600; }
+  .ew-date-picker__native {
+    width: 100%;
+    min-height: 44px;
+    box-sizing: border-box;
+    padding: 8px 12px;
+    border: var(--ew-structure-field-border-width, 1px) solid var(--ew-color-field-border, currentColor);
+    border-radius: var(--ew-structure-field-radius, var(--ew-structure-control-radius, 8px));
+    background: var(--ew-color-field-bg, transparent);
+    color: var(--ew-color-fg-default, inherit);
+    font: inherit;
+  }
+  .ew-date-picker__native:focus-visible { outline: 2px solid var(--ew-color-field-focus, Highlight); outline-offset: 2px; }
+  .ew-date-picker__open {
+    justify-self: start;
+    min-height: 44px;
+    padding: 8px 12px;
+    border: 1px solid var(--ew-color-border-strong, currentColor);
+    border-radius: var(--ew-structure-control-radius, 8px);
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    cursor: pointer;
+  }
+  .ew-date-picker__open:focus-visible { outline: 2px solid var(--ew-color-field-focus, Highlight); outline-offset: 2px; }
+  .ew-date-picker__panel {
+    padding: 8px;
+    color: var(--ew-color-fg-default, inherit);
+    background: var(--ew-color-bg-elevated, var(--ew-color-bg-surface, Canvas));
+    border: 1px solid var(--ew-color-border-strong, currentColor);
+    border-radius: var(--ew-structure-surface-radius, 12px);
+  }
+  .ew-date-picker__panel .ew-calendar { border: 0; box-shadow: none; }
+  /* spec variant variant=default */
+  .ew-date-picker[data-variant="default"] { --ew-spec-variant-variant: default; }
+  .ew-date-picker:not([data-variant]) { --ew-spec-variant-variant: default; }
+  .ew-date-picker[data-size="sm"] { --ew-spec-size: sm; }
+  .ew-date-picker[data-size="md"] { --ew-spec-size: md; }
+  .ew-date-picker:not([data-size]) { --ew-spec-size: md; }
+  @media (prefers-reduced-motion: reduce) {
+    .ew-date-picker, .ew-date-picker *, .ew-date-picker *::before, .ew-date-picker *::after {
+      transition: none !important;
+      animation: none !important;
+    }
+  }
+}

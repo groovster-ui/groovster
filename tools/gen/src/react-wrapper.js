@@ -678,7 +678,7 @@ export function Demo() {
 
 \`fidelityBand\` is \`whisper\`, \`standard\`, or \`costume\` (the default when omitted). \`default\` and \`signature\` are deprecated aliases of \`standard\`. Numeric fidelity is not part of this package.
 
-Register \`@groovster/elements\` before using tabs, select, menu, popover, tooltip, toast, or slider behavior. The wrappers still render the custom-element markup without that script.
+Register \`@groovster/elements\` before using tabs, select, menu, popover, tooltip, toast, slider, or scheduling behavior. The wrappers still render the custom-element markup without that script.
 `;
 }
 

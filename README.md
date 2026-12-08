@@ -102,7 +102,7 @@ export function Demo() {
 
 `fidelityBand` is `whisper`, `standard`, or `costume`. React 18 and 19 are peer-compatible: wrappers use `forwardRef` and do not rely on React 19-only APIs. The package does not bundle React.
 
-Tabs, select, menu, popover, tooltip, toast, slider, tree, combobox, number field, file drop, and a resizable split render custom elements. Load `@groovster/elements` before those behaviors run:
+Tabs, select, menu, popover, tooltip, toast, slider, tree, combobox, number field, file drop, a resizable split, and scheduling controls render custom elements. Load `@groovster/elements` before those behaviors run:
 
 ```html
 <script src="node_modules/@groovster/elements/dist/era-elements.js"></script>
@@ -157,7 +157,7 @@ pnpm sizes              # uncompressed, gzip, and brotli sizes
 
 ## Tradeoffs
 
-Groovster stays a CSS-first skin system. React and MCP call the same specs; they are not second implementations of the visuals. JavaScript is limited to widgets whose behavior is not native (tabs, select, menu, popover, tooltip, toast, slider, tree, combobox, number field, file drop, and a resizable split). That keeps the agent-facing markup stable and the published CSS free of a bundler. The cost is that rich widgets need a small element script, and fidelity is three named bands rather than a continuous scale.
+Groovster stays a CSS-first skin system. React and MCP call the same specs; they are not second implementations of the visuals. JavaScript is limited to widgets whose behavior is not native (tabs, select, menu, popover, tooltip, toast, slider, tree, combobox, number field, file drop, a resizable split, and scheduling). Date and time values still use native inputs. That keeps the agent-facing markup stable and the published CSS free of a bundler. The cost is that rich widgets need a small element script, and fidelity is three named bands rather than a continuous scale.
 
 Which agent setup is most efficient — docs, MCP, or hybrid — is an empirical question. The deterministic harness compares all three on the same tasks. A live leaderboard requires `pnpm eval -- --live` and is not claimed here.
 

@@ -8,7 +8,7 @@
     },
     "mcp.eraCard": {
       "maxChars": 900,
-      "description": "Compressed era card (10\u201320 lines)."
+      "description": "Compressed era card (10–20 lines)."
     },
     "llms.section": {
       "maxChars": 1800,

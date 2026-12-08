@@ -32,6 +32,7 @@ const ORDER = [
   'ew-tooltip.js',
   'ew-toast.js',
   'ew-slider.js',
+  'ew-calendar.js',
   'ew-search.js',
   'ew-segmented.js',
   'ew-chip.js',
@@ -61,6 +62,14 @@ for (const file of ORDER) {
     process.exit(1);
   }
   let code = fs.readFileSync(src, 'utf8');
+  if (file === 'ew-calendar.js') {
+    const dates = fs.readFileSync(path.join(srcDir, 'dates.mjs'), 'utf8').replace(/^export /gm, '').trim();
+    if (!code.includes('/* @ew-dates */')) {
+      console.error('ew-calendar.js is missing the /* @ew-dates */ inline marker');
+      process.exit(1);
+    }
+    code = code.replace('/* @ew-dates */', dates);
+  }
   if (IMPORT_RE.test(code)) {
     console.error(`Source ${file} contains module imports — forbidden for publish path`);
     process.exit(1);
@@ -73,7 +82,7 @@ for (const file of ORDER) {
 
 const bundle =
   banner('era-elements.js') +
-  '/* Bundle of Tabs, Select, Menu, Popover, Tooltip, Toast, Slider, Search, Segmented, Chip, Code, Shelf, Pagination, Tree, Combobox, Number field, File drop, and Split. Zag.js not used. */\n' +
+  '/* Bundle of Tabs, Select, Menu, Popover, Tooltip, Toast, Slider, Search, Segmented, Chip, Code, Shelf, Pagination, Tree, Combobox, Number field, File drop, Split, and scheduling. Zag.js not used. */\n' +
   parts.join('\n');
 if (IMPORT_RE.test(bundle)) {
   console.error('Bundle unexpectedly contains imports');

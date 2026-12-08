@@ -33,7 +33,7 @@ Load only needed sections; avoid full-library context.
 - Costume heroes use `.ew-hero__stage` and `.ew-hero__panel`; see era cards.
 
 ## Components (files: generated/llms/<id>.md)
-accordion, alert, avatar, badge, breadcrumb, button, card, chart, checkbox, chip, code, combobox, countdown, density, dialog, empty-state, file-drop, filter-group, icon-button, link, list, media-card, menu, meter, nav-rail, number-field, ornament-divider, pagination, popover, price, product-card, progress, radio, rating, search, segmented, select, sheet, shelf, skeleton, slider, split, stat, stepper, switch, table, tabs, text-field, textarea, timeline, toast, toolbar, tooltip, tree, typing-indicator.
+accordion, agenda, alert, avatar, badge, breadcrumb, button, calendar, card, chart, checkbox, chip, code, combobox, countdown, date-picker, date-range, density, dialog, empty-state, file-drop, filter-group, icon-button, link, list, media-card, menu, meter, nav-rail, number-field, ornament-divider, pagination, popover, price, product-card, progress, radio, rating, search, segmented, select, sheet, shelf, skeleton, slider, split, stat, stepper, switch, table, tabs, text-field, textarea, time-picker, timeline, toast, toolbar, tooltip, tree, typing-indicator., week-schedule
 
 ## Recipes (cards: generated/llms/recipe-<id>.card.txt)
 chat, commerce, dashboard, editorial, event, hospitality, mail, marketing, marketplace, personal, streaming. Composition, not a new era.
