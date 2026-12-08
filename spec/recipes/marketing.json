@@ -1,0 +1,87 @@
+{
+  "$schema": "../schema/recipe.schema.json",
+  "id": "marketing",
+  "name": "Marketing site",
+  "category": "Product or campaign landing page",
+  "summary": "A campaign page with a hero, a few claims, quotes, and a fictional sign-up. It is not a catalog and it charges nothing.",
+  "priority": 35,
+  "keywords": [
+    "marketing",
+    "landing",
+    "campaign",
+    "launch",
+    "headline",
+    "brand",
+    "announce",
+    "signup"
+  ],
+  "eras": {
+    "recommended": ["swiss"],
+    "alsoFits": ["deco", "memphis", "neon", "groovy", "neutral", "bauhaus"],
+    "avoid": []
+  },
+  "fidelity": {
+    "page": "costume",
+    "forms": "standard",
+    "data": "whisper",
+    "notes": "Costume on the hero. Claims and the sign-up stay in the body face."
+  },
+  "sections": {
+    "required": [
+      { "id": "hero", "purpose": "Campaign title and one action" },
+      { "id": "claims", "purpose": "A short set of claims" },
+      { "id": "quotes", "purpose": "Two short quotes" },
+      { "id": "signup", "purpose": "Fictional sign-up" }
+    ],
+    "optional": []
+  },
+  "hierarchy": ["h1 campaign name", "h2 claims and quotes"],
+  "layouts": [
+    "Hero, then a wrapping row of claim cards, then quotes, then one sign-up form."
+  ],
+  "responsive": {
+    "breakpoint": "800px",
+    "behavior": "Stack the claim cards and the sign-up. Do not shrink body text below 1rem."
+  },
+  "components": {
+    "required": ["link", "button", "card", "text-field", "alert"],
+    "optional": []
+  },
+  "typography": {
+    "priorities": [
+      "Display face on the hero title only.",
+      "Body face on claims, quotes, and the sign-up."
+    ]
+  },
+  "spacing": {
+    "priority": "Generous gap under the hero. Even gaps between claim cards."
+  },
+  "interactions": [
+    "The sign-up confirms on the page and states that no list is contacted."
+  ],
+  "accessibility": [
+    "One h1 in the hero.",
+    "The sign-up field has a visible label."
+  ],
+  "ornament": {
+    "use": ["Hero stage and panel so costume eras have a place to draw."],
+    "avoid": ["Display type on the sign-up.", "A second hero below the fold."]
+  },
+  "density": "comfortable",
+  "eraDeviations": [
+    {
+      "eras": ["neon", "deco", "mcm-atomic"],
+      "note": "Keep .ew-hero__stage and .ew-hero__panel in the hero. Do not rebuild the claims as a poster."
+    }
+  ],
+  "customization": [
+    "Campaign name, claims, quotes, and the default era.",
+    "Swap era and band on the root without rewriting sections."
+  ],
+  "demo": {
+    "path": "demos/recipes/marketing/index.html",
+    "era": "swiss",
+    "mode": "light",
+    "fidelity": "costume"
+  }
+}

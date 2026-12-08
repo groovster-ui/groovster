@@ -23,9 +23,9 @@ Do not hand-edit generator output. Change `spec/` or `tools/gen/`, then run `pnp
 
 ## Websites
 
-Five reference sites and an every-era preview:
+Reference sites and an every-era preview:
 
-- `demos/recipes/editorial/`, `event/`, `commerce/`, `hospitality/`, `dashboard/`
+- `demos/recipes/editorial/`, `event/`, `commerce/`, `hospitality/`, `dashboard/`, `marketing/`
 - `demos/launch/` — one page, every era
 - `demos/showcase/style-lab.html` — catalog-driven era/dialect, fidelity, mode and density preview (serve repo after generation)
 - `playground/` — catalog and comparison workspace for every demonstration. See [docs/playground.md](docs/playground.md).
@@ -105,9 +105,9 @@ pnpm mcp
 pnpm mcp:smoke
 ```
 
-`pnpm mcp:smoke` calls the six tools in the repo and again from a packed install outside the repo. Cursor can launch `packages/mcp/src/server.js` over stdio. A published install uses `npx era-widgets-mcp` and the packaged `data/` directory.
+`pnpm mcp:smoke` calls the tools in the repo and again from a packed install outside the repo. Cursor can launch `packages/mcp/src/server.js` over stdio. A published install uses `npx era-widgets-mcp` and the packaged `data/` directory.
 
-Tools: `list_eras`, `get_era_spec`, `get_component`, `install`, `recommend`, `validate`.
+Tools: `recommend`, `get_component`, `list_components`, `validate`, `list_eras`, `get_era_spec`, `install`, `find_recipe`.
 
 ## Change a component
 

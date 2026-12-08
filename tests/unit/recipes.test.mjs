@@ -14,7 +14,7 @@ test('recipe specs validate', () => {
 
 test('recipes and portable skill', () => {
   const recipes = loadRecipes();
-  assert.deepEqual(recipes.map((recipe) => recipe.id), ['chat', 'commerce', 'dashboard', 'editorial', 'event', 'hospitality', 'mail', 'marketplace', 'personal', 'streaming']);
+  assert.deepEqual(recipes.map((recipe) => recipe.id), ['chat', 'commerce', 'dashboard', 'editorial', 'event', 'hospitality', 'mail', 'marketing', 'marketplace', 'personal', 'streaming']);
   const skill = fs.readFileSync(path.join(root, 'skills/groovster/SKILL.md'), 'utf8');
   assert.ok(skill.startsWith('---\nname: groovster\n'));
   assert.equal(skill.includes('disable-model-invocation'), false);

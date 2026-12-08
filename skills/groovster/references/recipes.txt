@@ -1,0 +1,13 @@
+GENERATED FILE — do not edit. Source: spec/recipes/. Run: pnpm gen
+
+chat | Chat workspace | chat,slack,channel,thread,composer | era neutral | whisper | channels,thread,composer
+commerce | Boutique ecommerce | shop,store,cart,checkout,ecommerce | era groovy | standard | masthead,filters,catalog,cart
+dashboard | Operational dashboard | dashboard,admin,analytics,metrics,operational | era neutral | whisper | masthead,metrics,filters,queues
+editorial | Editorial publication | magazine,newspaper,masthead,journal,essay | era swiss | costume | masthead,story,departments,newsletter
+event | Event or festival | festival,concert,lineup,rave | era neon | costume | masthead,lineup,schedule,tickets
+hospitality | Premium hospitality | hotel,hospitality,resort,reservation,lodging | era deco | costume | masthead,rooms,reserve,visit
+mail | Mail client | mail,inbox,email,message,unread | era neutral | whisper | folders,list,reader
+marketing | Marketing site | marketing,landing,campaign,launch,headline | era swiss | costume | hero,claims,quotes,signup
+marketplace | Marketplace | marketplace,auction,product,listing,bid | era neutral | whisper | results,filters,detail
+personal | Personal site | personal,portfolio,studio,about,homepage | era neutral | costume | hero,work,notes
+streaming | Streaming shelf | streaming,video,shelf,poster,watch | era neutral | whisper | hero,shelves,detail

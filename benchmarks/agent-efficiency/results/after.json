@@ -1,0 +1,1021 @@
+{
+  "labels": {
+    "chars": "measured UTF-16 code units, String length",
+    "bytes": "measured UTF-8 bytes",
+    "heuristicTokens": "tools/eval/src/agents.js countTokens. Not a model tokenizer and not chars/4.",
+    "visualQuality": "not scored",
+    "liveAgents": "not invoked by this function"
+  },
+  "css": {
+    "fullBundleBytes": 563015,
+    "fullBundleGzip": 80353,
+    "selectiveSwissMarketingBytes": 31415,
+    "selectiveSwissMarketingGzip": 5921,
+    "selectiveFiles": [
+      "base.css",
+      "button.css",
+      "card.css",
+      "text-field.css",
+      "link.css",
+      "alert.css",
+      "eras/swiss.css"
+    ],
+    "note": "Reference demos link the full bundle because they switch eras. A fixed era can link base, used components, and one era file."
+  },
+  "briefs": [
+    {
+      "id": "marketing",
+      "kind": "Marketing website",
+      "prompt": "Build a marketing landing page for a fictional headphone brand. Include a hero, three claims, two quotes, and a sign-up field. It does not sell anything.",
+      "recipe": "marketing",
+      "route": {
+        "recipe": "marketing",
+        "era": "swiss",
+        "fidelityBand": "costume",
+        "measured": true
+      },
+      "conditions": {
+        "html": {
+          "chars": 202,
+          "bytes": 202,
+          "heuristicTokens": 63,
+          "files": [],
+          "labels": [
+            "plain-instruction"
+          ],
+          "toolCalls": 0,
+          "note": "Library context is the one-line instruction. Pretrained HTML knowledge is not measured."
+        },
+        "tailwind": {
+          "chars": 299,
+          "bytes": 299,
+          "heuristicTokens": 90,
+          "files": [],
+          "labels": [
+            "tailwind-instruction"
+          ],
+          "toolCalls": 0,
+          "note": "Tailwind docs are not vendored. Pretrained utility knowledge is not measured."
+        },
+        "docs": {
+          "chars": 8953,
+          "bytes": 8965,
+          "heuristicTokens": 3297,
+          "files": [
+            "llms.txt",
+            "generated/llms/recipe-marketing.card.txt",
+            "generated/llms/link.md",
+            "generated/llms/button.md",
+            "generated/llms/card.md",
+            "generated/llms/text-field.md",
+            "generated/llms/alert.md",
+            "skills/groovster/references/hero.md"
+          ],
+          "labels": [
+            "llms.txt",
+            "generated/llms/recipe-marketing.card.txt",
+            "generated/llms/link.md",
+            "generated/llms/button.md",
+            "generated/llms/card.md",
+            "generated/llms/text-field.md",
+            "generated/llms/alert.md",
+            "skills/groovster/references/hero.md"
+          ],
+          "toolCalls": 0,
+          "note": "llms.txt, the recipe card, and the component files the card names."
+        },
+        "skill": {
+          "chars": 8861,
+          "bytes": 8869,
+          "heuristicTokens": 3157,
+          "files": [
+            "skills/groovster/SKILL.md",
+            "skills/groovster/references/recipes.txt",
+            "skills/groovster/references/marketing.md",
+            "skills/groovster/references/llms/link.md",
+            "skills/groovster/references/llms/button.md",
+            "skills/groovster/references/llms/card.md",
+            "skills/groovster/references/llms/text-field.md",
+            "skills/groovster/references/llms/alert.md",
+            "skills/groovster/references/hero.md"
+          ],
+          "labels": [
+            "skills/groovster/SKILL.md",
+            "skills/groovster/references/recipes.txt",
+            "skills/groovster/references/marketing.md",
+            "skills/groovster/references/llms/link.md",
+            "skills/groovster/references/llms/button.md",
+            "skills/groovster/references/llms/card.md",
+            "skills/groovster/references/llms/text-field.md",
+            "skills/groovster/references/llms/alert.md",
+            "skills/groovster/references/hero.md"
+          ],
+          "toolCalls": 0,
+          "note": "Files the skill and the recipe card tell the agent to read."
+        },
+        "mcp": {
+          "chars": 5796,
+          "bytes": 5800,
+          "heuristicTokens": 2789,
+          "files": [],
+          "labels": [
+            "mcp-tool-schema",
+            "recommend",
+            "get_component:link",
+            "get_component:button",
+            "get_component:card",
+            "get_component:text-field",
+            "get_component:alert"
+          ],
+          "toolCalls": 6,
+          "note": "Tool schema once, recommend, and get_component for each required widget. Extra files only when the brief omits layout or hero HTML."
+        },
+        "skillMcp": {
+          "chars": 8129,
+          "bytes": 8133,
+          "heuristicTokens": 3565,
+          "files": [
+            "skills/groovster/SKILL.md"
+          ],
+          "labels": [
+            "skills/groovster/SKILL.md",
+            "mcp-tool-schema",
+            "recommend",
+            "get_component:link",
+            "get_component:button",
+            "get_component:card",
+            "get_component:text-field",
+            "get_component:alert"
+          ],
+          "toolCalls": 6,
+          "note": "Skill text plus MCP replies. The recipe file is omitted when the skill says not to read it again."
+        }
+      },
+      "referenceDemo": {
+        "path": "demos/recipes/marketing/index.html",
+        "pass": true,
+        "missing": [],
+        "validateFixes": [],
+        "chars": 4445,
+        "bytes": 4455,
+        "css": {
+          "files": [
+            {
+              "href": "packages/css/dist/era-widgets.css",
+              "bytes": 563015,
+              "gzip": 80353
+            },
+            {
+              "href": "demos/recipes/shared/shell.css",
+              "bytes": 5731,
+              "gzip": 1707
+            }
+          ],
+          "bytes": 568746
+        }
+      }
+    },
+    {
+      "id": "dashboard",
+      "kind": "Enterprise dashboard",
+      "prompt": "Build an enterprise dashboard for a fictional logistics company. Show four figures, a filter, and a table of lanes. The figures are fictional.",
+      "recipe": "dashboard",
+      "route": {
+        "recipe": "dashboard",
+        "era": "neutral",
+        "fidelityBand": "whisper",
+        "measured": true
+      },
+      "conditions": {
+        "html": {
+          "chars": 191,
+          "bytes": 191,
+          "heuristicTokens": 59,
+          "files": [],
+          "labels": [
+            "plain-instruction"
+          ],
+          "toolCalls": 0,
+          "note": "Library context is the one-line instruction. Pretrained HTML knowledge is not measured."
+        },
+        "tailwind": {
+          "chars": 288,
+          "bytes": 288,
+          "heuristicTokens": 86,
+          "files": [],
+          "labels": [
+            "tailwind-instruction"
+          ],
+          "toolCalls": 0,
+          "note": "Tailwind docs are not vendored. Pretrained utility knowledge is not measured."
+        },
+        "docs": {
+          "chars": 11117,
+          "bytes": 11129,
+          "heuristicTokens": 4116,
+          "files": [
+            "llms.txt",
+            "generated/llms/recipe-dashboard.card.txt",
+            "generated/llms/button.md",
+            "generated/llms/card.md",
+            "generated/llms/tabs.md",
+            "generated/llms/select.md",
+            "generated/llms/text-field.md",
+            "generated/llms/switch.md",
+            "generated/llms/alert.md",
+            "generated/llms/link.md"
+          ],
+          "labels": [
+            "llms.txt",
+            "generated/llms/recipe-dashboard.card.txt",
+            "generated/llms/button.md",
+            "generated/llms/card.md",
+            "generated/llms/tabs.md",
+            "generated/llms/select.md",
+            "generated/llms/text-field.md",
+            "generated/llms/switch.md",
+            "generated/llms/alert.md",
+            "generated/llms/link.md"
+          ],
+          "toolCalls": 0,
+          "note": "llms.txt, the recipe card, and the component files the card names."
+        },
+        "skill": {
+          "chars": 11025,
+          "bytes": 11033,
+          "heuristicTokens": 3976,
+          "files": [
+            "skills/groovster/SKILL.md",
+            "skills/groovster/references/recipes.txt",
+            "skills/groovster/references/dashboard.md",
+            "skills/groovster/references/llms/button.md",
+            "skills/groovster/references/llms/card.md",
+            "skills/groovster/references/llms/tabs.md",
+            "skills/groovster/references/llms/select.md",
+            "skills/groovster/references/llms/text-field.md",
+            "skills/groovster/references/llms/switch.md",
+            "skills/groovster/references/llms/alert.md",
+            "skills/groovster/references/llms/link.md"
+          ],
+          "labels": [
+            "skills/groovster/SKILL.md",
+            "skills/groovster/references/recipes.txt",
+            "skills/groovster/references/dashboard.md",
+            "skills/groovster/references/llms/button.md",
+            "skills/groovster/references/llms/card.md",
+            "skills/groovster/references/llms/tabs.md",
+            "skills/groovster/references/llms/select.md",
+            "skills/groovster/references/llms/text-field.md",
+            "skills/groovster/references/llms/switch.md",
+            "skills/groovster/references/llms/alert.md",
+            "skills/groovster/references/llms/link.md"
+          ],
+          "toolCalls": 0,
+          "note": "Files the skill and the recipe card tell the agent to read."
+        },
+        "mcp": {
+          "chars": 7420,
+          "bytes": 7426,
+          "heuristicTokens": 3556,
+          "files": [],
+          "labels": [
+            "mcp-tool-schema",
+            "recommend",
+            "get_component:button",
+            "get_component:card",
+            "get_component:tabs",
+            "get_component:select",
+            "get_component:text-field",
+            "get_component:switch",
+            "get_component:alert",
+            "get_component:link"
+          ],
+          "toolCalls": 9,
+          "note": "Tool schema once, recommend, and get_component for each required widget. Extra files only when the brief omits layout or hero HTML."
+        },
+        "skillMcp": {
+          "chars": 9753,
+          "bytes": 9759,
+          "heuristicTokens": 4332,
+          "files": [
+            "skills/groovster/SKILL.md"
+          ],
+          "labels": [
+            "skills/groovster/SKILL.md",
+            "mcp-tool-schema",
+            "recommend",
+            "get_component:button",
+            "get_component:card",
+            "get_component:tabs",
+            "get_component:select",
+            "get_component:text-field",
+            "get_component:switch",
+            "get_component:alert",
+            "get_component:link"
+          ],
+          "toolCalls": 9,
+          "note": "Skill text plus MCP replies. The recipe file is omitted when the skill says not to read it again."
+        }
+      },
+      "referenceDemo": {
+        "path": "demos/recipes/dashboard/index.html",
+        "pass": true,
+        "missing": [],
+        "validateFixes": [],
+        "chars": 5402,
+        "bytes": 5402,
+        "css": {
+          "files": [
+            {
+              "href": "packages/css/dist/era-widgets.css",
+              "bytes": 563015,
+              "gzip": 80353
+            },
+            {
+              "href": "demos/recipes/shared/shell.css",
+              "bytes": 5731,
+              "gzip": 1707
+            }
+          ],
+          "bytes": 568746
+        }
+      }
+    },
+    {
+      "id": "commerce",
+      "kind": "E-commerce store",
+      "prompt": "Build an e-commerce store for fictional ceramics. Include filters, a product grid, a cart count, and a checkout dialog that charges nothing.",
+      "recipe": "commerce",
+      "route": {
+        "recipe": "commerce",
+        "era": "groovy",
+        "fidelityBand": "standard",
+        "measured": true
+      },
+      "conditions": {
+        "html": {
+          "chars": 189,
+          "bytes": 189,
+          "heuristicTokens": 57,
+          "files": [],
+          "labels": [
+            "plain-instruction"
+          ],
+          "toolCalls": 0,
+          "note": "Library context is the one-line instruction. Pretrained HTML knowledge is not measured."
+        },
+        "tailwind": {
+          "chars": 286,
+          "bytes": 286,
+          "heuristicTokens": 84,
+          "files": [],
+          "labels": [
+            "tailwind-instruction"
+          ],
+          "toolCalls": 0,
+          "note": "Tailwind docs are not vendored. Pretrained utility knowledge is not measured."
+        },
+        "docs": {
+          "chars": 11378,
+          "bytes": 11390,
+          "heuristicTokens": 4230,
+          "files": [
+            "llms.txt",
+            "generated/llms/recipe-commerce.card.txt",
+            "generated/llms/button.md",
+            "generated/llms/card.md",
+            "generated/llms/select.md",
+            "generated/llms/checkbox.md",
+            "generated/llms/dialog.md",
+            "generated/llms/text-field.md",
+            "generated/llms/alert.md",
+            "generated/llms/link.md",
+            "skills/groovster/references/hero.md"
+          ],
+          "labels": [
+            "llms.txt",
+            "generated/llms/recipe-commerce.card.txt",
+            "generated/llms/button.md",
+            "generated/llms/card.md",
+            "generated/llms/select.md",
+            "generated/llms/checkbox.md",
+            "generated/llms/dialog.md",
+            "generated/llms/text-field.md",
+            "generated/llms/alert.md",
+            "generated/llms/link.md",
+            "skills/groovster/references/hero.md"
+          ],
+          "toolCalls": 0,
+          "note": "llms.txt, the recipe card, and the component files the card names."
+        },
+        "skill": {
+          "chars": 11286,
+          "bytes": 11294,
+          "heuristicTokens": 4090,
+          "files": [
+            "skills/groovster/SKILL.md",
+            "skills/groovster/references/recipes.txt",
+            "skills/groovster/references/commerce.md",
+            "skills/groovster/references/llms/button.md",
+            "skills/groovster/references/llms/card.md",
+            "skills/groovster/references/llms/select.md",
+            "skills/groovster/references/llms/checkbox.md",
+            "skills/groovster/references/llms/dialog.md",
+            "skills/groovster/references/llms/text-field.md",
+            "skills/groovster/references/llms/alert.md",
+            "skills/groovster/references/llms/link.md",
+            "skills/groovster/references/hero.md"
+          ],
+          "labels": [
+            "skills/groovster/SKILL.md",
+            "skills/groovster/references/recipes.txt",
+            "skills/groovster/references/commerce.md",
+            "skills/groovster/references/llms/button.md",
+            "skills/groovster/references/llms/card.md",
+            "skills/groovster/references/llms/select.md",
+            "skills/groovster/references/llms/checkbox.md",
+            "skills/groovster/references/llms/dialog.md",
+            "skills/groovster/references/llms/text-field.md",
+            "skills/groovster/references/llms/alert.md",
+            "skills/groovster/references/llms/link.md",
+            "skills/groovster/references/hero.md"
+          ],
+          "toolCalls": 0,
+          "note": "Files the skill and the recipe card tell the agent to read."
+        },
+        "mcp": {
+          "chars": 7718,
+          "bytes": 7722,
+          "heuristicTokens": 3715,
+          "files": [],
+          "labels": [
+            "mcp-tool-schema",
+            "recommend",
+            "get_component:button",
+            "get_component:card",
+            "get_component:select",
+            "get_component:checkbox",
+            "get_component:dialog",
+            "get_component:text-field",
+            "get_component:alert",
+            "get_component:link"
+          ],
+          "toolCalls": 9,
+          "note": "Tool schema once, recommend, and get_component for each required widget. Extra files only when the brief omits layout or hero HTML."
+        },
+        "skillMcp": {
+          "chars": 10051,
+          "bytes": 10055,
+          "heuristicTokens": 4491,
+          "files": [
+            "skills/groovster/SKILL.md"
+          ],
+          "labels": [
+            "skills/groovster/SKILL.md",
+            "mcp-tool-schema",
+            "recommend",
+            "get_component:button",
+            "get_component:card",
+            "get_component:select",
+            "get_component:checkbox",
+            "get_component:dialog",
+            "get_component:text-field",
+            "get_component:alert",
+            "get_component:link"
+          ],
+          "toolCalls": 9,
+          "note": "Skill text plus MCP replies. The recipe file is omitted when the skill says not to read it again."
+        }
+      },
+      "referenceDemo": {
+        "path": "demos/recipes/commerce/index.html",
+        "pass": true,
+        "missing": [],
+        "validateFixes": [],
+        "chars": 7462,
+        "bytes": 7464,
+        "css": {
+          "files": [
+            {
+              "href": "packages/css/dist/era-widgets.css",
+              "bytes": 563015,
+              "gzip": 80353
+            },
+            {
+              "href": "demos/recipes/shared/shell.css",
+              "bytes": 5731,
+              "gzip": 1707
+            }
+          ],
+          "bytes": 568746
+        }
+      }
+    },
+    {
+      "id": "booking",
+      "kind": "Booking application",
+      "prompt": "Build a booking application for a hotel. Show the rooms and a reservation request that does not hold a room.",
+      "recipe": "hospitality",
+      "route": {
+        "recipe": "hospitality",
+        "era": "deco",
+        "fidelityBand": "costume",
+        "measured": true
+      },
+      "conditions": {
+        "html": {
+          "chars": 157,
+          "bytes": 157,
+          "heuristicTokens": 45,
+          "files": [],
+          "labels": [
+            "plain-instruction"
+          ],
+          "toolCalls": 0,
+          "note": "Library context is the one-line instruction. Pretrained HTML knowledge is not measured."
+        },
+        "tailwind": {
+          "chars": 254,
+          "bytes": 254,
+          "heuristicTokens": 72,
+          "files": [],
+          "labels": [
+            "tailwind-instruction"
+          ],
+          "toolCalls": 0,
+          "note": "Tailwind docs are not vendored. Pretrained utility knowledge is not measured."
+        },
+        "docs": {
+          "chars": 12698,
+          "bytes": 12710,
+          "heuristicTokens": 4776,
+          "files": [
+            "llms.txt",
+            "generated/llms/recipe-hospitality.card.txt",
+            "generated/llms/button.md",
+            "generated/llms/card.md",
+            "generated/llms/dialog.md",
+            "generated/llms/text-field.md",
+            "generated/llms/select.md",
+            "generated/llms/radio.md",
+            "generated/llms/textarea.md",
+            "generated/llms/alert.md",
+            "generated/llms/ornament-divider.md",
+            "generated/llms/link.md",
+            "skills/groovster/references/hero.md"
+          ],
+          "labels": [
+            "llms.txt",
+            "generated/llms/recipe-hospitality.card.txt",
+            "generated/llms/button.md",
+            "generated/llms/card.md",
+            "generated/llms/dialog.md",
+            "generated/llms/text-field.md",
+            "generated/llms/select.md",
+            "generated/llms/radio.md",
+            "generated/llms/textarea.md",
+            "generated/llms/alert.md",
+            "generated/llms/ornament-divider.md",
+            "generated/llms/link.md",
+            "skills/groovster/references/hero.md"
+          ],
+          "toolCalls": 0,
+          "note": "llms.txt, the recipe card, and the component files the card names."
+        },
+        "skill": {
+          "chars": 12606,
+          "bytes": 12614,
+          "heuristicTokens": 4636,
+          "files": [
+            "skills/groovster/SKILL.md",
+            "skills/groovster/references/recipes.txt",
+            "skills/groovster/references/hospitality.md",
+            "skills/groovster/references/llms/button.md",
+            "skills/groovster/references/llms/card.md",
+            "skills/groovster/references/llms/dialog.md",
+            "skills/groovster/references/llms/text-field.md",
+            "skills/groovster/references/llms/select.md",
+            "skills/groovster/references/llms/radio.md",
+            "skills/groovster/references/llms/textarea.md",
+            "skills/groovster/references/llms/alert.md",
+            "skills/groovster/references/llms/ornament-divider.md",
+            "skills/groovster/references/llms/link.md",
+            "skills/groovster/references/hero.md"
+          ],
+          "labels": [
+            "skills/groovster/SKILL.md",
+            "skills/groovster/references/recipes.txt",
+            "skills/groovster/references/hospitality.md",
+            "skills/groovster/references/llms/button.md",
+            "skills/groovster/references/llms/card.md",
+            "skills/groovster/references/llms/dialog.md",
+            "skills/groovster/references/llms/text-field.md",
+            "skills/groovster/references/llms/select.md",
+            "skills/groovster/references/llms/radio.md",
+            "skills/groovster/references/llms/textarea.md",
+            "skills/groovster/references/llms/alert.md",
+            "skills/groovster/references/llms/ornament-divider.md",
+            "skills/groovster/references/llms/link.md",
+            "skills/groovster/references/hero.md"
+          ],
+          "toolCalls": 0,
+          "note": "Files the skill and the recipe card tell the agent to read."
+        },
+        "mcp": {
+          "chars": 8756,
+          "bytes": 8760,
+          "heuristicTokens": 4261,
+          "files": [],
+          "labels": [
+            "mcp-tool-schema",
+            "recommend",
+            "get_component:button",
+            "get_component:card",
+            "get_component:dialog",
+            "get_component:text-field",
+            "get_component:select",
+            "get_component:radio",
+            "get_component:textarea",
+            "get_component:alert",
+            "get_component:ornament-divider",
+            "get_component:link"
+          ],
+          "toolCalls": 11,
+          "note": "Tool schema once, recommend, and get_component for each required widget. Extra files only when the brief omits layout or hero HTML."
+        },
+        "skillMcp": {
+          "chars": 11089,
+          "bytes": 11093,
+          "heuristicTokens": 5037,
+          "files": [
+            "skills/groovster/SKILL.md"
+          ],
+          "labels": [
+            "skills/groovster/SKILL.md",
+            "mcp-tool-schema",
+            "recommend",
+            "get_component:button",
+            "get_component:card",
+            "get_component:dialog",
+            "get_component:text-field",
+            "get_component:select",
+            "get_component:radio",
+            "get_component:textarea",
+            "get_component:alert",
+            "get_component:ornament-divider",
+            "get_component:link"
+          ],
+          "toolCalls": 11,
+          "note": "Skill text plus MCP replies. The recipe file is omitted when the skill says not to read it again."
+        }
+      },
+      "referenceDemo": {
+        "path": "demos/recipes/hospitality/index.html",
+        "pass": true,
+        "missing": [],
+        "validateFixes": [],
+        "chars": 6275,
+        "bytes": 6277,
+        "css": {
+          "files": [
+            {
+              "href": "packages/css/dist/era-widgets.css",
+              "bytes": 563015,
+              "gzip": 80353
+            },
+            {
+              "href": "demos/recipes/shared/shell.css",
+              "bytes": 5731,
+              "gzip": 1707
+            }
+          ],
+          "bytes": 568746
+        }
+      }
+    },
+    {
+      "id": "messaging",
+      "kind": "Messaging interface",
+      "prompt": "Build a messaging interface where a fictional team reads a transcript and writes a reply. Nothing is sent over a network.",
+      "recipe": "chat",
+      "route": {
+        "recipe": "chat",
+        "era": "neutral",
+        "fidelityBand": "whisper",
+        "measured": true
+      },
+      "conditions": {
+        "html": {
+          "chars": 170,
+          "bytes": 170,
+          "heuristicTokens": 52,
+          "files": [],
+          "labels": [
+            "plain-instruction"
+          ],
+          "toolCalls": 0,
+          "note": "Library context is the one-line instruction. Pretrained HTML knowledge is not measured."
+        },
+        "tailwind": {
+          "chars": 267,
+          "bytes": 267,
+          "heuristicTokens": 79,
+          "files": [],
+          "labels": [
+            "tailwind-instruction"
+          ],
+          "toolCalls": 0,
+          "note": "Tailwind docs are not vendored. Pretrained utility knowledge is not measured."
+        },
+        "docs": {
+          "chars": 7836,
+          "bytes": 7845,
+          "heuristicTokens": 2862,
+          "files": [
+            "llms.txt",
+            "generated/llms/recipe-chat.card.txt",
+            "generated/llms/toolbar.md",
+            "generated/llms/list.md",
+            "generated/llms/avatar.md",
+            "generated/llms/search.md"
+          ],
+          "labels": [
+            "llms.txt",
+            "generated/llms/recipe-chat.card.txt",
+            "generated/llms/toolbar.md",
+            "generated/llms/list.md",
+            "generated/llms/avatar.md",
+            "generated/llms/search.md"
+          ],
+          "toolCalls": 0,
+          "note": "llms.txt, the recipe card, and the component files the card names."
+        },
+        "skill": {
+          "chars": 7744,
+          "bytes": 7749,
+          "heuristicTokens": 2722,
+          "files": [
+            "skills/groovster/SKILL.md",
+            "skills/groovster/references/recipes.txt",
+            "skills/groovster/references/chat.md",
+            "skills/groovster/references/llms/toolbar.md",
+            "skills/groovster/references/llms/list.md",
+            "skills/groovster/references/llms/avatar.md",
+            "skills/groovster/references/llms/search.md"
+          ],
+          "labels": [
+            "skills/groovster/SKILL.md",
+            "skills/groovster/references/recipes.txt",
+            "skills/groovster/references/chat.md",
+            "skills/groovster/references/llms/toolbar.md",
+            "skills/groovster/references/llms/list.md",
+            "skills/groovster/references/llms/avatar.md",
+            "skills/groovster/references/llms/search.md"
+          ],
+          "toolCalls": 0,
+          "note": "Files the skill and the recipe card tell the agent to read."
+        },
+        "mcp": {
+          "chars": 5282,
+          "bytes": 5287,
+          "heuristicTokens": 2476,
+          "files": [],
+          "labels": [
+            "mcp-tool-schema",
+            "recommend",
+            "get_component:toolbar",
+            "get_component:list",
+            "get_component:avatar",
+            "get_component:search"
+          ],
+          "toolCalls": 5,
+          "note": "Tool schema once, recommend, and get_component for each required widget. Extra files only when the brief omits layout or hero HTML."
+        },
+        "skillMcp": {
+          "chars": 7615,
+          "bytes": 7620,
+          "heuristicTokens": 3252,
+          "files": [
+            "skills/groovster/SKILL.md"
+          ],
+          "labels": [
+            "skills/groovster/SKILL.md",
+            "mcp-tool-schema",
+            "recommend",
+            "get_component:toolbar",
+            "get_component:list",
+            "get_component:avatar",
+            "get_component:search"
+          ],
+          "toolCalls": 5,
+          "note": "Skill text plus MCP replies. The recipe file is omitted when the skill says not to read it again."
+        }
+      },
+      "referenceDemo": {
+        "path": "demos/apps-dense/chat/index.html",
+        "pass": true,
+        "missing": [],
+        "validateFixes": [],
+        "chars": 2833,
+        "bytes": 2835,
+        "css": {
+          "files": [
+            {
+              "href": "packages/css/dist/era-widgets.css",
+              "bytes": 563015,
+              "gzip": 80353
+            },
+            {
+              "href": "demos/apps-dense/shared/layout.css",
+              "bytes": 2177,
+              "gzip": 777
+            }
+          ],
+          "bytes": 565192
+        }
+      }
+    },
+    {
+      "id": "editorial",
+      "kind": "Editorial publication",
+      "prompt": "Build an editorial publication, a magazine issue with a masthead, a lead essay, department stories, and a newsletter form.",
+      "recipe": "editorial",
+      "route": {
+        "recipe": "editorial",
+        "era": "deco",
+        "fidelityBand": "costume",
+        "measured": true
+      },
+      "conditions": {
+        "html": {
+          "chars": 171,
+          "bytes": 171,
+          "heuristicTokens": 52,
+          "files": [],
+          "labels": [
+            "plain-instruction"
+          ],
+          "toolCalls": 0,
+          "note": "Library context is the one-line instruction. Pretrained HTML knowledge is not measured."
+        },
+        "tailwind": {
+          "chars": 268,
+          "bytes": 268,
+          "heuristicTokens": 79,
+          "files": [],
+          "labels": [
+            "tailwind-instruction"
+          ],
+          "toolCalls": 0,
+          "note": "Tailwind docs are not vendored. Pretrained utility knowledge is not measured."
+        },
+        "docs": {
+          "chars": 12636,
+          "bytes": 12650,
+          "heuristicTokens": 4702,
+          "files": [
+            "llms.txt",
+            "generated/llms/recipe-editorial.card.txt",
+            "generated/llms/link.md",
+            "generated/llms/button.md",
+            "generated/llms/card.md",
+            "generated/llms/tabs.md",
+            "generated/llms/text-field.md",
+            "generated/llms/checkbox.md",
+            "generated/llms/alert.md",
+            "generated/llms/ornament-divider.md",
+            "generated/llms/avatar.md",
+            "generated/llms/breadcrumb.md",
+            "skills/groovster/references/hero.md"
+          ],
+          "labels": [
+            "llms.txt",
+            "generated/llms/recipe-editorial.card.txt",
+            "generated/llms/link.md",
+            "generated/llms/button.md",
+            "generated/llms/card.md",
+            "generated/llms/tabs.md",
+            "generated/llms/text-field.md",
+            "generated/llms/checkbox.md",
+            "generated/llms/alert.md",
+            "generated/llms/ornament-divider.md",
+            "generated/llms/avatar.md",
+            "generated/llms/breadcrumb.md",
+            "skills/groovster/references/hero.md"
+          ],
+          "toolCalls": 0,
+          "note": "llms.txt, the recipe card, and the component files the card names."
+        },
+        "skill": {
+          "chars": 12544,
+          "bytes": 12554,
+          "heuristicTokens": 4562,
+          "files": [
+            "skills/groovster/SKILL.md",
+            "skills/groovster/references/recipes.txt",
+            "skills/groovster/references/editorial.md",
+            "skills/groovster/references/llms/link.md",
+            "skills/groovster/references/llms/button.md",
+            "skills/groovster/references/llms/card.md",
+            "skills/groovster/references/llms/tabs.md",
+            "skills/groovster/references/llms/text-field.md",
+            "skills/groovster/references/llms/checkbox.md",
+            "skills/groovster/references/llms/alert.md",
+            "skills/groovster/references/llms/ornament-divider.md",
+            "skills/groovster/references/llms/avatar.md",
+            "skills/groovster/references/llms/breadcrumb.md",
+            "skills/groovster/references/hero.md"
+          ],
+          "labels": [
+            "skills/groovster/SKILL.md",
+            "skills/groovster/references/recipes.txt",
+            "skills/groovster/references/editorial.md",
+            "skills/groovster/references/llms/link.md",
+            "skills/groovster/references/llms/button.md",
+            "skills/groovster/references/llms/card.md",
+            "skills/groovster/references/llms/tabs.md",
+            "skills/groovster/references/llms/text-field.md",
+            "skills/groovster/references/llms/checkbox.md",
+            "skills/groovster/references/llms/alert.md",
+            "skills/groovster/references/llms/ornament-divider.md",
+            "skills/groovster/references/llms/avatar.md",
+            "skills/groovster/references/llms/breadcrumb.md",
+            "skills/groovster/references/hero.md"
+          ],
+          "toolCalls": 0,
+          "note": "Files the skill and the recipe card tell the agent to read."
+        },
+        "mcp": {
+          "chars": 8471,
+          "bytes": 8475,
+          "heuristicTokens": 4128,
+          "files": [],
+          "labels": [
+            "mcp-tool-schema",
+            "recommend",
+            "get_component:link",
+            "get_component:button",
+            "get_component:card",
+            "get_component:tabs",
+            "get_component:text-field",
+            "get_component:checkbox",
+            "get_component:alert",
+            "get_component:ornament-divider",
+            "get_component:avatar",
+            "get_component:breadcrumb"
+          ],
+          "toolCalls": 11,
+          "note": "Tool schema once, recommend, and get_component for each required widget. Extra files only when the brief omits layout or hero HTML."
+        },
+        "skillMcp": {
+          "chars": 10804,
+          "bytes": 10808,
+          "heuristicTokens": 4904,
+          "files": [
+            "skills/groovster/SKILL.md"
+          ],
+          "labels": [
+            "skills/groovster/SKILL.md",
+            "mcp-tool-schema",
+            "recommend",
+            "get_component:link",
+            "get_component:button",
+            "get_component:card",
+            "get_component:tabs",
+            "get_component:text-field",
+            "get_component:checkbox",
+            "get_component:alert",
+            "get_component:ornament-divider",
+            "get_component:avatar",
+            "get_component:breadcrumb"
+          ],
+          "toolCalls": 11,
+          "note": "Skill text plus MCP replies. The recipe file is omitted when the skill says not to read it again."
+        }
+      },
+      "referenceDemo": {
+        "path": "demos/recipes/editorial/index.html",
+        "pass": true,
+        "missing": [],
+        "validateFixes": [],
+        "chars": 6181,
+        "bytes": 6184,
+        "css": {
+          "files": [
+            {
+              "href": "packages/css/dist/era-widgets.css",
+              "bytes": 563015,
+              "gzip": 80353
+            },
+            {
+              "href": "demos/recipes/shared/shell.css",
+              "bytes": 5731,
+              "gzip": 1707
+            }
+          ],
+          "bytes": 568746
+        }
+      }
+    }
+  ]
+}

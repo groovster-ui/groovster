@@ -9,6 +9,7 @@ import {
   getEraSpec,
   installTool,
   findRecipeTool,
+  listComponentsTool,
   recommendTool,
 } from '../../packages/mcp/src/tools.js';
 
@@ -49,8 +50,13 @@ test('recommendTool keyword routing', () => {
 test('recommendTool attaches a recipe without changing era routes', () => {
   const hotel = recommendTool({ description: 'boutique hotel booking' });
   assert.equal(hotel.era, 'deco');
+  assert.equal(hotel.fidelityBand, 'costume');
   assert.equal(hotel.recipe.id, 'hospitality');
   assert.ok(hotel.recipe.components.includes('dialog'));
+  assert.ok(hotel.recipe.sections.includes('masthead'));
+  assert.ok(hotel.recipe.layout);
+  assert.ok(hotel.recipe.a11y);
+  assert.match(hotel.recipe.hero, /ew-hero__panel/);
 
   const festival = recommendTool({ description: 'retro music festival' });
   assert.equal(festival.era, 'neon');
@@ -86,6 +92,9 @@ test('find_recipe ranks matches and points at packaged cards', () => {
   const both = findRecipeTool({ query: 'festival shop' });
   assert.ok(both.recipes.length >= 2);
   assert.ok(both.recipes[0].rank >= both.recipes[1].rank);
+  assert.ok(both.recipes[0].components.length > 0);
+  assert.equal(both.recipes[1].components, undefined);
+  assert.equal(both.recipes[1].hero, undefined);
   const architecture = findRecipeTool({ query: 'architecture firm portfolio' });
   assert.ok(architecture.recipes.length > 0, 'architecture firm portfolio should match a recipe');
   assert.equal(architecture.recipes[0].id, 'editorial');

@@ -2,7 +2,7 @@ GENERATED FILE — do not edit. Source: spec/recipes/. Run: pnpm gen
 
 # Component anatomy
 
-Canonical HTML only. Load the section you are writing. Full notes are in references/llms/<id>.md.
+Full catalog, kept for reference. Read references/llms/<id>.md for one component, or references/hero.md for the hero.
 Set data-era on a root. Fidelity bands: whisper, standard, costume.
 One hero tree for every era. Era CSS places the backdrop, stage, and panel.
 Hard widgets need @groovster/elements/era-elements.js: ew-tabs, ew-select, ew-menu, ew-popover, ew-tooltip, ew-toast-region, ew-slider.

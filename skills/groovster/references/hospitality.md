@@ -18,4 +18,4 @@ Ornament: Costume hero appropriate to the era. A divider between rooms and the r
 Deviations: deco: Arrival copy uses .ew-hero__panel, rays, and fan. neon|mcm-atomic: The same hero includes .ew-hero__stage. Do not restyle the form with a second HTML tree. art-nouveau: Organic hero uses the canonical .ew-hero__stage; keep forms unornamented.
 Demo: demos/recipes/hospitality/index.html (deco, light, costume).
 Same HTML for every era. Set data-era, data-mode, and data-fidelity-band on the root.
-Anatomy: references/anatomy.md. Component notes: references/llms/<component>.md.
+Read references/llms/<id>.md per component. Hero: references/hero.md unless whisper. Do not open anatomy.md.

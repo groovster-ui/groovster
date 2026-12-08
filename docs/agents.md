@@ -12,27 +12,31 @@ The same folder works in each environment:
 | Claude Code | `.claude/skills/groovster` | `~/.claude/skills/groovster` |
 | Codex | `.agents/skills/groovster` | `~/.codex/skills/groovster` |
 
-From a project that can see this repo:
+From the Groovster repo:
 
 ```bash
-node /path/to/groovster/scripts/install-skill.mjs --all
+node scripts/install-skill.mjs
 ```
 
 That copies `skills/groovster` into the three project paths. If a destination is already a link to the source, the script leaves it.
 
-Codex also reads `AGENTS.md`. Point a separate app at the skill folder. Do not paste every component document into the prompt.
+Read `references/recipes.txt`, then one `references/<id>.md`, then `references/llms/<component>.md` for the components named on that card. Read `references/hero.md` when the card's page fidelity is standard or costume. Do not open `references/anatomy.md`; it repeats every component.
+
+Codex also reads `AGENTS.md`. Point that file at the skill folder. Do not paste every component document into the prompt.
 
 ## CSS and behavior
 
-Copy `packages/css/dist/era-widgets.css` together with `packages/css/dist/fonts/`. The stylesheet loads those fonts with a relative URL.
+A page fixed to one era links `packages/css/dist/base.css`, each component CSS file it uses, and `packages/css/dist/eras/<id>.css`, plus the fonts in `packages/css/dist/fonts/`.
 
-A page that switches every era can link the full bundle. A page fixed to one era can link `base.css`, the component files it uses, and `eras/<id>.css`.
+A page that switches every era links `packages/css/dist/era-widgets.css` and those fonts. The full bundle is the large option.
 
 Hard widgets (tabs, select, menu, popover, tooltip, toast, slider) need `packages/elements/dist/era-elements.js`. Published CSS and that script import no packages.
 
 ## MCP
 
-Optional. The server is `packages/mcp/src/server.js` over stdio. `recommend` returns an era, a fidelity band, and a recipe card path. It does not return full component specs unless you call `get_component`.
+Optional. The server is `packages/mcp/src/server.js` over stdio.
+
+Call `recommend` once. The reply includes the era, fidelity, sections, components, layout, and accessibility rules, plus hero HTML when the page is not whisper. Do not open the recipe card after that. Call `get_component` only for a widget you are about to write. Call `list_components` only to find an id. Call `validate` with the recipe id when the page is drafted.
 
 ## Limits
 
