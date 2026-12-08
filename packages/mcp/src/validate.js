@@ -4,7 +4,8 @@
  */
 import fs from 'node:fs';
 import path from 'node:path';
-import { getComponent, getEra, loadComponents, loadEras } from './load-spec.js';
+import { getComponent, getEra, loadComponents, loadEras, loadRecipes } from './load-spec.js';
+import { nearest } from './suggest.js';
 import { collectTokenValues, resolveValueAgainst } from './token-resolve.js';
 import { SPEC_ROOT, assertInsideSpec, safeId } from './paths.js';
 
@@ -172,6 +173,30 @@ function componentRules(html, push) {
     if (comp.id === 'slider' && !/type=["']range["']/i.test(html)) {
       push('Slider missing range input', 'change to include <input type="range" class="ew-slider__control">');
     }
+    if (comp.id === 'accordion' && !/<details\b/i.test(html)) {
+      push('Accordion missing details', 'change items to <details class="ew-accordion__item"><summary class="ew-accordion__trigger">');
+    }
+    if (comp.id === 'tree' && !/role=["']tree["']/.test(html)) {
+      push('Tree missing role=tree', 'change the root to role="tree" with role="treeitem" children');
+    }
+    if (comp.id === 'combobox' && !/role=["']combobox["']/.test(html)) {
+      push('Combobox missing input', 'change to include <input class="ew-combobox__control" role="combobox">');
+    }
+    if (comp.id === 'number-field' && !/type=["']number["']/i.test(html)) {
+      push('Number field missing input', 'change to include <input type="number" class="ew-number-field__control">');
+    }
+    if (comp.id === 'file-drop' && !/type=["']file["']/i.test(html)) {
+      push('File drop missing input', 'change to include <input type="file" class="ew-file-drop__control">');
+    }
+    if (comp.id === 'progress' && !/<progress\b/i.test(html)) {
+      push('Progress missing progress', 'change the bar to <progress class="ew-progress__bar">');
+    }
+    if (comp.id === 'stepper' && !/<ol\b/i.test(html)) {
+      push('Stepper missing list', 'change the root to <ol class="ew-stepper">');
+    }
+    if (comp.id === 'timeline' && !/<ol\b/i.test(html)) {
+      push('Timeline missing list', 'change the root to <ol class="ew-timeline">');
+    }
     if (comp.id === 'link' && !/<a\b/i.test(html)) {
       push('Link not on <a>', 'change to <a class="ew-link" href="…">');
     }
@@ -228,7 +253,7 @@ export function validateMarkup(markup, eraName, opts = {}) {
       if (!c.ok) {
         push(
           `Contrast fail ${era.id}/${mode}` + (c.ratio != null ? ` (${c.ratio}:1)` : ` (${c.error})`),
-          `change ${era.id} ${mode} tier-1/2 colors so fg/default on bg/page is ≥ 4.5:1`
+          `change ${era.id} ${mode} tier-1/2 colors so fg/default on bg/page is ≥ 4.5:1. Do not restyle the page to compensate`
         );
       }
     }
@@ -240,11 +265,46 @@ export function validateMarkup(markup, eraName, opts = {}) {
 
   componentRules(html, push);
 
-  const known = new Set(loadComponents().map((c) => c.className));
+  const known = new Set(['ew-root', 'ew-toast-region', 'ew-hero', 'ew-script', 'ew-orbit']);
+  for (const comp of loadComponents()) {
+    known.add(comp.className);
+    for (const match of String(comp.canonicalHtml || '').matchAll(/class="([^"]+)"/g)) {
+      for (const cls of match[1].split(/\s+/)) {
+        if (cls.startsWith('ew-') && !cls.includes('__')) known.add(cls);
+      }
+    }
+  }
   for (const m of html.matchAll(/class=["']([^"']+)["']/g)) {
     for (const cls of m[1].split(/\s+/)) {
-      if (cls.startsWith('ew-') && !cls.includes('__') && !known.has(cls) && cls !== 'ew-root' && cls !== 'ew-toast-region') {
-        push(`Unknown class ${cls}`, `change ${cls} to one of: ${[...known].join(', ')}`);
+      if (cls.startsWith('ew-') && !cls.includes('__') && !known.has(cls)) {
+        const near = nearest(cls, [...known], 3);
+        push(`Unknown class ${cls}`, `change ${cls} to ${near.join(' or ')}`);
+      }
+    }
+  }
+
+  if (/outline\s*:\s*none/i.test(html)) {
+    push('outline removed', 'remove outline:none so focus stays visible');
+  }
+
+  if (opts.recipe) {
+    const recipes = loadRecipes();
+    const recipe = recipes.find((item) => item.id === opts.recipe);
+    if (!recipe) {
+      push(
+        `Unknown recipe "${opts.recipe}"`,
+        `change recipe to ${recipes.map((item) => item.id).join('|')}`
+      );
+    } else {
+      for (const id of recipe.components.required) {
+        const comp = getComponent(id);
+        if (comp && countClass(html, comp.className) < 1) {
+          push(`Missing ${comp.className}`, `add ${id}: call get_component name=${id}`);
+        }
+      }
+      const headings = html.match(/<h1\b/gi) || [];
+      if (headings.length !== 1) {
+        push(`Found ${headings.length} h1 elements`, 'change headings so the page has exactly one h1');
       }
     }
   }
@@ -256,11 +316,7 @@ export function validateMarkup(markup, eraName, opts = {}) {
     }
   }
 
-  // Ensure validator knows all 21 components exist in the catalog
   const catalog = loadComponents();
-  if (catalog.length < 21) {
-    push(`Component catalog incomplete (${catalog.length})`, 'change specs so all 21 components are present under spec/components');
-  }
 
   const pass = issues.length === 0;
   const compact = {

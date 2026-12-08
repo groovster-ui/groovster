@@ -3,7 +3,7 @@ GENERATED FILE — do not edit. Source: spec/recipes/. Run: pnpm gen
 # Marketplace (marketplace)
 A calm product grid with filters, prices, and a detail table. Era character stays in the price and chips.
 Category: Product grid and detail
-Eras: neutral. Also: swiss, bauhaus, deco, groovy, memphis, mcm-atomic, neon, art-nouveau. Avoid: none.
+Eras: neutral. Also: swiss, bauhaus, deco, groovy, memphis, mcm-atomic, neon, art-nouveau, nordic. Avoid: none.
 Fidelity: page whisper; forms whisper; data whisper. Compact density. Costume stays on the hero only when the page has one.
 Sections: results, filters, detail. Optional: none.
 Components: toolbar, card, search, table, product-card, price, rating, countdown, filter-group. Optional: badge, pagination.
@@ -18,4 +18,4 @@ Ornament: Era palette, price, and chips. Avoid: Pattern behind body text. Full f
 Deviations: deco|groovy|neon|mcm-atomic|memphis: Era character stays in palette, type, and one accent. Quiet cards inside compact density.
 Demo: demos/apps-dense/market/index.html (neutral, light, whisper).
 Same HTML for every era. Set data-era, data-mode, and data-fidelity-band on the root.
-Anatomy: references/anatomy.md. Component notes: references/llms/<component>.md.
+Read references/llms/<id>.md per component. Hero: references/hero.md unless whisper. Do not open anatomy.md.

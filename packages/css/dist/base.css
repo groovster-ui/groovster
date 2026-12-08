@@ -107,6 +107,10 @@
   }
   .ew-clamp-3 { -webkit-line-clamp: 3; line-clamp: 3; }
 
+  /* Component display values live in a later cascade layer than the user-agent
+     [hidden] rule, so display:grid kept filtered cards and empty states visible. */
+  .ew-root [hidden]:not([hidden="until-found"]) { display: none !important; }
+
   @media (prefers-reduced-motion: reduce) {
     .ew-root *, .ew-root *::before, .ew-root *::after {
       animation-duration: 0.01ms !important;

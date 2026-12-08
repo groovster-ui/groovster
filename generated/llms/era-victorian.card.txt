@@ -1,0 +1,11 @@
+era: victorian
+voice: A centered title inside a gilt rectangular frame, with corner blocks and an oxblood action.
+shape: Rectangles. Controls and cards are square.
+edge: Double gilt rule and four corner blocks on costume heroes
+ornament: Corner blocks and a gilt rule, not a repeat and not a medallion
+type: Cormorant Garamond + Source Sans 3 + Source Code Pro
+fidelity: whisper | standard | costume (default)
+modes: light, dark
+dialects: parlor
+use: House museums and parlors, Literary presses, Formal invitations
+never: Do not draw a repeating textile or a whiplash medallion.

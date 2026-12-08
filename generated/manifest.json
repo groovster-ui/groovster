@@ -1,6 +1,7 @@
 {
   "generatedAt": "deterministic-build",
   "components": [
+    "accordion",
     "alert",
     "avatar",
     "badge",
@@ -10,10 +11,12 @@
     "checkbox",
     "chip",
     "code",
+    "combobox",
     "countdown",
     "density",
     "dialog",
     "empty-state",
+    "file-drop",
     "filter-group",
     "icon-button",
     "link",
@@ -22,11 +25,13 @@
     "menu",
     "meter",
     "nav-rail",
+    "number-field",
     "ornament-divider",
     "pagination",
     "popover",
     "price",
     "product-card",
+    "progress",
     "radio",
     "rating",
     "search",
@@ -38,20 +43,23 @@
     "slider",
     "split",
     "stat",
+    "stepper",
     "switch",
     "table",
     "tabs",
     "text-field",
     "textarea",
+    "timeline",
     "toast",
     "toolbar",
     "tooltip",
+    "tree",
     "typing-indicator"
   ],
   "eras": [
     "art-nouveau",
+    "arts-and-crafts",
     "bauhaus",
-    "de-stijl",
     "deco",
     "folklore",
     "futurist",
@@ -61,7 +69,8 @@
     "neon",
     "neutral",
     "nordic",
-    "swiss"
+    "swiss",
+    "victorian"
   ],
   "recipes": [
     "chat",
@@ -71,11 +80,13 @@
     "event",
     "hospitality",
     "mail",
+    "marketing",
     "marketplace",
     "personal",
     "streaming"
   ],
   "outputs": [
+    "generated/docs/accordion.md",
     "generated/docs/alert.md",
     "generated/docs/avatar.md",
     "generated/docs/badge.md",
@@ -85,10 +96,12 @@
     "generated/docs/checkbox.md",
     "generated/docs/chip.md",
     "generated/docs/code.md",
+    "generated/docs/combobox.md",
     "generated/docs/countdown.md",
     "generated/docs/density.md",
     "generated/docs/dialog.md",
     "generated/docs/empty-state.md",
+    "generated/docs/file-drop.md",
     "generated/docs/filter-group.md",
     "generated/docs/icon-button.md",
     "generated/docs/link.md",
@@ -97,11 +110,13 @@
     "generated/docs/menu.md",
     "generated/docs/meter.md",
     "generated/docs/nav-rail.md",
+    "generated/docs/number-field.md",
     "generated/docs/ornament-divider.md",
     "generated/docs/pagination.md",
     "generated/docs/popover.md",
     "generated/docs/price.md",
     "generated/docs/product-card.md",
+    "generated/docs/progress.md",
     "generated/docs/radio.md",
     "generated/docs/rating.md",
     "generated/docs/search.md",
@@ -113,15 +128,19 @@
     "generated/docs/slider.md",
     "generated/docs/split.md",
     "generated/docs/stat.md",
+    "generated/docs/stepper.md",
     "generated/docs/switch.md",
     "generated/docs/table.md",
     "generated/docs/tabs.md",
     "generated/docs/text-field.md",
     "generated/docs/textarea.md",
+    "generated/docs/timeline.md",
     "generated/docs/toast.md",
     "generated/docs/toolbar.md",
     "generated/docs/tooltip.md",
+    "generated/docs/tree.md",
     "generated/docs/typing-indicator.md",
+    "generated/llms/accordion.md",
     "generated/llms/alert.md",
     "generated/llms/avatar.md",
     "generated/llms/badge.md",
@@ -131,13 +150,14 @@
     "generated/llms/checkbox.md",
     "generated/llms/chip.md",
     "generated/llms/code.md",
+    "generated/llms/combobox.md",
     "generated/llms/countdown.md",
     "generated/llms/density.md",
     "generated/llms/dialog.md",
     "generated/llms/empty-state.md",
     "generated/llms/era-art-nouveau.card.txt",
+    "generated/llms/era-arts-and-crafts.card.txt",
     "generated/llms/era-bauhaus.card.txt",
-    "generated/llms/era-de-stijl.card.txt",
     "generated/llms/era-deco.card.txt",
     "generated/llms/era-folklore.card.txt",
     "generated/llms/era-futurist.card.txt",
@@ -148,11 +168,15 @@
     "generated/llms/era-neutral.card.txt",
     "generated/llms/era-nordic.card.txt",
     "generated/llms/era-swiss.card.txt",
+    "generated/llms/era-victorian.card.txt",
+    "generated/llms/file-drop.md",
     "generated/llms/filter-group.md",
+    "generated/llms/hero.txt",
     "generated/llms/icon-button.md",
     "generated/llms/link.md",
     "generated/llms/list.md",
     "generated/llms/llms.txt",
+    "generated/llms/mcp-accordion.default.txt",
     "generated/llms/mcp-alert.default.txt",
     "generated/llms/mcp-avatar.default.txt",
     "generated/llms/mcp-badge.default.txt",
@@ -162,10 +186,12 @@
     "generated/llms/mcp-checkbox.default.txt",
     "generated/llms/mcp-chip.default.txt",
     "generated/llms/mcp-code.default.txt",
+    "generated/llms/mcp-combobox.default.txt",
     "generated/llms/mcp-countdown.default.txt",
     "generated/llms/mcp-density.default.txt",
     "generated/llms/mcp-dialog.default.txt",
     "generated/llms/mcp-empty-state.default.txt",
+    "generated/llms/mcp-file-drop.default.txt",
     "generated/llms/mcp-filter-group.default.txt",
     "generated/llms/mcp-icon-button.default.txt",
     "generated/llms/mcp-link.default.txt",
@@ -174,11 +200,13 @@
     "generated/llms/mcp-menu.default.txt",
     "generated/llms/mcp-meter.default.txt",
     "generated/llms/mcp-nav-rail.default.txt",
+    "generated/llms/mcp-number-field.default.txt",
     "generated/llms/mcp-ornament-divider.default.txt",
     "generated/llms/mcp-pagination.default.txt",
     "generated/llms/mcp-popover.default.txt",
     "generated/llms/mcp-price.default.txt",
     "generated/llms/mcp-product-card.default.txt",
+    "generated/llms/mcp-progress.default.txt",
     "generated/llms/mcp-radio.default.txt",
     "generated/llms/mcp-rating.default.txt",
     "generated/llms/mcp-search.default.txt",
@@ -190,24 +218,29 @@
     "generated/llms/mcp-slider.default.txt",
     "generated/llms/mcp-split.default.txt",
     "generated/llms/mcp-stat.default.txt",
+    "generated/llms/mcp-stepper.default.txt",
     "generated/llms/mcp-switch.default.txt",
     "generated/llms/mcp-table.default.txt",
     "generated/llms/mcp-tabs.default.txt",
     "generated/llms/mcp-text-field.default.txt",
     "generated/llms/mcp-textarea.default.txt",
+    "generated/llms/mcp-timeline.default.txt",
     "generated/llms/mcp-toast.default.txt",
     "generated/llms/mcp-toolbar.default.txt",
     "generated/llms/mcp-tooltip.default.txt",
+    "generated/llms/mcp-tree.default.txt",
     "generated/llms/mcp-typing-indicator.default.txt",
     "generated/llms/media-card.md",
     "generated/llms/menu.md",
     "generated/llms/meter.md",
     "generated/llms/nav-rail.md",
+    "generated/llms/number-field.md",
     "generated/llms/ornament-divider.md",
     "generated/llms/pagination.md",
     "generated/llms/popover.md",
     "generated/llms/price.md",
     "generated/llms/product-card.md",
+    "generated/llms/progress.md",
     "generated/llms/radio.md",
     "generated/llms/rating.md",
     "generated/llms/recipe-chat.card.txt",
@@ -217,6 +250,7 @@
     "generated/llms/recipe-event.card.txt",
     "generated/llms/recipe-hospitality.card.txt",
     "generated/llms/recipe-mail.card.txt",
+    "generated/llms/recipe-marketing.card.txt",
     "generated/llms/recipe-marketplace.card.txt",
     "generated/llms/recipe-personal.card.txt",
     "generated/llms/recipe-streaming.card.txt",
@@ -229,14 +263,17 @@
     "generated/llms/slider.md",
     "generated/llms/split.md",
     "generated/llms/stat.md",
+    "generated/llms/stepper.md",
     "generated/llms/switch.md",
     "generated/llms/table.md",
     "generated/llms/tabs.md",
     "generated/llms/text-field.md",
     "generated/llms/textarea.md",
+    "generated/llms/timeline.md",
     "generated/llms/toast.md",
     "generated/llms/toolbar.md",
     "generated/llms/tooltip.md",
+    "generated/llms/tree.md",
     "generated/llms/typing-indicator.md",
     "generated/manifest.json",
     "generated/recipes/chat.md",
@@ -246,12 +283,14 @@
     "generated/recipes/event.md",
     "generated/recipes/hospitality.md",
     "generated/recipes/mail.md",
+    "generated/recipes/marketing.md",
     "generated/recipes/marketplace.md",
     "generated/recipes/personal.md",
     "generated/recipes/streaming.md",
     "generated/rules/AGENTS.md",
     "generated/rules/era-widgets.mdc",
     "llms.txt",
+    "packages/css/dist/accordion.css",
     "packages/css/dist/alert.css",
     "packages/css/dist/avatar.css",
     "packages/css/dist/badge.css",
@@ -262,6 +301,7 @@
     "packages/css/dist/checkbox.css",
     "packages/css/dist/chip.css",
     "packages/css/dist/code.css",
+    "packages/css/dist/combobox.css",
     "packages/css/dist/countdown.css",
     "packages/css/dist/density.css",
     "packages/css/dist/dialects.css",
@@ -269,8 +309,8 @@
     "packages/css/dist/empty-state.css",
     "packages/css/dist/era-widgets.css",
     "packages/css/dist/eras/art-nouveau.css",
+    "packages/css/dist/eras/arts-and-crafts.css",
     "packages/css/dist/eras/bauhaus.css",
-    "packages/css/dist/eras/de-stijl.css",
     "packages/css/dist/eras/deco.css",
     "packages/css/dist/eras/folklore.css",
     "packages/css/dist/eras/futurist.css",
@@ -281,6 +321,8 @@
     "packages/css/dist/eras/neutral.css",
     "packages/css/dist/eras/nordic.css",
     "packages/css/dist/eras/swiss.css",
+    "packages/css/dist/eras/victorian.css",
+    "packages/css/dist/file-drop.css",
     "packages/css/dist/filter-group.css",
     "packages/css/dist/fonts/ArchivoBlack-Regular.woff2",
     "packages/css/dist/fonts/Bellefair-Regular.woff2",
@@ -341,11 +383,13 @@
     "packages/css/dist/menu.css",
     "packages/css/dist/meter.css",
     "packages/css/dist/nav-rail.css",
+    "packages/css/dist/number-field.css",
     "packages/css/dist/ornament-divider.css",
     "packages/css/dist/pagination.css",
     "packages/css/dist/popover.css",
     "packages/css/dist/price.css",
     "packages/css/dist/product-card.css",
+    "packages/css/dist/progress.css",
     "packages/css/dist/radio.css",
     "packages/css/dist/rating.css",
     "packages/css/dist/search.css",
@@ -357,20 +401,26 @@
     "packages/css/dist/slider.css",
     "packages/css/dist/split.css",
     "packages/css/dist/stat.css",
+    "packages/css/dist/stepper.css",
     "packages/css/dist/switch.css",
     "packages/css/dist/table.css",
     "packages/css/dist/tabs.css",
     "packages/css/dist/text-field.css",
     "packages/css/dist/textarea.css",
+    "packages/css/dist/timeline.css",
     "packages/css/dist/toast.css",
     "packages/css/dist/tokens-components.css",
     "packages/css/dist/toolbar.css",
     "packages/css/dist/tooltip.css",
+    "packages/css/dist/tree.css",
     "packages/css/dist/typing-indicator.css",
     "packages/elements/dist/era-elements.js",
     "packages/elements/dist/ew-chip.js",
     "packages/elements/dist/ew-code.js",
+    "packages/elements/dist/ew-combobox.js",
+    "packages/elements/dist/ew-file-drop.js",
     "packages/elements/dist/ew-menu.js",
+    "packages/elements/dist/ew-number-field.js",
     "packages/elements/dist/ew-pagination.js",
     "packages/elements/dist/ew-popover.js",
     "packages/elements/dist/ew-search.js",
@@ -378,9 +428,12 @@
     "packages/elements/dist/ew-select.js",
     "packages/elements/dist/ew-shelf.js",
     "packages/elements/dist/ew-slider.js",
+    "packages/elements/dist/ew-split.js",
     "packages/elements/dist/ew-tabs.js",
     "packages/elements/dist/ew-toast.js",
     "packages/elements/dist/ew-tooltip.js",
+    "packages/elements/dist/ew-tree.js",
+    "packages/mcp/data/components/accordion.json",
     "packages/mcp/data/components/alert.json",
     "packages/mcp/data/components/avatar.json",
     "packages/mcp/data/components/badge.json",
@@ -390,10 +443,12 @@
     "packages/mcp/data/components/checkbox.json",
     "packages/mcp/data/components/chip.json",
     "packages/mcp/data/components/code.json",
+    "packages/mcp/data/components/combobox.json",
     "packages/mcp/data/components/countdown.json",
     "packages/mcp/data/components/density.json",
     "packages/mcp/data/components/dialog.json",
     "packages/mcp/data/components/empty-state.json",
+    "packages/mcp/data/components/file-drop.json",
     "packages/mcp/data/components/filter-group.json",
     "packages/mcp/data/components/icon-button.json",
     "packages/mcp/data/components/link.json",
@@ -402,11 +457,13 @@
     "packages/mcp/data/components/menu.json",
     "packages/mcp/data/components/meter.json",
     "packages/mcp/data/components/nav-rail.json",
+    "packages/mcp/data/components/number-field.json",
     "packages/mcp/data/components/ornament-divider.json",
     "packages/mcp/data/components/pagination.json",
     "packages/mcp/data/components/popover.json",
     "packages/mcp/data/components/price.json",
     "packages/mcp/data/components/product-card.json",
+    "packages/mcp/data/components/progress.json",
     "packages/mcp/data/components/radio.json",
     "packages/mcp/data/components/rating.json",
     "packages/mcp/data/components/search.json",
@@ -418,18 +475,21 @@
     "packages/mcp/data/components/slider.json",
     "packages/mcp/data/components/split.json",
     "packages/mcp/data/components/stat.json",
+    "packages/mcp/data/components/stepper.json",
     "packages/mcp/data/components/switch.json",
     "packages/mcp/data/components/table.json",
     "packages/mcp/data/components/tabs.json",
     "packages/mcp/data/components/text-field.json",
     "packages/mcp/data/components/textarea.json",
+    "packages/mcp/data/components/timeline.json",
     "packages/mcp/data/components/toast.json",
     "packages/mcp/data/components/toolbar.json",
     "packages/mcp/data/components/tooltip.json",
+    "packages/mcp/data/components/tree.json",
     "packages/mcp/data/components/typing-indicator.json",
     "packages/mcp/data/eras/art-nouveau/era.spec.json",
+    "packages/mcp/data/eras/arts-and-crafts/era.spec.json",
     "packages/mcp/data/eras/bauhaus/era.spec.json",
-    "packages/mcp/data/eras/de-stijl/era.spec.json",
     "packages/mcp/data/eras/deco/era.spec.json",
     "packages/mcp/data/eras/folklore/era.spec.json",
     "packages/mcp/data/eras/futurist/era.spec.json",
@@ -441,6 +501,8 @@
     "packages/mcp/data/eras/neutral/era.spec.json",
     "packages/mcp/data/eras/nordic/era.spec.json",
     "packages/mcp/data/eras/swiss/era.spec.json",
+    "packages/mcp/data/eras/victorian/era.spec.json",
+    "packages/mcp/data/llms/hero.txt",
     "packages/mcp/data/llms/recipe-chat.card.txt",
     "packages/mcp/data/llms/recipe-commerce.card.txt",
     "packages/mcp/data/llms/recipe-dashboard.card.txt",
@@ -448,6 +510,7 @@
     "packages/mcp/data/llms/recipe-event.card.txt",
     "packages/mcp/data/llms/recipe-hospitality.card.txt",
     "packages/mcp/data/llms/recipe-mail.card.txt",
+    "packages/mcp/data/llms/recipe-marketing.card.txt",
     "packages/mcp/data/llms/recipe-marketplace.card.txt",
     "packages/mcp/data/llms/recipe-personal.card.txt",
     "packages/mcp/data/llms/recipe-streaming.card.txt",
@@ -458,15 +521,16 @@
     "packages/mcp/data/recipes/event.json",
     "packages/mcp/data/recipes/hospitality.json",
     "packages/mcp/data/recipes/mail.json",
+    "packages/mcp/data/recipes/marketing.json",
     "packages/mcp/data/recipes/marketplace.json",
     "packages/mcp/data/recipes/personal.json",
     "packages/mcp/data/recipes/streaming.json",
     "packages/mcp/data/tokens/tier1/art-nouveau.dark.tokens.json",
     "packages/mcp/data/tokens/tier1/art-nouveau.light.tokens.json",
+    "packages/mcp/data/tokens/tier1/arts-and-crafts.dark.tokens.json",
+    "packages/mcp/data/tokens/tier1/arts-and-crafts.light.tokens.json",
     "packages/mcp/data/tokens/tier1/bauhaus.dark.tokens.json",
     "packages/mcp/data/tokens/tier1/bauhaus.light.tokens.json",
-    "packages/mcp/data/tokens/tier1/de-stijl.dark.tokens.json",
-    "packages/mcp/data/tokens/tier1/de-stijl.light.tokens.json",
     "packages/mcp/data/tokens/tier1/deco.dark.tokens.json",
     "packages/mcp/data/tokens/tier1/deco.light.tokens.json",
     "packages/mcp/data/tokens/tier1/folklore.dark.tokens.json",
@@ -487,12 +551,14 @@
     "packages/mcp/data/tokens/tier1/nordic.light.tokens.json",
     "packages/mcp/data/tokens/tier1/swiss.dark.tokens.json",
     "packages/mcp/data/tokens/tier1/swiss.light.tokens.json",
+    "packages/mcp/data/tokens/tier1/victorian.dark.tokens.json",
+    "packages/mcp/data/tokens/tier1/victorian.light.tokens.json",
     "packages/mcp/data/tokens/tier2/art-nouveau.dark.tokens.json",
     "packages/mcp/data/tokens/tier2/art-nouveau.light.tokens.json",
+    "packages/mcp/data/tokens/tier2/arts-and-crafts.dark.tokens.json",
+    "packages/mcp/data/tokens/tier2/arts-and-crafts.light.tokens.json",
     "packages/mcp/data/tokens/tier2/bauhaus.dark.tokens.json",
     "packages/mcp/data/tokens/tier2/bauhaus.light.tokens.json",
-    "packages/mcp/data/tokens/tier2/de-stijl.dark.tokens.json",
-    "packages/mcp/data/tokens/tier2/de-stijl.light.tokens.json",
     "packages/mcp/data/tokens/tier2/deco.dark.tokens.json",
     "packages/mcp/data/tokens/tier2/deco.light.tokens.json",
     "packages/mcp/data/tokens/tier2/folklore.dark.tokens.json",
@@ -513,9 +579,12 @@
     "packages/mcp/data/tokens/tier2/nordic.light.tokens.json",
     "packages/mcp/data/tokens/tier2/swiss.dark.tokens.json",
     "packages/mcp/data/tokens/tier2/swiss.light.tokens.json",
+    "packages/mcp/data/tokens/tier2/victorian.dark.tokens.json",
+    "packages/mcp/data/tokens/tier2/victorian.light.tokens.json",
     "packages/mcp/data/tokens/tier3/components.shared.tokens.json",
     "packages/react/README.md",
     "packages/react/package.json",
+    "packages/react/src/Accordion.tsx",
     "packages/react/src/Alert.tsx",
     "packages/react/src/Avatar.tsx",
     "packages/react/src/Badge.tsx",
@@ -525,11 +594,13 @@
     "packages/react/src/Checkbox.tsx",
     "packages/react/src/Chip.tsx",
     "packages/react/src/Code.tsx",
+    "packages/react/src/Combobox.tsx",
     "packages/react/src/Countdown.tsx",
     "packages/react/src/Density.tsx",
     "packages/react/src/Dialog.tsx",
     "packages/react/src/EmptyState.tsx",
     "packages/react/src/EraRoot.tsx",
+    "packages/react/src/FileDrop.tsx",
     "packages/react/src/FilterGroup.tsx",
     "packages/react/src/IconButton.tsx",
     "packages/react/src/Link.tsx",
@@ -538,11 +609,13 @@
     "packages/react/src/Menu.tsx",
     "packages/react/src/Meter.tsx",
     "packages/react/src/NavRail.tsx",
+    "packages/react/src/NumberField.tsx",
     "packages/react/src/OrnamentDivider.tsx",
     "packages/react/src/Pagination.tsx",
     "packages/react/src/Popover.tsx",
     "packages/react/src/Price.tsx",
     "packages/react/src/ProductCard.tsx",
+    "packages/react/src/Progress.tsx",
     "packages/react/src/Radio.tsx",
     "packages/react/src/Rating.tsx",
     "packages/react/src/Search.tsx",
@@ -554,23 +627,26 @@
     "packages/react/src/Slider.tsx",
     "packages/react/src/Split.tsx",
     "packages/react/src/Stat.tsx",
+    "packages/react/src/Stepper.tsx",
     "packages/react/src/Switch.tsx",
     "packages/react/src/Table.tsx",
     "packages/react/src/Tabs.tsx",
     "packages/react/src/TextField.tsx",
     "packages/react/src/Textarea.tsx",
+    "packages/react/src/Timeline.tsx",
     "packages/react/src/Toast.tsx",
     "packages/react/src/Toolbar.tsx",
     "packages/react/src/Tooltip.tsx",
+    "packages/react/src/Tree.tsx",
     "packages/react/src/TypingIndicator.tsx",
     "packages/react/src/index.ts",
     "packages/tokens/dist/index.json",
     "packages/tokens/dist/tier1/art-nouveau.dark.tokens.json",
     "packages/tokens/dist/tier1/art-nouveau.light.tokens.json",
+    "packages/tokens/dist/tier1/arts-and-crafts.dark.tokens.json",
+    "packages/tokens/dist/tier1/arts-and-crafts.light.tokens.json",
     "packages/tokens/dist/tier1/bauhaus.dark.tokens.json",
     "packages/tokens/dist/tier1/bauhaus.light.tokens.json",
-    "packages/tokens/dist/tier1/de-stijl.dark.tokens.json",
-    "packages/tokens/dist/tier1/de-stijl.light.tokens.json",
     "packages/tokens/dist/tier1/deco.dark.tokens.json",
     "packages/tokens/dist/tier1/deco.light.tokens.json",
     "packages/tokens/dist/tier1/folklore.dark.tokens.json",
@@ -591,12 +667,14 @@
     "packages/tokens/dist/tier1/nordic.light.tokens.json",
     "packages/tokens/dist/tier1/swiss.dark.tokens.json",
     "packages/tokens/dist/tier1/swiss.light.tokens.json",
+    "packages/tokens/dist/tier1/victorian.dark.tokens.json",
+    "packages/tokens/dist/tier1/victorian.light.tokens.json",
     "packages/tokens/dist/tier2/art-nouveau.dark.tokens.json",
     "packages/tokens/dist/tier2/art-nouveau.light.tokens.json",
+    "packages/tokens/dist/tier2/arts-and-crafts.dark.tokens.json",
+    "packages/tokens/dist/tier2/arts-and-crafts.light.tokens.json",
     "packages/tokens/dist/tier2/bauhaus.dark.tokens.json",
     "packages/tokens/dist/tier2/bauhaus.light.tokens.json",
-    "packages/tokens/dist/tier2/de-stijl.dark.tokens.json",
-    "packages/tokens/dist/tier2/de-stijl.light.tokens.json",
     "packages/tokens/dist/tier2/deco.dark.tokens.json",
     "packages/tokens/dist/tier2/deco.light.tokens.json",
     "packages/tokens/dist/tier2/folklore.dark.tokens.json",
@@ -617,8 +695,11 @@
     "packages/tokens/dist/tier2/nordic.light.tokens.json",
     "packages/tokens/dist/tier2/swiss.dark.tokens.json",
     "packages/tokens/dist/tier2/swiss.light.tokens.json",
+    "packages/tokens/dist/tier2/victorian.dark.tokens.json",
+    "packages/tokens/dist/tier2/victorian.light.tokens.json",
     "packages/tokens/dist/tier3/components.shared.tokens.json",
     "registry/README.md",
+    "registry/r/accordion.json",
     "registry/r/alert.json",
     "registry/r/avatar.json",
     "registry/r/badge.json",
@@ -628,10 +709,12 @@
     "registry/r/checkbox.json",
     "registry/r/chip.json",
     "registry/r/code.json",
+    "registry/r/combobox.json",
     "registry/r/countdown.json",
     "registry/r/density.json",
     "registry/r/dialog.json",
     "registry/r/empty-state.json",
+    "registry/r/file-drop.json",
     "registry/r/filter-group.json",
     "registry/r/icon-button.json",
     "registry/r/link.json",
@@ -640,11 +723,13 @@
     "registry/r/menu.json",
     "registry/r/meter.json",
     "registry/r/nav-rail.json",
+    "registry/r/number-field.json",
     "registry/r/ornament-divider.json",
     "registry/r/pagination.json",
     "registry/r/popover.json",
     "registry/r/price.json",
     "registry/r/product-card.json",
+    "registry/r/progress.json",
     "registry/r/radio.json",
     "registry/r/rating.json",
     "registry/r/search.json",
@@ -656,23 +741,29 @@
     "registry/r/slider.json",
     "registry/r/split.json",
     "registry/r/stat.json",
+    "registry/r/stepper.json",
     "registry/r/switch.json",
     "registry/r/table.json",
     "registry/r/tabs.json",
     "registry/r/text-field.json",
     "registry/r/textarea.json",
+    "registry/r/timeline.json",
     "registry/r/toast.json",
     "registry/r/toolbar.json",
     "registry/r/tooltip.json",
+    "registry/r/tree.json",
     "registry/r/typing-indicator.json",
     "registry/registry.json",
     "skills/groovster/references/anatomy.md",
     "skills/groovster/references/chat.md",
     "skills/groovster/references/commerce.md",
+    "skills/groovster/references/components.txt",
     "skills/groovster/references/dashboard.md",
     "skills/groovster/references/editorial.md",
     "skills/groovster/references/event.md",
+    "skills/groovster/references/hero.md",
     "skills/groovster/references/hospitality.md",
+    "skills/groovster/references/llms/accordion.md",
     "skills/groovster/references/llms/alert.md",
     "skills/groovster/references/llms/avatar.md",
     "skills/groovster/references/llms/badge.md",
@@ -682,10 +773,12 @@
     "skills/groovster/references/llms/checkbox.md",
     "skills/groovster/references/llms/chip.md",
     "skills/groovster/references/llms/code.md",
+    "skills/groovster/references/llms/combobox.md",
     "skills/groovster/references/llms/countdown.md",
     "skills/groovster/references/llms/density.md",
     "skills/groovster/references/llms/dialog.md",
     "skills/groovster/references/llms/empty-state.md",
+    "skills/groovster/references/llms/file-drop.md",
     "skills/groovster/references/llms/filter-group.md",
     "skills/groovster/references/llms/icon-button.md",
     "skills/groovster/references/llms/link.md",
@@ -694,11 +787,13 @@
     "skills/groovster/references/llms/menu.md",
     "skills/groovster/references/llms/meter.md",
     "skills/groovster/references/llms/nav-rail.md",
+    "skills/groovster/references/llms/number-field.md",
     "skills/groovster/references/llms/ornament-divider.md",
     "skills/groovster/references/llms/pagination.md",
     "skills/groovster/references/llms/popover.md",
     "skills/groovster/references/llms/price.md",
     "skills/groovster/references/llms/product-card.md",
+    "skills/groovster/references/llms/progress.md",
     "skills/groovster/references/llms/radio.md",
     "skills/groovster/references/llms/rating.md",
     "skills/groovster/references/llms/search.md",
@@ -710,18 +805,23 @@
     "skills/groovster/references/llms/slider.md",
     "skills/groovster/references/llms/split.md",
     "skills/groovster/references/llms/stat.md",
+    "skills/groovster/references/llms/stepper.md",
     "skills/groovster/references/llms/switch.md",
     "skills/groovster/references/llms/table.md",
     "skills/groovster/references/llms/tabs.md",
     "skills/groovster/references/llms/text-field.md",
     "skills/groovster/references/llms/textarea.md",
+    "skills/groovster/references/llms/timeline.md",
     "skills/groovster/references/llms/toast.md",
     "skills/groovster/references/llms/toolbar.md",
     "skills/groovster/references/llms/tooltip.md",
+    "skills/groovster/references/llms/tree.md",
     "skills/groovster/references/llms/typing-indicator.md",
     "skills/groovster/references/mail.md",
+    "skills/groovster/references/marketing.md",
     "skills/groovster/references/marketplace.md",
     "skills/groovster/references/personal.md",
+    "skills/groovster/references/recipes.txt",
     "skills/groovster/references/streaming.md",
     "tests/a11y/fixtures/matrix.html"
   ],
@@ -753,6 +853,14 @@
       }
     },
     "measured": {
+      "llms.section:accordion": {
+        "chars": 764,
+        "budget": "llms.section"
+      },
+      "mcp.defaultReply:accordion": {
+        "chars": 582,
+        "budget": "mcp.defaultReply"
+      },
       "llms.section:alert": {
         "chars": 517,
         "budget": "llms.section"
@@ -825,12 +933,20 @@
         "chars": 309,
         "budget": "mcp.defaultReply"
       },
+      "llms.section:combobox": {
+        "chars": 753,
+        "budget": "llms.section"
+      },
+      "mcp.defaultReply:combobox": {
+        "chars": 555,
+        "budget": "mcp.defaultReply"
+      },
       "llms.section:countdown": {
-        "chars": 421,
+        "chars": 426,
         "budget": "llms.section"
       },
       "mcp.defaultReply:countdown": {
-        "chars": 221,
+        "chars": 226,
         "budget": "mcp.defaultReply"
       },
       "llms.section:density": {
@@ -857,12 +973,20 @@
         "chars": 350,
         "budget": "mcp.defaultReply"
       },
+      "llms.section:file-drop": {
+        "chars": 663,
+        "budget": "llms.section"
+      },
+      "mcp.defaultReply:file-drop": {
+        "chars": 464,
+        "budget": "mcp.defaultReply"
+      },
       "llms.section:filter-group": {
-        "chars": 431,
+        "chars": 537,
         "budget": "llms.section"
       },
       "mcp.defaultReply:filter-group": {
-        "chars": 233,
+        "chars": 394,
         "budget": "mcp.defaultReply"
       },
       "llms.section:icon-button": {
@@ -921,6 +1045,14 @@
         "chars": 382,
         "budget": "mcp.defaultReply"
       },
+      "llms.section:number-field": {
+        "chars": 813,
+        "budget": "llms.section"
+      },
+      "mcp.defaultReply:number-field": {
+        "chars": 636,
+        "budget": "mcp.defaultReply"
+      },
       "llms.section:ornament-divider": {
         "chars": 467,
         "budget": "llms.section"
@@ -946,19 +1078,27 @@
         "budget": "mcp.defaultReply"
       },
       "llms.section:price": {
-        "chars": 398,
+        "chars": 483,
         "budget": "llms.section"
       },
       "mcp.defaultReply:price": {
-        "chars": 205,
+        "chars": 294,
         "budget": "mcp.defaultReply"
       },
       "llms.section:product-card": {
-        "chars": 430,
+        "chars": 619,
         "budget": "llms.section"
       },
       "mcp.defaultReply:product-card": {
-        "chars": 233,
+        "chars": 430,
+        "budget": "mcp.defaultReply"
+      },
+      "llms.section:progress": {
+        "chars": 588,
+        "budget": "llms.section"
+      },
+      "mcp.defaultReply:progress": {
+        "chars": 367,
         "budget": "mcp.defaultReply"
       },
       "llms.section:radio": {
@@ -970,11 +1110,11 @@
         "budget": "mcp.defaultReply"
       },
       "llms.section:rating": {
-        "chars": 385,
+        "chars": 486,
         "budget": "llms.section"
       },
       "mcp.defaultReply:rating": {
-        "chars": 209,
+        "chars": 316,
         "budget": "mcp.defaultReply"
       },
       "llms.section:search": {
@@ -1002,19 +1142,19 @@
         "budget": "mcp.defaultReply"
       },
       "llms.section:sheet": {
-        "chars": 464,
+        "chars": 518,
         "budget": "llms.section"
       },
       "mcp.defaultReply:sheet": {
-        "chars": 300,
+        "chars": 354,
         "budget": "mcp.defaultReply"
       },
       "llms.section:shelf": {
-        "chars": 541,
+        "chars": 753,
         "budget": "llms.section"
       },
       "mcp.defaultReply:shelf": {
-        "chars": 389,
+        "chars": 617,
         "budget": "mcp.defaultReply"
       },
       "llms.section:skeleton": {
@@ -1034,11 +1174,11 @@
         "budget": "mcp.defaultReply"
       },
       "llms.section:split": {
-        "chars": 465,
+        "chars": 548,
         "budget": "llms.section"
       },
       "mcp.defaultReply:split": {
-        "chars": 290,
+        "chars": 383,
         "budget": "mcp.defaultReply"
       },
       "llms.section:stat": {
@@ -1047,6 +1187,14 @@
       },
       "mcp.defaultReply:stat": {
         "chars": 362,
+        "budget": "mcp.defaultReply"
+      },
+      "llms.section:stepper": {
+        "chars": 610,
+        "budget": "llms.section"
+      },
+      "mcp.defaultReply:stepper": {
+        "chars": 420,
         "budget": "mcp.defaultReply"
       },
       "llms.section:switch": {
@@ -1089,20 +1237,28 @@
         "chars": 311,
         "budget": "mcp.defaultReply"
       },
+      "llms.section:timeline": {
+        "chars": 609,
+        "budget": "llms.section"
+      },
+      "mcp.defaultReply:timeline": {
+        "chars": 424,
+        "budget": "mcp.defaultReply"
+      },
       "llms.section:toast": {
-        "chars": 489,
+        "chars": 608,
         "budget": "llms.section"
       },
       "mcp.defaultReply:toast": {
-        "chars": 294,
+        "chars": 422,
         "budget": "mcp.defaultReply"
       },
       "llms.section:toolbar": {
-        "chars": 611,
+        "chars": 867,
         "budget": "llms.section"
       },
       "mcp.defaultReply:toolbar": {
-        "chars": 430,
+        "chars": 704,
         "budget": "mcp.defaultReply"
       },
       "llms.section:tooltip": {
@@ -1111,6 +1267,14 @@
       },
       "mcp.defaultReply:tooltip": {
         "chars": 379,
+        "budget": "mcp.defaultReply"
+      },
+      "llms.section:tree": {
+        "chars": 750,
+        "budget": "llms.section"
+      },
+      "mcp.defaultReply:tree": {
+        "chars": 628,
         "budget": "mcp.defaultReply"
       },
       "llms.section:typing-indicator": {
@@ -1125,12 +1289,12 @@
         "chars": 662,
         "budget": "mcp.eraCard"
       },
-      "mcp.eraCard:bauhaus": {
-        "chars": 477,
+      "mcp.eraCard:arts-and-crafts": {
+        "chars": 624,
         "budget": "mcp.eraCard"
       },
-      "mcp.eraCard:de-stijl": {
-        "chars": 527,
+      "mcp.eraCard:bauhaus": {
+        "chars": 477,
         "budget": "mcp.eraCard"
       },
       "mcp.eraCard:deco": {
@@ -1138,7 +1302,7 @@
         "budget": "mcp.eraCard"
       },
       "mcp.eraCard:folklore": {
-        "chars": 586,
+        "chars": 583,
         "budget": "mcp.eraCard"
       },
       "mcp.eraCard:futurist": {
@@ -1166,55 +1330,63 @@
         "budget": "mcp.eraCard"
       },
       "mcp.eraCard:nordic": {
-        "chars": 597,
+        "chars": 595,
         "budget": "mcp.eraCard"
       },
       "mcp.eraCard:swiss": {
         "chars": 439,
         "budget": "mcp.eraCard"
       },
+      "mcp.eraCard:victorian": {
+        "chars": 579,
+        "budget": "mcp.eraCard"
+      },
       "llms.index": {
-        "chars": 3871,
+        "chars": 2827,
         "budget": "llms.index"
       },
       "llms.recipeCard:chat": {
-        "chars": 1511,
+        "chars": 1539,
         "budget": "llms.recipeCard"
       },
       "llms.recipeCard:commerce": {
-        "chars": 2028,
+        "chars": 2064,
         "budget": "llms.recipeCard"
       },
       "llms.recipeCard:dashboard": {
-        "chars": 2102,
+        "chars": 2138,
         "budget": "llms.recipeCard"
       },
       "llms.recipeCard:editorial": {
-        "chars": 2161,
+        "chars": 2225,
         "budget": "llms.recipeCard"
       },
       "llms.recipeCard:event": {
-        "chars": 2103,
+        "chars": 2141,
         "budget": "llms.recipeCard"
       },
       "llms.recipeCard:hospitality": {
-        "chars": 2093,
+        "chars": 2167,
         "budget": "llms.recipeCard"
       },
       "llms.recipeCard:mail": {
-        "chars": 1495,
+        "chars": 1523,
+        "budget": "llms.recipeCard"
+      },
+      "llms.recipeCard:marketing": {
+        "chars": 1617,
         "budget": "llms.recipeCard"
       },
       "llms.recipeCard:marketplace": {
-        "chars": 1595,
+        "chars": 1631,
         "budget": "llms.recipeCard"
       },
       "llms.recipeCard:personal": {
-        "chars": 1532,
+        "chars": 1578,
         "budget": "llms.recipeCard"
       },
       "llms.recipeCard:streaming": {
-        "chars": 1526,
+        "chars": 1564,
         "budget": "llms.recipeCard"
       }
     }

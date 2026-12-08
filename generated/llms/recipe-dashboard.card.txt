@@ -3,7 +3,7 @@ GENERATED FILE — do not edit. Source: spec/recipes/. Run: pnpm gen
 # Operational dashboard (dashboard)
 A compact board for status, filters, and tables. Clarity outranks ornament. Figures are fictional.
 Category: Dense operational board, queue, or internal tool
-Eras: neutral, swiss. Also: deco, groovy, memphis, mcm-atomic, neon, bauhaus, de-stijl. Avoid: none.
+Eras: neutral, swiss. Also: deco, groovy, memphis, mcm-atomic, neon, bauhaus, futurist, nordic, constructivist. Avoid: none.
 Fidelity: page whisper; forms whisper; data whisper. Whisper is the default so tables and filters stay quiet. Costume may be switched on; it must not hide rows or labels.
 Sections: masthead, metrics, filters, queues. Optional: notes.
 Components: button, card, tabs, select, text-field, switch, alert, link. Optional: menu.
@@ -18,4 +18,4 @@ Ornament: Era chrome on cards, tabs, and controls. A single warning alert for th
 Deviations: neon|deco|mcm-atomic|memphis|groovy: Switching era changes control geometry and type. Do not add .ew-hero. If costume ornament competes with the table, drop the page to standard or whisper.
 Demo: demos/recipes/dashboard/index.html (neutral, light, whisper).
 Same HTML for every era. Set data-era, data-mode, and data-fidelity-band on the root.
-Anatomy: references/anatomy.md. Component notes: references/llms/<component>.md.
+Read references/llms/<id>.md per component. Hero: references/hero.md unless whisper. Do not open anatomy.md.

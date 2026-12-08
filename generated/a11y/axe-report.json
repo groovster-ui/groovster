@@ -22,12 +22,12 @@
       "violations": []
     },
     {
-      "id": "case-de-stijl-light",
+      "id": "case-constructivist-light",
       "pass": true,
       "violations": []
     },
     {
-      "id": "case-de-stijl-dark",
+      "id": "case-constructivist-dark",
       "pass": true,
       "violations": []
     },
@@ -152,12 +152,12 @@
       "violations": []
     },
     {
-      "id": "case-de-stijl-light-whisper",
+      "id": "case-constructivist-light-whisper",
       "pass": true,
       "violations": []
     },
     {
-      "id": "case-de-stijl-dark-whisper",
+      "id": "case-constructivist-dark-whisper",
       "pass": true,
       "violations": []
     },

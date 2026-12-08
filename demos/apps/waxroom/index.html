@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Waxroom — Harbor Wax listening room</title>
+  <meta name="description" content="A fictional listening room. Browse artists and albums, search, keep playlists, select tracks, and simulate playback. No recording is played." />
+  <link rel="stylesheet" href="../../../packages/css/dist/era-widgets.css" />
+  <link rel="stylesheet" href="../../recipes/shared/shell.css" />
+  <link rel="stylesheet" href="../reference/layout.css" />
+  <script src="../../../packages/elements/dist/era-elements.js" defer></script>
+  <script src="../../recipes/shared/shell.js" defer></script>
+  <script src="waxroom.js" defer></script>
+</head>
+<body>
+  <div class="ew-root ref-app ref-app--player" data-groovster-root data-recipe="waxroom" data-era="groovy" data-mode="dark" data-fidelity-band="costume" data-density="comfortable">
+    <a class="ew-link ref-skip" href="#stage">Skip to the library</a>
+    <div data-skin-mount data-skin-open="false"></div>
+    <div class="ref-shell">
+      <nav class="ew-nav-rail" aria-label="Waxroom">
+        <a class="ew-nav-rail__item" href="#home" data-nav="home"><span class="ew-nav-rail__icon" aria-hidden="true">⌂</span><span class="ew-nav-rail__label">Home</span></a>
+        <a class="ew-nav-rail__item" href="#artists" data-nav="artists"><span class="ew-nav-rail__icon" aria-hidden="true">♫</span><span class="ew-nav-rail__label">Artists</span></a>
+        <a class="ew-nav-rail__item" href="#albums" data-nav="albums"><span class="ew-nav-rail__icon" aria-hidden="true">▣</span><span class="ew-nav-rail__label">Albums</span></a>
+        <a class="ew-nav-rail__item" href="#playlists" data-nav="playlists"><span class="ew-nav-rail__icon" aria-hidden="true">≡</span><span class="ew-nav-rail__label">Playlists</span><span class="ew-badge" id="playlist-count">2</span></a>
+        <a class="ew-nav-rail__item" href="#queue" data-nav="queue"><span class="ew-nav-rail__icon" aria-hidden="true">→</span><span class="ew-nav-rail__label">Queue</span><span class="ew-badge" id="queue-count">0</span></a>
+      </nav>
+      <div class="ref-main">
+        <header class="ref-toolbar">
+          <div class="ew-toolbar" role="toolbar" aria-label="Library">
+            <div class="ew-toolbar__start">
+              <h1 class="ew-title--page">Waxroom</h1>
+            </div>
+            <div class="ew-toolbar__center">
+              <ew-search class="ew-search" role="search">
+                <input id="wax-search" class="ew-text-field__control ew-search__control" type="search" aria-label="Search artists, albums, and tracks" />
+                <button type="button" class="ew-icon-button ew-search__clear" aria-label="Clear search">×</button>
+              </ew-search>
+            </div>
+            <div class="ew-toolbar__end">
+              <ew-select class="ew-select">
+                <label class="ew-select__label" for="wax-decade">Decade</label>
+                <select id="wax-decade">
+                  <option value="all">Any decade</option>
+                  <option value="1960">1960s</option>
+                  <option value="1970">1970s</option>
+                  <option value="1980">1980s</option>
+                </select>
+              </ew-select>
+              <ew-segmented class="ew-segmented" role="radiogroup" aria-label="Density">
+                <button type="button" class="ew-segmented__item" role="radio" aria-checked="true" data-density-pick="comfortable">Comfortable</button>
+                <button type="button" class="ew-segmented__item" role="radio" aria-checked="false" data-density-pick="compact">Dense</button>
+              </ew-segmented>
+            </div>
+          </div>
+        </header>
+        <section class="ew-hero" id="masthead">
+          <div class="ew-hero__backdrop" aria-hidden="true"></div>
+          <div class="ew-hero__stage" aria-hidden="true">
+            <div class="ew-hero__sun"></div>
+            <div class="ew-hero__mountains"></div>
+            <div class="ew-hero__grid"></div>
+            <div class="ew-hero__scanlines"></div>
+            <div class="ew-hero__twotone"></div>
+            <div class="ew-hero__starbursts"></div>
+            <div class="ew-hero__arch"></div>
+            <div class="ew-orbit"></div>
+          </div>
+          <div class="ew-hero__panel">
+            <div class="ew-hero__rays" aria-hidden="true"></div>
+            <div class="ew-hero__content">
+              <div class="ew-hero__fan" aria-hidden="true"></div>
+              <p class="ew-script">Harbor Wax</p>
+              <p class="ew-hero__title">The listening room</p>
+              <p class="ew-hero__subtitle">Eight fictional records. Playback is a timer on this page. No recording is played.</p>
+            </div>
+          </div>
+        </section>
+        <div class="ref-stage">
+          <div class="ref-chips" role="group" aria-label="Genre">
+            <button type="button" class="ew-chip" data-genre="all" aria-pressed="true">All</button>
+            <button type="button" class="ew-chip" data-genre="Voice" aria-pressed="false">Voice</button>
+            <button type="button" class="ew-chip" data-genre="Circuit" aria-pressed="false">Circuit</button>
+            <button type="button" class="ew-chip" data-genre="Night" aria-pressed="false">Night</button>
+            <button type="button" class="ew-chip" data-genre="Chamber" aria-pressed="false">Chamber</button>
+            <button type="button" class="ew-chip" data-genre="Brass" aria-pressed="false">Brass</button>
+            <button type="button" class="ew-chip" data-genre="Guitar" aria-pressed="false">Guitar</button>
+          </div>
+          <p id="wax-status" class="ref-status" aria-live="polite">Harbor Wax is ready. Playback is simulated.</p>
+          <div id="stage"></div>
+        </div>
+      </div>
+    </div>
+    <section class="ref-player" aria-label="Simulated playback">
+      <div class="ref-player__now">
+        <img id="now-cover" alt="" width="48" height="48" src="assets/sill-salt.svg" />
+        <div class="ref-player__meta">
+          <p id="now-title"><strong>Nothing playing</strong></p>
+          <p id="now-by" class="ref-note">Choose a track. No recording is played.</p>
+        </div>
+      </div>
+      <div class="ref-actions" role="group" aria-label="Transport">
+        <button type="button" class="ew-button" data-variant="secondary" data-size="sm" id="transport-prev">Previous</button>
+        <button type="button" class="ew-button" data-size="sm" id="transport-play" aria-pressed="false">Play</button>
+        <button type="button" class="ew-button" data-variant="secondary" data-size="sm" id="transport-next">Next</button>
+      </div>
+      <ew-slider class="ew-slider" data-size="sm">
+        <label class="ew-slider__label" for="transport-position">Position</label>
+        <input id="transport-position" class="ew-slider__control" type="range" min="0" max="100" value="0" />
+        <output class="ew-slider__value" id="transport-clock" for="transport-position">0:00</output>
+      </ew-slider>
+      <ew-slider class="ew-slider" data-size="sm">
+        <label class="ew-slider__label" for="transport-volume">Volume</label>
+        <input id="transport-volume" class="ew-slider__control" type="range" min="0" max="100" value="70" />
+        <output class="ew-slider__value" id="transport-volume-out" for="transport-volume">70</output>
+      </ew-slider>
+    </section>
+    <dialog id="playlist-dialog" class="ew-dialog" aria-labelledby="playlist-dialog-title">
+      <header class="ew-dialog__header"><h2 id="playlist-dialog-title">New playlist</h2></header>
+      <form id="playlist-form" class="ew-dialog__body">
+        <div class="ew-text-field">
+          <label class="ew-text-field__label" for="playlist-name">Playlist name</label>
+          <input id="playlist-name" class="ew-text-field__control" type="text" maxlength="40" required />
+        </div>
+      </form>
+      <footer class="ew-dialog__footer">
+        <button type="button" class="ew-button" data-variant="ghost" data-close-dialog>Cancel</button>
+        <button type="submit" class="ew-button" form="playlist-form">Create playlist</button>
+      </footer>
+    </dialog>
+    <dialog id="add-playlist-dialog" class="ew-dialog" aria-labelledby="add-playlist-title">
+      <header class="ew-dialog__header"><h2 id="add-playlist-title">Add to a playlist</h2></header>
+      <div class="ew-dialog__body" id="add-playlist-body"></div>
+      <footer class="ew-dialog__footer">
+        <button type="button" class="ew-button" data-variant="ghost" data-close-dialog>Close</button>
+        <button type="button" class="ew-button" data-variant="secondary" id="add-playlist-new">New playlist</button>
+      </footer>
+    </dialog>
+    <ew-toast-region class="ew-toast-region" aria-live="polite"></ew-toast-region>
+  </div>
+</body>
+</html>

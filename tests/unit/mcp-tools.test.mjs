@@ -37,6 +37,13 @@ test('recommendTool keyword routing', () => {
     ['swiss international architecture museum', 'swiss'],
     ['editorial grid for a museum', 'swiss'],
     ['bauhaus design school furniture exhibition', 'bauhaus'],
+    ['art nouveau hotel poster', 'art-nouveau'],
+    ['william morris workshop', 'arts-and-crafts'],
+    ['gothic revival parlor invitation', 'victorian'],
+    ['scandinavian botanical pop', 'nordic'],
+    ['futurist mechanical poster', 'futurist'],
+    ['woodland storybook journal', 'folklore'],
+    ['constructivist photomontage journal', 'constructivist'],
     ['cafe lifestyle mid-century atomic', 'mcm-atomic'],
     ['admin settings saas dashboard', 'neutral'],
     ['something unrelated bland', 'neutral'],
@@ -45,13 +52,27 @@ test('recommendTool keyword routing', () => {
     const out = recommendTool({ description });
     assert.equal(out.era, era, `expected ${era} for "${description}", got ${out.era}`);
   }
+  const book = recommendTool({ description: 'kelmscott press reading page' });
+  assert.equal(book.era, 'arts-and-crafts');
+  assert.equal(book.dialect, 'book');
+  const parlor = recommendTool({ description: 'victorian parlor reading room' });
+  assert.equal(parlor.era, 'victorian');
+  assert.equal(parlor.dialect, 'parlor');
+  const willow = recommendTool({ description: 'morris willow hanging pattern' });
+  assert.equal(willow.era, 'arts-and-crafts');
+  assert.equal(willow.dialect, 'willow');
 });
 
 test('recommendTool attaches a recipe without changing era routes', () => {
   const hotel = recommendTool({ description: 'boutique hotel booking' });
   assert.equal(hotel.era, 'deco');
+  assert.equal(hotel.fidelityBand, 'costume');
   assert.equal(hotel.recipe.id, 'hospitality');
   assert.ok(hotel.recipe.components.includes('dialog'));
+  assert.ok(hotel.recipe.sections.includes('masthead'));
+  assert.ok(hotel.recipe.layout);
+  assert.ok(hotel.recipe.a11y);
+  assert.match(hotel.recipe.hero, /ew-hero__panel/);
 
   const festival = recommendTool({ description: 'retro music festival' });
   assert.equal(festival.era, 'neon');
@@ -87,6 +108,9 @@ test('find_recipe ranks matches and points at packaged cards', () => {
   const both = findRecipeTool({ query: 'festival shop' });
   assert.ok(both.recipes.length >= 2);
   assert.ok(both.recipes[0].rank >= both.recipes[1].rank);
+  assert.ok(both.recipes[0].components.length > 0);
+  assert.equal(both.recipes[1].components, undefined);
+  assert.equal(both.recipes[1].hero, undefined);
   const architecture = findRecipeTool({ query: 'architecture firm portfolio' });
   assert.ok(architecture.recipes.length > 0, 'architecture firm portfolio should match a recipe');
   assert.equal(architecture.recipes[0].id, 'editorial');
@@ -151,6 +175,8 @@ test('installTool hard widget paths resolve under repo', () => {
   assert.ok(paths.length >= 2, `expected multiple repo paths, got ${JSON.stringify(paths)}`);
   assert.ok(paths.includes('packages/css/dist/era-widgets.css'));
   assert.ok(paths.includes('packages/elements/dist/era-elements.js'));
+  assert.match(joined, /install-app\.mjs/);
+  assert.match(joined, /dist\/fonts/);
   for (const rel of paths) {
     const abs = path.join(REPO, rel);
     assert.ok(fs.existsSync(abs), `missing file for suggested path: ${rel}`);
@@ -174,6 +200,7 @@ test('installTool button paths resolve under repo', () => {
 test('installTool copy + registry targets still work', () => {
   const copy = installTool({ name: 'tabs', target: 'copy' });
   assert.ok(copy.steps.some((s) => s.includes('packages/css/dist/era-widgets.css')));
+  assert.ok(copy.steps.some((s) => s.includes('packages/css/dist/fonts')));
   assert.ok(copy.steps.some((s) => s.includes('packages/elements/dist/era-elements.js')));
   for (const rel of extractRepoPaths(copy.steps)) {
     assert.ok(fs.existsSync(path.join(REPO, rel)), `missing: ${rel}`);

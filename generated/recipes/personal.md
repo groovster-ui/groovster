@@ -3,7 +3,7 @@ GENERATED FILE — do not edit. Source: spec/recipes/. Run: pnpm gen
 # Personal site (personal)
 A personal page with a hero, a section heading, a feature card, and a code sample.
 Category: One-page studio
-Eras: neutral. Also: swiss, bauhaus, deco, groovy, memphis, mcm-atomic, neon, art-nouveau. Avoid: none.
+Eras: neutral. Also: swiss, bauhaus, deco, groovy, memphis, mcm-atomic, neon, art-nouveau, nordic, folklore. Avoid: none.
 Fidelity: page costume; forms standard; data whisper. Neutral hero: large title, even rhythm, one accent wash, hairline below. Other eras may use costume on the hero. The work card can keep a feature frame.
 Sections: hero, work, notes. Optional: none.
 Components: toolbar, card, code. Optional: nav-rail.
@@ -18,4 +18,4 @@ Ornament: Era palette, price, and chips. Avoid: Pattern behind body text. Full f
 Deviations: deco|groovy|neon|mcm-atomic|memphis: Era character stays in palette, type, and one accent. Quiet cards inside compact density.
 Demo: demos/apps-dense/site/index.html (deco, light, costume).
 Same HTML for every era. Set data-era, data-mode, and data-fidelity-band on the root.
-Anatomy: references/anatomy.md. Component notes: references/llms/<component>.md.
+Read references/llms/<id>.md per component. Hero: references/hero.md unless whisper. Do not open anatomy.md.

@@ -1,12 +1,12 @@
 import * as React from 'react';
 
-export type FilterGroupProps = Omit<React.ComponentPropsWithoutRef<'div'>, 'size'> & {
+export type FilterGroupProps = Omit<React.ComponentPropsWithoutRef<'details'>, 'size'> & {
   variant?: "default";
   size?: "sm" | "md";
 };
 
 /** Collapsible filter with counts and a show-more control. */
-export const FilterGroup = React.forwardRef<HTMLDivElement, FilterGroupProps>(function FilterGroup(
+export const FilterGroup = React.forwardRef<HTMLDetailsElement, FilterGroupProps>(function FilterGroup(
   { className, variant, size, children, ...rest },
   ref
 ) {
@@ -15,7 +15,7 @@ export const FilterGroup = React.forwardRef<HTMLDivElement, FilterGroupProps>(fu
   if (size != null) dataProps["data-size"] = size;
   const cls = ["ew-filter-group", className].filter(Boolean).join(' ');
   return React.createElement(
-    "div",
+    "details",
     { ref, ...rest, className: cls, ...dataProps },
     children
   );

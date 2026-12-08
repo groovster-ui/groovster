@@ -1024,6 +1024,15 @@
     box-shadow: none;
     background-image: none;
   }
+  [data-era="deco"][data-fidelity-band="whisper"] .ew-ornament-divider,
+  [data-fidelity-band="whisper"] [data-era="deco"] .ew-ornament-divider {
+    display: block;
+    height: 1px;
+    margin: 24px auto;
+    max-width: 680px;
+    background: var(--ew-color-gold, var(--ew-color-border-strong));
+    opacity: 1;
+  }
 
   @media (max-width: 640px) {
     [data-era="deco"] .ew-hero { min-height: 0; padding: 28px 14px 36px; }
@@ -1076,7 +1085,7 @@
   }
 
 
-  [data-era="deco"] :is(.ew-badge, .ew-chip, .ew-nav-rail__item, .ew-pagination__page, .ew-segmented__item, .ew-search, .ew-table, .ew-list-item, .ew-toolbar, .ew-stat, .ew-meter, .ew-empty-state, .ew-code, .ew-media-card, .ew-split, .ew-sheet, .ew-shelf) {
+  [data-era="deco"] :is(.ew-badge, .ew-chip, .ew-nav-rail__item, .ew-pagination__page, .ew-segmented__item, .ew-search, .ew-table, .ew-list-item, .ew-toolbar, .ew-stat, .ew-meter, .ew-empty-state, .ew-code, .ew-media-card, .ew-split, .ew-sheet, .ew-shelf, .ew-accordion, .ew-tree, .ew-combobox, .ew-number-field, .ew-stepper, .ew-file-drop, .ew-timeline, .ew-progress) {
     font-family: var(--ew-font-body, system-ui, sans-serif);
   }
   [data-era="deco"] .ew-table { border-collapse: collapse; }
@@ -1088,7 +1097,8 @@
   [data-era="deco"] .ew-code, [data-era="deco"] .ew-code code { font-family: var(--ew-font-mono, ui-monospace, monospace); }
   [data-era="deco"] .ew-skeleton { background: color-mix(in oklch, var(--ew-color-fg-muted) 18%, var(--ew-color-bg-surface)); }
   [data-era="deco"] .ew-empty-state { border: 1px dashed var(--ew-color-border-subtle); }
-  [data-era="deco"] .ew-meter__bar { border-radius: 999px; }
+  [data-era="deco"] .ew-meter__bar, [data-era="deco"] .ew-progress__bar { border-radius: 999px; }
+  [data-era="deco"] .ew-tree [aria-selected="true"], [data-era="deco"] .ew-stepper__step[aria-current="step"] { font-weight: 700; }
 
   [data-era="deco"] :is(.ew-chip, .ew-badge, .ew-segmented, .ew-search, .ew-code) { border-radius: 0; }
   [data-era="deco"]:not([data-density="compact"]) :is(.ew-toolbar, .ew-search, .ew-code) { box-shadow: inset 0 -1px 0 var(--ew-color-gold, currentColor), inset 0 -4px 0 color-mix(in srgb, var(--ew-color-gold, currentColor) 35%, transparent); }

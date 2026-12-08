@@ -13,6 +13,7 @@ const TAG_RE = /^[a-z][a-z0-9-]*$/;
 const ELEMENT_TYPES = {
   a: 'HTMLAnchorElement',
   button: 'HTMLButtonElement',
+  details: 'HTMLDetailsElement',
   dialog: 'HTMLDialogElement',
   div: 'HTMLDivElement',
   hr: 'HTMLHRElement',
@@ -639,7 +640,7 @@ function packageJsonSource() {
           react: '>=18',
         },
         devDependencies: {
-          '@types/react': '^19.0.2',
+          '@types/react': '^19.3.3',
           react: '^19.0.0',
           typescript: '^7.0.2',
         },

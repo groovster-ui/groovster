@@ -1,0 +1,162 @@
+{
+  "$schema": "../schema/component.schema.json",
+  "id": "chart",
+  "name": "Chart",
+  "summary": "Static SVG chart for a line, area, bars, sparkline, donut, or gauge. Series and threshold bands share one scale. The summary states the values.",
+  "className": "ew-chart",
+  "nativeElement": "figure",
+  "behavior": "css-only",
+  "anatomy": [
+    {
+      "part": "root",
+      "required": true,
+      "selector": ".ew-chart",
+      "description": "Figure that holds the summary, the SVG, the legend, and the readings."
+    },
+    {
+      "part": "title",
+      "required": true,
+      "selector": ".ew-chart__title",
+      "description": "Name of the chart."
+    },
+    {
+      "part": "summary",
+      "required": true,
+      "selector": ".ew-chart__summary",
+      "description": "Sentence that states the current value, the range, and any threshold."
+    },
+    {
+      "part": "svg",
+      "required": false,
+      "selector": ".ew-chart__svg",
+      "description": "Geometry only. Omitted in the empty state."
+    },
+    {
+      "part": "series",
+      "required": false,
+      "selector": ".ew-chart__series",
+      "description": "One time series. Several groups share the same scale."
+    },
+    {
+      "part": "band",
+      "required": false,
+      "selector": ".ew-chart__band",
+      "description": "Threshold band on the same scale as the series."
+    },
+    {
+      "part": "legend",
+      "required": false,
+      "selector": ".ew-chart__legend",
+      "description": "Text labels for series, bands, and low values."
+    },
+    {
+      "part": "readings",
+      "required": false,
+      "selector": ".ew-chart__readings",
+      "description": "Native disclosure with the same numbers as the graphic."
+    },
+    {
+      "part": "empty",
+      "required": false,
+      "selector": ".ew-chart__empty",
+      "description": "Shown when the figure has is-empty and no SVG."
+    }
+  ],
+  "variants": {
+    "variant": {
+      "attribute": "data-variant",
+      "values": [
+        "line",
+        "area",
+        "bar",
+        "bar-horizontal",
+        "sparkline",
+        "donut",
+        "gauge"
+      ],
+      "default": "line",
+      "description": "Chart geometry. Horizontal bars use bar-horizontal."
+    }
+  },
+  "sizes": {
+    "attribute": "data-size",
+    "values": [
+      "sm",
+      "md"
+    ],
+    "default": "md"
+  },
+  "states": [
+    {
+      "name": "hover",
+      "selector": ":hover",
+      "description": "Pointer hover."
+    },
+    {
+      "name": "focus-visible",
+      "selector": ":focus-visible",
+      "description": "Keyboard focus on the readings summary."
+    },
+    {
+      "name": "disabled",
+      "selector": ":disabled, [aria-disabled=true]",
+      "description": "Non-interactive."
+    },
+    {
+      "name": "busy",
+      "selector": "[aria-busy=true]",
+      "description": "Loading."
+    },
+    {
+      "name": "empty",
+      "selector": ".is-empty",
+      "description": "No readings yet."
+    }
+  ],
+  "aria": {
+    "role": "figure",
+    "requiredAttributes": [],
+    "optionalAttributes": [
+      "aria-labelledby"
+    ],
+    "notes": [
+      "The figure summary states the values. The SVG is an image labelled by the title and summary.",
+      "Do not use color as the only sign of a series, a threshold, or a low battery. Name each one in the legend or the summary."
+    ]
+  },
+  "keyboard": [
+    {
+      "keys": "Enter or Space",
+      "action": "Opens the readings table when its summary is focused.",
+      "when": "The readings disclosure is present."
+    }
+  ],
+  "slots": [
+    {
+      "name": "default",
+      "kind": "content",
+      "description": "Summary, SVG, legend, and readings."
+    }
+  ],
+  "canonicalHtml": "<figure class=\"ew-chart\" data-variant=\"line\"><figcaption class=\"ew-chart__caption\"><span class=\"ew-chart__title\" id=\"c1-title\">Indoor</span> <span class=\"ew-chart__summary\" id=\"c1-summary\">Indoor is 68°F now, between 64 and 71°F.</span></figcaption><svg class=\"ew-chart__svg\" viewBox=\"0 0 120 48\" role=\"img\" aria-labelledby=\"c1-title c1-summary\"><g class=\"ew-chart__series\" data-series=\"indoor\" data-tone=\"1\"><path class=\"ew-chart__line\" d=\"M4 26.86 L41.33 32.57 L78.67 12.57 L116 21.14\"></path></g></svg></figure>",
+  "imports": [
+    "@groovster/css/chart.css",
+    "@groovster/css/eras/<era>.css"
+  ],
+  "do": [
+    "Keep one HTML tree and set data-era on an ancestor. Compute geometry apart from the era CSS.",
+    "Put every series and threshold band on one scale, and repeat the numbers in the summary."
+  ],
+  "dont": [
+    "Do not encode a value by color alone, and do not load a chart library.",
+    "Do not restyle series with a display face or change the path to decorate an era."
+  ],
+  "tokenDeps": [
+    "color.fg.*",
+    "color.bg.*",
+    "color.action.*",
+    "color.danger.*",
+    "type.body",
+    "type.mono"
+  ]
+}

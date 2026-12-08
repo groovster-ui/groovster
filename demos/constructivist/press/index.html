@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Press desk</title>
+  <meta name="description" content="A fictional print-shop desk: plates, queues, and sample counts. Nothing here is a live press." />
+  <link rel="stylesheet" href="../../../packages/css/dist/era-widgets.css" />
+  <link rel="stylesheet" href="../site.css" />
+  <script src="../../../packages/elements/dist/era-elements.js" defer></script>
+  <script src="../site.js" defer></script>
+</head>
+<body>
+<div class="ew-root" data-era="constructivist" data-dialect="typographic" data-mode="light" data-fidelity-band="whisper" data-density="compact">
+  <a class="ew-link skip" href="#jobs">Skip to the jobs</a>
+  <div class="wrap">
+    <header class="mast" id="masthead">
+      <div>
+        <p class="note">Press desk · sample</p>
+        <h1>Floor</h1>
+      </div>
+      <nav class="links" aria-label="Primary">
+        <a class="ew-link" href="#figures">Figures</a>
+        <a class="ew-link" href="#jobs">Jobs</a>
+        <button class="ew-button" type="button" data-size="sm">Export sample</button>
+      </nav>
+    </header>
+    <div class="switches">
+      <label class="ew-select"><span class="ew-select__label">Mode</span>
+        <select class="ew-select__control" data-mode-switch><option value="light">Light</option><option value="dark">Dark</option></select>
+      </label>
+      <label class="ew-select"><span class="ew-select__label">Fidelity</span>
+        <select class="ew-select__control" data-band-switch><option value="whisper">Whisper</option><option value="standard">Standard</option><option value="costume">Costume</option></select>
+      </label>
+      <label class="ew-select"><span class="ew-select__label">Dialect</span>
+        <select class="ew-select__control" data-dialect-switch><option value="typographic">Typographic</option><option value="spatial">Spatial</option><option value="montage">Montage</option></select>
+      </label>
+      <label class="ew-select"><span class="ew-select__label">Density</span>
+        <select class="ew-select__control" data-density-switch><option value="compact">Compact</option><option value="comfortable">Comfortable</option></select>
+      </label>
+    </div>
+    <main id="jobs">
+      <div class="ew-alert" data-variant="warning" role="status">
+        <strong class="ew-alert__title">Fictional shop data</strong>
+        <p class="ew-alert__body">These plates are not on a press.</p>
+      </div>
+      <section class="section" id="figures">
+        <h2>Figures</h2>
+        <div class="metrics">
+          <div class="ew-stat"><p class="ew-stat__label">On time</p><p class="ew-stat__value">96%</p></div>
+          <div class="ew-stat"><p class="ew-stat__label">Open</p><p class="ew-stat__value">7</p></div>
+          <div class="ew-stat"><p class="ew-stat__label">Forms out</p><p class="ew-stat__value">42</p></div>
+          <div class="ew-stat"><p class="ew-stat__label">Dwell</p><p class="ew-stat__value">38m</p></div>
+        </div>
+      </section>
+      <section class="section">
+        <h2>Filters</h2>
+        <div class="filters">
+          <div class="ew-text-field">
+            <label class="ew-text-field__label" for="job-search">Search job or form</label>
+            <input id="job-search" class="ew-text-field__control" type="search" data-queue />
+          </div>
+          <label class="ew-select">
+            <span class="ew-select__label">Status</span>
+            <select class="ew-select__control" data-status>
+              <option value="all">All statuses</option>
+              <option value="waiting">Waiting</option>
+              <option value="press">On press</option>
+              <option value="done">Done</option>
+            </select>
+          </label>
+          <label class="ew-switch">
+            <input class="ew-switch__control" type="checkbox" role="switch" />
+            <span class="ew-switch__track" aria-hidden="true"><span class="ew-switch__thumb"></span></span>
+            <span class="ew-switch__label">Freeze sample</span>
+          </label>
+        </div>
+        <p data-queue-live aria-live="polite">6 jobs in view</p>
+      </section>
+      <section class="section">
+        <h2>Queues</h2>
+        <ew-tabs class="ew-tabs">
+          <div role="tablist" aria-label="Queues">
+            <button type="button" role="tab" id="tab-all" aria-selected="true" aria-controls="panel-all">All</button>
+            <button type="button" role="tab" id="tab-hold" aria-selected="false" aria-controls="panel-hold" tabindex="-1">Holds</button>
+          </div>
+          <div role="tabpanel" id="panel-all" aria-labelledby="tab-all">
+            <div class="table-wrap">
+              <table>
+                <caption class="note">Sample jobs</caption>
+                <thead><tr><th scope="col">Job</th><th scope="col">Form</th><th scope="col">Window</th><th scope="col">Status</th></tr></thead>
+                <tbody>
+                  <tr data-row data-status="waiting"><td>PL-1044</td><td>Cedar plate</td><td>06:10</td><td><span class="ew-badge">Waiting</span></td></tr>
+                  <tr data-row data-status="press"><td>PL-1048</td><td>River cover</td><td>06:40</td><td><span class="ew-badge">On press</span></td></tr>
+                  <tr data-row data-status="done"><td>PL-0981</td><td>West insert</td><td>05:20</td><td><span class="ew-badge">Done</span></td></tr>
+                  <tr data-row data-status="waiting"><td>PL-1102</td><td>North form</td><td>07:05</td><td><span class="ew-badge">Waiting</span></td></tr>
+                  <tr data-row data-status="press"><td>PL-1110</td><td>River cover</td><td>07:30</td><td><span class="ew-badge">On press</span></td></tr>
+                  <tr data-row data-status="done"><td>PL-0877</td><td>Yard card</td><td>03:40</td><td><span class="ew-badge">Done</span></td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <div role="tabpanel" id="panel-hold" aria-labelledby="tab-hold" hidden>
+            <p class="measure">No held form in this sample. The queue above is the whole desk.</p>
+          </div>
+        </ew-tabs>
+      </section>
+      <footer class="foot"><p class="note">Press desk · fictional board. No press is connected.</p></footer>
+    </main>
+  </div>
+</div>
+</body>
+</html>

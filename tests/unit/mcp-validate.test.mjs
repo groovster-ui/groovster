@@ -48,10 +48,10 @@ test('unknown ew-* classes — exact fix message', () => {
     detail: 'full',
   });
   assert.equal(out.pass, false);
-  const prefix = 'change ew-foobar to one of:';
-  const match = out.fixes.find((f) => f.startsWith(prefix));
-  assert.ok(match, `expected fix starting with ${prefix}`);
-  assert.match(match, /ew-button/);
+  const match = out.fixes.find((f) => f.startsWith('change ew-foobar to ew-'));
+  assert.ok(match, `expected a short class fix, got ${JSON.stringify(out.fixes)}`);
+  assert.ok(match.length < 180, match);
+  assert.ok((match.match(/ew-[a-z0-9-]+/g) || []).length <= 4, match);
   assert.ok(out.issues.some((i) => i.change === match));
 });
 

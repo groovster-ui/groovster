@@ -14,14 +14,14 @@
     },
     {
       "path": "era-widgets/product-card.example.html",
-      "content": "<!-- Era Widgets Product card — set data-era on an ancestor -->\n<div class=\"ew-product-card\"></div>\n",
+      "content": "<!-- Era Widgets Product card — set data-era on an ancestor -->\n<div class=\"ew-product-card\"><div class=\"ew-product-card__media\"></div><h3 class=\"ew-product-card__title\">Ceramic lamp</h3><p class=\"ew-price ew-product-card__price\">$36</p><p class=\"ew-product-card__meta\">In stock</p></div>\n",
       "type": "registry:file",
       "target": "components/era-widgets/product-card.example.html"
     }
   ],
   "meta": {
     "className": "ew-product-card",
-    "canonicalHtml": "<div class=\"ew-product-card\"></div>",
+    "canonicalHtml": "<div class=\"ew-product-card\"><div class=\"ew-product-card__media\"></div><h3 class=\"ew-product-card__title\">Ceramic lamp</h3><p class=\"ew-price ew-product-card__price\">$36</p><p class=\"ew-product-card__meta\">In stock</p></div>",
     "cssPackage": "@groovster/css/product-card.css"
   }
 }

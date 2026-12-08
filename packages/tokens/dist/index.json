@@ -2,8 +2,9 @@
   "version": "0.1.0-alpha.0",
   "eras": [
     "art-nouveau",
+    "arts-and-crafts",
     "bauhaus",
-    "de-stijl",
+    "constructivist",
     "deco",
     "folklore",
     "futurist",
@@ -13,7 +14,8 @@
     "neon",
     "neutral",
     "nordic",
-    "swiss"
+    "swiss",
+    "victorian"
   ],
   "tiers": [
     1,

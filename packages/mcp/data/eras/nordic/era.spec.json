@@ -22,18 +22,18 @@
     "surface": "Matte paper and saturated spot inks",
     "elevation": "Low, soft lift",
     "ornament": "Oversized cut-paper leaves and petals, sparse on surfaces",
-    "typeVoice": "Geometric display, readable humanist body",
+    "typeVoice": "Josefin Sans geometric display, distinct from Bauhaus; readable humanist body",
     "motion": "Gentle, restrained ease",
     "density": "Generous but compact-capable",
     "iconography": "Simple rounded silhouettes"
   },
   "fonts": {
-    "display": "League Spartan",
+    "display": "Josefin Sans",
     "body": "Work Sans",
     "mono": "Courier Prime",
     "license": "OFL-1.1",
     "sources": [
-      "https://fonts.google.com/specimen/League+Spartan",
+      "https://fonts.google.com/specimen/Josefin+Sans",
       "https://fonts.google.com/specimen/Work+Sans",
       "https://fonts.google.com/specimen/Courier+Prime"
     ]
@@ -105,7 +105,7 @@
       "shape: Rounded rectangles with selective asymmetric organic corners",
       "edge: Fine dark outlines, no heavy outlines everywhere",
       "ornament: Oversized cut-paper leaves and petals, sparse on surfaces",
-      "type: League Spartan + Work Sans + Courier Prime",
+      "type: Josefin Sans + Work Sans + Courier Prime",
       "fidelity: whisper | standard | costume (default)",
       "modes: light, dark",
       "dialects: botanical-pop | minimal | folk",

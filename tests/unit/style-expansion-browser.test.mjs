@@ -10,7 +10,7 @@ import { loadEraCatalog } from '../../tools/gen/src/era-catalog.js';
 
 const REPO=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'../..');
 const catalog=loadEraCatalog();
-const familyIds=['nordic','futurist','folklore'];
+const familyIds=['nordic','futurist','folklore','constructivist'];
 const dialects={'mcm-atomic':['organic'],deco:['riviera'],groovy:['liquid'],memphis:['new-wave']};
 const cases=catalog.flatMap(era=>familyIds.includes(era.id)
   ? ['',...era.dialects.map(d=>d.id)].map(d=>[era.id,d])
@@ -25,7 +25,7 @@ function serve(){
   });
   return new Promise(resolve=>server.listen(0,'127.0.0.1',()=>resolve(server)));
 }
-test('style lab renders every new dialect in both modes and all three fidelity bands', {timeout:120000}, async()=>{
+test('style lab renders every new dialect in both modes and all three fidelity bands', {timeout:180000}, async()=>{
   const server=await serve();let browser;
   try{
     browser=await chromium.launch();

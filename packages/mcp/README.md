@@ -6,12 +6,14 @@ MCP server for Era Widgets. Compact replies by default (`detail: "full"` for mor
 
 | Tool | Default return |
 |---|---|
+| `recommend` | era, fidelity, and a recipe brief: sections, components, layout, a11y, and hero HTML unless the page is whisper |
+| `get_component` | HTML snippet + CSS import + one a11y note |
+| `list_components` | ids only, or one HTML snippet when `query` is set |
+| `find_recipe` | ranked recipes; only the first hit includes the brief |
+| `validate` | `pass` + exact `change X to Y` fixes. `recipe` checks required widgets and one h1 |
 | `list_eras` | id, oneLiner, fidelity bands (`whisper\|standard\|costume`; costume default), bestFit (2) |
 | `get_era_spec` | 10–20 line era card + top neverDo |
-| `get_component` | HTML snippet + CSS import + one a11y note |
-| `install` | npm / registry / copy steps |
-| `recommend` | era + fidelityBand (`whisper` \| `standard` \| `costume`) + dialect, plus a recipe id and card path when the description matches a website |
-| `validate` | `pass` + exact `change X to Y` fixes |
+| `install` | copy steps for CSS and `era-elements.js` |
 
 ## Run
 

@@ -3,7 +3,7 @@ GENERATED FILE — do not edit. Source: spec/recipes/. Run: pnpm gen
 # Streaming shelf (streaming)
 A title hero, horizontal shelves of posters, and a detail dialog. Posters keep a fixed ratio.
 Category: Hero, shelves, and a title dialog
-Eras: neutral. Also: swiss, bauhaus, deco, groovy, memphis, mcm-atomic, neon, art-nouveau. Avoid: none.
+Eras: neutral. Also: swiss, bauhaus, deco, groovy, memphis, mcm-atomic, neon, art-nouveau, futurist. Avoid: none.
 Fidelity: page whisper; forms whisper; data whisper. Compact density. Costume stays on the hero only when the page has one.
 Sections: hero, shelves, detail. Optional: none.
 Components: toolbar, shelf, media-card. Optional: dialog, pagination.
@@ -18,4 +18,4 @@ Ornament: Era palette, price, and chips. Avoid: Pattern behind body text. Full f
 Deviations: deco|groovy|neon|mcm-atomic|memphis: Era character stays in palette, type, and one accent. Quiet cards inside compact density.
 Demo: demos/apps-dense/stream/index.html (neon, dark, costume).
 Same HTML for every era. Set data-era, data-mode, and data-fidelity-band on the root.
-Anatomy: references/anatomy.md. Component notes: references/llms/<component>.md.
+Read references/llms/<id>.md per component. Hero: references/hero.md unless whisper. Do not open anatomy.md.

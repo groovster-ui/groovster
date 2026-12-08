@@ -1,11 +1,18 @@
 /* GENERATED FILE — do not edit. Source: spec/. Run: pnpm gen */
 
 @font-face {
-  font-family: "Bodoni Moda";
+  font-family: "Fraunces";
   font-style: normal;
   font-weight: 400;
   font-display: swap;
-  src: local("Bodoni Moda");
+  src: url("../fonts/Fraunces-Regular.woff2") format("woff2"), local("Fraunces");
+}
+@font-face {
+  font-family: "Fraunces";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("../fonts/Fraunces-Bold.woff2") format("woff2"), local("Fraunces");
 }
 @font-face {
   font-family: "Work Sans";
@@ -58,7 +65,7 @@
     --ew-radius-lg: 16px;
     --ew-radius-pill: 20px;
     --ew-radius-organic: 23px;
-    --ew-font-display: "Bodoni Moda", serif;
+    --ew-font-display: Fraunces, serif;
     --ew-font-body: "Work Sans", system-ui, sans-serif;
     --ew-font-mono: "Courier Prime", monospace;
     --ew-color-fg-default: var(--ew-color-ink);
@@ -115,7 +122,7 @@
     --ew-radius-lg: 16px;
     --ew-radius-pill: 20px;
     --ew-radius-organic: 23px;
-    --ew-font-display: "Bodoni Moda", serif;
+    --ew-font-display: Fraunces, serif;
     --ew-font-body: "Work Sans", system-ui, sans-serif;
     --ew-font-mono: "Courier Prime", monospace;
     --ew-color-fg-default: var(--ew-color-ink);
@@ -211,7 +218,7 @@
 }
 @layer decorators {
 
-  [data-era="folklore"] :is(.ew-badge, .ew-chip, .ew-nav-rail__item, .ew-pagination__page, .ew-segmented__item, .ew-search, .ew-table, .ew-list-item, .ew-toolbar, .ew-stat, .ew-meter, .ew-empty-state, .ew-code, .ew-media-card, .ew-split, .ew-sheet, .ew-shelf) {
+  [data-era="folklore"] :is(.ew-badge, .ew-chip, .ew-nav-rail__item, .ew-pagination__page, .ew-segmented__item, .ew-search, .ew-table, .ew-list-item, .ew-toolbar, .ew-stat, .ew-meter, .ew-empty-state, .ew-code, .ew-media-card, .ew-split, .ew-sheet, .ew-shelf, .ew-accordion, .ew-tree, .ew-combobox, .ew-number-field, .ew-stepper, .ew-file-drop, .ew-timeline, .ew-progress) {
     font-family: var(--ew-font-body, system-ui, sans-serif);
   }
   [data-era="folklore"] .ew-table { border-collapse: collapse; }
@@ -223,7 +230,8 @@
   [data-era="folklore"] .ew-code, [data-era="folklore"] .ew-code code { font-family: var(--ew-font-mono, ui-monospace, monospace); }
   [data-era="folklore"] .ew-skeleton { background: color-mix(in oklch, var(--ew-color-fg-muted) 18%, var(--ew-color-bg-surface)); }
   [data-era="folklore"] .ew-empty-state { border: 1px dashed var(--ew-color-border-subtle); }
-  [data-era="folklore"] .ew-meter__bar { border-radius: 999px; }
+  [data-era="folklore"] .ew-meter__bar, [data-era="folklore"] .ew-progress__bar { border-radius: 999px; }
+  [data-era="folklore"] .ew-tree [aria-selected="true"], [data-era="folklore"] .ew-stepper__step[aria-current="step"] { font-weight: 700; }
 
   [data-era="folklore"] { --ew-expansion-art: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20320%20160%22%3E%3Ccircle%20cx%3D%22195%22%20cy%3D%2243%22%20r%3D%2227%22%20fill%3D%22%23f0d5a1%22%2F%3E%3Cpath%20fill%3D%22%2340515a%22%20d%3D%22M0%20116L38%2060L60%20105L104%2036L138%20102L167%2064L202%20111L249%2043L282%2097L320%2068V160H0Z%22%2F%3E%3Cpath%20fill%3D%22%23718149%22%20d%3D%22M0%20160Q59%20104%20134%20135Q188%20151%20244%20121Q291%20111%20320%20131V160Z%22%2F%3E%3Cpath%20d%3D%22M24%20160L28%2025M28%2086L2%2056M28%2067L78%2026M289%20160L281%203M281%2067L319%2033M281%2094L238%2054%22%20stroke%3D%22%23a46542%22%20stroke-width%3D%228%22%20fill%3D%22none%22%2F%3E%3Cg%20fill%3D%22%23c38a42%22%3E%3Cpath%20d%3D%22M30%2045Q9%2017%2012%203Q34%209%2030%2045ZM45%2057Q52%2022%2078%2025Q75%2050%2045%2057ZM270%2060Q239%2045%20247%2027Q270%2032%20270%2060ZM284%2034Q303%204%20320%2012Q312%2037%20284%2034Z%22%2F%3E%3C%2Fg%3E%3Cg%20fill%3D%22%23f0d5a1%22%3E%3Ccircle%20cx%3D%2298%22%20cy%3D%2214%22%20r%3D%222%22%2F%3E%3Ccircle%20cx%3D%22135%22%20cy%3D%2235%22%20r%3D%222%22%2F%3E%3Ccircle%20cx%3D%22229%22%20cy%3D%2215%22%20r%3D%222%22%2F%3E%3Cpath%20d%3D%22M153%2012l2%205%205%202-5%202-2%205-2-5-5-2%205-2Z%22%2F%3E%3C%2Fg%3E%3Cpath%20d%3D%22M82%20160Q83%20123%2063%20108M80%20144L102%20126M111%20160Q109%20143%20128%20127M242%20160Q249%20138%20233%20121M245%20146L269%20131%22%20fill%3D%22none%22%20stroke%3D%22%23c7ad63%22%20stroke-width%3D%222%22%2F%3E%3C%2Fsvg%3E"); --ew-expansion-radius: 20px 14px 24px 15px; --ew-expansion-rule: 2px; --ew-print-ink: #263746; }
   [data-era="folklore"] .ew-hero { position: relative; isolation: isolate; display: grid; align-items: center; min-height: min(42vh, 350px); padding: clamp(24px, 5vw, 64px); background: var(--ew-color-bg-surface); border-bottom: var(--ew-expansion-rule) solid var(--ew-color-border-strong); }
@@ -315,5 +323,12 @@
   [data-era="folklore"] .ew-card__header { border-block-end: 3px double var(--ew-color-border-subtle); }
   [data-era="folklore"][data-fidelity-band="whisper"] .ew-card__header,
   [data-fidelity-band="whisper"] [data-era="folklore"] .ew-card__header { border-block-end: 1px solid var(--ew-color-border-subtle); }
+  [data-era="folklore"] .ew-hero { display: flex; flex-direction: column; align-items: stretch; justify-content: flex-start; min-height: 0; padding: 0; }
+  [data-era="folklore"] .ew-hero__stage { position: relative; inset: auto; width: 100%; height: 0; }
+  [data-era="folklore"] .ew-hero__content, [data-era="folklore"] .ew-hero:has(.ew-hero__stage) .ew-hero__content { max-width: 40rem; padding: clamp(20px, 4vw, 48px); }
+  [data-era="folklore"]:not([data-fidelity-band="whisper"]):not([data-fidelity-band="standard"]):not([data-fidelity-band="default"]):not([data-fidelity-band="signature"]):not([data-fidelity-band="whisper"] *):not([data-fidelity-band="standard"] *):not([data-fidelity-band="default"] *):not([data-fidelity-band="signature"] *) .ew-hero__stage,
+  [data-fidelity-band="costume"] [data-era="folklore"] .ew-hero__stage { height: 220px; background-color: var(--ew-print-ink); background-position: center 18%; background-size: cover; }
+  @media (max-width: 620px) { [data-era="folklore"] .ew-hero__stage { position: relative; inset: auto; width: 100%; height: 0; } [data-era="folklore"] .ew-hero:has(.ew-hero__stage) { padding-bottom: 0; } [data-era="folklore"]:not([data-fidelity-band="whisper"]):not([data-fidelity-band="standard"]):not([data-fidelity-band="default"]):not([data-fidelity-band="signature"]):not([data-fidelity-band="whisper"] *):not([data-fidelity-band="standard"] *):not([data-fidelity-band="default"] *):not([data-fidelity-band="signature"] *) .ew-hero__stage,
+  [data-fidelity-band="costume"] [data-era="folklore"] .ew-hero__stage { height: 148px; background-position: center 30%; } }
 
 }

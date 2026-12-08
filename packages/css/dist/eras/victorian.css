@@ -1,0 +1,313 @@
+/* GENERATED FILE — do not edit. Source: spec/. Run: pnpm gen */
+
+@font-face {
+  font-family: "Cormorant Garamond";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("../fonts/CormorantGaramond-Regular.woff2") format("woff2"), local("Cormorant Garamond");
+}
+@font-face {
+  font-family: "Cormorant Garamond";
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("../fonts/CormorantGaramond-SemiBold.woff2") format("woff2"), local("Cormorant Garamond");
+}
+@font-face {
+  font-family: "Cormorant Garamond";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("../fonts/CormorantGaramond-Bold.woff2") format("woff2"), local("Cormorant Garamond");
+}
+@font-face {
+  font-family: "Cormorant Garamond";
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url("../fonts/CormorantGaramond-Italic.woff2") format("woff2"), local("Cormorant Garamond");
+}
+@font-face {
+  font-family: "Source Sans 3";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("../fonts/SourceSans3-Regular.woff2") format("woff2"), local("Source Sans 3");
+}
+@font-face {
+  font-family: "Source Sans 3";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("../fonts/SourceSans3-Bold.woff2") format("woff2"), local("Source Sans 3");
+}
+@font-face {
+  font-family: "Source Code Pro";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("../fonts/SourceCodePro-Regular.woff2") format("woff2"), local("Source Code Pro");
+}
+@font-face {
+  font-family: "Source Code Pro";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("../fonts/SourceCodePro-Bold.woff2") format("woff2"), local("Source Code Pro");
+}
+@layer tokens {
+  [data-era="victorian"], [data-era="victorian"][data-mode="light"] {
+    --ew-era: victorian;
+    --ew-mode: light;
+    --ew-color-cream: #F3E6D0;
+    --ew-color-sand: #E6D3B4;
+    --ew-color-white: #FBF7F0;
+    --ew-color-teal: #1E3F36;
+    --ew-color-coral: #6E2430;
+    --ew-color-mustard: #6B4F1E;
+    --ew-color-ink: #241816;
+    --ew-color-accent-solid: #6E2430;
+    --ew-color-accent-fg: #FBF7F0;
+    --ew-color-danger-solid: #8E2424;
+    --ew-color-danger-fg: #FFFFFF;
+    --ew-space-0: 0px;
+    --ew-space-1: 4px;
+    --ew-space-2: 8px;
+    --ew-space-3: 12px;
+    --ew-space-4: 16px;
+    --ew-space-5: 24px;
+    --ew-space-6: 32px;
+    --ew-space-7: 48px;
+    --ew-space-8: 64px;
+    --ew-radius-none: 0px;
+    --ew-radius-sm: 0px;
+    --ew-radius-md: 0px;
+    --ew-radius-lg: 0px;
+    --ew-radius-pill: 999px;
+    --ew-radius-organic: 26px;
+    --ew-font-display: "Cormorant Garamond", serif;
+    --ew-font-body: "Source Sans 3", system-ui, sans-serif;
+    --ew-font-mono: "Source Code Pro", monospace;
+    --ew-color-fg-default: var(--ew-color-ink);
+    --ew-color-fg-muted: color-mix(in oklch, var(--ew-color-ink) 72%, var(--ew-color-cream));
+    --ew-color-fg-inverse: var(--ew-color-cream);
+    --ew-color-bg-page: var(--ew-color-cream);
+    --ew-color-bg-surface: var(--ew-color-white);
+    --ew-color-bg-elevated: var(--ew-color-white);
+    --ew-color-border-subtle: color-mix(in oklch, var(--ew-color-ink) 22%, var(--ew-color-cream));
+    --ew-color-border-strong: var(--ew-color-ink);
+    --ew-color-action-bg: var(--ew-color-accent-solid);
+    --ew-color-action-fg: var(--ew-color-accent-fg);
+    --ew-color-action-hover: color-mix(in oklch, var(--ew-color-accent-solid) 88%, var(--ew-color-cream));
+    --ew-color-field-bg: var(--ew-color-white);
+    --ew-color-field-border: var(--ew-color-ink);
+    --ew-color-field-focus: var(--ew-color-mustard);
+    --ew-color-overlay: color-mix(in oklch, var(--ew-color-ink) 40%, transparent);
+    --ew-color-track-off: var(--ew-color-sand);
+    --ew-color-track-on: var(--ew-color-accent-solid);
+    --ew-color-danger-bg: var(--ew-color-danger-solid);
+    --ew-elevation-1: 0px 4px 12px 0px color-mix(in oklch, var(--ew-color-ink) 12%, transparent);
+    --ew-elevation-2: 0px 6px 12px 0px color-mix(in oklch, var(--ew-color-ink) 12%, transparent);
+    --ew-elevation-dialog: 0px 8px 12px 0px color-mix(in oklch, var(--ew-color-ink) 12%, transparent);
+    color: var(--ew-color-fg-default);
+    background: var(--ew-color-bg-page);
+    font-family: var(--ew-font-body, system-ui, sans-serif);
+  }
+  [data-era="victorian"][data-mode="dark"] {
+    --ew-era: victorian;
+    --ew-mode: dark;
+    --ew-color-cream: #1C1214;
+    --ew-color-sand: #3A2A2E;
+    --ew-color-white: #2A1C20;
+    --ew-color-teal: #C9D5CC;
+    --ew-color-coral: #F0C2C4;
+    --ew-color-mustard: #E6D0A0;
+    --ew-color-ink: #F6EDE3;
+    --ew-color-accent-solid: #E6D0A0;
+    --ew-color-accent-fg: #1C1214;
+    --ew-color-danger-solid: #FFB4AC;
+    --ew-color-danger-fg: #2A1614;
+    --ew-space-0: 0px;
+    --ew-space-1: 4px;
+    --ew-space-2: 8px;
+    --ew-space-3: 12px;
+    --ew-space-4: 16px;
+    --ew-space-5: 24px;
+    --ew-space-6: 32px;
+    --ew-space-7: 48px;
+    --ew-space-8: 64px;
+    --ew-radius-none: 0px;
+    --ew-radius-sm: 0px;
+    --ew-radius-md: 0px;
+    --ew-radius-lg: 0px;
+    --ew-radius-pill: 999px;
+    --ew-radius-organic: 26px;
+    --ew-font-display: "Cormorant Garamond", serif;
+    --ew-font-body: "Source Sans 3", system-ui, sans-serif;
+    --ew-font-mono: "Source Code Pro", monospace;
+    --ew-color-fg-default: var(--ew-color-ink);
+    --ew-color-fg-muted: color-mix(in oklch, var(--ew-color-ink) 70%, var(--ew-color-cream));
+    --ew-color-fg-inverse: var(--ew-color-cream);
+    --ew-color-bg-page: var(--ew-color-cream);
+    --ew-color-bg-surface: var(--ew-color-sand);
+    --ew-color-bg-elevated: var(--ew-color-white);
+    --ew-color-border-subtle: color-mix(in oklch, var(--ew-color-ink) 28%, var(--ew-color-cream));
+    --ew-color-border-strong: var(--ew-color-ink);
+    --ew-color-action-bg: var(--ew-color-accent-solid);
+    --ew-color-action-fg: var(--ew-color-accent-fg);
+    --ew-color-action-hover: color-mix(in oklch, var(--ew-color-accent-solid) 88%, var(--ew-color-cream));
+    --ew-color-field-bg: var(--ew-color-white);
+    --ew-color-field-border: var(--ew-color-ink);
+    --ew-color-field-focus: var(--ew-color-mustard);
+    --ew-color-overlay: color-mix(in oklch, var(--ew-color-cream) 72%, transparent);
+    --ew-color-track-off: var(--ew-color-sand);
+    --ew-color-track-on: var(--ew-color-accent-solid);
+    --ew-color-danger-bg: var(--ew-color-danger-solid);
+    --ew-elevation-1: 0px 4px 12px 0px color-mix(in oklch, var(--ew-color-ink) 12%, transparent);
+    --ew-elevation-2: 0px 6px 12px 0px color-mix(in oklch, var(--ew-color-ink) 12%, transparent);
+    --ew-elevation-dialog: 0px 8px 12px 0px color-mix(in oklch, var(--ew-color-ink) 12%, transparent);
+    color: var(--ew-color-fg-default);
+    background: var(--ew-color-bg-page);
+    font-family: var(--ew-font-body, system-ui, sans-serif);
+  }
+}
+@layer era {
+  [data-era="victorian"] {
+    --ew-fidelity-default: 75;
+    --ew-structure-control-radius: 0px;
+    --ew-structure-surface-radius: 0px;
+    --ew-structure-button-border-width: 1px;
+    --ew-structure-button-border-style: solid;
+    --ew-structure-button-letter-spacing: 0.08em;
+    --ew-structure-button-text-transform: uppercase;
+    --ew-structure-button-font-weight: 600;
+    --ew-structure-button-shadow: none;
+    --ew-structure-button-clip: none;
+    --ew-structure-button-padding-x: 18px;
+    --ew-structure-button-padding-y: 10px;
+    --ew-structure-button-bevel: none;
+    --ew-structure-card-border-width: 1px;
+    --ew-structure-card-border-style: solid;
+    --ew-structure-card-shadow: none;
+    --ew-structure-card-raised-shadow: none;
+    --ew-structure-card-clip: none;
+    --ew-structure-card-padding: 0;
+    --ew-structure-card-title-tracking: 0;
+    --ew-structure-card-header-rule-display: block;
+    --ew-structure-card-header-rule: linear-gradient(90deg, transparent, var(--ew-color-border-strong), transparent);
+    --ew-structure-card-ornament-content: none;
+    --ew-structure-card-ornament-opacity: 0;
+    --ew-structure-card-ornament-bg: none;
+    --ew-structure-card-ornament-size: auto;
+    --ew-structure-card-ornament-blend: normal;
+    --ew-structure-field-border-width: 1px;
+    --ew-structure-field-border-style: solid;
+    --ew-structure-field-radius: 0px;
+    --ew-structure-dialog-border-width: 1px;
+    --ew-structure-dialog-border-style: solid;
+    --ew-structure-dialog-radius: 0px;
+    --ew-structure-dialog-shadow: none;
+    --ew-structure-dialog-clip: none;
+    --ew-structure-tabs-indicator-height: 2px;
+    --ew-structure-tabs-indicator-style: solid;
+    --ew-structure-tabs-radius: 0px;
+    --ew-structure-switch-track-radius: 999px;
+    --ew-structure-switch-thumb-radius: 999px;
+    --ew-structure-switch-shadow: none;
+    --ew-structure-tooltip-radius: 0px;
+    --ew-structure-tooltip-shadow: none;
+    --ew-structure-tooltip-padding: 6px 8px;
+    --ew-structure-slider-track-height: 4px;
+    --ew-structure-slider-thumb-size: 14px;
+    --ew-structure-slider-track-radius: 0px;
+  }
+  [data-era="victorian"][data-fidelity-band="whisper"],
+  [data-fidelity-band="whisper"] [data-era="victorian"],
+  [data-era="victorian"][data-fidelity-band="standard"],
+  [data-fidelity-band="standard"] [data-era="victorian"],
+  [data-era="victorian"][data-fidelity-band="default"],
+  [data-fidelity-band="default"] [data-era="victorian"],
+  [data-era="victorian"][data-fidelity-band="signature"],
+  [data-fidelity-band="signature"] [data-era="victorian"] {
+    --ew-structure-card-ornament-opacity: 0;
+    --ew-structure-button-clip: none;
+    --ew-structure-card-clip: none;
+    --ew-structure-button-shadow: none;
+    --ew-structure-card-raised-shadow: var(--ew-elevation-1, none);
+  }
+}
+@layer decorators {
+
+  [data-era="victorian"] :is(.ew-badge, .ew-chip, .ew-nav-rail__item, .ew-pagination__page, .ew-segmented__item, .ew-search, .ew-table, .ew-list-item, .ew-toolbar, .ew-stat, .ew-meter, .ew-empty-state, .ew-code, .ew-media-card, .ew-split, .ew-sheet, .ew-shelf, .ew-accordion, .ew-tree, .ew-combobox, .ew-number-field, .ew-stepper, .ew-file-drop, .ew-timeline, .ew-progress) {
+    font-family: var(--ew-font-body, system-ui, sans-serif);
+  }
+  [data-era="victorian"] .ew-table { border-collapse: collapse; }
+  [data-era="victorian"] .ew-table tbody tr:nth-child(even) { background: color-mix(in oklch, var(--ew-color-fg-default) 5%, transparent); }
+  [data-era="victorian"] .ew-list-item + .ew-list-item { border-top: 1px solid var(--ew-color-border-subtle); }
+  [data-era="victorian"] .ew-nav-rail__item[aria-current="page"], [data-era="victorian"] .ew-list-item[aria-current="true"] { font-weight: 700; box-shadow: inset 3px 0 0 var(--ew-color-action-bg); }
+  [data-era="victorian"] .ew-pagination__page[aria-current="page"] { font-weight: 700; box-shadow: inset 0 -2px 0 var(--ew-color-action-bg); }
+  [data-era="victorian"] .ew-stat { background: var(--ew-color-bg-surface); padding: var(--ew-card-pad, 12px); }
+  [data-era="victorian"] .ew-code, [data-era="victorian"] .ew-code code { font-family: var(--ew-font-mono, ui-monospace, monospace); }
+  [data-era="victorian"] .ew-skeleton { background: color-mix(in oklch, var(--ew-color-fg-muted) 18%, var(--ew-color-bg-surface)); }
+  [data-era="victorian"] .ew-empty-state { border: 1px dashed var(--ew-color-border-subtle); }
+  [data-era="victorian"] .ew-meter__bar, [data-era="victorian"] .ew-progress__bar { border-radius: 999px; }
+  [data-era="victorian"] .ew-tree [aria-selected="true"], [data-era="victorian"] .ew-stepper__step[aria-current="step"] { font-weight: 700; }
+
+  [data-era="victorian"] { --ew-vic-line: #6B4F1E; }
+  [data-era="victorian"][data-mode="dark"] { --ew-vic-line: #E6D0A0; }
+  [data-era="victorian"] .ew-hero { display: block; min-height: 0; padding: clamp(28px, 5vw, 56px); background: var(--ew-color-bg-page); border: 0; text-align: start; }
+  [data-era="victorian"] :is(.ew-hero__stage,.ew-hero__backdrop) { display: none; }
+  [data-era="victorian"] .ew-hero__panel { position: relative; background: var(--ew-color-bg-surface); padding: clamp(28px, 5vw, 64px) clamp(20px, 4vw, 56px); }
+  [data-era="victorian"]:not([data-fidelity-band="whisper"]):not([data-fidelity-band="standard"]):not([data-fidelity-band="default"]):not([data-fidelity-band="signature"]):not([data-fidelity-band="whisper"] *):not([data-fidelity-band="standard"] *):not([data-fidelity-band="default"] *):not([data-fidelity-band="signature"] *):not([data-dialect="parlor"]) .ew-hero,
+  [data-fidelity-band="costume"] [data-era="victorian"]:not([data-dialect="parlor"]) .ew-hero { text-align: center; }
+  [data-era="victorian"]:not([data-fidelity-band="whisper"]):not([data-fidelity-band="standard"]):not([data-fidelity-band="default"]):not([data-fidelity-band="signature"]):not([data-fidelity-band="whisper"] *):not([data-fidelity-band="standard"] *):not([data-fidelity-band="default"] *):not([data-fidelity-band="signature"] *):not([data-dialect="parlor"]) .ew-hero__panel,
+  [data-fidelity-band="costume"] [data-era="victorian"]:not([data-dialect="parlor"]) .ew-hero__panel { border: 1px solid var(--ew-vic-line); box-shadow: inset 0 0 0 7px var(--ew-color-bg-surface), inset 0 0 0 8px var(--ew-vic-line); background-image: linear-gradient(var(--ew-color-fg-default),var(--ew-color-fg-default)),linear-gradient(var(--ew-color-fg-default),var(--ew-color-fg-default)),linear-gradient(var(--ew-color-fg-default),var(--ew-color-fg-default)),linear-gradient(var(--ew-color-fg-default),var(--ew-color-fg-default)); background-size: 14px 14px; background-position: -1px -1px, calc(100% + 1px) -1px, -1px calc(100% + 1px), calc(100% + 1px) calc(100% + 1px); background-repeat: no-repeat; }
+  [data-era="victorian"] .ew-hero__title { font-family: var(--ew-font-display); font-weight: 600; font-size: clamp(2.6rem, 6vw, 5rem); line-height: 0.95; letter-spacing: -0.02em; margin-inline: auto; max-width: 16ch; }
+  [data-era="victorian"] .ew-hero__subtitle { max-width: 38ch; margin-inline: auto; }
+  [data-era="victorian"] .ew-hero__eyebrow { letter-spacing: 0.18em; text-transform: uppercase; }
+  [data-era="victorian"] :is(.ew-card,.ew-dialog,.ew-stat,.ew-sheet,.ew-media-card) { border-radius: 0; box-shadow: none; }
+  [data-era="victorian"] :is(.ew-button,.ew-icon-button,.ew-text-field__control,.ew-textarea__control,.ew-select__control,.ew-select__trigger,.ew-badge,.ew-chip) { border-radius: 0; }
+  [data-era="victorian"] :is(.ew-card__header,.ew-dialog__header) { border-block-end: 1px solid var(--ew-vic-line); }
+  [data-era="victorian"] :is(.ew-card__title,.ew-card__header h3,.ew-section-heading,.ew-stat__value) { font-family: var(--ew-font-display); font-weight: 600; }
+  [data-era="victorian"] .ew-ornament-divider[data-variant="ornament"] { height: 10px; border: 0; background: linear-gradient(var(--ew-vic-line),var(--ew-vic-line)) center / 100% 1px no-repeat, linear-gradient(var(--ew-vic-line),var(--ew-vic-line)) center / 10px 10px no-repeat; }
+  [data-era="victorian"][data-fidelity-band="whisper"] .ew-hero,
+  [data-fidelity-band="whisper"] [data-era="victorian"] .ew-hero,
+  [data-era="victorian"][data-fidelity-band="standard"] .ew-hero,
+  [data-fidelity-band="standard"] [data-era="victorian"] .ew-hero,
+  [data-era="victorian"][data-fidelity-band="default"] .ew-hero,
+  [data-fidelity-band="default"] [data-era="victorian"] .ew-hero,
+  [data-era="victorian"][data-fidelity-band="signature"] .ew-hero,
+  [data-fidelity-band="signature"] [data-era="victorian"] .ew-hero { text-align: start; }
+  [data-era="victorian"][data-fidelity-band="whisper"] :is(.ew-hero__title,.ew-hero__subtitle),
+  [data-fidelity-band="whisper"] [data-era="victorian"] :is(.ew-hero__title,.ew-hero__subtitle),
+  [data-era="victorian"][data-fidelity-band="standard"] :is(.ew-hero__title,.ew-hero__subtitle),
+  [data-fidelity-band="standard"] [data-era="victorian"] :is(.ew-hero__title,.ew-hero__subtitle),
+  [data-era="victorian"][data-fidelity-band="default"] :is(.ew-hero__title,.ew-hero__subtitle),
+  [data-fidelity-band="default"] [data-era="victorian"] :is(.ew-hero__title,.ew-hero__subtitle),
+  [data-era="victorian"][data-fidelity-band="signature"] :is(.ew-hero__title,.ew-hero__subtitle),
+  [data-fidelity-band="signature"] [data-era="victorian"] :is(.ew-hero__title,.ew-hero__subtitle) { margin-inline: 0; }
+  [data-era="victorian"][data-fidelity-band="whisper"] .ew-hero__panel,
+  [data-fidelity-band="whisper"] [data-era="victorian"] .ew-hero__panel,
+  [data-era="victorian"][data-fidelity-band="standard"] .ew-hero__panel,
+  [data-fidelity-band="standard"] [data-era="victorian"] .ew-hero__panel,
+  [data-era="victorian"][data-fidelity-band="default"] .ew-hero__panel,
+  [data-fidelity-band="default"] [data-era="victorian"] .ew-hero__panel,
+  [data-era="victorian"][data-fidelity-band="signature"] .ew-hero__panel,
+  [data-fidelity-band="signature"] [data-era="victorian"] .ew-hero__panel { border: 0; box-shadow: none; background-image: none; }
+  [data-era="victorian"][data-fidelity-band="whisper"] .ew-ornament-divider[data-variant="ornament"],
+  [data-fidelity-band="whisper"] [data-era="victorian"] .ew-ornament-divider[data-variant="ornament"],
+  [data-era="victorian"][data-fidelity-band="standard"] .ew-ornament-divider[data-variant="ornament"],
+  [data-fidelity-band="standard"] [data-era="victorian"] .ew-ornament-divider[data-variant="ornament"],
+  [data-era="victorian"][data-fidelity-band="default"] .ew-ornament-divider[data-variant="ornament"],
+  [data-fidelity-band="default"] [data-era="victorian"] .ew-ornament-divider[data-variant="ornament"],
+  [data-era="victorian"][data-fidelity-band="signature"] .ew-ornament-divider[data-variant="ornament"],
+  [data-fidelity-band="signature"] [data-era="victorian"] .ew-ornament-divider[data-variant="ornament"] { height: 1px; background: var(--ew-color-border-subtle); }
+  [data-era="victorian"][data-dialect="parlor"] :is(.ew-hero,.ew-hero__title,.ew-hero__subtitle) { text-align: start; }
+  [data-era="victorian"][data-dialect="parlor"] :is(.ew-hero__title,.ew-hero__subtitle) { margin-inline: 0; }
+  [data-era="victorian"][data-dialect="parlor"] .ew-hero__panel { border: 1px solid var(--ew-color-border-strong); box-shadow: none; background-image: none; }
+  [data-era="victorian"][data-dialect="parlor"] .ew-ornament-divider[data-variant="ornament"] { height: 1px; background: var(--ew-color-border-strong); }
+  [data-era="victorian"][data-dialect="parlor"] { --ew-color-action-bg: #1E3F36; --ew-color-action-fg: #FBF7F0; --ew-color-track-on: #1E3F36; --ew-color-action-hover: color-mix(in oklch, #1E3F36 90%, var(--ew-color-bg-page)); }
+  [data-era="victorian"][data-dialect="parlor"][data-mode="dark"] { --ew-color-action-bg: #C9D5CC; --ew-color-action-fg: #1C1214; --ew-color-track-on: #C9D5CC; --ew-color-action-hover: color-mix(in oklch, #C9D5CC 90%, var(--ew-color-bg-page)); }
+  @media (max-width: 620px) { [data-era="victorian"] .ew-hero { padding: 16px; } [data-era="victorian"] .ew-hero__panel { padding: 24px 16px; } }
+}

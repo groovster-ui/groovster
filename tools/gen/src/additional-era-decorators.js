@@ -1,4 +1,5 @@
-import { muteBandSel, bandSel } from './band.js';
+import { muteBandSel, bandSel, costumeSel } from './band.js';
+import { constructivistCss } from './constructivist-decorators.js';
 
 /* Original, self-contained print motifs. Deliberately not copies of reference artwork. */
 const svg = (body) => 'url("data:image/svg+xml,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 160">'+body+'</svg>') + '")';
@@ -71,6 +72,69 @@ const palette = (s, light, dark) => {
 };
 const variant = (s, art, radius, rule, tracking) => '  '+s+' { --ew-expansion-art: '+art+'; --ew-expansion-radius: '+radius+'; --ew-expansion-rule: '+rule+'; --ew-structure-button-letter-spacing: '+tracking+'; }\n';
 
+function victorianCss(id) {
+  const e = scope(id);
+  const parlor = scope(id, 'parlor');
+  const costumeHero = costumeSel(id, ':not([data-dialect="parlor"]) .ew-hero');
+  const costumePanel = costumeSel(id, ':not([data-dialect="parlor"]) .ew-hero__panel');
+  const quietHero = muteBandSel(id, ' .ew-hero');
+  const quietCopy = muteBandSel(id, ' :is(.ew-hero__title,.ew-hero__subtitle)');
+  const quietPanel = muteBandSel(id, ' .ew-hero__panel');
+  const quietRule = muteBandSel(id, ' .ew-ornament-divider[data-variant="ornament"]');
+  return [
+    '  '+e+' { --ew-vic-line: #6B4F1E; }',
+    '  '+e+'[data-mode="dark"] { --ew-vic-line: #E6D0A0; }',
+    '  '+e+' .ew-hero { display: block; min-height: 0; padding: clamp(28px, 5vw, 56px); background: var(--ew-color-bg-page); border: 0; text-align: start; }',
+    '  '+e+' :is(.ew-hero__stage,.ew-hero__backdrop) { display: none; }',
+    '  '+e+' .ew-hero__panel { position: relative; background: var(--ew-color-bg-surface); padding: clamp(28px, 5vw, 64px) clamp(20px, 4vw, 56px); }',
+    '  '+costumeHero+' { text-align: center; }',
+    '  '+costumePanel+' { border: 1px solid var(--ew-vic-line); box-shadow: inset 0 0 0 7px var(--ew-color-bg-surface), inset 0 0 0 8px var(--ew-vic-line); background-image: linear-gradient(var(--ew-color-fg-default),var(--ew-color-fg-default)),linear-gradient(var(--ew-color-fg-default),var(--ew-color-fg-default)),linear-gradient(var(--ew-color-fg-default),var(--ew-color-fg-default)),linear-gradient(var(--ew-color-fg-default),var(--ew-color-fg-default)); background-size: 14px 14px; background-position: -1px -1px, calc(100% + 1px) -1px, -1px calc(100% + 1px), calc(100% + 1px) calc(100% + 1px); background-repeat: no-repeat; }',
+    '  '+e+' .ew-hero__title { font-family: var(--ew-font-display); font-weight: 600; font-size: clamp(2.6rem, 6vw, 5rem); line-height: 0.95; letter-spacing: -0.02em; margin-inline: auto; max-width: 16ch; }',
+    '  '+e+' .ew-hero__subtitle { max-width: 38ch; margin-inline: auto; }',
+    '  '+e+' .ew-hero__eyebrow { letter-spacing: 0.18em; text-transform: uppercase; }',
+    '  '+e+' :is(.ew-card,.ew-dialog,.ew-stat,.ew-sheet,.ew-media-card) { border-radius: 0; box-shadow: none; }',
+    '  '+e+' :is(.ew-button,.ew-icon-button,.ew-text-field__control,.ew-textarea__control,.ew-select__control,.ew-select__trigger,.ew-badge,.ew-chip) { border-radius: 0; }',
+    '  '+e+' :is(.ew-card__header,.ew-dialog__header) { border-block-end: 1px solid var(--ew-vic-line); }',
+    '  '+e+' :is(.ew-card__title,.ew-card__header h3,.ew-section-heading,.ew-stat__value) { font-family: var(--ew-font-display); font-weight: 600; }',
+    '  '+e+' .ew-ornament-divider[data-variant="ornament"] { height: 10px; border: 0; background: linear-gradient(var(--ew-vic-line),var(--ew-vic-line)) center / 100% 1px no-repeat, linear-gradient(var(--ew-vic-line),var(--ew-vic-line)) center / 10px 10px no-repeat; }',
+    '  '+quietHero+' { text-align: start; }',
+    '  '+quietCopy+' { margin-inline: 0; }',
+    '  '+quietPanel+' { border: 0; box-shadow: none; background-image: none; }',
+    '  '+quietRule+' { height: 1px; background: var(--ew-color-border-subtle); }',
+    '  '+parlor+' :is(.ew-hero,.ew-hero__title,.ew-hero__subtitle) { text-align: start; }',
+    '  '+parlor+' :is(.ew-hero__title,.ew-hero__subtitle) { margin-inline: 0; }',
+    '  '+parlor+' .ew-hero__panel { border: 1px solid var(--ew-color-border-strong); box-shadow: none; background-image: none; }',
+    '  '+parlor+' .ew-ornament-divider[data-variant="ornament"] { height: 1px; background: var(--ew-color-border-strong); }',
+    '  '+palette(parlor, ['#1E3F36', '#FBF7F0'], ['#C9D5CC', '#1C1214']).trim(),
+    '  @media (max-width: 620px) { '+e+' .ew-hero { padding: 16px; } '+e+' .ew-hero__panel { padding: 24px 16px; } }',
+  ].join('\n');
+}
+
+/* The shared family() paints a side plate. These three compositions replace that plate
+ * so the eras are not the same layout with a different picture. */
+function nordicComposition(id) {
+  const e = scope(id);
+  return '  '+e+' .ew-hero { background: var(--ew-color-bg-page); }\n'
+    + '  '+e+' .ew-hero__stage { width: min(48%, 460px); background-color: transparent; background-image: var(--ew-expansion-art); background-repeat: no-repeat; background-position: right center; background-size: contain; }\n';
+}
+
+function futuristComposition(id) {
+  const e = scope(id);
+  const shadow = costumeSel(id, ' .ew-button:not([data-variant="ghost"])');
+  return '  '+e+' .ew-hero__stage { width: 56%; clip-path: polygon(22% 0, 100% 0, 100% 100%, 0 100%); }\n'
+    + '  '+shadow+' { box-shadow: 4px 4px 0 var(--ew-color-fg-default); }\n';
+}
+
+function folkloreComposition(id) {
+  const e = scope(id);
+  const plate = costumeSel(id, ' .ew-hero__stage');
+  return '  '+e+' .ew-hero { display: flex; flex-direction: column; align-items: stretch; justify-content: flex-start; min-height: 0; padding: 0; }\n'
+    + '  '+e+' .ew-hero__stage { position: relative; inset: auto; width: 100%; height: 0; }\n'
+    + '  '+e+' .ew-hero__content, '+e+' .ew-hero:has(.ew-hero__stage) .ew-hero__content { max-width: 40rem; padding: clamp(20px, 4vw, 48px); }\n'
+    + '  '+plate+' { height: 220px; background-color: var(--ew-print-ink); background-position: center 18%; background-size: cover; }\n'
+    + '  @media (max-width: 620px) { '+e+' .ew-hero__stage { position: relative; inset: auto; width: 100%; height: 0; } '+e+' .ew-hero:has(.ew-hero__stage) { padding-bottom: 0; } '+plate+' { height: 148px; background-position: center 30%; } }\n';
+}
+
 export function additionalEraCss(id) {
   const e = scope(id);
   if (id === 'nordic') {
@@ -90,7 +154,8 @@ export function additionalEraCss(id) {
       + '  '+e+' .ew-hero__title { letter-spacing: -.055em; }\n'
       + '  '+e+' .ew-stat { border: 1px solid var(--ew-color-border-subtle); }\n'
       + '  '+e+' .ew-stat__label { font-weight: 700; letter-spacing: .035em; }\n'
-      + '  '+pop+' .ew-button:not([data-variant]) { border-radius: 999px; }\n';
+      + '  '+pop+' .ew-button:not([data-variant]) { border-radius: 999px; }\n'
+      + nordicComposition(id);
   }
   if (id === 'futurist') {
     const mech=scope(id,'mechanical'), type=scope(id,'typographic'), air=scope(id,'aero');
@@ -109,7 +174,8 @@ export function additionalEraCss(id) {
       + '  '+e+' .ew-hero__title { text-transform: uppercase; line-height: .96; }\n'
       + '  '+e+' .ew-stat { border: 1px solid var(--ew-color-border-strong); border-inline-start: 5px solid var(--ew-color-action-bg); }\n'
       + '  '+e+' .ew-stat__label { font-weight: 700; text-transform: uppercase; letter-spacing: .07em; }\n'
-      + '  '+band(id,'whisper',' .ew-stat')+' { border-inline-start-width: 1px; }\n';
+      + '  '+band(id,'whisper',' .ew-stat')+' { border-inline-start-width: 1px; }\n'
+      + futuristComposition(id);
   }
   if (id === 'folklore') {
     const woods=scope(id,'woodland'), cot=scope(id,'cottage'), trad=scope(id,'traditional');
@@ -125,7 +191,8 @@ export function additionalEraCss(id) {
       + '  '+e+' .ew-stat { border: 1px solid var(--ew-color-border-subtle); }\n'
       + '  '+e+' .ew-stat__label { font-style: italic; }\n'
       + '  '+e+' .ew-card__header { border-block-end: 3px double var(--ew-color-border-subtle); }\n'
-      + '  '+band(id,'whisper',' .ew-card__header')+' { border-block-end: 1px solid var(--ew-color-border-subtle); }\n';
+      + '  '+band(id,'whisper',' .ew-card__header')+' { border-block-end: 1px solid var(--ew-color-border-subtle); }\n'
+      + folkloreComposition(id);
   }
   if (id === 'mcm-atomic') {
     const s=scope(id,'organic');
@@ -168,5 +235,7 @@ export function additionalEraCss(id) {
       + '  '+s+' .ew-table { box-shadow: none; }\n'
       + '  '+muted(id,'new-wave',' .ew-hero__stage')+' { background: none; }\n';
   }
+  if (id === 'constructivist') return constructivistCss();
+  if (id === 'victorian') return victorianCss(id);
   return '';
 }
