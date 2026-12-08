@@ -391,7 +391,7 @@ export function nouveauDecoratorCss() {
 }
 [data-era="art-nouveau"][data-dialect="botanical"] .ew-hero__backdrop::before{display:none}
 [data-era="art-nouveau"][data-dialect="botanical"] .ew-hero__stage::before{right:12%;width:min(40%,440px)}
-[data-era="art-nouveau"][data-dialect="botanical"] .ew-hero::after{right:3%;width:min(26%,280px);opacity:.65}
+[data-era="art-nouveau"][data-dialect="botanical"] .ew-hero::after{display:none}
 [data-era="art-nouveau"][data-dialect="architectural"] .ew-hero{
  background:linear-gradient(102deg, var(--ew-color-bg-page) 0 60%, color-mix(in oklch, var(--ew-color-peacock) 16%, var(--ew-color-bg-page)) 72% 100%);
 }
@@ -561,6 +561,9 @@ export function nouveauDecoratorCss() {
  [data-era="art-nouveau"][data-dialect="architectural"] .ew-hero__stage::after{
   top:auto;bottom:0;height:280px;width:min(78%,340px);right:4%;opacity:.85;
  }
+ [data-era="art-nouveau"][data-dialect="botanical"]:not([data-fidelity-band="whisper"]):not([data-fidelity-band="whisper"] *) .ew-hero{min-height:0;padding-bottom:210px}
+ [data-era="art-nouveau"][data-dialect="botanical"] .ew-hero__stage::before{bottom:8px;right:6%;width:58%;height:190px}
+ [data-era="art-nouveau"][data-dialect="botanical"] .ew-hero__stage::after{left:auto;right:10%;bottom:4px;width:75%;height:48px}
 }
 @media(prefers-reduced-motion:reduce){[data-era="art-nouveau"] .ew-button{transition:none}}
 @media(forced-colors:active){
