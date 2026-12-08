@@ -37,6 +37,8 @@ After `install-app.mjs`, link the installed files:
 
 A page fixed to one era can link `dist/base.css`, the component files it uses, and `dist/eras/<id>.css` instead of the bundle. Era ids are the filenames in `dist/eras/`. Published CSS and the element script import no packages.
 
+Hard widgets (tabs, select, menu, popover, tooltip, toast, slider, tree, combobox, number field, file drop, and a resizable split) need `packages/elements/dist/era-elements.js`. Accordion, stepper, timeline, and progress stay on native `details`, `ol`, and `progress`. A command palette is a dialog around a combobox. A notification center is a popover, list, and badge. Sortable tables, bulk selection, and pagination compose the existing table, checkbox, search, and pagination components.
+
 ## MCP
 
 Optional. The server is `packages/mcp/src/server.js` over stdio.

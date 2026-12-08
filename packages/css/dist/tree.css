@@ -1,0 +1,25 @@
+/* GENERATED FILE — do not edit. Source: spec/. Run: pnpm gen */
+
+@layer components {
+  .ew-tree {
+    /* anatomy: root, item, group, label */
+  }
+  .ew-tree { display: grid; gap: 2px; min-width: 0; }
+  .ew-tree__group { display: grid; gap: 2px; margin: 0; padding-inline-start: 12px; }
+  .ew-tree__item { display: grid; justify-items: start; gap: 2px; min-width: 0; min-height: 32px; padding: 4px 6px; }
+  .ew-tree__item[aria-selected="true"] { font-weight: 700; box-shadow: inset 3px 0 0 var(--ew-color-action-bg); }
+  .ew-tree__item:focus-visible { outline: 2px solid var(--ew-color-field-focus, Highlight); outline-offset: 2px; }
+  .ew-tree[data-size="sm"] .ew-tree__item { min-height: 28px; }
+  /* spec variant variant=default */
+  .ew-tree[data-variant="default"] { --ew-spec-variant-variant: default; }
+  .ew-tree:not([data-variant]) { --ew-spec-variant-variant: default; }
+  .ew-tree[data-size="sm"] { --ew-spec-size: sm; }
+  .ew-tree[data-size="md"] { --ew-spec-size: md; }
+  .ew-tree:not([data-size]) { --ew-spec-size: md; }
+  @media (prefers-reduced-motion: reduce) {
+    .ew-tree, .ew-tree *, .ew-tree *::before, .ew-tree *::after {
+      transition: none !important;
+      animation: none !important;
+    }
+  }
+}

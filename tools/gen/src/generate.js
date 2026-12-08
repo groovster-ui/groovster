@@ -243,6 +243,10 @@ ${bandTokenCss()}
   }
   .ew-clamp-3 { -webkit-line-clamp: 3; line-clamp: 3; }
 
+  /* Component display values live in a later cascade layer than the user-agent
+     [hidden] rule, so display:grid kept filtered cards and empty states visible. */
+  .ew-root [hidden]:not([hidden="until-found"]) { display: none !important; }
+
   @media (prefers-reduced-motion: reduce) {
     .ew-root *, .ew-root *::before, .ew-root *::after {
       animation-duration: 0.01ms !important;
@@ -543,8 +547,8 @@ function genLlmsIndex(components, eras, recipes = []) {
     '- Bands: `whisper|standard|costume` (costume default; `default`/`signature` → standard).',
     '- Costume heroes use `.ew-hero__stage` and `.ew-hero__panel`; see era cards.',
     '',
-    '## Components (one file each)',
-    ...components.map((c) => `- ${c.id}: generated/llms/${c.id}.md`),
+    '## Components (files: generated/llms/<id>.md)',
+    `${components.map((c) => c.id).join(', ')}.`,
     '',
     ...recipeIndexLines(recipes),
     '## Rules',

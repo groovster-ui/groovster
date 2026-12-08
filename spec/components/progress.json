@@ -1,0 +1,69 @@
+{
+  "$schema": "../schema/component.schema.json",
+  "id": "progress",
+  "name": "Progress",
+  "summary": "Task progress using the native progress element, including indeterminate.",
+  "className": "ew-progress",
+  "nativeElement": "div",
+  "behavior": "css-only",
+  "anatomy": [
+    {
+      "part": "root",
+      "required": true,
+      "selector": ".ew-progress",
+      "description": "Labeled progress."
+    },
+    {
+      "part": "label",
+      "required": true,
+      "selector": ".ew-progress__label",
+      "description": "Task name."
+    },
+    {
+      "part": "bar",
+      "required": true,
+      "selector": ".ew-progress__bar",
+      "description": "Native progress element."
+    }
+  ],
+  "variants": {
+    "variant": {
+      "attribute": "data-variant",
+      "values": ["determinate", "indeterminate"],
+      "default": "determinate",
+      "description": "Omit value on the progress element when the task has no fraction."
+    }
+  },
+  "sizes": {
+    "attribute": "data-size",
+    "values": ["sm", "md"],
+    "default": "md"
+  },
+  "states": [
+    { "name": "hover", "selector": ":hover", "description": "Pointer hover." },
+    { "name": "focus-visible", "selector": ":focus-visible", "description": "Keyboard focus." },
+    { "name": "disabled", "selector": ":disabled, [aria-disabled=true]", "description": "Non-interactive." },
+    { "name": "busy", "selector": "[aria-busy=true]", "description": "Indeterminate work." },
+    { "name": "empty", "selector": ".is-empty", "description": "Not started." }
+  ],
+  "aria": {
+    "role": "progressbar",
+    "requiredAttributes": [],
+    "optionalAttributes": ["max", "value"],
+    "notes": [
+      "Use progress for a task. Use meter for a known quantity such as storage."
+    ]
+  },
+  "keyboard": [
+    { "keys": "none", "action": "Not interactive." }
+  ],
+  "slots": [
+    { "name": "label", "kind": "content", "description": "Task label." },
+    { "name": "default", "kind": "content", "description": "Progress element." }
+  ],
+  "canonicalHtml": "<div class=\"ew-progress\"><label class=\"ew-progress__label\" for=\"job\">Import</label><progress id=\"job\" class=\"ew-progress__bar\" max=\"100\" value=\"40\">40%</progress></div>",
+  "imports": ["@groovster/css/progress.css", "@groovster/css/eras/<era>.css"],
+  "do": ["Label the progress element. Leave value off when the duration is unknown."],
+  "dont": ["Do not use meter for a running task."],
+  "tokenDeps": ["color.fg.*", "color.action.*", "color.border.*", "type.body"]
+}

@@ -2,7 +2,7 @@
 
 > Generated from `spec/components/split.json`. Do not hand-edit.
 
-Two-column app split that stacks under 800px.
+Two-column app split that stacks under 800px. An optional separator resizes the panes.
 
 ## Canonical HTML
 
@@ -22,11 +22,12 @@ Two-column app split that stacks under 800px.
 ## ARIA
 
 - Role: group
-- The side and main regions need their own labels when they are navigation or main.
+- The side and main regions need their own labels when they are navigation or main. A separator uses role=separator and aria-valuenow.
 
 ## Do
 
 - Keep markup era-neutral and set data-era on an ancestor.
+- Use ew-split with a separator when the panes should resize. A plain div stays static.
 
 ## Don't
 
