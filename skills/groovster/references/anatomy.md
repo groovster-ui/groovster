@@ -5,7 +5,7 @@ GENERATED FILE — do not edit. Source: spec/recipes/. Run: pnpm gen
 Canonical HTML only. Load the section you are writing. Full notes are in references/llms/<id>.md.
 Set data-era on a root. Fidelity bands: whisper, standard, costume.
 One hero tree for every era. Era CSS places the backdrop, stage, and panel.
-Hard widgets need @groovster/elements/era-elements.js: ew-tabs, ew-select, ew-menu, ew-popover, ew-tooltip, ew-toast-region, ew-slider.
+Hard widgets need dist/era-elements.js (export @groovster/elements/era-elements.js): ew-tabs, ew-select, ew-menu, ew-popover, ew-tooltip, ew-toast-region, ew-slider.
 
 ## hero
 
