@@ -22,11 +22,18 @@ html, body { margin: 0; }
 .dash { grid-template-columns: repeat(4, minmax(0, 1fr)); align-items: start; max-width: 1280px; margin-inline: auto; }
 .dash > .ew-card { min-width: 0; min-height: 0; }
 .dash > .dash-wide { grid-column: span 2; }
-.dash > .dash-metric { align-self: stretch; display: grid; align-content: center; }
+.dash > .ew-card:nth-child(-n+4) { align-self: stretch; align-content: center; }
+.dash > .dash-metric .ew-stat { background: none; border: 0; box-shadow: none; padding: 0; }
+.dash .ew-stat p { margin-block: 0; }
+.dash > .dash-alert { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.dash-alert .ew-alert { flex: 1 1 12rem; }
+.dash-alert .ew-button { flex: 0 0 auto; }
+.dash-clips { align-self: stretch; }
+.dash-clips [aria-busy] { padding: 8px; }
 .dash .ew-stat__value { font-size: clamp(1.5rem,4vw,2.5rem); }
 .dash .ew-card__header h2 { margin: 0; }
 .dash .ew-empty-state { padding-block: 10px; }
-.dash .ew-media-card { min-height: 100px; background: var(--ew-color-bg-elevated); }
+.dash .ew-media-card { min-height: 100px; aspect-ratio: auto; height: clamp(110px,16vw,180px); background: var(--ew-color-bg-elevated); }
 .dash .dash-camera-placeholder { display: grid; place-items: center; min-height: 100px; font-size: .85rem; color: var(--ew-color-fg-muted); }
 .dash .ew-alert p { margin: 0; }
 .dash .ew-skeleton { max-height: 60px; }
@@ -36,6 +43,12 @@ html, body { margin: 0; }
 .chat #composer .ew-toolbar__start { flex: 1 1 12rem; }
 .chat #composer textarea { width: 100%; min-width: 0; }
 .category-row, .results-head { padding-inline: 12px; }
+.product-grid .ew-product-card__media img { display: block; }
+.product-grid .ew-product-card__media > .ew-badge { position: absolute; inset-block-start: 8px; inset-inline-start: 8px; max-width: calc(100% - 48px); }
+.product-grid .ew-product-card__watch { background: var(--ew-color-bg-surface); color: var(--ew-color-fg-default); border: 1px solid var(--ew-color-border-strong); }
+.product-grid .ew-product-card__watch[aria-pressed="true"] { background: var(--ew-color-action-bg); color: var(--ew-color-action-fg); }
+.product-grid .ew-product-card__price { margin-inline: 10px; }
+.stream .ew-media-card__title { color: #fff; background: linear-gradient(transparent,rgba(0,0,0,.88)); }
 .results-head > p { margin: 0; }
 .folio { grid-template-columns: minmax(0, 1fr); max-width: 880px; }
 .cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 180px), 1fr)); gap: 12px; min-width: 0; }
