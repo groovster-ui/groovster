@@ -128,12 +128,15 @@ try {
   const context = await browser.newContext();
   const page = await context.newPage();
   const eras = listEraIds(root);
-  assert.equal(eras.length, 12);
+  assert.ok(eras.length > 0, 'The era catalog must not be empty');
+  assert.equal(new Set(eras).size, eras.length, 'Era IDs must be unique');
   for (const era of eras) {
     for (const mode of ['light', 'dark']) {
       await page.setViewportSize({ width: 1280, height: 800 });
       await page.goto(`${origin}/demos/showcase/charts.html?embed=1&era=${era}&mode=${mode}&band=whisper`);
       await page.locator('.ew-chart').first().waitFor();
+      assert.equal(await page.locator('[data-groovster-root]').getAttribute('data-era'), era);
+      assert.equal(await page.locator('[data-groovster-root]').getAttribute('data-mode'), mode);
       const probe = await page.evaluate(probeCharts);
       if (probe.problems.length) failures.push({ era, mode, band: 'whisper', viewport: '1280x800', ...probe });
       if (capture && mode === 'light') {

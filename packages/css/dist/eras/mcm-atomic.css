@@ -291,6 +291,8 @@
   [data-era="mcm-atomic"][data-mode="dark"] {
     background-image: var(--ew-ornament-boomerang-night);
   }
+  /* Keep patterned margins separate from body text. */
+  [data-era="mcm-atomic"] :is(nav, main, footer) { background-color: var(--ew-color-bg-elevated); background-image: none; }
   [data-era="mcm-atomic"] :is(.ew-shelf, .ew-media-card, .ew-card, .ew-list, .ew-toolbar, .ew-table, .ew-stat, .stream, .folio, .panes, .market) {
     background-color: var(--ew-color-bg-page);
     background-image: none;
