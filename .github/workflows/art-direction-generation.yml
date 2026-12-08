@@ -23,7 +23,7 @@ jobs:
       - name: Check dialect illustration layering and heading composition
         run: node --test --test-name-pattern='MCM and Organic artwork|De Stijl editorial|Selection controls' tests/unit/visual-geometry.test.mjs
       - name: Check dense page and era visual contracts
-        run: node --test tests/unit/phase3-browser.test.mjs tests/unit/modernist-eras.test.mjs tests/unit/pop-art-era.test.mjs tests/unit/groovy-era.test.mjs
+        run: node --test tests/unit/phase3-browser.test.mjs tests/unit/modernist-eras.test.mjs tests/unit/pop-art-era.test.mjs tests/unit/groovy-era.test.mjs tests/unit/crafts-era.test.mjs tests/unit/nouveau-era.test.mjs
       - name: Commit deterministic generated outputs
         run: |
           git add -u
@@ -43,7 +43,7 @@ jobs:
           const page=await browser.newPage({viewport:{width:1280,height:900},deviceScaleFactor:1,reducedMotion:'reduce'});
           fs.mkdirSync('art-direction-review',{recursive:true});
           try {
-            for (const [era,dialect] of [['mcm-atomic',''],['mcm-atomic','mcm'],['mcm-atomic','organic'],['memphis',''],['memphis','new-wave'],['neon','miami'],['neon','synthwave'],['de-stijl',''],['deco','riviera'],['folklore',''],['victorian','parlor'],['neutral',''],['futurist','aero'],['constructivist',''],['constructivist','montage'],['nordic',''],['nordic','botanical-pop'],['nordic','minimal'],['nordic','folk'],['groovy','liquid'],['pop-art',''],['swiss',''],['bauhaus','']]) {
+            for (const [era,dialect] of [['mcm-atomic',''],['mcm-atomic','mcm'],['mcm-atomic','organic'],['memphis',''],['memphis','new-wave'],['neon','miami'],['neon','synthwave'],['de-stijl',''],['deco','riviera'],['folklore',''],['victorian','parlor'],['neutral',''],['futurist','aero'],['constructivist',''],['constructivist','montage'],['nordic',''],['nordic','botanical-pop'],['nordic','minimal'],['nordic','folk'],['groovy','liquid'],['pop-art',''],['swiss',''],['bauhaus',''],['art-nouveau',''],['art-nouveau','botanical'],['art-nouveau','architectural'],['arts-and-crafts',''],['arts-and-crafts','willow'],['arts-and-crafts','book']]) {
               for (const mode of ['light','dark']) for (const width of [1280,390]) {
                 await page.setViewportSize({width,height:width===390?844:900});
                 await page.goto(base+'/demos/recipes/editorial/index.html?embed=1&era='+era+'&dialect='+dialect+'&mode='+mode+'&band=costume',{waitUntil:'load'});

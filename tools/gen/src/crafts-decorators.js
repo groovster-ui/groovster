@@ -64,12 +64,14 @@ function device(ink, willow) {
 }
 
 function willowCloth(ink) {
-  const parts = [`<rect width="96" height="56" fill="${ink.cloth}"/>`, `<rect y="8" width="96" height="3" fill="${ink.gold}"/>`];
+  // Continuous opposing boughs meet at the tile boundary like a woven repeat.
+  const parts = [`<rect width="96" height="56" fill="${ink.cloth}"/><path d="M0 28Q24 0 48 28T96 28M0 28Q24 56 48 28T96 28" stroke="${ink.gold}" stroke-width="1.5" fill="none"/>`];
   for (let i = 0; i < 4; i++) {
-    const x = 14 + i * 24;
-    parts.push(leaf(x, 28, i % 2 ? 162 : 198, 18, 5, ink.leaf));
-    parts.push(berry(x, 10, 2.4, ink.berry, ink.gold));
+    const x = 12 + i * 24;
+    parts.push(leaf(x, 16, i % 2 ? 140 : 220, 12, 3.8, ink.leaf));
+    parts.push(leaf(x, 40, i % 2 ? 40 : 320, 12, 3.8, ink.leaf));
   }
+  parts.push(berry(0, 28, 3, ink.berry, ink.gold), berry(48, 28, 3, ink.berry, ink.gold), berry(96, 28, 3, ink.berry, ink.gold));
   return svg('0 0 96 56', parts.join(''));
 }
 
@@ -215,7 +217,10 @@ ${whisper(' :is(.ew-hero__title,.ew-hero__subtitle)')}{margin-inline:0;}
 ${whisper(' :is(.ew-card__header,.ew-dialog__header,.ew-table th)')}{border-block-end-width:1px;border-block-end-style:solid;}
 ${whisper(' :is(.ew-alert,.ew-toast)')}{border-inline-start-width:3px;}
 ${book} .ew-hero{background-image:none;background-color:var(--ew-color-bg-page);}
-${book} .ew-hero__panel{background-image:none;}
+${book} .ew-hero__panel{background-image:none;padding:clamp(28px,4vw,48px);max-width:40rem;}
+ ${book} .ew-hero__title{font-weight:500;letter-spacing:-.035em;}
+ ${book} .ew-hero__subtitle{max-width:42ch;}
+ ${whisper(' .ew-hero__panel')}{padding:0;}
 ${book} .ew-ornament-divider[data-variant="ornament"]{height:18px;background:var(--ew-ac-device) center / 18px 18px no-repeat, linear-gradient(var(--ew-color-border-strong),var(--ew-color-border-strong)) center / 100% 1px no-repeat;}
 ${whisper(' .ew-ornament-divider[data-variant="ornament"]')}{height:1px;background:var(--ew-color-border-subtle);}
 ${compact(' .ew-hero')}{padding:10px;}

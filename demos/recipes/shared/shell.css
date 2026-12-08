@@ -43,7 +43,9 @@ html[data-embed="1"] .site-skin { display: none; }
 .recipe-editorial .ew-hero__stage, .recipe-commerce .ew-hero__stage { max-height: 180px; }
 /* The Futurist poster is a full-height diagonal plane, not a cropped strip. */
 [data-era="futurist"] :is(.recipe-editorial,.recipe-commerce) .ew-hero__stage,
-[data-era="futurist"]:is(.recipe-editorial,.recipe-commerce) .ew-hero__stage { max-height: none; }
+[data-era="futurist"]:is(.recipe-editorial,.recipe-commerce) .ew-hero__stage,
+[data-era="art-nouveau"] :is(.recipe-editorial,.recipe-commerce) .ew-hero__stage,
+[data-era="art-nouveau"]:is(.recipe-editorial,.recipe-commerce) .ew-hero__stage { max-height: none; }
 /* Groovy's poster fills its hero. */
 [data-era="groovy"] :is(.recipe-editorial, .recipe-commerce) .ew-hero__stage,
 [data-era="groovy"]:is(.recipe-editorial, .recipe-commerce) .ew-hero__stage { max-height: none; }
