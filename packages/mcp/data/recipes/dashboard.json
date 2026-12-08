@@ -24,7 +24,9 @@
       "memphis",
       "mcm-atomic",
       "neon",
-      "bauhaus"
+      "bauhaus",
+      "futurist",
+      "nordic"
     ],
     "avoid": []
   },

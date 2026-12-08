@@ -530,7 +530,7 @@ function genLlmsIndex(components, eras, recipes = []) {
     '',
     '## Quick start',
     '- CSS: @groovster/css/era-widgets.css',
-    '- MCP: list_eras | get_component | validate | recommend',
+    '- MCP: list_eras | get_era_spec | get_component | install | recommend | find_recipe | validate',
     '- Rules: generated/rules/era-widgets.mdc',
     '',
     '## Eras (cards: generated/llms/era-<id>.card.txt)',
@@ -678,11 +678,11 @@ export function generateAll() {
   writeText(matrixPath, matrixDocument(REPO_ROOT));
   outputs.push(rel(outRoot, matrixPath));
 
+  const eraIds = JSON.stringify(eras.map((era) => era.id));
+  const eraPairs = JSON.stringify(eras.map((era) => [era.id, era.name]));
   const shellPath = path.join(getOutRoot(), 'demos/recipes/shared/shell.js');
   if (fs.existsSync(shellPath)) {
     const shell = fs.readFileSync(shellPath, 'utf8');
-    const eraIds = JSON.stringify(eras.map((era) => era.id));
-    const eraPairs = JSON.stringify(eras.map((era) => [era.id, era.name]));
     const eraBlock = /^ {2}const ERA_IDS = .*\n {2}const ERAS = .*$/m;
     if (!eraBlock.test(shell)) throw new Error('demos/recipes/shared/shell.js is missing the era catalog block');
     const nextShell = shell.replace(
@@ -690,6 +690,15 @@ export function generateAll() {
       `  const ERA_IDS = ${eraIds};\n  const ERAS = ${eraPairs};`,
     );
     if (nextShell !== shell) writeText(shellPath, nextShell);
+  }
+
+  const switchPath = path.join(getOutRoot(), 'demos/apps-dense/shared/switch.js');
+  if (fs.existsSync(switchPath)) {
+    const src = fs.readFileSync(switchPath, 'utf8');
+    const pattern = /^const ERAS = .*;$/m;
+    if (!pattern.test(src)) throw new Error('demos/apps-dense/shared/switch.js is missing the era catalog block');
+    const next = src.replace(pattern, `const ERAS = ${eraPairs};`);
+    if (next !== src) writeText(switchPath, next);
   }
 
   const elementsDist = path.join(outRoot, 'packages/elements/dist');
