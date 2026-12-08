@@ -1,21 +1,45 @@
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
+import os from 'node:os';
 import test from 'node:test';
 import { fileURLToPath } from 'node:url';
 import { loadEraCatalog } from '../../tools/gen/src/era-catalog.js';
-import { BANDS, DENSITIES, MODES, WIDTHS, axes, loadComponents, skinsFor } from '../../scripts/component-coverage.mjs';
+import { BANDS, DENSITIES, MODES, WIDTHS, axes, loadComponents, skinsFor, runCoverage } from '../../scripts/component-coverage.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 
-test('component coverage matrix names every era, dialect, and axis', () => {
+test('component coverage matrix names every era, dialect, and axis', async () => {
   const eras = loadEraCatalog(root);
   const components = loadComponents(root);
   const skins = skinsFor(eras);
   const dialects = eras.reduce((count, era) => count + (era.dialects || []).length, 0);
   assert.equal(skins.length, eras.length + dialects);
   assert.equal(axes().length, MODES.length * BANDS.length * DENSITIES.length * WIDTHS.length);
-  const report = JSON.parse(fs.readFileSync(path.join(root, 'docs/quality-audit/component-coverage/report.json'), 'utf8'));
+  const archived = JSON.parse(fs.readFileSync(path.join(root, 'docs/quality-audit/component-coverage/report.json'), 'utf8'));
+  const eraIds = eras.map((era) => era.id);
+  const componentIds = components.map((component) => component.id);
+  const dialectIds = skins.filter((skin) => skin.dialect).map((skin) => `${skin.era}/${skin.dialect}`);
+  // The committed contact sheets are a historical audit, not a source of truth
+  // for current coverage. If catalog dimensions changed, measure the current
+  // matrix in Chromium rather than inventing or accepting stale measurements.
+  const expected = skins.length * components.length * axes().length;
+  const fresh = JSON.stringify(archived.eras) === JSON.stringify(eraIds)
+    && JSON.stringify(archived.components) === JSON.stringify(componentIds)
+    && JSON.stringify(archived.dialects) === JSON.stringify(dialectIds)
+    && JSON.stringify(archived.axes) === JSON.stringify(axes())
+    && archived.counts.expected === expected;
+  let report = archived;
+  if (!fresh) {
+    const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'groovster-coverage-'));
+    try {
+      report = await runCoverage(tmp, { reportOnly: true });
+    } finally {
+      fs.rmSync(tmp, { recursive: true, force: true });
+    }
+  }
+  assert.deepEqual(report.dialects, dialectIds);
+  assert.deepEqual(report.axes, axes());
   assert.deepEqual(report.eras, eras.map((era) => era.id));
   assert.deepEqual(report.components, components.map((component) => component.id));
   assert.equal(report.counts.skins, skins.length);
