@@ -327,6 +327,7 @@
     border-radius: 0;
   }
   [data-era="de-stijl"] :is(.ew-card, .ew-product-card, .ew-media-card, .ew-dialog, .ew-sheet, .ew-button) { box-shadow: none; }
+  [data-era="de-stijl"] .ew-product-card.is-selected { box-shadow: inset 3px 0 0 var(--ew-color-fg-default); }
   [data-era="de-stijl"] .ew-card {
     border: 0;
     border-top: var(--stijl-mid) solid var(--ew-color-fg-default);
