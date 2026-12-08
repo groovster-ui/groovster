@@ -3,7 +3,6 @@ import path from 'node:path';
 import { SPEC_ROOT, getOutRoot, outPath } from './paths.js';
 import { listFiles, writeText, rel } from './io.js';
 import { generateRegistry } from './registry.js';
-import { generateDialectCss } from './dialects.js';
 import { generateReactPackage } from './react-wrapper.js';
 
 function publishMcpData(outputs) {
@@ -59,7 +58,6 @@ export function generateExtras({ components, eras, outputs }) {
   outputs.push(rel(getOutRoot(), path.join(tokensDist, 'index.json')));
 
   outputs.push(...generateRegistry(components));
-  generateDialectCss(outputs);
 
   const rulesDir = outPath('generated/rules');
   const componentList = components.map((c) => c.id).join(', ');

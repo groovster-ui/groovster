@@ -50,12 +50,11 @@ for (const file of files) {
   measured[file] = bytesOf(abs);
 }
 
-if (!fs.existsSync(baselinePath)) {
-  fs.writeFileSync(baselinePath, JSON.stringify({ bundle: measured['packages/css/dist/era-widgets.css'] }, null, 2) + '\n');
-}
+if (!fs.existsSync(baselinePath)) throw new Error('Missing committed size baseline; refusing to silently reset the budget');
 const baseline = JSON.parse(fs.readFileSync(baselinePath, 'utf8'));
 const current = measured['packages/css/dist/era-widgets.css'];
-const limit = Math.ceil((baseline.bundle?.gzip || current.gzip) * 1.2);
+if (!current || !Number.isFinite(baseline.bundle?.gzip) || baseline.bundle.gzip <= 0) throw new Error('Missing CSS bundle or invalid gzip baseline');
+const limit = Math.ceil(baseline.bundle.gzip * 1.2);
 const grew = current.gzip > limit;
 console.log(JSON.stringify({ current, baseline: baseline.bundle, gzipLimit: limit, measured }, null, 2));
 if (check && grew) {

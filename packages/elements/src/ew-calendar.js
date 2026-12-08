@@ -534,6 +534,7 @@ function listed(dates, day) {
   class EwDateRange extends HTMLElement {
     #syncing = false;
     #booted = false;
+    #listeners = null;
 
     connectedCallback() {
       this.classList.add('ew-date-range');
@@ -541,6 +542,8 @@ function listed(dates, day) {
     }
 
     disconnectedCallback() {
+      this.#listeners?.abort();
+      this.#listeners = null;
       this.#booted = false;
     }
 
@@ -551,6 +554,8 @@ function listed(dates, day) {
       if (start) start.classList.add('ew-date-range__start');
       if (end) end.classList.add('ew-date-range__end');
       this.#booted = true;
+      this.#listeners = new AbortController();
+      const options = { signal: this.#listeners.signal };
       let calendar = this.querySelector('ew-calendar');
       if (!calendar) {
         calendar = document.createElement('ew-calendar');
@@ -559,8 +564,8 @@ function listed(dates, day) {
       }
       calendar.setAttribute('data-selection', 'range');
       this.#push(start, end, calendar);
-      start?.addEventListener('change', () => this.#push(start, end, calendar));
-      end?.addEventListener('change', () => this.#push(start, end, calendar));
+      start?.addEventListener('change', () => this.#push(start, end, calendar), options);
+      end?.addEventListener('change', () => this.#push(start, end, calendar), options);
       calendar.addEventListener('change', (event) => {
         if (event.target !== calendar || this.#syncing) return;
         this.#syncing = true;
@@ -569,7 +574,7 @@ function listed(dates, day) {
         start?.dispatchEvent(new Event('change', { bubbles: true }));
         this.#syncing = false;
         this.dispatchEvent(new Event('change', { bubbles: true }));
-      });
+      }, options);
     }
 
     #push(start, end, calendar) {
@@ -590,10 +595,17 @@ function listed(dates, day) {
 
   class EwTimePicker extends HTMLElement {
     #booted = false;
+    #listeners = null;
 
     connectedCallback() {
       this.classList.add('ew-time-picker');
       afterParse(() => this.#boot());
+    }
+
+    disconnectedCallback() {
+      this.#listeners?.abort();
+      this.#listeners = null;
+      this.#booted = false;
     }
 
     #boot() {
@@ -601,6 +613,8 @@ function listed(dates, day) {
       const input = this.querySelector('input[type="time"]');
       if (!input) return;
       this.#booted = true;
+      this.#listeners = new AbortController();
+      const options = { signal: this.#listeners.signal };
       input.classList.add('ew-time-picker__control');
       const slots = [...this.querySelectorAll('.ew-time-picker__slot')];
       const locale = localeOf(this);
@@ -616,7 +630,7 @@ function listed(dates, day) {
         const slot = event.target.closest?.('.ew-time-picker__slot');
         if (!slot || !this.contains(slot)) return;
         this.#select(input, slots, slot);
-      });
+      }, options);
       list?.addEventListener('keydown', (event) => {
         const current = slots.indexOf(document.activeElement);
         if (current < 0) return;
@@ -629,7 +643,7 @@ function listed(dates, day) {
         event.preventDefault();
         this.#select(input, slots, slots[next]);
         slots[next].focus();
-      });
+      }, options);
     }
 
     #select(input, slots, slot) {
