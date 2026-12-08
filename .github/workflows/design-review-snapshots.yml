@@ -1,0 +1,59 @@
+name: Design review snapshots (audit branch only)
+on:
+  push:
+    branches: [audit/visual-design-20261208]
+permissions:
+  contents: write
+jobs:
+  capture:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm exec playwright install --with-deps chromium
+      - name: Render component sheets and reference compositions
+        run: |
+          node --input-type=module <<'JS'
+          import fs from 'node:fs';
+          const p='scripts/component-coverage.mjs';
+          let s=fs.readFileSync(p,'utf8');
+          s=s.replace('for (const axis of axes()) {','for (const axis of axes().filter(a=>a.band==="costume" && !a.density && a.width===1280)) {');
+          s=s.replace("path: path.join(dir, \`\${component.id}.png\`)", "path: path.join(dir, component.id + '.jpg'), type: 'jpeg', quality: 80");
+          fs.writeFileSync(p,s);
+          JS
+          node scripts/component-coverage.mjs audit-snapshots
+          git restore scripts/component-coverage.mjs
+          node --input-type=module <<'JS'
+          import fs from 'node:fs';
+          import { chromium } from 'playwright';
+          import { serveFixtures } from './tests/helpers/fixture-server.mjs';
+          import { loadEraCatalog } from './tools/gen/src/era-catalog.js';
+          import { skinsFor } from './scripts/component-coverage.mjs';
+          const server=await serveFixtures(process.cwd(),{directoryIndex:true});
+          const base='http://127.0.0.1:'+server.address().port;
+          const browser=await chromium.launch();
+          const page=await browser.newPage({viewport:{width:1280,height:900},deviceScaleFactor:1,reducedMotion:'reduce'});
+          fs.mkdirSync('audit-snapshots/composition',{recursive:true});
+          try {
+            for (const skin of skinsFor(loadEraCatalog(process.cwd()))) {
+              const slug=skin.era+(skin.dialect?'--'+skin.dialect:'');
+              for (const mode of ['light','dark']) {
+                await page.goto(base+'/demos/recipes/editorial/index.html?embed=1&era='+skin.era+'&dialect='+skin.dialect+'&mode='+mode+'&band=costume',{waitUntil:'load'});
+                await page.evaluate(()=>document.fonts.ready);
+                await page.screenshot({path:'audit-snapshots/composition/'+slug+'-'+mode+'.jpg',type:'jpeg',quality:82});
+              }
+            }
+          } finally { await browser.close(); server.close(); }
+          JS
+          rm -f audit-snapshots/report.json
+      - name: Preserve screenshots on audit branch only
+        run: |
+          git add -f audit-snapshots
+          git -c user.name='groovster-audit[bot]' -c user.email='groovster-audit[bot]@users.noreply.github.com' commit -m 'Visual evidence from main a46371f'
+          git push origin HEAD:refs/heads/audit/visual-design-20261208
