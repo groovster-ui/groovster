@@ -14,8 +14,12 @@ permissions:
   contents: read
 
 jobs:
-  check:
-    name: Lint, Test & Build
+  suite:
+    name: Checks (${{ matrix.suite }})
+    strategy:
+      fail-fast: false
+      matrix:
+        suite: [core, sites, visual, integration]
     runs-on: ubuntu-latest
     timeout-minutes: 40
     
@@ -37,18 +41,22 @@ jobs:
         run: pnpm install --frozen-lockfile
 
       - name: Lint
+        if: matrix.suite == 'core'
         timeout-minutes: 5
         run: pnpm lint
 
       - name: Audit dependencies
+        if: matrix.suite == 'core'
         timeout-minutes: 5
         run: pnpm audit --audit-level=high
 
       - name: Run validation checks
+        if: matrix.suite == 'core'
         timeout-minutes: 10
         run: pnpm check
 
       - name: Build and typecheck React
+        if: matrix.suite == 'core' || matrix.suite == 'integration'
         timeout-minutes: 5
         run: pnpm react:build && pnpm react:typecheck
 
@@ -87,100 +95,138 @@ jobs:
         working-directory: tools/a11y
 
       - name: Verify Groovy dense dashboard and component gallery
+        if: matrix.suite == 'visual'
         timeout-minutes: 5
         run: node scripts/groovy-browser.mjs
 
       - name: Verify charts across eras
+        if: matrix.suite == 'visual'
         timeout-minutes: 10
         run: node scripts/charts-browser.mjs
 
       - name: Verify Pop Art reference sites
+        if: matrix.suite == 'visual'
         timeout-minutes: 15
         run: node scripts/pop-art-browser.mjs
 
       - name: Unit tests
+        if: matrix.suite == 'core'
         timeout-minutes: 10
         run: pnpm test:unit
 
       - name: Playground browser tests
+        if: matrix.suite == 'sites'
         timeout-minutes: 15
-        run: pnpm exec playwright install --with-deps chromium && node scripts/playground-browser.mjs
+        run: node scripts/playground-browser.mjs
 
       - name: Package size check
+        if: matrix.suite == 'core'
         timeout-minutes: 5
         run: pnpm sizes:check
 
       - name: Performance budget
+        if: matrix.suite == 'core'
         timeout-minutes: 5
         run: pnpm perf:check
 
       - name: Fail on generated drift after gen
+        if: matrix.suite == 'core'
         timeout-minutes: 5
         run: pnpm gen && git diff --exit-code && test -z "$(git status --porcelain)"
 
       - name: Run MCP smoke tests
+        if: matrix.suite == 'integration'
         timeout-minutes: 5
         run: pnpm mcp:smoke
 
       - name: Run eval harness self-tests
+        if: matrix.suite == 'integration'
         timeout-minutes: 5
         run: pnpm eval
       
       - name: Run React interaction tests
+        if: matrix.suite == 'integration'
         timeout-minutes: 5
         run: pnpm test:react
 
       - name: Run web component lifecycle tests
+        if: matrix.suite == 'integration'
         timeout-minutes: 5
         run: pnpm test:elements
 
       - name: Run accessibility tests
+        if: matrix.suite == 'visual'
         timeout-minutes: 10
         run: pnpm test:a11y
 
       - name: Run recipe site checks
+        if: matrix.suite == 'sites'
         timeout-minutes: 5
         run: pnpm test:sites
 
       - name: Market grid
+        if: matrix.suite == 'sites'
         run: pnpm test:market
 
       - name: Reference applications
+        if: matrix.suite == 'sites'
         timeout-minutes: 10
         run: pnpm test:reference
 
       - name: Verify Swiss and Bauhaus browser demos
+        if: matrix.suite == 'visual'
         timeout-minutes: 5
         run: pnpm test:modernist
 
       - name: Verify De Stijl browser demos
+        if: matrix.suite == 'visual'
         timeout-minutes: 10
         run: pnpm test:destijl
 
       - name: Verify Art Nouveau browser demos
+        if: matrix.suite == 'visual'
         timeout-minutes: 10
         run: node scripts/nouveau-browser.mjs
 
       - name: Verify Arts and Crafts browser demos
+        if: matrix.suite == 'visual'
         timeout-minutes: 10
         run: node scripts/crafts-browser.mjs
 
       - name: Verify Constructivist sites
+        if: matrix.suite == 'visual'
         timeout-minutes: 10
         run: node scripts/constructivist-browser.mjs
 
       - name: Run website instruction harness
+        if: matrix.suite == 'integration'
         timeout-minutes: 5
         run: pnpm eval:sites
 
       - name: Install packed packages outside the workspace
+        if: matrix.suite == 'integration'
         timeout-minutes: 10
         run: pnpm test:packages
 
       - name: Verify external consumer installs
+        if: matrix.suite == 'integration'
         timeout-minutes: 15
         run: pnpm test:consumers
 
       - name: Registry e2e
+        if: matrix.suite == 'integration'
         timeout-minutes: 5
         run: pnpm registry:e2e
+
+  # Preserve the existing required check name and fail unless every shard passes.
+  check:
+    name: Lint, Test & Build
+    runs-on: ubuntu-latest
+    needs: suite
+    if: ${{ always() }}
+    timeout-minutes: 2
+    steps:
+      - name: Require all suites to pass
+        env:
+          SUITE_RESULT: ${{ needs.suite.result }}
+        run: test "$SUITE_RESULT" = success
