@@ -14,6 +14,8 @@ export { Button } from './Button.js';
 export type { ButtonProps } from './Button.js';
 export { Card } from './Card.js';
 export type { CardProps } from './Card.js';
+export { Chart } from './Chart.js';
+export type { ChartProps } from './Chart.js';
 export { Checkbox } from './Checkbox.js';
 export type { CheckboxProps } from './Checkbox.js';
 export { Chip } from './Chip.js';

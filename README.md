@@ -150,7 +150,7 @@ pnpm sizes              # uncompressed, gzip, and brotli sizes
 
 ## Known limits
 
-- Era skins are the ids in `spec/eras`. Component specs are the JSON files in `spec/components` (54). Recipe ids are the files in `spec/recipes` (11). `generated/manifest.json` lists the same catalogs after `pnpm gen`.
+- Era skins are the ids in `spec/eras`. Component specs are the JSON files in `spec/components`. Recipe ids are the files in `spec/recipes` (11). `generated/manifest.json` lists the same catalogs after `pnpm gen`.
 - Vue and Svelte wrappers are not implemented.
 - Real-model evaluation is optional and is not a release gate.
 - Era spec files still store legacy numeric fidelity ranges because the era schema requires them. Public HTML, React, MCP, and examples use bands.
