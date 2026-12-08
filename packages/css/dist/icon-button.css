@@ -15,7 +15,14 @@
   }
   .ew-icon-button[data-variant="ghost"] { background: transparent; color: var(--ew-color-fg-default); border-color: transparent; box-shadow: none; }
   .ew-icon-button[data-variant="secondary"] { background: transparent; color: var(--ew-color-fg-default); }
+  .ew-icon-button:hover { background: var(--ew-color-action-hover, var(--ew-color-action-bg)); }
+  .ew-icon-button[data-variant="ghost"]:hover, .ew-icon-button[data-variant="secondary"]:hover {
+    background: color-mix(in oklch, var(--ew-color-action-bg) 14%, transparent);
+  }
+  .ew-icon-button:active { transform: translateY(1px); }
   .ew-icon-button:focus-visible { outline: 2px solid var(--ew-color-field-focus); outline-offset: 2px; }
+  .ew-icon-button:disabled, .ew-icon-button[aria-disabled="true"] { opacity: 0.5; cursor: not-allowed; transform: none; }
+  @media (prefers-reduced-motion: reduce) { .ew-icon-button:active { transform: none; } }
   .ew-icon-button__icon { line-height: 1; font-size: 18px; }
   /* spec variant variant=primary */
   .ew-icon-button[data-variant="primary"] { --ew-spec-variant-variant: primary; }

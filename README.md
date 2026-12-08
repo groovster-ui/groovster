@@ -23,9 +23,9 @@ Do not hand-edit generator output. Change `spec/` or `tools/gen/`, then run `pnp
 
 ## Websites
 
-Five reference sites and an every-era preview:
+Reference sites and an every-era preview:
 
-- `demos/recipes/editorial/`, `event/`, `commerce/`, `hospitality/`, `dashboard/`
+- `demos/recipes/editorial/`, `event/`, `commerce/`, `hospitality/`, `dashboard/`, `marketing/`
 - `demos/launch/` — one page, every era
 - `demos/showcase/style-lab.html` — catalog-driven era/dialect, fidelity, mode and density preview (serve repo after generation)
 - `playground/` — catalog, comparison workspace, and visual workbench. See [docs/playground.md](docs/playground.md).
@@ -117,7 +117,7 @@ pnpm mcp:smoke
 
 `pnpm mcp:smoke` calls every tool in the repo and again from a packed install outside the repo. Cursor can launch `packages/mcp/src/server.js` over stdio. A published install uses `npx era-widgets-mcp` and the packaged `data/` directory.
 
-Tools: `list_eras`, `get_era_spec`, `get_component`, `install`, `recommend`, `find_recipe`, `validate`.
+Tools: `recommend`, `get_component`, `list_components`, `validate`, `list_eras`, `get_era_spec`, `install`, `find_recipe`.
 
 ## Change a component
 
@@ -150,7 +150,7 @@ pnpm sizes              # uncompressed, gzip, and brotli sizes
 
 ## Known limits
 
-- Era skins are the ids in `spec/eras`. Component specs are the JSON files in `spec/components` (46). Recipe ids are the files in `spec/recipes` (10). `generated/manifest.json` lists the same catalogs after `pnpm gen`.
+- Era skins are the ids in `spec/eras`. Component specs are the JSON files in `spec/components` (46). Recipe ids are the files in `spec/recipes` (11). `generated/manifest.json` lists the same catalogs after `pnpm gen`.
 - Vue and Svelte wrappers are not implemented.
 - Real-model evaluation is optional and is not a release gate.
 - Era spec files still store legacy numeric fidelity ranges because the era schema requires them. Public HTML, React, MCP, and examples use bands.

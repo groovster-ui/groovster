@@ -7,7 +7,7 @@ Two-column app split that stacks under 800px.
 ## Canonical HTML
 
 ```html
-<div class="ew-split"><div class="ew-split__side"></div><div class="ew-split__main"></div></div>
+<div class="ew-split"><div class="ew-split__side"><p>Notes</p></div><div class="ew-split__main"><p>The piece on the table.</p></div></div>
 ```
 
 ## Imports

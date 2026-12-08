@@ -73,7 +73,7 @@
     }
 
     #resume(toast) {
-      if (toast._ewRemaining <= 0 || toast._ewTimer) return;
+      if (typeof toast._ewRemaining !== 'number' || toast._ewRemaining <= 0 || toast._ewTimer) return;
       toast._ewDeadline = Date.now() + toast._ewRemaining;
       toast._ewTimer = window.setTimeout(() => this.#dismiss(toast), toast._ewRemaining);
     }

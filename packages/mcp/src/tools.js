@@ -1,6 +1,9 @@
 
-import { VERSION } from './paths.js';
+import fs from 'node:fs';
+import path from 'node:path';
+import { DATA_ROOT, VERSION } from './paths.js';
 import { eraCard, getComponent, getEra, loadComponents, loadEras, loadRecipes } from './load-spec.js';
+import { nearest } from './suggest.js';
 import { validateMarkup } from './validate.js';
 
 const REGISTRY_BASE = (process.env.GROOVSTER_REGISTRY_URL || 'https://groovsterui.com/r').replace(/\/$/, '');
@@ -84,9 +87,10 @@ export function getEraSpec({ era, detail } = {}) {
 export function getComponentTool({ name, era, framework, detail } = {}) {
   const comp = getComponent(name);
   if (!comp) {
+    const near = nearest(name, loadComponents().map((component) => component.id), 5);
     return pin({
       error: `Unknown component "${name}"`,
-      change: `change name to one of: ${loadComponents().map((c) => c.id).join(', ')}`,
+      change: `change name to ${near.join('|')} or call list_components`,
     });
   }
   const eraId = era ? getEra(era)?.id : null;
@@ -225,17 +229,37 @@ function matchRecipe(text) {
   return best;
 }
 
-function recipeAdvice(recipe) {
+function heroSnippet() {
+  const file = path.join(DATA_ROOT, 'llms', 'hero.txt');
+  if (!fs.existsSync(file)) return null;
+  const text = fs.readFileSync(file, 'utf8').trim();
+  return text || null;
+}
+
+function recipeAdvice(recipe, { full = true } = {}) {
   if (!recipe) return null;
-  return {
+  const brief = {
     id: recipe.id,
     summary: recipe.summary,
     era: recipe.eras.recommended[0],
-    eras: recipe.eras.recommended,
     fidelity: recipe.fidelity.page,
-    components: recipe.components.required,
     card: `data/llms/recipe-${recipe.id}.card.txt`,
   };
+  if (!full) return brief;
+  const advice = {
+    ...brief,
+    eras: recipe.eras.recommended,
+    sections: recipe.sections.required.map((section) => section.id),
+    components: recipe.components.required,
+    layout: recipe.layouts.join(' '),
+    a11y: recipe.accessibility.join(' '),
+    interactions: recipe.interactions.join(' '),
+  };
+  if (recipe.fidelity.page !== 'whisper') {
+    const hero = heroSnippet();
+    if (hero) advice.hero = hero;
+  }
+  return advice;
 }
 
 export function findRecipeTool({ query } = {}) {
@@ -246,8 +270,8 @@ export function findRecipeTool({ query } = {}) {
     .sort((a, b) => b.rank - a.rank || a.recipe.id.localeCompare(b.recipe.id));
   return pin({
     query: text,
-    recipes: ranked.map((item) => ({
-      ...recipeAdvice(item.recipe),
+    recipes: ranked.map((item, index) => ({
+      ...recipeAdvice(item.recipe, { full: index === 0 }),
       rank: item.rank,
       matched: item.matched,
     })),
@@ -309,6 +333,12 @@ export function recommendTool({ description } = {}) {
       dialect: null,
       reason: `recipe ${recipe.id}`,
     };
+  } else if (recipe && eraHit) {
+    pick = {
+      ...pick,
+      fidelityBand: recipe.fidelity.page,
+      reason: `${pick.reason}; fidelity ${recipe.id}`,
+    };
   }
   const era = getEra(pick.era);
   return pin({
@@ -321,17 +351,42 @@ export function recommendTool({ description } = {}) {
   });
 }
 
-export function validateTool({ markup, era, detail } = {}) {
+export function listComponentsTool({ query } = {}) {
+  const components = loadComponents();
+  const q = String(query || '').trim().toLowerCase();
+  if (!q) return pin({ components: components.map((component) => component.id).join(', ') });
+  const terms = q.split(/[^a-z0-9]+/).filter((part) => part.length > 1);
+  const ranked = components
+    .map((component) => {
+      const hay = `${component.id} ${component.name} ${component.summary} ${component.className}`.toLowerCase();
+      let hits = 0;
+      for (const term of terms) if (hay.includes(term)) hits += 1;
+      if (component.id === q || component.className === q || component.className === `ew-${q}`) hits += 5;
+      return { component, hits };
+    })
+    .filter((item) => item.hits > 0)
+    .sort((a, b) => b.hits - a.hits || a.component.id.localeCompare(b.component.id))
+    .slice(0, 5);
+  return pin({
+    query: q,
+    matches: ranked.map(({ component }, index) => {
+      const row = { id: component.id, className: component.className, summary: component.summary };
+      if (index === 0) row.html = component.canonicalHtml;
+      return row;
+    }),
+  });
+}
+
+export function validateTool({ markup, era, detail, recipe } = {}) {
   if (typeof markup !== 'string') return pin({ error: 'markup must be a string' });
   if (markup.length > 200000) return pin({ error: 'markup exceeds 200000 characters' });
-  return validateMarkup(markup, era, { detail });
+  return validateMarkup(markup, era, { detail, recipe });
 }
 
 export const TOOL_DEFS = [
   {
     name: 'list_eras',
-    description:
-      'List Groovster era packs. Fidelity bands: whisper|standard|costume (costume default; default/signature → standard). Neon/Atomic costume heroes require .ew-hero__stage. Deco: .ew-hero__panel + stepped frames.',
+    description: 'List era ids and one-line descriptions. detail=full adds neverDo and bestFit.',
     inputSchema: {
       type: 'object',
       properties: {
@@ -352,6 +407,16 @@ export const TOOL_DEFS = [
     },
   },
   {
+    name: 'list_components',
+    description: 'Component ids. Pass query to get one HTML snippet and up to four other names.',
+    inputSchema: {
+      type: 'object',
+      properties: {
+        query: { type: 'string', description: 'Widget name or purpose. Omit to list ids only.' },
+      },
+    },
+  },
+  {
     name: 'get_component',
     description: 'Canonical HTML + CSS import for a widget. Small by default.',
     inputSchema: {
@@ -367,7 +432,7 @@ export const TOOL_DEFS = [
   },
   {
     name: 'install',
-    description: 'Install instructions for npm, shadcn registry, or copy-in.',
+    description: 'Install packed packages from a checkout, or copy CSS and era-elements.js.',
     inputSchema: {
       type: 'object',
       properties: {
@@ -378,7 +443,7 @@ export const TOOL_DEFS = [
   },
   {
     name: 'recommend',
-    description: 'Suggest era, fidelity, and a website recipe id when one fits. Returns a card path inside this package, not full specs.',
+    description: 'Era, fidelity, and a recipe brief (sections, components, layout, a11y). Hero HTML when the page is not whisper. The card path is optional.',
     inputSchema: {
       type: 'object',
       required: ['description'],
@@ -388,7 +453,7 @@ export const TOOL_DEFS = [
   {
     name: 'find_recipe',
     description:
-      'Rank website recipes for a query. Each hit includes the recommended era, fidelity, and a recipe card path shipped in this package.',
+      'Rank recipes. The first hit is a full brief. Later hits are id, era, fidelity, and a card path.',
     inputSchema: {
       type: 'object',
       required: ['query'],
@@ -399,13 +464,14 @@ export const TOOL_DEFS = [
   },
   {
     name: 'validate',
-    description: 'Validate markup against era/spec. Returns exact change X to Y fixes.',
+    description: 'Exact change-X-to-Y fixes. Pass recipe to check required widgets and a single h1.',
     inputSchema: {
       type: 'object',
       required: ['markup'],
       properties: {
         markup: { type: 'string' },
         era: { type: 'string' },
+        recipe: { type: 'string', description: 'Recipe id. Checks required components and one h1.' },
         detail: { type: 'string', enum: ['default', 'full'] },
       },
     },
@@ -417,6 +483,8 @@ export function dispatch(name, args = {}) {
     switch (name) {
       case 'list_eras':
         return listEras(args);
+      case 'list_components':
+        return listComponentsTool(args);
       case 'get_era_spec':
         return getEraSpec(args);
       case 'get_component':
@@ -433,7 +501,7 @@ export function dispatch(name, args = {}) {
         return pin({
           error: `Unknown tool "${name}"`,
           isError: true,
-          change: 'change tool to list_eras|get_era_spec|get_component|install|recommend|find_recipe|validate',
+          change: 'change tool to list_eras|list_components|get_era_spec|get_component|install|recommend|find_recipe|validate',
         });
     }
   } catch (error) {

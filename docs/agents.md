@@ -18,9 +18,11 @@ From a project that can see this repo, install the packed library and the skill 
 node /path/to/groovster/scripts/install-app.mjs --into ../my-app --skill all
 ```
 
-`--skill` is `cursor`, `claude`, `codex`, or `all`. That copies `skills/groovster` into the project paths below. It does not publish and does not install globally. `scripts/install-skill.mjs` still copies the skill alone.
+`--skill` is `cursor`, `claude`, `codex`, or `all`. That copies `skills/groovster` into the project paths below. It does not publish and does not install globally. `node scripts/install-skill.mjs` from the Groovster checkout still copies the skill alone.
 
-Codex also reads `AGENTS.md`. Point a separate app at the skill folder. Do not paste every component document into the prompt.
+Read `references/recipes.txt`, then one `references/<id>.md`, then `references/llms/<component>.md` for the components named on that card. Read `references/hero.md` when the card's page fidelity is standard or costume. Do not open `references/anatomy.md`; it repeats every component.
+
+Codex also reads `AGENTS.md`. Point that file at the skill folder. Do not paste every component document into the prompt.
 
 ## CSS and behavior
 
@@ -37,7 +39,9 @@ A page fixed to one era can link `dist/base.css`, the component files it uses, a
 
 ## MCP
 
-Optional. The server is `packages/mcp/src/server.js` over stdio. The tool names are `list_eras`, `get_era_spec`, `get_component`, `install`, `recommend`, `find_recipe`, and `validate`. `recommend` returns an era, a fidelity band, and a recipe card path. `find_recipe` ranks recipes. Neither returns full component specs; call `get_component` for the widget you are about to write.
+Optional. The server is `packages/mcp/src/server.js` over stdio.
+
+Call `recommend` once. The reply includes the era, fidelity, sections, components, layout, and accessibility rules, plus hero HTML when the page is not whisper. Do not open the recipe card after that. Call `get_component` only for a widget you are about to write. Call `list_components` only to find an id. `find_recipe` ranks recipes when you already know the product and want the other hits. Call `validate` with the recipe id when the page is drafted.
 
 ## Limits
 
