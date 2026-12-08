@@ -24,7 +24,17 @@
 
 }
 
+/* Shared defaults formerly repeated in each era. Specific era decorators
+   follow these defaults and retain their individual visual language. */
+@layer decorators {
+  [data-era] .ew-table { border-collapse: collapse; }
+  [data-era] .ew-list-item + .ew-list-item { border-top: 1px solid var(--ew-color-border-subtle); }
+  [data-era] .ew-code, [data-era] .ew-code code { font-family: var(--ew-font-mono, ui-monospace, monospace); }
+  [data-era] .ew-tree [aria-selected="true"], [data-era] .ew-stepper__step[aria-current="step"] { font-weight: 700; }
+}
+
 @layer overrides {
+  .ew-search__clear.ew-icon-button { background: transparent; border-color: transparent; box-shadow: none; color: var(--ew-color-fg-default); }
   @media (prefers-reduced-transparency: reduce) {
     [data-era] {
       --ew-color-overlay: var(--ew-color-bg-elevated);

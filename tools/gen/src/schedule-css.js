@@ -25,7 +25,7 @@ function field(cls, control) {
     border-radius: var(--ew-structure-field-radius, var(--ew-structure-control-radius, 8px));
     background: var(--ew-color-field-bg, transparent);
     color: var(--ew-color-fg-default, inherit);
-    font: inherit;
+    font: inherit; font-variant-numeric: tabular-nums;
   }
   ${focus} { outline: 2px solid var(--ew-color-field-focus, Highlight); outline-offset: 2px; }`;
 }
@@ -44,10 +44,9 @@ export function scheduleBody(id, cls) {
 
 function calendarCss(cls) {
   return `${surface(cls)}
-  .${cls} { display: grid; gap: 8px; padding: 12px; }
-  .${cls}__header, .${cls}__period { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; min-width: 0; }
-  .${cls}__header { justify-content: space-between; }
-  .${cls}__period { flex: 1 1 auto; justify-content: center; }
+  .${cls} { display: grid; gap: 8px; padding: 12px; container-type: inline-size; font-variant-numeric: tabular-nums; }
+  .${cls}__header { display: grid; grid-template-columns: auto minmax(0,1fr) auto; align-items: center; gap: 4px; }
+  .${cls}__period { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,6rem),1fr)); gap: 4px; min-width: 0; }
   .${cls}__nav, .${cls}__month, .${cls}__year {
     min-height: 44px;
     border: 1px solid var(--ew-color-border-strong, currentColor);
@@ -57,9 +56,11 @@ function calendarCss(cls) {
     font: inherit;
   }
   .${cls}__nav { min-width: 44px; cursor: pointer; }
-  .${cls}__month, .${cls}__year { padding: 0 8px; }
+  .${cls}__month, .${cls}__year { padding: 0 4px; width: 100%; min-width: 0; font-size: .875rem; }
   .${cls}__grid { width: 100%; border-collapse: collapse; table-layout: fixed; }
-  .${cls}__grid th { font-size: 0.75rem; font-weight: 700; text-align: center; padding: 4px 0; }
+  .${cls}__grid th { font-size: clamp(.625rem,3.5cqi,.75rem); font-weight: 700; text-align: center; padding: 4px 0; }
+  .${cls}__grid td { padding: 0; }
+  @container (max-width: 240px) { .${cls}__nav { min-width: 32px; } .${cls}__day { font-size: .875rem; } }
   .${cls}__day {
     display: flex;
     flex-direction: column;

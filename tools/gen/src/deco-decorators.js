@@ -707,7 +707,7 @@ export function decoDecoratorCss() {
     font-size: 15px;
     line-height: 1.45;
   }
-  [data-era="deco"] th {
+  [data-era="deco"] table:not(.ew-calendar__grid) th {
     font-size: 13px;
     font-weight: 600;
     letter-spacing: 0.08em;
@@ -717,7 +717,7 @@ export function decoDecoratorCss() {
     border-bottom: 1px solid var(--ew-color-gold);
     color: var(--ew-color-fg-default);
   }
-  [data-era="deco"] td {
+  [data-era="deco"] table:not(.ew-calendar__grid) td {
     padding: 12px;
     border-bottom: 1px solid color-mix(in srgb, var(--ew-color-gold) 30%, transparent);
     vertical-align: baseline;
