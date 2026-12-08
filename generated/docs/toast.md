@@ -7,8 +7,7 @@ Transient notification region. CSS chrome; live region polite by default.
 ## Canonical HTML
 
 ```html
-<ew-toast-region class="ew-toast-region" aria-live="polite"></ew-toast-region>
-<!-- region.show({ title, body, variant }) -->
+<ew-toast-region class="ew-toast-region" aria-live="polite"><div class="ew-toast" role="status" data-variant="info"><strong class="ew-toast__title">Saved</strong><p class="ew-toast__body">Draft stored on this device.</p></div></ew-toast-region>
 ```
 
 ## Imports

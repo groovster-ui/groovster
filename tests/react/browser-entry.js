@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { createRoot } from 'react-dom/client';
-import { Button, Checkbox, Radio, Select, Slider, Switch, TextField, Textarea } from '../../packages/react/dist/index.js';
+import { Button, Checkbox, FilterGroup, Radio, Select, Slider, Switch, TextField, Textarea } from '../../packages/react/dist/index.js';
 
 function Demo() {
   const [on, setOn] = useState(false);
@@ -9,6 +9,11 @@ function Demo() {
   return React.createElement(
     'form',
     { id: 'demo' },
+    React.createElement(FilterGroup, {
+      ref: (node) => { refs.filterGroup = node; },
+      open: true,
+      onToggle: (event) => { window.__filterOpen = event.currentTarget.open; },
+    }, React.createElement('summary', null, 'Condition'), React.createElement('p', null, 'Used')),
     React.createElement(Checkbox, {
       ref: (node) => {
         refs.checkbox = node;

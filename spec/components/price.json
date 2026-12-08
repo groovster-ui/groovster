@@ -80,7 +80,7 @@
       "description": "Content."
     }
   ],
-  "canonicalHtml": "<div class=\"ew-price\"></div>",
+  "canonicalHtml": "<div class=\"ew-price\"><span class=\"ew-price__was\">$48</span> $36 <span class=\"ew-price__note\">Member</span></div>",
   "imports": [
     "@groovster/css/price.css",
     "@groovster/css/eras/<era>.css"

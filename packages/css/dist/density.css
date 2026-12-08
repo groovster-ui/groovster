@@ -34,7 +34,7 @@
   :is(.ew-list-item, .ew-nav-rail__item, .ew-table tbody tr, .ew-media-card):hover {
     background: color-mix(in oklch, var(--ew-color-action-bg) 10%, var(--ew-color-bg-surface));
   }
-  :is(.ew-list-item, .ew-nav-rail__item, .ew-pagination__page, .ew-chip, .ew-media-card):focus-visible {
+  :is(.ew-list-item, .ew-nav-rail__item, .ew-pagination__page, .ew-pagination__prev, .ew-pagination__next, .ew-chip, .ew-segmented__item, .ew-media-card, .ew-filter-group summary, .ew-filter-group__more):focus-visible {
     outline: 2px solid var(--ew-color-field-focus);
     outline-offset: 2px;
   }
