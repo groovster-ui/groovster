@@ -59,6 +59,12 @@
   min-height: clamp(420px, 58vw, 640px);
 }
 
+/* The Folklore chapter artwork occupies its own in-flow plate. Do not
+   impose the full-height editorial hero on that compact composition. */
+.ref-app--editorial[data-era="folklore"] .ew-hero {
+  min-height: 0;
+}
+
 .ref-app .ew-nav-rail {
   position: sticky;
   top: 0;
