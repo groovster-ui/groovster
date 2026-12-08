@@ -63,9 +63,9 @@ Still open on the older eras: component galleries were not reviewed frame by fra
 
 ## Arts & Crafts
 
-Added on `quality/arts-and-crafts`. Id `arts-and-crafts`. Costume hero is a solid panel inside a repeating textile frame. Whisper and standard drop the tile. The `book` dialect drops it in costume and uses an olive action color. Display is Source Serif 4, already packaged. No new font files.
+Id `arts-and-crafts`. Costume is a title page: cloth only in the margin, a double rule, horizontal friezes, and a square botanical device. Standard keeps the rule and drops the pictures. Whisper left-aligns. `willow` hangs leaves from a straight stem and uses indigo. `book` is the quiet reading page. Display is Source Serif 4, already packaged. No new font files. The prints are original and stay off body type and form controls.
 
-Style Lab, inspected in the browser: light costume, dark costume, dark whisper (tile gone), book dialect (tile gone, olive button), 390px light costume, and the component gallery (square fields, serif titles, no pattern behind controls). Gzip of `era-widgets.css` on that branch is 81860, guard 96424. Editorial card was 2186 characters, budget 2200. Contrast passed light and dark.
+Reference pages: `demos/reference/bramble-press` (marketing), `demos/reference/cloth-hall` (fictional shop), `demos/reference/bindery` (dense whisper dashboard). Style Lab discovers the era, both dialects, and all 46 components from the generated catalog.
 
 ## Victorian
 

@@ -7,7 +7,8 @@ Fidelity is **bands only**: `data-fidelity-band="whisper|standard|costume"` (`de
 The band may be on the era element or an ancestor.
 
 ```html
-<link rel="stylesheet" href="node_modules/@groovster/css/era-widgets.css" />
+<link rel="stylesheet" href="node_modules/@groovster/css/dist/era-widgets.css" />
+<script src="node_modules/@groovster/elements/dist/era-elements.js"></script>
 <div data-era="deco" data-mode="light">
   <button type="button" class="ew-button">Save</button>
 </div>
