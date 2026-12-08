@@ -9,7 +9,6 @@ import {
   getEraSpec,
   installTool,
   findRecipeTool,
-  listComponentsTool,
   recommendTool,
 } from '../../packages/mcp/src/tools.js';
 
