@@ -3,8 +3,8 @@
  * Visual eras stay in CSS. This file imports nothing.
  */
 (() => {
-  const ERA_IDS = ["art-nouveau","bauhaus","deco","folklore","futurist","groovy","mcm-atomic","memphis","neon","neutral","nordic","swiss"];
-  const ERAS = [["art-nouveau","Art Nouveau"],["bauhaus","Bauhaus"],["deco","Deco"],["folklore","Folklore"],["futurist","Futurist"],["groovy","Groovy"],["mcm-atomic","Atomic"],["memphis","Memphis"],["neon","Neon"],["neutral","Neutral"],["nordic","Nordic"],["swiss","Swiss International"]];
+  const ERA_IDS = ["art-nouveau","arts-and-crafts","bauhaus","deco","folklore","futurist","groovy","mcm-atomic","memphis","neon","neutral","nordic","swiss"];
+  const ERAS = [["art-nouveau","Art Nouveau"],["arts-and-crafts","Arts & Crafts"],["bauhaus","Bauhaus"],["deco","Deco"],["folklore","Folklore"],["futurist","Futurist"],["groovy","Groovy"],["mcm-atomic","Atomic"],["memphis","Memphis"],["neon","Neon"],["neutral","Neutral"],["nordic","Nordic"],["swiss","Swiss International"]];
   const MODES = [['light', 'Light'], ['dark', 'Dark']];
   const BANDS = [['whisper', 'Whisper'], ['standard', 'Standard'], ['costume', 'Costume']];
   const slug = (value) => typeof value === 'string' && /^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(value);

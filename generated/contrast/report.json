@@ -13,6 +13,19 @@
       },
       "pass": true
     },
+    "arts-and-crafts": {
+      "modes": {
+        "light": {
+          "pass": true,
+          "issues": []
+        },
+        "dark": {
+          "pass": true,
+          "issues": []
+        }
+      },
+      "pass": true
+    },
     "bauhaus": {
       "modes": {
         "light": {

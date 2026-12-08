@@ -137,6 +137,10 @@ jobs:
         timeout-minutes: 10
         run: node scripts/nouveau-browser.mjs
 
+      - name: Verify Arts and Crafts browser demos
+        timeout-minutes: 10
+        run: node scripts/crafts-browser.mjs
+
       - name: Run website instruction harness
         timeout-minutes: 5
         run: pnpm eval:sites

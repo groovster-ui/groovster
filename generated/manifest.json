@@ -50,6 +50,7 @@
   ],
   "eras": [
     "art-nouveau",
+    "arts-and-crafts",
     "bauhaus",
     "deco",
     "folklore",
@@ -135,6 +136,7 @@
     "generated/llms/dialog.md",
     "generated/llms/empty-state.md",
     "generated/llms/era-art-nouveau.card.txt",
+    "generated/llms/era-arts-and-crafts.card.txt",
     "generated/llms/era-bauhaus.card.txt",
     "generated/llms/era-deco.card.txt",
     "generated/llms/era-folklore.card.txt",
@@ -267,6 +269,7 @@
     "packages/css/dist/empty-state.css",
     "packages/css/dist/era-widgets.css",
     "packages/css/dist/eras/art-nouveau.css",
+    "packages/css/dist/eras/arts-and-crafts.css",
     "packages/css/dist/eras/bauhaus.css",
     "packages/css/dist/eras/deco.css",
     "packages/css/dist/eras/folklore.css",
@@ -425,6 +428,7 @@
     "packages/mcp/data/components/tooltip.json",
     "packages/mcp/data/components/typing-indicator.json",
     "packages/mcp/data/eras/art-nouveau/era.spec.json",
+    "packages/mcp/data/eras/arts-and-crafts/era.spec.json",
     "packages/mcp/data/eras/bauhaus/era.spec.json",
     "packages/mcp/data/eras/deco/era.spec.json",
     "packages/mcp/data/eras/folklore/era.spec.json",
@@ -459,6 +463,8 @@
     "packages/mcp/data/recipes/streaming.json",
     "packages/mcp/data/tokens/tier1/art-nouveau.dark.tokens.json",
     "packages/mcp/data/tokens/tier1/art-nouveau.light.tokens.json",
+    "packages/mcp/data/tokens/tier1/arts-and-crafts.dark.tokens.json",
+    "packages/mcp/data/tokens/tier1/arts-and-crafts.light.tokens.json",
     "packages/mcp/data/tokens/tier1/bauhaus.dark.tokens.json",
     "packages/mcp/data/tokens/tier1/bauhaus.light.tokens.json",
     "packages/mcp/data/tokens/tier1/deco.dark.tokens.json",
@@ -483,6 +489,8 @@
     "packages/mcp/data/tokens/tier1/swiss.light.tokens.json",
     "packages/mcp/data/tokens/tier2/art-nouveau.dark.tokens.json",
     "packages/mcp/data/tokens/tier2/art-nouveau.light.tokens.json",
+    "packages/mcp/data/tokens/tier2/arts-and-crafts.dark.tokens.json",
+    "packages/mcp/data/tokens/tier2/arts-and-crafts.light.tokens.json",
     "packages/mcp/data/tokens/tier2/bauhaus.dark.tokens.json",
     "packages/mcp/data/tokens/tier2/bauhaus.light.tokens.json",
     "packages/mcp/data/tokens/tier2/deco.dark.tokens.json",
@@ -559,6 +567,8 @@
     "packages/tokens/dist/index.json",
     "packages/tokens/dist/tier1/art-nouveau.dark.tokens.json",
     "packages/tokens/dist/tier1/art-nouveau.light.tokens.json",
+    "packages/tokens/dist/tier1/arts-and-crafts.dark.tokens.json",
+    "packages/tokens/dist/tier1/arts-and-crafts.light.tokens.json",
     "packages/tokens/dist/tier1/bauhaus.dark.tokens.json",
     "packages/tokens/dist/tier1/bauhaus.light.tokens.json",
     "packages/tokens/dist/tier1/deco.dark.tokens.json",
@@ -583,6 +593,8 @@
     "packages/tokens/dist/tier1/swiss.light.tokens.json",
     "packages/tokens/dist/tier2/art-nouveau.dark.tokens.json",
     "packages/tokens/dist/tier2/art-nouveau.light.tokens.json",
+    "packages/tokens/dist/tier2/arts-and-crafts.dark.tokens.json",
+    "packages/tokens/dist/tier2/arts-and-crafts.light.tokens.json",
     "packages/tokens/dist/tier2/bauhaus.dark.tokens.json",
     "packages/tokens/dist/tier2/bauhaus.light.tokens.json",
     "packages/tokens/dist/tier2/deco.dark.tokens.json",
@@ -1113,6 +1125,10 @@
         "chars": 662,
         "budget": "mcp.eraCard"
       },
+      "mcp.eraCard:arts-and-crafts": {
+        "chars": 624,
+        "budget": "mcp.eraCard"
+      },
       "mcp.eraCard:bauhaus": {
         "chars": 477,
         "budget": "mcp.eraCard"
@@ -1158,7 +1174,7 @@
         "budget": "mcp.eraCard"
       },
       "llms.index": {
-        "chars": 3792,
+        "chars": 3898,
         "budget": "llms.index"
       },
       "llms.recipeCard:chat": {
@@ -1174,7 +1190,7 @@
         "budget": "llms.recipeCard"
       },
       "llms.recipeCard:editorial": {
-        "chars": 2169,
+        "chars": 2186,
         "budget": "llms.recipeCard"
       },
       "llms.recipeCard:event": {
@@ -1182,7 +1198,7 @@
         "budget": "llms.recipeCard"
       },
       "llms.recipeCard:hospitality": {
-        "chars": 2111,
+        "chars": 2128,
         "budget": "llms.recipeCard"
       },
       "llms.recipeCard:mail": {

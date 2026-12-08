@@ -5,7 +5,7 @@ description: >-
   and website recipes. Use when the user asks for a website, landing page,
   magazine, festival, shop, hotel, booking flow, dashboard, or a visual era
   such as art deco, synthwave, Memphis, mid-century, groovy, Nordic,
-  Futurist, Folklore, Bauhaus, Swiss, or Art Nouveau. Works without
+  Futurist, Folklore, Bauhaus, Swiss, Art Nouveau, or Arts and Crafts. Works without
   an account, API key, or frontend framework.
 ---
 
@@ -28,7 +28,7 @@ Groovster skins HTML. Do not add React, Tailwind, or a component library. One HT
 
 ## Era and fidelity
 
-Eras: `art-nouveau`, `bauhaus`, `deco`, `folklore`, `futurist`, `groovy`, `mcm-atomic`, `memphis`, `neon`, `neutral`, `nordic`, `swiss`.
+Eras: `art-nouveau`, `arts-and-crafts`, `bauhaus`, `deco`, `folklore`, `futurist`, `groovy`, `mcm-atomic`, `memphis`, `neon`, `neutral`, `nordic`, `swiss`.
 
 Bands: `whisper`, `standard`, `costume`. Costume is the default when the attribute is absent. Optional `data-dialect` selects a substyle named on that era's card. Omit it for the default.
 
