@@ -166,8 +166,8 @@ export function popArtDecoratorCss() {
   ${era} .ew-avatar { border: 3px solid var(--ew-color-border-strong); background: var(--ew-color-yellow); color: var(--ew-pop-ink); }
   ${era} .ew-avatar[data-variant="circle"] { border-radius: 50%; }
   ${era} :is(.ew-table,table) { border-collapse: collapse; width: 100%; font-family: var(--ew-font-body); }
-  ${era} :is(th,td) { padding: 8px; text-align: start; border-bottom: 1px solid var(--ew-color-border-strong); }
-  ${era} th { font-family: var(--ew-font-body); font-size: 0.8rem; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; }
+  ${era} table:not(.ew-calendar__grid) :is(th,td) { padding: 8px; text-align: start; border-bottom: 1px solid var(--ew-color-border-strong); }
+  ${era} table:not(.ew-calendar__grid) th { font-family: var(--ew-font-body); font-size: 0.8rem; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; }
   ${era} :is(.ew-meter__bar,progress.ew-progress__bar) { height: 14px; border-radius: 0; border: 2px solid var(--ew-color-border-strong); background: var(--ew-color-screen); color: var(--ew-color-cyanDeep); }
   ${era} .ew-meter__bar::-webkit-meter-bar, ${era} progress.ew-progress__bar::-webkit-progress-bar { border-radius: 0; background: var(--ew-color-screen); }
   ${era} .ew-meter__bar::-webkit-meter-optimum-value, ${era} progress.ew-progress__bar::-webkit-progress-value { background: var(--ew-color-cyanDeep); border-radius: 0; }

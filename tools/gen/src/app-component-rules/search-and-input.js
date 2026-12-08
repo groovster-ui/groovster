@@ -9,7 +9,8 @@ export function searchCss(cls) {
   }
   .${cls}__control { min-width: 0; flex: 1 1 8rem; width: 100%; }
   .${cls}__clear, .${cls}__scope { flex: 0 0 auto; }
-  .${cls}__clear[hidden] { display: none; }`;
+  .${cls}__clear[hidden] { display: none; }
+  .${cls}__clear { color: var(--ew-color-fg-default); }`;
 }
 
 export function segmentedCss(cls) {
@@ -57,17 +58,19 @@ export function comboboxCss(cls) {
 }
 
 export function numberCss(cls) {
-  return `  .${cls} { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; min-width: 0; }
-  .${cls}__label { flex: 1 0 100%; font-weight: 700; }
+  return `  .${cls} { display: flex; flex-wrap: wrap; align-items: stretch; gap: 0; min-width: 0; }
+  .${cls}__label { flex: 1 0 100%; font-weight: 700; margin-block-end: 6px; }
   .${cls}__control {
-    width: 5.5rem; font: inherit; font-variant-numeric: tabular-nums; padding: 6px 8px;
+    width: 5.5rem; min-width: 0; text-align: center; font: inherit; font-variant-numeric: tabular-nums; padding: 6px 8px; border-radius: 0;
     border: 1px solid var(--ew-color-field-border, var(--ew-color-border-strong));
     background: var(--ew-color-field-bg, var(--ew-color-bg-surface)); color: inherit;
   }
   .${cls}__step {
-    min-width: 32px; min-height: 32px; border: 1px solid var(--ew-color-border-strong);
+    min-width: 32px; min-height: 36px; border: 1px solid var(--ew-color-border-strong);
     background: var(--ew-color-bg-surface); color: inherit; font: inherit; cursor: pointer;
   }
+  .${cls}__step[data-step="down"] { border-start-start-radius: var(--ew-structure-control-radius,4px); border-end-start-radius: var(--ew-structure-control-radius,4px); border-inline-end: 0; }
+  .${cls}__step[data-step="up"] { border-start-end-radius: var(--ew-structure-control-radius,4px); border-end-end-radius: var(--ew-structure-control-radius,4px); border-inline-start: 0; }
   .${cls}__control:focus-visible, .${cls}__step:focus-visible { outline: 2px solid var(--ew-color-field-focus, Highlight); outline-offset: 2px; }
   .${cls}__step:disabled { opacity: 0.45; cursor: not-allowed; }
   .${cls}[data-size="sm"] .${cls}__step { min-width: 28px; min-height: 28px; }`;

@@ -250,7 +250,7 @@ export function groovyDecoratorCss() {
   [data-era="groovy"] .ew-hero__title { margin: 0; font-size: clamp(2.4rem,5.2vw,5.5rem); line-height: 0.98; letter-spacing: -0.035em; color: inherit; text-shadow: none; }
   [data-era="groovy"] .ew-hero__subtitle { max-width: 52ch; margin: 12px 0 0; font-size: 1rem; line-height: 1.5; }
   [data-era="groovy"] :is(.ew-hero__rays,.ew-hero__fan) { display: none; }
-  ${costumeSel('groovy',' .ew-hero__fan')} { display: block; width: 42px; height: 42px; background: ${bloom} center / contain no-repeat; }
+  ${costumeSel('groovy',':not([data-dialect="liquid"]) .ew-hero__fan')} { display: block; width: 42px; height: 42px; background: ${bloom} center / contain no-repeat; }
   /* Native data primitives retain their real values; no invented chart component/API. */
   [data-era="groovy"] :is(meter,progress) { width: 100%; height: 20px; accent-color: var(--ew-color-aqua); }
   [data-era="groovy"] meter::-webkit-meter-bar,
@@ -268,7 +268,7 @@ export function groovyDecoratorCss() {
   [data-era="groovy"] .ew-card svg[role="img"] { max-width: 100%; height: auto; color: var(--ew-color-aqua); }
   [data-era="groovy"] .ew-card svg[role="img"] text { font-family: var(--ew-font-body); fill: var(--ew-color-fg-default); }
   [data-era="groovy"] .ew-card table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
-  [data-era="groovy"] .ew-card :is(th,td) { padding: 9px 8px; text-align: start; border-bottom: 1px solid color-mix(in srgb,var(--ew-color-border-strong) 28%,transparent); }
+  [data-era="groovy"] .ew-card table:not(.ew-calendar__grid) :is(th,td) { padding: 9px 8px; text-align: start; border-bottom: 1px solid color-mix(in srgb,var(--ew-color-border-strong) 28%,transparent); }
   [data-era="groovy"] .ew-card th { font-weight: 700; }
   [data-era="groovy"] :is(.ew-button,.ew-icon-button,.ew-link,.ew-text-field__control,.ew-textarea__control,.ew-select__control,.ew-select__trigger,.ew-slider__control,[role="tab"],.ew-menu__item):focus-visible,
   [data-era="groovy"] :is(.ew-checkbox__control,.ew-radio__control,.ew-switch__control):focus-visible + span {

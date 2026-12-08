@@ -206,7 +206,7 @@ export function constructivistCss() {
     box-shadow: inset 0 -7px 0 var(--ew-color-action-bg);
   }
   ${e} .ew-stat__label { font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; }
-  ${e} :is(.ew-table th, th) {
+  ${e} table:not(.ew-calendar__grid) th {
     background: var(--ew-color-fg-default);
     color: var(--ew-color-fg-inverse);
     border-block-end: 0;
@@ -278,7 +278,7 @@ export function constructivistCss() {
   }
   ${whisper(' .ew-dialog')} { border-top-width: 2px; border-top-color: var(--ew-color-fg-default); }
   ${whisper(' .ew-stat')} { box-shadow: none; border-width: 1px; }
-  ${whisper(' th')} {
+  ${whisper(' table:not(.ew-calendar__grid) th')} {
     background: transparent;
     color: inherit;
     border-bottom: 1px solid var(--ew-color-border-strong);

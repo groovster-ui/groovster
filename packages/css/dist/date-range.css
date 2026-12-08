@@ -15,7 +15,7 @@
     border-radius: var(--ew-structure-field-radius, var(--ew-structure-control-radius, 8px));
     background: var(--ew-color-field-bg, transparent);
     color: var(--ew-color-fg-default, inherit);
-    font: inherit;
+    font: inherit; font-variant-numeric: tabular-nums;
   }
   .ew-date-range__start:focus-visible, .ew-date-range__end:focus-visible { outline: 2px solid var(--ew-color-field-focus, Highlight); outline-offset: 2px; }
   .ew-date-range { gap: 10px; }
