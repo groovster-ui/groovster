@@ -26,6 +26,19 @@
       },
       "pass": true
     },
+    "constructivist": {
+      "modes": {
+        "light": {
+          "pass": true,
+          "issues": []
+        },
+        "dark": {
+          "pass": true,
+          "issues": []
+        }
+      },
+      "pass": true
+    },
     "deco": {
       "modes": {
         "light": {

@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>The Construction Sheet — Issue 12</title>
+  <meta name="description" content="A fictional journal of geometric print construction: beams, apertures, and the empty field." />
+  <link rel="stylesheet" href="../../../packages/css/dist/era-widgets.css" />
+  <link rel="stylesheet" href="../site.css" />
+  <script src="../../../packages/elements/dist/era-elements.js" defer></script>
+  <script src="../site.js" defer></script>
+</head>
+<body>
+<div class="ew-root" data-era="constructivist" data-dialect="spatial" data-mode="light" data-fidelity-band="costume" data-density="comfortable">
+  <a class="ew-link skip" href="#essay">Skip to the essay</a>
+  <div class="wrap">
+    <nav class="bar" aria-label="Primary">
+      <a class="brand" href="#masthead">The Construction Sheet</a>
+      <div class="links">
+        <a class="ew-link" href="#essay">Essay</a>
+        <a class="ew-link" href="#departments">Departments</a>
+        <a class="ew-link" href="#letter">Letter</a>
+      </div>
+    </nav>
+    <div class="switches" aria-label="Appearance">
+      <label class="ew-select"><span class="ew-select__label">Mode</span>
+        <select class="ew-select__control" data-mode-switch><option value="light">Light</option><option value="dark">Dark</option></select>
+      </label>
+      <label class="ew-select"><span class="ew-select__label">Fidelity</span>
+        <select class="ew-select__control" data-band-switch><option value="costume">Costume</option><option value="standard">Standard</option><option value="whisper">Whisper</option></select>
+      </label>
+      <label class="ew-select"><span class="ew-select__label">Dialect</span>
+        <select class="ew-select__control" data-dialect-switch><option value="spatial">Spatial</option><option value="typographic">Typographic</option><option value="montage">Montage</option></select>
+      </label>
+      <label class="ew-select"><span class="ew-select__label">Density</span>
+        <select class="ew-select__control" data-density-switch><option value="comfortable">Comfortable</option><option value="compact">Compact</option></select>
+      </label>
+    </div>
+    <nav class="ew-breadcrumb" aria-label="Breadcrumb">
+      <ol class="ew-breadcrumb__list">
+        <li class="ew-breadcrumb__item"><a class="ew-link" href="#masthead">Issue 12</a></li>
+        <li class="ew-breadcrumb__item" aria-current="page">The empty field</li>
+      </ol>
+    </nav>
+  </div>
+  <section class="ew-hero" id="masthead">
+    <div class="ew-hero__backdrop" aria-hidden="true"></div>
+    <div class="ew-hero__stage" aria-hidden="true"></div>
+    <div class="ew-hero__panel">
+      <div class="ew-hero__content">
+        <p class="ew-hero__eyebrow">Issue 12 · The field</p>
+        <h1 class="ew-hero__title">The empty field</h1>
+        <p class="ew-hero__subtitle">A beam, a bar, and the paper they leave alone.</p>
+      </div>
+    </div>
+  </section>
+  <main class="wrap">
+    <article class="section essay" id="essay">
+      <p class="byline">
+        <span class="ew-avatar" aria-label="N. Keller"><span class="ew-avatar__fallback">NK</span></span>
+        <span>N. Keller · fictional correspondent</span>
+      </p>
+      <p>The sheet is not a grid waiting to be filled. One diagonal crosses one bar. The circle is a crop, not a badge. Everything else is paper, and the paper is doing work.</p>
+      <p>A Futurist streak repeats until it means speed. A Bauhaus sheet locks three elementary forms to an edge. A De Stijl plane refuses the diagonal. This page keeps the diagonal and still lets the sentence sit flat.</p>
+      <p>This essay is sample copy. It is not a historical paper, and it is not a manifesto.</p>
+    </article>
+    <hr class="ew-ornament-divider" data-variant="ornament" />
+    <section class="section" id="departments">
+      <h2>Departments</h2>
+      <ew-tabs class="ew-tabs">
+        <div role="tablist" aria-label="Departments">
+          <button type="button" role="tab" id="tab-beams" aria-selected="true" aria-controls="panel-beams">Beams</button>
+          <button type="button" role="tab" id="tab-crops" aria-selected="false" aria-controls="panel-crops" tabindex="-1">Crops</button>
+        </div>
+        <div role="tabpanel" id="panel-beams" aria-labelledby="tab-beams">
+          <div class="grid3" style="margin-top:1rem">
+            <article class="ew-card"><header class="ew-card__header"><h3>The beam</h3></header><div class="ew-card__body"><p>One diagonal. It organizes the page and does not tilt the type.</p></div></article>
+            <article class="ew-card"><header class="ew-card__header"><h3>The bar</h3></header><div class="ew-card__body"><p>An orthogonal rule of a different weight, crossing the beam.</p></div></article>
+            <article class="ew-card"><header class="ew-card__header"><h3>The void</h3></header><div class="ew-card__body"><p>The untouched field is a shape, not leftover margin.</p></div></article>
+          </div>
+        </div>
+        <div role="tabpanel" id="panel-crops" aria-labelledby="tab-crops" hidden>
+          <p class="measure">The circle holds drawn geometry. It does not hold a photograph or a slogan.</p>
+        </div>
+      </ew-tabs>
+    </section>
+    <section class="section" id="letter">
+      <h2>A letter</h2>
+      <p class="note">Submitting stays in this browser. No list is contacted.</p>
+      <div class="ew-alert" id="letter-alert" role="status" hidden>
+        <strong class="ew-alert__title">Kept here</strong>
+        <p class="ew-alert__body">The address was not sent.</p>
+      </div>
+      <form class="form" data-fictional data-alert="#letter-alert" data-dialog="#letter-dialog">
+        <div class="ew-text-field">
+          <label class="ew-text-field__label" for="email">Email</label>
+          <input id="email" class="ew-text-field__control" type="email" autocomplete="email" required />
+        </div>
+        <label class="ew-checkbox">
+          <input class="ew-checkbox__control" type="checkbox" required />
+          <span class="ew-checkbox__box" aria-hidden="true"></span>
+          <span class="ew-checkbox__label">I understand this is a demonstration</span>
+        </label>
+        <button class="ew-button" type="submit">Keep it local</button>
+      </form>
+    </section>
+    <footer class="foot"><p class="note">The Construction Sheet · fictional issue</p></footer>
+  </main>
+  <dialog class="ew-dialog" id="letter-dialog" aria-labelledby="letter-title">
+    <header class="ew-dialog__header"><h2 id="letter-title">Kept on this page</h2></header>
+    <div class="ew-dialog__body"><p>No letter was delivered.</p></div>
+    <footer class="ew-dialog__footer"><button class="ew-button" type="button" onclick="this.closest('dialog').close()">Close</button></footer>
+  </dialog>
+</div>
+</body>
+</html>
