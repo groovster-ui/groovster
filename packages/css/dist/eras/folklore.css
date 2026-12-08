@@ -5,14 +5,7 @@
   font-style: normal;
   font-weight: 400;
   font-display: swap;
-  src: url("../fonts/Fraunces-Regular.woff2") format("woff2"), local("Fraunces");
-}
-@font-face {
-  font-family: "Fraunces";
-  font-style: normal;
-  font-weight: 700;
-  font-display: swap;
-  src: url("../fonts/Fraunces-Bold.woff2") format("woff2"), local("Fraunces");
+  src: local("Fraunces");
 }
 @font-face {
   font-family: "Work Sans";
