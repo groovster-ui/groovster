@@ -235,6 +235,11 @@
           "target": "styles/era-widgets/chip.css"
         },
         {
+          "path": "era-widgets/ew-chip.js",
+          "type": "registry:file",
+          "target": "components/era-widgets/ew-chip.js"
+        },
+        {
           "path": "era-widgets/chip.example.html",
           "type": "registry:file",
           "target": "components/era-widgets/chip.example.html"
@@ -252,6 +257,11 @@
           "path": "era-widgets/code.css",
           "type": "registry:file",
           "target": "styles/era-widgets/code.css"
+        },
+        {
+          "path": "era-widgets/ew-code.js",
+          "type": "registry:file",
+          "target": "components/era-widgets/ew-code.js"
         },
         {
           "path": "era-widgets/code.example.html",
@@ -645,6 +655,11 @@
           "target": "styles/era-widgets/pagination.css"
         },
         {
+          "path": "era-widgets/ew-pagination.js",
+          "type": "registry:file",
+          "target": "components/era-widgets/ew-pagination.js"
+        },
+        {
           "path": "era-widgets/pagination.example.html",
           "type": "registry:file",
           "target": "components/era-widgets/pagination.example.html"
@@ -783,6 +798,11 @@
           "target": "styles/era-widgets/search.css"
         },
         {
+          "path": "era-widgets/ew-search.js",
+          "type": "registry:file",
+          "target": "components/era-widgets/ew-search.js"
+        },
+        {
           "path": "era-widgets/search.example.html",
           "type": "registry:file",
           "target": "components/era-widgets/search.example.html"
@@ -800,6 +820,11 @@
           "path": "era-widgets/segmented.css",
           "type": "registry:file",
           "target": "styles/era-widgets/segmented.css"
+        },
+        {
+          "path": "era-widgets/ew-segmented.js",
+          "type": "registry:file",
+          "target": "components/era-widgets/ew-segmented.js"
         },
         {
           "path": "era-widgets/segmented.example.html",
@@ -862,6 +887,11 @@
           "path": "era-widgets/shelf.css",
           "type": "registry:file",
           "target": "styles/era-widgets/shelf.css"
+        },
+        {
+          "path": "era-widgets/ew-shelf.js",
+          "type": "registry:file",
+          "target": "components/era-widgets/ew-shelf.js"
         },
         {
           "path": "era-widgets/shelf.example.html",

@@ -1,31 +1,14 @@
 import assert from 'node:assert/strict';
-import fs from 'node:fs';
-import http from 'node:http';
 import path from 'node:path';
 import test from 'node:test';
 import { fileURLToPath } from 'node:url';
 import { chromium } from 'playwright';
+import { serveFixtures } from '../helpers/fixture-server.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 
-function serve() {
-  const types = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.woff2': 'font/woff2' };
-  const server = http.createServer((req, res) => {
-    const url = decodeURIComponent(req.url.split('?')[0]);
-    const file = path.join(root, url.replace(/^\//, ''));
-    if (!file.startsWith(root) || !fs.existsSync(file) || fs.statSync(file).isDirectory()) {
-      res.writeHead(404);
-      res.end('missing');
-      return;
-    }
-    res.writeHead(200, { 'content-type': types[path.extname(file)] || 'application/octet-stream' });
-    fs.createReadStream(file).pipe(res);
-  });
-  return new Promise((resolve) => server.listen(0, '127.0.0.1', () => resolve(server)));
-}
-
 test('calendar keyboard, leap days, ranges, slots, and locale labels', async () => {
-  const server = await serve();
+  const server = await serveFixtures(root);
   const { port } = server.address();
   const browser = await chromium.launch();
   try {
@@ -97,7 +80,7 @@ test('calendar keyboard, leap days, ranges, slots, and locale labels', async () 
 });
 
 test('a January ISO date stays January in a timezone behind UTC', async () => {
-  const server = await serve();
+  const server = await serveFixtures(root);
   const { port } = server.address();
   const browser = await chromium.launch();
   try {
@@ -108,6 +91,36 @@ test('a January ISO date stays January in a timezone behind UTC', async () => {
     const label = await page.locator('#fr .ew-calendar__day[data-date="2026-01-01"]').getAttribute('aria-label');
     assert.match(label, /1 janvier 2026|janvier/i);
     assert.doesNotMatch(label, /décembre/i);
+  } finally {
+    await browser.close();
+    await new Promise((resolve) => server.close(resolve));
+  }
+});
+
+test('date range and time picker reconnect without duplicate change events', async () => {
+  const server = await serveFixtures(root);
+  const browser = await chromium.launch();
+  try {
+    const page = await browser.newPage();
+    await page.goto(`http://127.0.0.1:${server.address().port}/tests/elements/fixtures/calendar.html`);
+    await page.waitForSelector('#range .ew-calendar__day');
+    await page.waitForSelector('#time .ew-time-picker__slot[role="option"]');
+    const counts = await page.evaluate(() => {
+      const range = document.querySelector('#range');
+      const time = document.querySelector('#time');
+      for (const element of [range, time]) {
+        const parent = element.parentNode;
+        for (let i = 0; i < 3; i++) { element.remove(); parent.append(element); }
+      }
+      let rangeChanges = 0;
+      let timeChanges = 0;
+      range.addEventListener('change', (event) => { if (event.target === range) rangeChanges++; });
+      time.addEventListener('change', (event) => { if (event.target === time) timeChanges++; });
+      range.querySelector('ew-calendar').dispatchEvent(new Event('change', { bubbles: true }));
+      time.querySelector('.ew-time-picker__slot').click();
+      return { rangeChanges, timeChanges };
+    });
+    assert.deepEqual(counts, { rangeChanges: 1, timeChanges: 1 });
   } finally {
     await browser.close();
     await new Promise((resolve) => server.close(resolve));

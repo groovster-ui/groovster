@@ -13,6 +13,12 @@
       "target": "styles/era-widgets/search.css"
     },
     {
+      "path": "era-widgets/ew-search.js",
+      "content": "/* ew-search.js — Era Widgets light-DOM WC. Generated/copied by scripts/bundle-elements.mjs. Must import nothing. */\n/**\n * <ew-search> — search field with a clear button. No imports.\n * Clear hides while the field is empty, then clears, refocuses, and fires input.\n */\n(() => {\n  const TAG = 'ew-search';\n  if (customElements.get(TAG)) return;\n\n  class EwSearch extends HTMLElement {\n    #input = null;\n    #clear = null;\n\n    connectedCallback() {\n      this.classList.add('ew-search');\n      if (!this.getAttribute('role')) this.setAttribute('role', 'search');\n      this.#input = this.querySelector('input');\n      this.#clear = this.querySelector('.ew-search__clear, [data-clear]');\n      if (!this.#input || !this.#clear) return;\n      this.#input.addEventListener('input', this.#sync);\n      this.#input.addEventListener('keydown', this.#onKey);\n      this.#clear.addEventListener('click', this.#onClear);\n      this.#sync();\n    }\n\n    disconnectedCallback() {\n      this.#input?.removeEventListener('input', this.#sync);\n      this.#input?.removeEventListener('keydown', this.#onKey);\n      this.#clear?.removeEventListener('click', this.#onClear);\n    }\n\n    #sync = () => {\n      if (!this.#clear || !this.#input) return;\n      this.#clear.hidden = this.#input.value.length === 0;\n    };\n\n    #onClear = () => {\n      if (!this.#input) return;\n      this.#input.value = '';\n      this.#input.dispatchEvent(new Event('input', { bubbles: true }));\n      this.#input.focus();\n      this.#sync();\n    };\n\n    #onKey = (event) => {\n      if (event.key === 'Escape' && this.#input?.value) {\n        event.preventDefault();\n        this.#onClear();\n      }\n    };\n  }\n\n  customElements.define(TAG, EwSearch);\n})();\n",
+      "type": "registry:file",
+      "target": "components/era-widgets/ew-search.js"
+    },
+    {
       "path": "era-widgets/search.example.html",
       "content": "<!-- Era Widgets Search — set data-era on an ancestor -->\n<search class=\"ew-search\" role=\"search\"><input class=\"ew-text-field__control ew-search__control\" type=\"search\" aria-label=\"Search mail\"><button type=\"button\" class=\"ew-icon-button ew-search__clear\" aria-label=\"Clear search\">×</button></search>\n",
       "type": "registry:file",

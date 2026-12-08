@@ -11,3 +11,10 @@ test-results
 playwright-report
 generated/eval
 tests/react/.tmp
+
+# Historical audit imagery is not part of the playground image.
+docs/quality-audit
+demos/eval/shots
+demos/reference/shots
+demos/showcase/shots
+tests/a11y/screenshots

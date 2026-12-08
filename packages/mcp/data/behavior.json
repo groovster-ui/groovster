@@ -1,0 +1,124 @@
+{
+  "version": 1,
+  "modules": [
+    {
+      "file": "ew-tabs.js",
+      "components": [
+        "tabs"
+      ]
+    },
+    {
+      "file": "ew-select.js",
+      "components": [
+        "select"
+      ]
+    },
+    {
+      "file": "ew-menu.js",
+      "components": [
+        "menu"
+      ]
+    },
+    {
+      "file": "ew-popover.js",
+      "components": [
+        "popover"
+      ]
+    },
+    {
+      "file": "ew-tooltip.js",
+      "components": [
+        "tooltip"
+      ]
+    },
+    {
+      "file": "ew-toast.js",
+      "components": [
+        "toast"
+      ]
+    },
+    {
+      "file": "ew-slider.js",
+      "components": [
+        "slider"
+      ]
+    },
+    {
+      "file": "ew-calendar.js",
+      "components": [
+        "calendar",
+        "date-picker",
+        "date-range",
+        "time-picker",
+        "week-schedule",
+        "agenda"
+      ]
+    },
+    {
+      "file": "ew-search.js",
+      "components": [
+        "search"
+      ]
+    },
+    {
+      "file": "ew-segmented.js",
+      "components": [
+        "segmented"
+      ]
+    },
+    {
+      "file": "ew-chip.js",
+      "components": [
+        "chip"
+      ]
+    },
+    {
+      "file": "ew-code.js",
+      "components": [
+        "code"
+      ]
+    },
+    {
+      "file": "ew-shelf.js",
+      "components": [
+        "shelf"
+      ]
+    },
+    {
+      "file": "ew-pagination.js",
+      "components": [
+        "pagination"
+      ]
+    },
+    {
+      "file": "ew-tree.js",
+      "components": [
+        "tree"
+      ]
+    },
+    {
+      "file": "ew-combobox.js",
+      "components": [
+        "combobox"
+      ]
+    },
+    {
+      "file": "ew-number-field.js",
+      "components": [
+        "number-field"
+      ]
+    },
+    {
+      "file": "ew-file-drop.js",
+      "components": [
+        "file-drop"
+      ]
+    },
+    {
+      "file": "ew-split.js",
+      "components": [
+        "split"
+      ]
+    }
+  ]
+}

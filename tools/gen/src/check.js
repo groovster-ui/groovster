@@ -24,6 +24,7 @@ export const OWNED_PREFIXES = [
 
 export const OWNED_FILES = new Set([
   'packages/react/package.json',
+  'packages/elements/package.json',
   'packages/react/README.md',
   'generated/manifest.json',
   'llms.txt',

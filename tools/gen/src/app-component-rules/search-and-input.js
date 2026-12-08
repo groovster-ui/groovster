@@ -75,13 +75,13 @@ export function numberCss(cls) {
 
 export function fileDropCss(cls) {
   return `  .${cls} {
-    display: grid; gap: 6px; min-width: 0; padding: 12px;
+    display: grid; grid-template-columns: minmax(0, 1fr); gap: 6px; min-width: 0; padding: 12px;
     border: 1px dashed var(--ew-color-border-strong); background: var(--ew-color-bg-surface);
   }
   .${cls}__label { font-weight: 700; }
-  .${cls}__control { max-width: 100%; }
+  .${cls}__control { width: 100%; min-width: 0; max-width: 100%; }
   .${cls}__hint { margin: 0; color: var(--ew-color-fg-muted); }
-  .${cls}__files { margin: 0; padding-inline-start: 1.2rem; }
+  .${cls}__files { margin: 0; padding-inline-start: 1.2rem; overflow-wrap: anywhere; }
   .${cls}[data-drag="true"] { outline: 2px solid var(--ew-color-action-bg); outline-offset: 2px; }
   .${cls}[data-size="sm"] { padding: 8px; }`;
 }

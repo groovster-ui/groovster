@@ -1,7 +1,9 @@
+/* global moveIndex */
 /**
  * <ew-segmented> — radiogroup with arrow-key roving. No imports.
  */
 (() => {
+  /* @ew-keyboard */
   const TAG = 'ew-segmented';
   if (customElements.get(TAG)) return;
 
@@ -51,12 +53,10 @@
       const items = this.#items();
       const index = items.findIndex((item) => item.getAttribute('aria-checked') === 'true');
       if (index < 0) return;
-      const dir = event.key === 'ArrowRight' || event.key === 'ArrowDown' ? 1
-        : event.key === 'ArrowLeft' || event.key === 'ArrowUp' ? -1 : 0;
-      if (!dir && event.key !== 'Home' && event.key !== 'End') return;
+      const key = event.key === 'ArrowUp' ? 'ArrowLeft' : event.key === 'ArrowDown' ? 'ArrowRight' : event.key;
+      const next = moveIndex(key, index, items.length, 'ArrowLeft', 'ArrowRight');
+      if (next === -1) return;
       event.preventDefault();
-      const next = event.key === 'Home' ? 0 : event.key === 'End' ? items.length - 1
-        : (index + dir + items.length) % items.length;
       this.#select(items[next]);
     };
   }

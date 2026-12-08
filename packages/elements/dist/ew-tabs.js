@@ -1,4 +1,5 @@
 /* ew-tabs.js — Era Widgets light-DOM WC. Generated/copied by scripts/bundle-elements.mjs. Must import nothing. */
+/* global moveIndex */
 /**
  * <ew-tabs> — light-DOM Tabs web component (WAI-ARIA APG pattern).
  * Progressive enhancement over role=tablist/tab/tabpanel markup.
@@ -8,6 +9,15 @@
  * Activation: automatic on arrow by default; data-activation="manual" for Enter/Space only.
  */
 (() => {
+  /** Shared index movement for roving-focus widgets. Inlined at build time. */
+function moveIndex(key, index, length, previousKey, nextKey) {
+  if (index < 0 || !length) return -1;
+  if (key === previousKey) return (index - 1 + length) % length;
+  if (key === nextKey) return (index + 1) % length;
+  if (key === 'Home') return 0;
+  if (key === 'End') return length - 1;
+  return -1;
+}
   const TAG = 'ew-tabs';
   if (customElements.get(TAG)) return;
   let uid = 0;
@@ -85,31 +95,12 @@
       const vertical = this.#orientation === 'vertical';
       const prevKey = vertical ? 'ArrowUp' : 'ArrowLeft';
       const nextKey = vertical ? 'ArrowDown' : 'ArrowRight';
-      let next;
-
-      switch (e.key) {
-        case prevKey:
-          next = tabs[(i - 1 + tabs.length) % tabs.length];
-          break;
-        case nextKey:
-          next = tabs[(i + 1) % tabs.length];
-          break;
-        case 'Home':
-          next = tabs[0];
-          break;
-        case 'End':
-          next = tabs[tabs.length - 1];
-          break;
-        case 'Enter':
-        case ' ':
-          if (this.#manual) {
-            e.preventDefault();
-            this.#select(tab, { focus: true });
-          }
-          return;
-        default:
-          return;
+      if ((e.key === 'Enter' || e.key === ' ') && this.#manual) {
+        e.preventDefault();
+        this.#select(tab, { focus: true });
+        return;
       }
+      const next = tabs[moveIndex(e.key, i, tabs.length, prevKey, nextKey)];
 
       if (next) {
         e.preventDefault();

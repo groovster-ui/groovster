@@ -31,38 +31,50 @@ function loadDir(kind, predicate) {
   return files.map(readJson);
 }
 
+// The packaged specification is immutable for a server process. Restart after regeneration.
+function freeze(value) {
+  if (value && typeof value === 'object') {
+    for (const item of Object.values(value)) freeze(item);
+    Object.freeze(value);
+  }
+  return value;
+}
+const memo = new Map();
+function catalog(kind, read) {
+  if (!memo.has(kind)) memo.set(kind, freeze(read().sort((a, b) => a.id.localeCompare(b.id))));
+  return memo.get(kind);
+}
 export function loadComponents() {
-  return loadDir('components', (f) => f.endsWith('.json')).sort((a, b) => a.id.localeCompare(b.id));
+  return catalog('components', () => loadDir('components', (f) => f.endsWith('.json')));
 }
-
 export function loadEras() {
-  return loadDir('eras', (f) => f.endsWith('era.spec.json')).sort((a, b) => a.id.localeCompare(b.id));
+  return catalog('eras', () => loadDir('eras', (f) => f.endsWith('era.spec.json')));
 }
-
 export function loadRecipes() {
-  const dir = path.join(SPEC_ROOT, 'recipes');
-  if (!fs.existsSync(dir)) return [];
-  return listJson(dir, (f) => f.endsWith('.json'))
-    .map(readJson)
-    .sort((a, b) => a.id.localeCompare(b.id));
+  return catalog('recipes', () => listJson(path.join(SPEC_ROOT, 'recipes'), (f) => f.endsWith('.json')).map(readJson));
 }
 
+let componentIndex;
+let eraIndex;
 export function getComponent(name) {
-  const id = String(name || '').toLowerCase().replace(/\s+/g, '-');
-  const aliases = { textfield: 'text-field', text_field: 'text-field' };
-  const key = aliases[id] || id;
-  return loadComponents().find((c) => c.id === key || c.name.toLowerCase() === String(name).toLowerCase()) || null;
-}
-
-export function getEra(name) {
+  if (!componentIndex) {
+    componentIndex = new Map();
+    for (const c of loadComponents()) {
+      for (const key of [c.id, c.name.toLowerCase()]) if (!componentIndex.has(key)) componentIndex.set(key, c);
+    }
+  }
   const raw = String(name || '').toLowerCase();
-  const eras = loadEras();
-  return (
-    eras.find((e) => e.id === raw) ||
-    eras.find((e) => (e.aliases || []).includes(raw)) ||
-    eras.find((e) => e.name.toLowerCase() === raw) ||
-    null
-  );
+  const id = raw.replace(/\s+/g, '-');
+  const key = id === 'textfield' || id === 'text_field' ? 'text-field' : id;
+  return componentIndex.get(key) || componentIndex.get(raw) || null;
+}
+export function getEra(name) {
+  if (!eraIndex) {
+    eraIndex = new Map(loadEras().map((e) => [e.id, e]));
+    for (const e of loadEras()) for (const alias of e.aliases || []) if (!eraIndex.has(alias)) eraIndex.set(alias, e);
+    for (const e of loadEras()) if (!eraIndex.has(e.name.toLowerCase())) eraIndex.set(e.name.toLowerCase(), e);
+  }
+  return eraIndex.get(String(name || '').toLowerCase()) || null;
 }
 
 export function eraCard(era) {

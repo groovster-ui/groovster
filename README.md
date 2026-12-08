@@ -52,6 +52,19 @@ pnpm check
 
 `pnpm check` validates specs, regenerates, and fails on drift, budget overflows, `@import` in published CSS, or module imports in published element scripts.
 
+Machine-readable component capabilities, CSS composition and optional scripts are indexed in `generated/llms/capabilities.json`. Agents can read the index instead of the full component catalog.
+
+## Selective delivery packs
+
+Use the existing build tools to assemble only the eras and components an application needs:
+
+```bash
+pnpm gen
+pnpm build:selective --era deco --components button,date-range --out ../my-app/groovster
+```
+
+The output contains import-free `groovster.css`, `groovster.js`, the referenced fonts and a manifest. Omit `--components` for a complete single-era pack. Component dependencies are resolved from the specification and canonical markup. The build tool adds no runtime dependency.
+
 ## HTML and CSS
 
 Link one stylesheet. Full bundle, or a base file plus the components and eras you use:

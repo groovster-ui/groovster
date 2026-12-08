@@ -3,7 +3,6 @@ import path from 'node:path';
 import { SPEC_ROOT, getOutRoot, outPath } from './paths.js';
 import { listFiles, writeText, rel } from './io.js';
 import { generateRegistry } from './registry.js';
-import { generateDialectCss } from './dialects.js';
 import { generateReactPackage } from './react-wrapper.js';
 
 function publishMcpData(outputs) {
@@ -24,6 +23,8 @@ function publishMcpData(outputs) {
       outputs.push(rel(getOutRoot(), dest));
     }
   }
+  fs.copyFileSync(path.join(SPEC_ROOT, 'behavior.json'), path.join(destRoot, 'behavior.json'));
+  outputs.push(rel(getOutRoot(), path.join(destRoot, 'behavior.json')));
   const cardDir = outPath('generated/llms');
   const cardDest = path.join(destRoot, 'llms');
   fs.mkdirSync(cardDest, { recursive: true });
@@ -38,6 +39,19 @@ function publishMcpData(outputs) {
 }
 
 export function generateExtras({ components, eras, outputs }) {
+  const behavior = JSON.parse(fs.readFileSync(path.join(SPEC_ROOT, 'behavior.json'), 'utf8'));
+  const scripts = new Map(behavior.modules.flatMap(({ file, components: ids }) => ids.map((id) => [id, file])));
+  const capabilityPath = outPath('generated/llms/capabilities.json');
+  writeText(capabilityPath, JSON.stringify({
+    version: 1,
+    eras: eras.map((era) => era.id),
+    components: components.map((comp) => ({
+      id: comp.id,
+      css: comp.imports || [],
+      ...(scripts.has(comp.id) ? { script: '@groovster/elements/' + scripts.get(comp.id) } : {}),
+    })),
+  }));
+  outputs.push(rel(getOutRoot(), capabilityPath));
   generateReactPackage(components, outputs);
   publishMcpData(outputs);
   // Tokens package dist
@@ -59,7 +73,6 @@ export function generateExtras({ components, eras, outputs }) {
   outputs.push(rel(getOutRoot(), path.join(tokensDist, 'index.json')));
 
   outputs.push(...generateRegistry(components));
-  generateDialectCss(outputs);
 
   const rulesDir = outPath('generated/rules');
   const componentList = components.map((c) => c.id).join(', ');

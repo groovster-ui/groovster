@@ -13,6 +13,12 @@
       "target": "styles/era-widgets/chip.css"
     },
     {
+      "path": "era-widgets/ew-chip.js",
+      "content": "/* ew-chip.js — Era Widgets light-DOM WC. Generated/copied by scripts/bundle-elements.mjs. Must import nothing. */\n/**\n * <ew-chip> — selectable and removable chips. No imports.\n */\n(() => {\n  const TAG = 'ew-chip';\n  if (customElements.get(TAG)) return;\n\n  class EwChip extends HTMLElement {\n    connectedCallback() {\n      this.classList.add('ew-chip');\n      if (this.hasAttribute('aria-pressed') && !this.getAttribute('role')) this.setAttribute('role', 'button');\n      if (this.getAttribute('role') === 'button' && !this.hasAttribute('tabindex')) this.tabIndex = 0;\n      this.addEventListener('click', this.#onClick);\n      this.addEventListener('keydown', this.#onKey);\n    }\n\n    disconnectedCallback() {\n      this.removeEventListener('click', this.#onClick);\n      this.removeEventListener('keydown', this.#onKey);\n    }\n\n    #onKey = (event) => {\n      if (event.key !== 'Enter' && event.key !== ' ') return;\n      if (event.target !== this) return;\n      event.preventDefault();\n      this.click();\n    };\n\n    #onClick = (event) => {\n      const remove = event.target.closest?.('.ew-chip__remove, [data-remove]');\n      if (remove && this.contains(remove)) {\n        this.dispatchEvent(new Event('ew-chip-remove', { bubbles: true }));\n        this.remove();\n        return;\n      }\n      if (this.hasAttribute('aria-pressed')) {\n        const next = this.getAttribute('aria-pressed') !== 'true';\n        this.setAttribute('aria-pressed', next ? 'true' : 'false');\n        this.dispatchEvent(new Event('change', { bubbles: true }));\n      }\n    };\n  }\n\n  customElements.define(TAG, EwChip);\n})();\n",
+      "type": "registry:file",
+      "target": "components/era-widgets/ew-chip.js"
+    },
+    {
       "path": "era-widgets/chip.example.html",
       "content": "<!-- Era Widgets Chip — set data-era on an ancestor -->\n<button type=\"button\" class=\"ew-chip\" aria-pressed=\"false\">Unread</button>\n",
       "type": "registry:file",

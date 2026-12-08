@@ -11,7 +11,7 @@
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-import zlib from 'node:zlib';
+import { compressedSize, checkSizeBaseline } from './lib/compressed-size.mjs';
 import { spawn, spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { performance } from 'node:perf_hooks';
@@ -27,15 +27,6 @@ function walk(dir, acc = []) {
     else acc.push(full);
   }
   return acc;
-}
-
-function compressed(file) {
-  const buf = fs.readFileSync(file);
-  return {
-    bytes: buf.length,
-    gzip: zlib.gzipSync(buf).length,
-    brotli: zlib.brotliCompressSync(buf).length,
-  };
 }
 
 function rel(file) {
@@ -129,7 +120,7 @@ export function measureDeterministic() {
   const cssDir = path.join(root, 'packages/css/dist');
   const cssFiles = walk(cssDir).filter((file) => file.endsWith('.css'));
   const measuredFiles = {};
-  for (const file of cssFiles) measuredFiles[rel(file)] = compressed(file);
+  for (const file of cssFiles) measuredFiles[rel(file)] = compressedSize(file);
 
   const eraRows = Object.entries(measuredFiles)
     .filter(([file]) => file.includes('/eras/'))
@@ -142,9 +133,9 @@ export function measureDeterministic() {
 
   const jsFiles = walk(path.join(root, 'packages/elements/dist')).filter((file) => file.endsWith('.js'));
   const js = {};
-  for (const file of jsFiles) js[rel(file)] = compressed(file);
+  for (const file of jsFiles) js[rel(file)] = compressedSize(file);
   const fontFiles = walk(path.join(cssDir, 'fonts')).filter((file) => file.endsWith('.woff2'));
-  const fonts = fontFiles.map((file) => ({ file: path.basename(file), ...compressed(file) }));
+  const fonts = fontFiles.map((file) => ({ file: path.basename(file), ...compressedSize(file) }));
 
   const bundlePath = path.join(cssDir, 'era-widgets.css');
   const bundleText = fs.readFileSync(bundlePath, 'utf8');
@@ -268,9 +259,26 @@ function timeMcp() {
   });
 }
 
-export function checkAgainstBudget(measured = measureDeterministic()) {
+/** Fast gate: measure only properties actually used by the committed budgets. */
+export function measureBudgetInputs() {
+  const css = path.join(root, 'packages/css/dist/era-widgets.css');
+  const js = path.join(root, 'packages/elements/dist/era-elements.js');
+  const bundleText = fs.readFileSync(css, 'utf8');
+  const memphis = fs.readFileSync(path.join(root, 'packages/css/dist/eras/memphis.css'), 'utf8');
+  return {
+    bundle: compressedSize(css),
+    elements: compressedSize(js),
+    selectors: selectorStats(bundleText),
+    fontFaces: fontFaceDupes(bundleText),
+    specHookDeclarationsInBundle: (bundleText.match(/--ew-spec-/g) || []).length,
+    memphisMaxCircles: dataUris(memphis).reduce((max, item) => Math.max(max, item.circles), 0),
+  };
+}
+
+export function checkAgainstBudget(measured = measureBudgetInputs()) {
   const budget = JSON.parse(fs.readFileSync(budgetPath, 'utf8'));
-  const failures = [];
+  const baseline = JSON.parse(fs.readFileSync(path.join(root, 'spec/budgets/size-baseline.json'), 'utf8'));
+  const failures = checkSizeBaseline(measured.bundle, baseline).failures;
   const expect = (name, actual, max) => {
     if (actual > max) failures.push(`${name}: ${actual} exceeds ${max}`);
   };
@@ -292,7 +300,8 @@ function readFlag(name) {
 }
 
 async function main() {
-  const measured = measureDeterministic();
+  const fast = process.argv.includes('--check') && !process.argv.includes('--runtime') && !readFlag('--json');
+  const measured = fast ? measureBudgetInputs() : measureDeterministic();
   const report = { measured };
   if (process.argv.includes('--runtime')) {
     report.runtime = {

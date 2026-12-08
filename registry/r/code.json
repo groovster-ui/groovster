@@ -13,6 +13,12 @@
       "target": "styles/era-widgets/code.css"
     },
     {
+      "path": "era-widgets/ew-code.js",
+      "content": "/* ew-code.js — Era Widgets light-DOM WC. Generated/copied by scripts/bundle-elements.mjs. Must import nothing. */\n/**\n * <ew-code> — copy button writes the code text. No imports.\n */\n(() => {\n  const TAG = 'ew-code';\n  if (customElements.get(TAG)) return;\n\n  class EwCode extends HTMLElement {\n    connectedCallback() {\n      this.classList.add('ew-code');\n      this.addEventListener('click', this.#onClick);\n    }\n\n    disconnectedCallback() {\n      this.removeEventListener('click', this.#onClick);\n    }\n\n    #onClick = async (event) => {\n      const button = event.target.closest?.('.ew-code__copy, [data-copy]');\n      if (!button || !this.contains(button)) return;\n      const text = (this.querySelector('code') || this).innerText.replace(/\\s*Copy\\s*$/, '').trim();\n      try {\n        await navigator.clipboard.writeText(text);\n        button.dataset.copied = 'true';\n      } catch {\n        button.dataset.copied = 'false';\n      }\n    };\n  }\n\n  customElements.define(TAG, EwCode);\n})();\n",
+      "type": "registry:file",
+      "target": "components/era-widgets/ew-code.js"
+    },
+    {
       "path": "era-widgets/code.example.html",
       "content": "<!-- Era Widgets Code — set data-era on an ancestor -->\n<pre class=\"ew-code\"><code>npm test</code><button type=\"button\" class=\"ew-button ew-code__copy\">Copy</button></pre>\n",
       "type": "registry:file",

@@ -1,7 +1,10 @@
 import fs from 'node:fs';
 import path from 'node:path';
-import { getOutRoot, outPath } from './paths.js';
+import { getOutRoot, outPath, SPEC_ROOT } from './paths.js';
 import { writeText, rel } from './io.js';
+
+const behavior = JSON.parse(fs.readFileSync(path.join(SPEC_ROOT, 'behavior.json'), 'utf8'));
+const behaviorByComponent = new Map(behavior.modules.flatMap(({ file, components }) => components.map((id) => [id, file])));
 
 function itemFor(comp) {
   const cssPath = outPath('packages/css/dist', `${comp.id}.css`);
@@ -14,27 +17,7 @@ function itemFor(comp) {
       target: `styles/era-widgets/${comp.id}.css`,
     },
   ];
-  const wcByComp = {
-    tabs: 'ew-tabs.js',
-    select: 'ew-select.js',
-    menu: 'ew-menu.js',
-    popover: 'ew-popover.js',
-    tooltip: 'ew-tooltip.js',
-    toast: 'ew-toast.js',
-    slider: 'ew-slider.js',
-    calendar: 'ew-calendar.js',
-    'date-picker': 'ew-calendar.js',
-    'date-range': 'ew-calendar.js',
-    'time-picker': 'ew-calendar.js',
-    'week-schedule': 'ew-calendar.js',
-    agenda: 'ew-calendar.js',
-    tree: 'ew-tree.js',
-    combobox: 'ew-combobox.js',
-    'number-field': 'ew-number-field.js',
-    'file-drop': 'ew-file-drop.js',
-    split: 'ew-split.js',
-  };
-  const wcFile = wcByComp[comp.id];
+  const wcFile = behaviorByComponent.get(comp.id);
   if (wcFile) {
     const elPath = outPath('packages/elements/dist', wcFile);
     if (fs.existsSync(elPath)) {

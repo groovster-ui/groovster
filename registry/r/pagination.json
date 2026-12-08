@@ -13,6 +13,12 @@
       "target": "styles/era-widgets/pagination.css"
     },
     {
+      "path": "era-widgets/ew-pagination.js",
+      "content": "/* ew-pagination.js — Era Widgets light-DOM WC. Generated/copied by scripts/bundle-elements.mjs. Must import nothing. */\n/**\n * <ew-pagination> — moves aria-current when a page is chosen. No imports.\n */\n(() => {\n  const TAG = 'ew-pagination';\n  if (customElements.get(TAG)) return;\n\n  class EwPagination extends HTMLElement {\n    connectedCallback() {\n      this.classList.add('ew-pagination');\n      if (!this.getAttribute('role')) this.setAttribute('role', 'navigation');\n      this.addEventListener('click', this.#onClick);\n    }\n\n    disconnectedCallback() {\n      this.removeEventListener('click', this.#onClick);\n    }\n\n    #pages() {\n      return [...this.querySelectorAll('.ew-pagination__page')];\n    }\n\n    #onClick = (event) => {\n      const page = event.target.closest?.('.ew-pagination__page');\n      if (!page || !this.contains(page) || page.hasAttribute('aria-disabled')) return;\n      if (page.classList.contains('ew-pagination__prev') || page.classList.contains('ew-pagination__next')) return;\n      for (const item of this.#pages()) {\n        if (item === page) item.setAttribute('aria-current', 'page');\n        else item.removeAttribute('aria-current');\n      }\n      this.dispatchEvent(new Event('change', { bubbles: true }));\n    };\n  }\n\n  customElements.define(TAG, EwPagination);\n})();\n",
+      "type": "registry:file",
+      "target": "components/era-widgets/ew-pagination.js"
+    },
+    {
       "path": "era-widgets/pagination.example.html",
       "content": "<!-- Era Widgets Pagination — set data-era on an ancestor -->\n<nav class=\"ew-pagination\" aria-label=\"Pages\"><a class=\"ew-pagination__prev\" href=\"#p1\">Prev</a><a class=\"ew-pagination__page\" href=\"#p2\" aria-current=\"page\">2</a><a class=\"ew-pagination__next\" href=\"#p3\">Next</a></nav>\n",
       "type": "registry:file",
