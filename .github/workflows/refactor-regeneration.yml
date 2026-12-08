@@ -1,0 +1,61 @@
+name: Refactor regeneration (temporary)
+on:
+  push:
+    branches: [refactor/runtime-and-contracts]
+permissions:
+  contents: write
+concurrency:
+  group: refactor-regeneration
+  cancel-in-progress: true
+jobs:
+  regenerate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          fetch-depth: 0
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - name: Lint source
+        run: pnpm lint
+      - name: Regenerate distributions
+        run: pnpm gen
+      - name: Commit generated output
+        run: |
+          git add packages/css/dist packages/elements/dist packages/elements/package.json packages/mcp/data packages/tokens/dist packages/react/src packages/react/package.json packages/react/README.md registry generated/docs generated/llms generated/rules generated/recipes generated/manifest.json llms.txt tests/a11y/fixtures/matrix.html
+          if ! git diff --cached --quiet; then
+            git -c user.name='groovster-build[bot]' -c user.email='groovster-build[bot]@users.noreply.github.com' commit -m 'Regenerate distributions from authoritative behavior manifest'
+            git push origin HEAD:refs/heads/refactor/runtime-and-contracts
+          fi
+      - name: Validate generated code and budgets
+        run: pnpm check && pnpm sizes:check && pnpm perf:check
+      - name: MCP and selective-build regressions
+        run: node --test tests/unit/mcp-validate.test.mjs tests/unit/mcp-tools.test.mjs tests/unit/behavior-manifest.test.mjs tests/unit/selective-build.test.mjs tests/unit/agent-efficiency.test.mjs
+      - name: Install Chromium
+        run: pnpm exec playwright install --with-deps chromium
+      - name: Measure unchanged green main with same audit
+        run: |
+          git worktree add --detach "$RUNNER_TEMP/groovster-base" 7d10c59541b9bed4b8bf1f494a7695e9131c254d
+          cp scripts/component-coverage.mjs "$RUNNER_TEMP/groovster-base/scripts/component-coverage.mjs"
+          cd "$RUNNER_TEMP/groovster-base"
+          pnpm install --frozen-lockfile
+          node scripts/component-coverage.mjs "$RUNNER_TEMP/coverage-base" --report-only
+      - name: Measure current library and enforce baseline
+        run: |
+          node scripts/component-coverage.mjs "$RUNNER_TEMP/coverage-current" --report-only
+          node scripts/coverage-baseline.mjs "$RUNNER_TEMP/coverage-base/report.json" "$RUNNER_TEMP/coverage-current/report.json" 7d10c59541b9bed4b8bf1f494a7695e9131c254d spec/budgets/coverage-known-issues.json
+          cp "$RUNNER_TEMP/coverage-current/report.json" docs/quality-audit/component-coverage/report.json
+      - name: Commit independently measured baseline and report
+        run: |
+          git add spec/budgets/coverage-known-issues.json docs/quality-audit/component-coverage/report.json
+          if ! git diff --cached --quiet; then
+            git -c user.name='groovster-build[bot]' -c user.email='groovster-build[bot]@users.noreply.github.com' commit -m 'Record measured coverage baseline and current fingerprint'
+            git push origin HEAD:refs/heads/refactor/runtime-and-contracts
+          fi
+      - name: Verify current regression tests
+        run: pnpm test:elements && pnpm test:unit
