@@ -70,6 +70,11 @@ Hard widgets need @groovster/elements/era-elements.js: ew-tabs, ew-select, ew-me
   <footer class="ew-card__footer"><button type="button" class="ew-button">Choose</button></footer>
 </article>
 ```
+## chart
+
+```html
+<figure class="ew-chart" data-variant="line"><figcaption class="ew-chart__caption"><span class="ew-chart__title" id="c1-title">Indoor</span> <span class="ew-chart__summary" id="c1-summary">Indoor is 68°F now, between 64 and 71°F.</span></figcaption><svg class="ew-chart__svg" viewBox="0 0 120 48" role="img" aria-labelledby="c1-title c1-summary"><g class="ew-chart__series" data-series="indoor" data-tone="1"><path class="ew-chart__line" d="M4 26.86 L41.33 32.57 L78.67 12.57 L116 21.14"></path></g></svg></figure>
+```
 ## checkbox
 
 ```html

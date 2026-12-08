@@ -139,7 +139,7 @@ pnpm sizes              # uncompressed, gzip, and brotli sizes
 
 ## Known limits
 
-- Era skins are the ids in `spec/eras`. Twenty-one components.
+- Era skins are the ids in `spec/eras`. Component specs are the JSON files in `spec/components`.
 - Vue and Svelte wrappers are not implemented.
 - Real-model evaluation is optional and is not a release gate.
 - Era spec files still store legacy numeric fidelity ranges because the era schema requires them. Public HTML, React, MCP, and examples use bands.

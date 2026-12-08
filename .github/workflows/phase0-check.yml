@@ -90,6 +90,10 @@ jobs:
         timeout-minutes: 5
         run: node scripts/groovy-browser.mjs
 
+      - name: Verify charts across eras
+        timeout-minutes: 10
+        run: node scripts/charts-browser.mjs
+
       - name: Unit tests
         timeout-minutes: 10
         run: pnpm test:unit

@@ -118,6 +118,25 @@
       ]
     },
     {
+      "name": "ew-chart",
+      "type": "registry:ui",
+      "title": "Era Widgets — Chart",
+      "description": "Static SVG chart for a line, area, bars, sparkline, donut, or gauge. Series and threshold bands share one scale. The summary states the values.",
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "era-widgets/chart.css",
+          "type": "registry:file",
+          "target": "styles/era-widgets/chart.css"
+        },
+        {
+          "path": "era-widgets/chart.example.html",
+          "type": "registry:file",
+          "target": "components/era-widgets/chart.example.html"
+        }
+      ]
+    },
+    {
       "name": "ew-checkbox",
       "type": "registry:ui",
       "title": "Era Widgets — Checkbox",

@@ -7,6 +7,7 @@
     "breadcrumb",
     "button",
     "card",
+    "chart",
     "checkbox",
     "chip",
     "code",
@@ -81,6 +82,7 @@
     "generated/docs/breadcrumb.md",
     "generated/docs/button.md",
     "generated/docs/card.md",
+    "generated/docs/chart.md",
     "generated/docs/checkbox.md",
     "generated/docs/chip.md",
     "generated/docs/code.md",
@@ -127,6 +129,7 @@
     "generated/llms/breadcrumb.md",
     "generated/llms/button.md",
     "generated/llms/card.md",
+    "generated/llms/chart.md",
     "generated/llms/checkbox.md",
     "generated/llms/chip.md",
     "generated/llms/code.md",
@@ -157,6 +160,7 @@
     "generated/llms/mcp-breadcrumb.default.txt",
     "generated/llms/mcp-button.default.txt",
     "generated/llms/mcp-card.default.txt",
+    "generated/llms/mcp-chart.default.txt",
     "generated/llms/mcp-checkbox.default.txt",
     "generated/llms/mcp-chip.default.txt",
     "generated/llms/mcp-code.default.txt",
@@ -257,6 +261,7 @@
     "packages/css/dist/breadcrumb.css",
     "packages/css/dist/button.css",
     "packages/css/dist/card.css",
+    "packages/css/dist/chart.css",
     "packages/css/dist/checkbox.css",
     "packages/css/dist/chip.css",
     "packages/css/dist/code.css",
@@ -384,6 +389,7 @@
     "packages/mcp/data/components/breadcrumb.json",
     "packages/mcp/data/components/button.json",
     "packages/mcp/data/components/card.json",
+    "packages/mcp/data/components/chart.json",
     "packages/mcp/data/components/checkbox.json",
     "packages/mcp/data/components/chip.json",
     "packages/mcp/data/components/code.json",
@@ -514,6 +520,7 @@
     "packages/react/src/Breadcrumb.tsx",
     "packages/react/src/Button.tsx",
     "packages/react/src/Card.tsx",
+    "packages/react/src/Chart.tsx",
     "packages/react/src/Checkbox.tsx",
     "packages/react/src/Chip.tsx",
     "packages/react/src/Code.tsx",
@@ -613,6 +620,7 @@
     "registry/r/breadcrumb.json",
     "registry/r/button.json",
     "registry/r/card.json",
+    "registry/r/chart.json",
     "registry/r/checkbox.json",
     "registry/r/chip.json",
     "registry/r/code.json",
@@ -667,6 +675,7 @@
     "skills/groovster/references/llms/breadcrumb.md",
     "skills/groovster/references/llms/button.md",
     "skills/groovster/references/llms/card.md",
+    "skills/groovster/references/llms/chart.md",
     "skills/groovster/references/llms/checkbox.md",
     "skills/groovster/references/llms/chip.md",
     "skills/groovster/references/llms/code.md",
@@ -787,6 +796,14 @@
       },
       "mcp.defaultReply:card": {
         "chars": 513,
+        "budget": "mcp.defaultReply"
+      },
+      "llms.section:chart": {
+        "chars": 1061,
+        "budget": "llms.section"
+      },
+      "mcp.defaultReply:chart": {
+        "chars": 745,
         "budget": "mcp.defaultReply"
       },
       "llms.section:checkbox": {
@@ -1158,7 +1175,7 @@
         "budget": "mcp.eraCard"
       },
       "llms.index": {
-        "chars": 3753,
+        "chars": 3786,
         "budget": "llms.index"
       },
       "llms.recipeCard:chat": {
@@ -1170,7 +1187,7 @@
         "budget": "llms.recipeCard"
       },
       "llms.recipeCard:dashboard": {
-        "chars": 2092,
+        "chars": 2107,
         "budget": "llms.recipeCard"
       },
       "llms.recipeCard:editorial": {

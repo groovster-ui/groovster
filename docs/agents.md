@@ -30,6 +30,8 @@ A page that switches every era can link the full bundle. A page fixed to one era
 
 Hard widgets (tabs, select, menu, popover, tooltip, toast, slider) need `packages/elements/dist/era-elements.js`. Published CSS and that script import no packages.
 
+Charts are the `ew-chart` figure: line, area, bar, horizontal bar, sparkline, donut, and gauge. Read `generated/llms/chart.md`. Geometry lives in `packages/charts` and does not set color. Era CSS paints the SVG. Pages ship the SVG statically. `renderChart` is the optional update path. See [Charts](charts.md).
+
 ## MCP
 
 Optional. The server is `packages/mcp/src/server.js` over stdio. `recommend` returns an era, a fidelity band, and a recipe card path. It does not return full component specs unless you call `get_component`.

@@ -34,6 +34,7 @@ Load only needed sections; avoid full-library context.
 - breadcrumb: generated/llms/breadcrumb.md
 - button: generated/llms/button.md
 - card: generated/llms/card.md
+- chart: generated/llms/chart.md
 - checkbox: generated/llms/checkbox.md
 - chip: generated/llms/chip.md
 - code: generated/llms/code.md
