@@ -17,5 +17,5 @@ A11y: Shelf cards are links with names. The dialog has a label. Reduced motion k
 Ornament: Era palette, price, and chips. Avoid: Pattern behind body text. Full frames on every card.
 Deviations: deco|groovy|neon|mcm-atomic|memphis: Era character stays in palette, type, and one accent. Quiet cards inside compact density.
 Demo: demos/apps-dense/stream/index.html (neon, dark, costume).
-Same HTML for every era. Set data-era, data-mode, and data-fidelity-band on the root.
-Read references/llms/<id>.md per component. Hero: references/hero.md unless whisper. Do not open anatomy.md.
+Same HTML across eras via data-era, data-mode, data-fidelity-band.
+Per component: references/llms/<id>.md. Hero unless whisper: references/hero.md. Skip anatomy.md.

@@ -17,5 +17,5 @@ A11y: One h1 in the hero. The sign-up field has a visible label.
 Ornament: Hero stage and panel so costume eras have a place to draw. Avoid: Display type on the sign-up. A second hero below the fold.
 Deviations: neon|deco|mcm-atomic: Keep .ew-hero__stage and .ew-hero__panel in the hero. Do not rebuild the claims as a poster.
 Demo: demos/recipes/marketing/index.html (swiss, light, costume).
-Same HTML for every era. Set data-era, data-mode, and data-fidelity-band on the root.
-Read references/llms/<id>.md per component. Hero: references/hero.md unless whisper. Do not open anatomy.md.
+Same HTML across eras via data-era, data-mode, data-fidelity-band.
+Per component: references/llms/<id>.md. Hero unless whisper: references/hero.md. Skip anatomy.md.

@@ -13,6 +13,7 @@ Load only needed sections; avoid full-library context.
 - art-nouveau: Art Nouveau: a lithographic line, a halo, and flat inks of gold, olive, madder, and peacock.
 - arts-and-crafts: A printed title page: textile margin, mirrored friezes, and a square botanical device.
 - bauhaus: Bauhaus: one paper sheet, an ink spine, and three elementary forms sharing its edges.
+- constructivist: Constructivist print construction: a diagonal beam, a crossing bar, a circular aperture, and a reserved void.
 - deco: Jazz-age geometry: stepped edges, vertical emphasis, brass on lacquer.
 - folklore: Handcrafted storybook folk aesthetic: woodland silhouettes, ink contours and natural pigments.
 - futurist: Futurist poster geometry: directional diagonals, mechanical rhythm and bold compressed lettering.

@@ -60,6 +60,7 @@
     "art-nouveau",
     "arts-and-crafts",
     "bauhaus",
+    "constructivist",
     "deco",
     "folklore",
     "futurist",
@@ -158,6 +159,7 @@
     "generated/llms/era-art-nouveau.card.txt",
     "generated/llms/era-arts-and-crafts.card.txt",
     "generated/llms/era-bauhaus.card.txt",
+    "generated/llms/era-constructivist.card.txt",
     "generated/llms/era-deco.card.txt",
     "generated/llms/era-folklore.card.txt",
     "generated/llms/era-futurist.card.txt",
@@ -311,6 +313,7 @@
     "packages/css/dist/eras/art-nouveau.css",
     "packages/css/dist/eras/arts-and-crafts.css",
     "packages/css/dist/eras/bauhaus.css",
+    "packages/css/dist/eras/constructivist.css",
     "packages/css/dist/eras/deco.css",
     "packages/css/dist/eras/folklore.css",
     "packages/css/dist/eras/futurist.css",
@@ -490,6 +493,7 @@
     "packages/mcp/data/eras/art-nouveau/era.spec.json",
     "packages/mcp/data/eras/arts-and-crafts/era.spec.json",
     "packages/mcp/data/eras/bauhaus/era.spec.json",
+    "packages/mcp/data/eras/constructivist/era.spec.json",
     "packages/mcp/data/eras/deco/era.spec.json",
     "packages/mcp/data/eras/folklore/era.spec.json",
     "packages/mcp/data/eras/futurist/era.spec.json",
@@ -531,6 +535,8 @@
     "packages/mcp/data/tokens/tier1/arts-and-crafts.light.tokens.json",
     "packages/mcp/data/tokens/tier1/bauhaus.dark.tokens.json",
     "packages/mcp/data/tokens/tier1/bauhaus.light.tokens.json",
+    "packages/mcp/data/tokens/tier1/constructivist.dark.tokens.json",
+    "packages/mcp/data/tokens/tier1/constructivist.light.tokens.json",
     "packages/mcp/data/tokens/tier1/deco.dark.tokens.json",
     "packages/mcp/data/tokens/tier1/deco.light.tokens.json",
     "packages/mcp/data/tokens/tier1/folklore.dark.tokens.json",
@@ -559,6 +565,8 @@
     "packages/mcp/data/tokens/tier2/arts-and-crafts.light.tokens.json",
     "packages/mcp/data/tokens/tier2/bauhaus.dark.tokens.json",
     "packages/mcp/data/tokens/tier2/bauhaus.light.tokens.json",
+    "packages/mcp/data/tokens/tier2/constructivist.dark.tokens.json",
+    "packages/mcp/data/tokens/tier2/constructivist.light.tokens.json",
     "packages/mcp/data/tokens/tier2/deco.dark.tokens.json",
     "packages/mcp/data/tokens/tier2/deco.light.tokens.json",
     "packages/mcp/data/tokens/tier2/folklore.dark.tokens.json",
@@ -647,6 +655,8 @@
     "packages/tokens/dist/tier1/arts-and-crafts.light.tokens.json",
     "packages/tokens/dist/tier1/bauhaus.dark.tokens.json",
     "packages/tokens/dist/tier1/bauhaus.light.tokens.json",
+    "packages/tokens/dist/tier1/constructivist.dark.tokens.json",
+    "packages/tokens/dist/tier1/constructivist.light.tokens.json",
     "packages/tokens/dist/tier1/deco.dark.tokens.json",
     "packages/tokens/dist/tier1/deco.light.tokens.json",
     "packages/tokens/dist/tier1/folklore.dark.tokens.json",
@@ -675,6 +685,8 @@
     "packages/tokens/dist/tier2/arts-and-crafts.light.tokens.json",
     "packages/tokens/dist/tier2/bauhaus.dark.tokens.json",
     "packages/tokens/dist/tier2/bauhaus.light.tokens.json",
+    "packages/tokens/dist/tier2/constructivist.dark.tokens.json",
+    "packages/tokens/dist/tier2/constructivist.light.tokens.json",
     "packages/tokens/dist/tier2/deco.dark.tokens.json",
     "packages/tokens/dist/tier2/deco.light.tokens.json",
     "packages/tokens/dist/tier2/folklore.dark.tokens.json",
@@ -1297,6 +1309,10 @@
         "chars": 477,
         "budget": "mcp.eraCard"
       },
+      "mcp.eraCard:constructivist": {
+        "chars": 568,
+        "budget": "mcp.eraCard"
+      },
       "mcp.eraCard:deco": {
         "chars": 466,
         "budget": "mcp.eraCard"
@@ -1342,51 +1358,51 @@
         "budget": "mcp.eraCard"
       },
       "llms.index": {
-        "chars": 2827,
+        "chars": 2955,
         "budget": "llms.index"
       },
       "llms.recipeCard:chat": {
-        "chars": 1539,
+        "chars": 1509,
         "budget": "llms.recipeCard"
       },
       "llms.recipeCard:commerce": {
-        "chars": 2064,
+        "chars": 2034,
         "budget": "llms.recipeCard"
       },
       "llms.recipeCard:dashboard": {
-        "chars": 2138,
+        "chars": 2124,
         "budget": "llms.recipeCard"
       },
       "llms.recipeCard:editorial": {
-        "chars": 2225,
+        "chars": 2156,
         "budget": "llms.recipeCard"
       },
       "llms.recipeCard:event": {
-        "chars": 2141,
+        "chars": 2127,
         "budget": "llms.recipeCard"
       },
       "llms.recipeCard:hospitality": {
-        "chars": 2167,
+        "chars": 2137,
         "budget": "llms.recipeCard"
       },
       "llms.recipeCard:mail": {
-        "chars": 1523,
+        "chars": 1493,
         "budget": "llms.recipeCard"
       },
       "llms.recipeCard:marketing": {
-        "chars": 1617,
+        "chars": 1587,
         "budget": "llms.recipeCard"
       },
       "llms.recipeCard:marketplace": {
-        "chars": 1631,
+        "chars": 1601,
         "budget": "llms.recipeCard"
       },
       "llms.recipeCard:personal": {
-        "chars": 1578,
+        "chars": 1548,
         "budget": "llms.recipeCard"
       },
       "llms.recipeCard:streaming": {
-        "chars": 1564,
+        "chars": 1534,
         "budget": "llms.recipeCard"
       }
     }
