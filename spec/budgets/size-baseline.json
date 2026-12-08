@@ -1,8 +1,8 @@
 {
   "bundle": {
-    "bytes": 449376,
-    "gzip": 71076,
-    "brotli": 49530
+    "bytes": 631522,
+    "gzip": 93594,
+    "brotli": 63570
   },
-  "note": "Lowered after the shared-infrastructure size pass, then retaken after merging main's Nordic and Folklore font and hero work. Previous era-widgets.css on the earlier main was 563015 bytes, gzip 80353, brotli 53431. The optimized bundle before that merge was 446620 bytes, gzip 70726, brotli 49299. The 20% gzip growth guard is unchanged and now applies to gzip 71076."
+  "note": "Measured expanded 17-era bundle (previous 12-era baseline: 449376 raw, 71076 gzip, 49530 Brotli). The existing 20% gzip growth guard remains; the separate performance budget enforces a tighter fixed ceiling derived from the prior per-era budget."
 }
