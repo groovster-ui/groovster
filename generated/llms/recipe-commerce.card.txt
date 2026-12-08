@@ -17,5 +17,5 @@ A11y: Each product has a heading. Filter select and checkbox have visible labels
 Ornament: Era chrome on cards and buttons. Hero hooks so a costume switch still has a stage or panel. Avoid: Decorative type on prices. Filters built from unstyled divs.
 Deviations: neon|mcm-atomic|deco: Masthead includes stage and panel hooks. Page CSS may shorten the hero so the first products stay visible. art-nouveau: Organic hero uses the canonical .ew-hero__stage; keep forms unornamented.
 Demo: demos/recipes/commerce/index.html (groovy, light, standard).
-Same HTML for every era. Set data-era, data-mode, and data-fidelity-band on the root.
-Read references/llms/<id>.md per component. Hero: references/hero.md unless whisper. Do not open anatomy.md.
+Same HTML across eras via data-era, data-mode, data-fidelity-band.
+Per component: references/llms/<id>.md. Hero unless whisper: references/hero.md. Skip anatomy.md.

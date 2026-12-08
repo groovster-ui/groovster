@@ -17,5 +17,5 @@ A11y: Tables have captions and column headers. Search has a visible label. Filte
 Ornament: Era chrome on cards, tabs, and controls. A single warning alert for the fictional data. Avoid: Full-bleed costume hero. Sparkline libraries. Status shown only by color.
 Deviations: neon|deco|mcm-atomic|memphis|groovy: Switching era changes control geometry and type. Do not add .ew-hero. If costume ornament competes with the table, drop the page to standard or whisper.
 Demo: demos/recipes/dashboard/index.html (neutral, light, whisper).
-Same HTML for every era. Set data-era, data-mode, and data-fidelity-band on the root.
-Read references/llms/<id>.md per component. Hero: references/hero.md unless whisper. Do not open anatomy.md.
+Same HTML across eras via data-era, data-mode, data-fidelity-band.
+Per component: references/llms/<id>.md. Hero unless whisper: references/hero.md. Skip anatomy.md.

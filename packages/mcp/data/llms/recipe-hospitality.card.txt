@@ -17,5 +17,5 @@ A11y: Room choice is a radio group. Dates, guests, and notes have visible labels
 Ornament: Costume hero appropriate to the era. A divider between rooms and the request. Avoid: Ornament that covers the rate. Placeholder text as the only label.
 Deviations: deco: Arrival copy uses .ew-hero__panel, rays, and fan. neon|mcm-atomic: The same hero includes .ew-hero__stage. Do not restyle the form with a second HTML tree. art-nouveau: Organic hero uses the canonical .ew-hero__stage; keep forms unornamented.
 Demo: demos/recipes/hospitality/index.html (deco, light, costume).
-Same HTML for every era. Set data-era, data-mode, and data-fidelity-band on the root.
-Read references/llms/<id>.md per component. Hero: references/hero.md unless whisper. Do not open anatomy.md.
+Same HTML across eras via data-era, data-mode, data-fidelity-band.
+Per component: references/llms/<id>.md. Hero unless whisper: references/hero.md. Skip anatomy.md.
