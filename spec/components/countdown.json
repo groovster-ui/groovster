@@ -80,7 +80,7 @@
       "description": "Content."
     }
   ],
-  "canonicalHtml": "<div class=\"ew-countdown\"></div>",
+  "canonicalHtml": "<div class=\"ew-countdown\">02:14</div>",
   "imports": [
     "@groovster/css/countdown.css",
     "@groovster/css/eras/<era>.css"

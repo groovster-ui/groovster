@@ -6,8 +6,8 @@
   },
   "visualQuality": "not scored",
   "footprint": {
-    "fullGzip": 38785,
-    "selectiveGzip": 9354,
+    "fullGzip": 81324,
+    "selectiveGzip": 10857,
     "note": "Demos that switch every era link the full bundle. A fixed era can link base, used components, and that era."
   },
   "tasks": [
@@ -26,13 +26,13 @@
         },
         "docs": {
           "kind": "instruction-weight",
-          "tokens": 1334,
+          "tokens": 1885,
           "markupClaim": false,
           "note": "Counts the index plus two component files. Does not generate a page."
         },
         "skill": {
           "kind": "reference-site",
-          "tokens": 1450,
+          "tokens": 1489,
           "structural": {
             "ok": true,
             "missing": []
@@ -41,7 +41,7 @@
         },
         "skill-mcp": {
           "kind": "reference-site-plus-recommend",
-          "tokens": 1737,
+          "tokens": 1783,
           "toolCalls": 1,
           "era": "deco",
           "fidelityBand": "whisper",
@@ -68,13 +68,13 @@
         },
         "docs": {
           "kind": "instruction-weight",
-          "tokens": 1334,
+          "tokens": 1885,
           "markupClaim": false,
           "note": "Counts the index plus two component files. Does not generate a page."
         },
         "skill": {
           "kind": "reference-site",
-          "tokens": 1457,
+          "tokens": 1496,
           "structural": {
             "ok": true,
             "missing": []
@@ -83,7 +83,7 @@
         },
         "skill-mcp": {
           "kind": "reference-site-plus-recommend",
-          "tokens": 1749,
+          "tokens": 1788,
           "toolCalls": 1,
           "era": "neon",
           "fidelityBand": "standard",
@@ -110,13 +110,13 @@
         },
         "docs": {
           "kind": "instruction-weight",
-          "tokens": 1334,
+          "tokens": 1885,
           "markupClaim": false,
           "note": "Counts the index plus two component files. Does not generate a page."
         },
         "skill": {
           "kind": "reference-site",
-          "tokens": 1494,
+          "tokens": 1506,
           "structural": {
             "ok": true,
             "missing": []
@@ -125,7 +125,7 @@
         },
         "skill-mcp": {
           "kind": "reference-site-plus-recommend",
-          "tokens": 1783,
+          "tokens": 1795,
           "toolCalls": 1,
           "era": "deco",
           "fidelityBand": "whisper",
@@ -152,13 +152,13 @@
         },
         "docs": {
           "kind": "instruction-weight",
-          "tokens": 1334,
+          "tokens": 1885,
           "markupClaim": false,
           "note": "Counts the index plus two component files. Does not generate a page."
         },
         "skill": {
           "kind": "reference-site",
-          "tokens": 1418,
+          "tokens": 1457,
           "structural": {
             "ok": true,
             "missing": []
@@ -167,7 +167,7 @@
         },
         "skill-mcp": {
           "kind": "reference-site-plus-recommend",
-          "tokens": 1664,
+          "tokens": 1721,
           "toolCalls": 1,
           "era": "groovy",
           "fidelityBand": "standard",
@@ -194,13 +194,13 @@
         },
         "docs": {
           "kind": "instruction-weight",
-          "tokens": 1334,
+          "tokens": 1885,
           "markupClaim": false,
           "note": "Counts the index plus two component files. Does not generate a page."
         },
         "skill": {
           "kind": "reference-site",
-          "tokens": 1488,
+          "tokens": 1501,
           "structural": {
             "ok": true,
             "missing": []
@@ -209,7 +209,7 @@
         },
         "skill-mcp": {
           "kind": "reference-site-plus-recommend",
-          "tokens": 1752,
+          "tokens": 1765,
           "toolCalls": 1,
           "era": "neutral",
           "fidelityBand": "whisper",

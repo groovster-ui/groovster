@@ -138,22 +138,52 @@ export function installTool({ name, target } = {}) {
   const comp = name ? getComponent(name) : null;
   const lines = [];
   const script = comp ? hardWidgetScript(comp.id) : null;
-  const css = 'Copy packages/css/dist/era-widgets.css and link it. One era can instead copy base.css, the component files it uses, and eras/<id>.css.';
-  const skill = 'Skill: node scripts/install-skill.mjs';
   if (tgt === 'registry' || tgt === 'shadcn') {
     const id = comp ? comp.id : 'button';
     lines.push(`npx shadcn@latest add ${REGISTRY_BASE}/${id}.json`);
     lines.push(`Registry base: ${REGISTRY_BASE} (override with GROOVSTER_REGISTRY_URL).`);
   } else if (tgt === 'copy' || tgt === 'copy-in') {
-    lines.push(css);
-    if (script || !comp) lines.push('Hard widgets need packages/elements/dist/era-elements.js.');
-    if (script) lines.push(`Optional per-widget file: packages/elements/dist/${script}`);
+    lines.push('Copy packages/css/dist/era-widgets.css into your project.');
+    lines.push('Copy packages/css/dist/fonts with that file. The bundle loads ./fonts/*.woff2.');
+    if (script) {
+      lines.push(
+        'Copy packages/elements/dist/era-elements.js (required bundle for hard widgets) and load via <script src="…/era-elements.js">.'
+      );
+      lines.push(`Optional per-widget file: packages/elements/dist/${script}`);
+    } else if (!comp) {
+      lines.push('For hard widgets copy packages/elements/dist/era-elements.js.');
+    }
+    lines.push('Use canonical HTML from get_component; set data-era on a root.');
   } else {
-    lines.push(`Unpublished. ${css}`);
-    if (script || !comp) lines.push('Hard widgets need packages/elements/dist/era-elements.js.');
-    if (script) lines.push(`Optional per-widget file: packages/elements/dist/${script}`);
+    // Default/npm: packages are unpublished alpha — pack from the checkout (no registry install).
+    lines.push('From a checkout: node scripts/install-app.mjs --into <project> --example vanilla');
+    lines.push('The command packs the CSS and elements tarballs and installs them in that project. It does not publish and does not install globally.');
+    lines.push('Keep packages/css/dist/fonts beside the stylesheet. The bundle loads ./fonts/*.woff2.');
+    lines.push(
+      'Packages are unpublished alpha — copy or link from the Groovster repo (no published registry package yet).'
+    );
+    lines.push(
+      'Link or copy packages/css/dist/era-widgets.css → node_modules/@groovster/css/dist/era-widgets.css'
+    );
+    lines.push(
+      'Link CSS: <link rel="stylesheet" href="node_modules/@groovster/css/dist/era-widgets.css" />'
+    );
+    if (script) {
+      lines.push(
+        'Link or copy packages/elements/dist/era-elements.js → node_modules/@groovster/elements/dist/era-elements.js (required bundle for hard widgets).'
+      );
+      lines.push('<script src="node_modules/@groovster/elements/dist/era-elements.js"></script>');
+      lines.push(`Optional per-widget file: packages/elements/dist/${script}`);
+    } else if (!comp) {
+      lines.push(
+        'For hard widgets, also link/copy packages/elements/dist/era-elements.js → node_modules/@groovster/elements/dist/era-elements.js'
+      );
+      lines.push('<script src="node_modules/@groovster/elements/dist/era-elements.js"></script>');
+    }
   }
-  lines.push(skill);
+  lines.push(
+    'Agent skill: copy skills/groovster into .cursor/skills, .claude/skills, or .agents/skills. See docs/agents.md.',
+  );
   return pin({
     target: tgt,
     component: comp?.id || null,
@@ -267,6 +297,11 @@ export function recommendTool({ description } = {}) {
     { test: /(liquid psychedelic|groovy liquid|psychedelic marbling)/, era: 'groovy', fidelityBand: 'standard', dialect: 'liquid' },
     { test: /(new wave typography|postmodern new wave)/, era: 'memphis', fidelityBand: 'standard', dialect: 'new-wave' },
     { test: /(swiss|international|architecture|museum|editorial[- ]grid)/, era: 'swiss', fidelityBand: 'standard', dialect: null },
+    { test: /(victorian parlor|parlor reading)/, era: 'victorian', fidelityBand: 'standard', dialect: 'parlor' },
+    { test: /(victorian|gothic revival)/, era: 'victorian', fidelityBand: 'costume', dialect: null },
+    { test: /(willow pattern|morris willow|hanging willow)/, era: 'arts-and-crafts', fidelityBand: 'costume', dialect: 'willow' },
+    { test: /(kelmscott|craftsman book)/, era: 'arts-and-crafts', fidelityBand: 'standard', dialect: 'book' },
+    { test: /(arts and crafts|arts-and-crafts|william morris)/, era: 'arts-and-crafts', fidelityBand: 'costume', dialect: null },
     { test: /(art nouveau|art-nouveau|whiplash)/, era: 'art-nouveau', fidelityBand: 'standard', dialect: null },
     { test: /(bauhaus|design school|furniture|exhibition)/, era: 'bauhaus', fidelityBand: 'standard', dialect: null },
     { test: /(law|legal|luxury|hotel|editorial|finance|brass|jazz)/, era: 'deco', fidelityBand: 'whisper', dialect: null },
@@ -393,7 +428,7 @@ export const TOOL_DEFS = [
   },
   {
     name: 'install',
-    description: 'Where to copy CSS and era-elements.js. Packages are unpublished.',
+    description: 'Install packed packages from a checkout, or copy CSS and era-elements.js.',
     inputSchema: {
       type: 'object',
       properties: {

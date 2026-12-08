@@ -6,11 +6,12 @@ Load only needed sections; avoid full-library context.
 
 ## Quick start
 - CSS: @groovster/css/era-widgets.css
-- MCP: recommend | get_component | list_components | validate. list_eras and find_recipe are optional.
+- MCP: list_eras | get_era_spec | get_component | install | recommend | find_recipe | validate
 - Rules: generated/rules/era-widgets.mdc
 
 ## Eras (cards: generated/llms/era-<id>.card.txt)
 - art-nouveau: Art Nouveau: a lithographic line, a halo, and flat inks of gold, olive, madder, and peacock.
+- arts-and-crafts: A printed title page: textile margin, mirrored friezes, and a square botanical device.
 - bauhaus: Bauhaus: one paper sheet, an ink spine, and three elementary forms sharing its edges.
 - deco: Jazz-age geometry: stepped edges, vertical emphasis, brass on lacquer.
 - folklore: Handcrafted storybook folk aesthetic: woodland silhouettes, ink contours and natural pigments.
@@ -22,6 +23,7 @@ Load only needed sections; avoid full-library context.
 - neutral: Quiet modern system skin — the default before personality.
 - nordic: Scandinavian Modern: bold botanical silhouettes, tactile matte color and functional simplicity.
 - swiss: Swiss: asymmetric typographic grids, objective clarity, measured red accents.
+- victorian: A centered title inside a gilt rectangular frame, with corner blocks and an oxblood action.
 
 ## Fidelity & ornament
 - Bands: `whisper|standard|costume` (costume default; `default`/`signature` → standard).
@@ -76,7 +78,7 @@ Load only needed sections; avoid full-library context.
 - typing-indicator: generated/llms/typing-indicator.md
 
 ## Recipes (cards: generated/llms/recipe-<id>.card.txt)
-chat, commerce, dashboard, editorial, event, hospitality, mail, marketing, marketplace, personal, streaming. Composition, not a new era.
+chat, commerce, dashboard, editorial, event, hospitality, mail, marketplace, personal, streaming. Composition, not a new era.
 
 ## Rules
 - Prefer native elements. Zero attrs = defaults. Glow ≠ contrast.

@@ -5,7 +5,7 @@ description: >-
   and website recipes. Use when the user asks for a website, landing page,
   magazine, festival, shop, hotel, booking flow, dashboard, chat, or a visual
   era such as art deco, synthwave, Memphis, mid-century, groovy, Nordic,
-  Futurist, Folklore, Bauhaus, Swiss, or Art Nouveau. Works without
+  Futurist, Folklore, Bauhaus, Swiss, Art Nouveau, Arts and Crafts, or Victorian. Works without
   an account, API key, or frontend framework.
 ---
 
@@ -19,14 +19,14 @@ Groovster skins HTML. Do not add React, Tailwind, or a component library. One HT
 2. Read only `references/<id>.md`. Use its era, fidelity, sections, and components. Dashboards and tables stay `whisper`.
 3. Write the required sections in order.
 4. For each required component, read only `references/llms/<id>.md` and copy that HTML. When the card's page fidelity is `standard` or `costume`, also read `references/hero.md`. Do not open `anatomy.md`.
-5. Add the smallest vanilla script for filters, dialogs, and fictional submits. Load `@groovster/elements/era-elements.js` for tabs, select, menu, popover, tooltip, toast, or slider.
+5. Add the smallest vanilla script for filters, dialogs, and fictional submits. Load `dist/era-elements.js` (`@groovster/elements/era-elements.js`) for tabs, select, menu, popover, tooltip, toast, or slider.
 6. Stack below 800px. Do not set `outline: none`.
 7. Check: one `h1`, visible labels, native buttons and dialogs, no remote images or fonts, fictional payments labeled as fictional.
 8. Switch `data-era` on that same tree. Do not fork the HTML per era.
 
 ## Era and fidelity
 
-Eras: `art-nouveau`, `bauhaus`, `deco`, `folklore`, `futurist`, `groovy`, `mcm-atomic`, `memphis`, `neon`, `neutral`, `nordic`, `swiss`.
+Eras: `art-nouveau`, `arts-and-crafts`, `bauhaus`, `deco`, `folklore`, `futurist`, `groovy`, `mcm-atomic`, `memphis`, `neon`, `neutral`, `nordic`, `swiss`, `victorian`.
 
 Pick one recipe: `chat`, `commerce`, `dashboard`, `editorial`, `event`, `hospitality`, `mail`, `marketing`, `marketplace`, `personal`, `streaming`.
 
@@ -36,7 +36,7 @@ Costume heroes keep one structure: backdrop, stage, and panel. Read `references/
 
 ## CSS
 
-Link `base.css`, the component files you use, and `eras/<id>.css` for each era the page can switch to. Link `era-widgets.css` only when the page switches every era. Fonts are OFL WOFF2 beside the CSS.
+Link `base.css`, the component files you use, and `eras/<id>.css` for each era the page can switch to. Link `era-widgets.css` only when the page switches every era. Fonts are OFL WOFF2 beside the CSS. In installed packages, use `dist/era-widgets.css`, `dist/era-elements.js`, and `dist/fonts/`.
 
 ## MCP
 
@@ -44,4 +44,4 @@ If the server is connected, call `recommend` once and follow its sections, compo
 
 ## Install
 
-From the Groovster repo: `node scripts/install-skill.mjs`. Cursor reads `.cursor/skills/`. Claude Code reads `.claude/skills/`. Codex reads `.agents/skills/`. See `docs/agents.md`. There is no hosted service.
+From the Groovster repo: `node scripts/install-app.mjs --into <project> --skill all` installs the packed library and skills; `node scripts/install-skill.mjs` installs only skills. Cursor reads `.cursor/skills/`. Claude Code reads `.claude/skills/`. Codex reads `.agents/skills/`. See `docs/agents.md`. There is no hosted service.

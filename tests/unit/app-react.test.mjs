@@ -31,7 +31,7 @@ const cases = [
   ['Price', { children: '$48' }, 'div', null],
   ['Rating', { children: '4' }, 'div', null],
   ['Countdown', { children: '42m' }, 'div', null],
-  ['FilterGroup', { children: 'Used' }, 'div', null],
+  ['FilterGroup', { children: React.createElement('summary', null, 'Condition') }, 'details', null],
 ];
 
 for (const [name, props, tag] of cases) {

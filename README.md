@@ -28,9 +28,19 @@ Reference sites and an every-era preview:
 - `demos/recipes/editorial/`, `event/`, `commerce/`, `hospitality/`, `dashboard/`, `marketing/`
 - `demos/launch/` — one page, every era
 - `demos/showcase/style-lab.html` — catalog-driven era/dialect, fidelity, mode and density preview (serve repo after generation)
-- `playground/` — catalog and comparison workspace for every demonstration. See [docs/playground.md](docs/playground.md).
+- `playground/` — catalog, comparison workspace, and visual workbench. See [docs/playground.md](docs/playground.md).
 - Agent skill: `skills/groovster/SKILL.md`
 - Install notes: `docs/agents.md`
+
+## Use it in another project
+
+Packages are not on the npm registry. From this checkout, one command packs the CSS and elements tarballs and installs them into an empty directory. It does not publish and does not install anything globally.
+
+```bash
+node scripts/install-app.mjs --into ../my-app
+```
+
+Serve `../my-app` over HTTP and open `index.html`. The command prints the era ids it found under `dist/eras/`. Details: [Getting started](docs/getting-started.md).
 
 ## Install and check
 
@@ -47,14 +57,14 @@ pnpm check
 Link one stylesheet. Full bundle, or a base file plus the components and eras you use:
 
 ```html
-<link rel="stylesheet" href="node_modules/@groovster/css/era-widgets.css" />
-<!-- or @groovster/css/base.css, button.css, eras/deco.css -->
+<link rel="stylesheet" href="node_modules/@groovster/css/dist/era-widgets.css" />
+<!-- or dist/base.css, dist/button.css, dist/eras/deco.css -->
 <div class="ew-root" data-era="deco" data-mode="light">
   <button type="button" class="ew-button">Save</button>
 </div>
 ```
 
-Published CSS is self-contained: no `@import`. Fonts are OFL WOFF2 files under `@groovster/css/fonts/*`.
+Published CSS is self-contained: no `@import`. The bundle loads OFL WOFF2 files from `dist/fonts/` next to `dist/era-widgets.css`. The package export `@groovster/css/fonts/*` maps to that directory.
 
 ### Dialects
 
@@ -125,6 +135,7 @@ pnpm react:build && pnpm test:react   # build once, then markup plus browser int
 pnpm test:elements      # custom-element remount and updates
 pnpm test:a11y          # axe, keyboard, responsive metrics
 pnpm test:packages      # install packed React and CSS outside the workspace
+pnpm test:consumers     # packed HTML, vanilla JS, React 18 and 19, selective CSS, MCP, and agent skills
 pnpm mcp:smoke
 pnpm eval               # deterministic docs / MCP / hybrid harness
 pnpm eval -- --live     # optional real-model run; skipped without an API key

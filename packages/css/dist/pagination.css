@@ -9,6 +9,9 @@
     display: inline-flex; align-items: center; justify-content: center; min-width: 32px; min-height: 32px;
     padding: 4px 8px; border: 0; background: transparent; color: inherit; font: inherit; text-decoration: none; cursor: pointer;
   }
+  .ew-pagination__page:hover, .ew-pagination__prev:hover, .ew-pagination__next:hover { background: color-mix(in oklch, var(--ew-color-action-bg) 12%, transparent); }
+  .ew-pagination__page:active, .ew-pagination__prev:active, .ew-pagination__next:active { transform: translateY(1px); }
+  .ew-pagination__page[aria-disabled="true"], .ew-pagination__prev[aria-disabled="true"], .ew-pagination__next[aria-disabled="true"] { opacity: 0.5; cursor: not-allowed; pointer-events: none; }
   .ew-pagination[data-compact="true"] .ew-pagination__page:not([aria-current="page"]) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
   /* spec variant variant=default */
   .ew-pagination[data-variant="default"] { --ew-spec-variant-variant: default; }

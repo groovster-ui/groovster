@@ -34,6 +34,7 @@ COPY --from=build /src/spec/eras /usr/share/nginx/html/spec/eras
 COPY --from=build /src/spec/components /usr/share/nginx/html/spec/components
 COPY --from=build /src/demos /usr/share/nginx/html/demos
 COPY --from=build /src/playground /usr/share/nginx/html/playground
+# Baselines stay out of the image. Catalog build keeps one thumbnail and one light/dark pair per demo.
 RUN find /usr/share/nginx/html/demos -type d -name baselines -prune -exec rm -rf {} + \
  && rm -rf /usr/share/nginx/html/playground/server /usr/share/nginx/html/playground/shots \
  && mkdir -p /tmp/nginx-client /tmp/nginx-proxy /tmp/nginx-fastcgi /tmp/nginx-uwsgi /tmp/nginx-scgi \

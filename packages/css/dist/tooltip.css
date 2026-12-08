@@ -22,7 +22,7 @@
     opacity: 0; pointer-events: none; transition: opacity 120ms ease;
   }
   .ew-tooltip__tip:popover-open,
-  .ew-tooltip__tip[data-ew-open="true"] { opacity: 1; }
+  .ew-tooltip__tip[data-ew-open="true"] { opacity: 1; display: block; }
   @supports not (anchor-name: --x) {
     .ew-tooltip__tip {
       position: absolute; left: 50%; bottom: calc(100% + 8px); transform: translateX(-50%);

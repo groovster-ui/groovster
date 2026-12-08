@@ -12,13 +12,13 @@ The same folder works in each environment:
 | Claude Code | `.claude/skills/groovster` | `~/.claude/skills/groovster` |
 | Codex | `.agents/skills/groovster` | `~/.codex/skills/groovster` |
 
-From the Groovster repo:
+From a project that can see this repo, install the packed library and the skill together:
 
 ```bash
-node scripts/install-skill.mjs
+node /path/to/groovster/scripts/install-app.mjs --into ../my-app --skill all
 ```
 
-That copies `skills/groovster` into the three project paths. If a destination is already a link to the source, the script leaves it.
+`--skill` is `cursor`, `claude`, `codex`, or `all`. That copies `skills/groovster` into the project paths below. It does not publish and does not install globally. `node scripts/install-skill.mjs` from the Groovster checkout still copies the skill alone.
 
 Read `references/recipes.txt`, then one `references/<id>.md`, then `references/llms/<component>.md` for the components named on that card. Read `references/hero.md` when the card's page fidelity is standard or costume. Do not open `references/anatomy.md`; it repeats every component.
 
@@ -26,11 +26,16 @@ Codex also reads `AGENTS.md`. Point that file at the skill folder. Do not paste 
 
 ## CSS and behavior
 
-A page fixed to one era links `packages/css/dist/base.css`, each component CSS file it uses, and `packages/css/dist/eras/<id>.css`, plus the fonts in `packages/css/dist/fonts/`.
+Copy `packages/css/dist/era-widgets.css` together with `packages/css/dist/fonts/`. The stylesheet loads those fonts with a relative URL.
 
-A page that switches every era links `packages/css/dist/era-widgets.css` and those fonts. The full bundle is the large option.
+After `install-app.mjs`, link the installed files:
 
-Hard widgets (tabs, select, menu, popover, tooltip, toast, slider) need `packages/elements/dist/era-elements.js`. Published CSS and that script import no packages.
+```html
+<link rel="stylesheet" href="node_modules/@groovster/css/dist/era-widgets.css" />
+<script src="node_modules/@groovster/elements/dist/era-elements.js"></script>
+```
+
+A page fixed to one era can link `dist/base.css`, the component files it uses, and `dist/eras/<id>.css` instead of the bundle. Era ids are the filenames in `dist/eras/`. Published CSS and the element script import no packages.
 
 ## MCP
 
