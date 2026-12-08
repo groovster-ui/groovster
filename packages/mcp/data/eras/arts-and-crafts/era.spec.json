@@ -8,25 +8,25 @@
     "kelmscott"
   ],
   "identity": {
-    "oneLiner": "Workshop printing: a repeating textile frame, double rules, and a quiet book page.",
-    "summary": "Arts and Crafts treats ornament as a made border around readable type. Indigo, madder, olive, and ochre repeat in a flat tile. The center of the page stays plain. This is not Art Nouveau whiplash and not a folklore scene.",
+    "oneLiner": "A printed title page: textile margin, mirrored friezes, and a square botanical device.",
+    "summary": "Arts and Crafts is block printing. A lattice or hanging willow fills only the margin. The page is a double-ruled title with two horizontal friezes and a square-centered flower. This is not a whiplash vine, a side illustration, or a storybook scene.",
     "bestFit": [
       "Press and guild sites",
       "Craft workshops",
       "Long-form reading"
     ],
-    "authenticityNotes": "Original geometric tile, not a Morris wallpaper trace. Pattern stays in the frame. Source Serif 4 is the shipped book face; the identity is the border, not a private typeface."
+    "authenticityNotes": "Original flat prints, not a Morris or Kelmscott trace. Source Serif 4 is the shipped oldstyle; the title page, friezes, and square device carry the era."
   },
   "axes": {
-    "shape": "Rectangles. Controls and cards are square.",
-    "edge": "Double rules and a tiled frame on costume heroes",
-    "surface": "Parchment page, flat ink, no gloss",
-    "elevation": "None. Structure comes from the frame.",
-    "ornament": "One repeating textile tile, used as a border",
-    "typeVoice": "Source Serif 4 for titles, Source Sans 3 for reading",
+    "shape": "Squares. Controls, cards, avatars, and switches are right-angled.",
+    "edge": "Double rules. Costume adds a cloth margin and two frieze bands.",
+    "surface": "Parchment page on a woven ground, flat ink, no gloss",
+    "elevation": "None. Structure comes from the printed bands.",
+    "ornament": "Mirrored block-print: lattice cloth, hanging willow, or a book fleuron",
+    "typeVoice": "Source Serif 4 titles set as a book page, Source Sans 3 for dense UI",
     "motion": "None required. Reduced motion changes nothing visible.",
     "density": "Book margins in costume, compact still readable",
-    "iconography": "Flat repeat geometry, not line whiplash or storybook silhouettes"
+    "iconography": "Square devices and mirrored leaves, not whiplash or storybook silhouettes"
   },
   "fonts": {
     "display": "Source Serif 4",
@@ -50,27 +50,32 @@
         "id": "whisper",
         "min": 0,
         "max": 25,
-        "description": "Square type and rules only. No tile."
+        "description": "Square type and single rules. No cloth, frieze, or device."
       },
       {
         "id": "standard",
         "min": 26,
         "max": 66,
-        "description": "Double rules. The tile stays off the page."
+        "description": "Centered double-ruled page. Pictures stay off."
       },
       {
         "id": "costume",
         "min": 67,
         "max": 100,
-        "description": "Textile frame around the hero and a tile rule. Default when absent."
+        "description": "Cloth margin, top and bottom friezes, and a square printer's device. Default when absent."
       }
     ]
   },
   "dialects": [
     {
+      "id": "willow",
+      "label": "Willow",
+      "description": "Hanging willow cloth and an indigo action. Still flat and mirrored."
+    },
+    {
       "id": "book",
       "label": "Book",
-      "description": "Kelmscott reading page: double frame, no repeating tile."
+      "description": "Reading page: double rule, small device, no cloth or frieze."
     }
   ],
   "modes": [
@@ -78,7 +83,7 @@
     "dark"
   ],
   "neverDo": [
-    "Do not draw whiplash stems or a storybook landscape.",
+    "Do not draw whiplash, a side illustration, or a storybook landscape.",
     "Do not put the repeat behind body text or form controls.",
     "Do not copy Morris, Kelmscott, or other printed ornaments."
   ],
@@ -92,16 +97,16 @@
   "card": {
     "lines": [
       "era: arts-and-crafts",
-      "voice: Workshop printing: a repeating textile frame, double rules, and a quiet book page.",
-      "shape: Rectangles. Controls and cards are square.",
-      "edge: Double rules and a tiled frame on costume heroes",
-      "ornament: One repeating textile tile, used as a border",
+      "voice: A printed title page: textile margin, mirrored friezes, and a square botanical device.",
+      "shape: Squares. Controls, cards, avatars, and switches are right-angled.",
+      "edge: Double rules. Costume adds a cloth margin and two frieze bands.",
+      "ornament: Mirrored block-print: lattice cloth, hanging willow, or a book fleuron",
       "type: Source Serif 4 + Source Sans 3 + Source Code Pro",
       "fidelity: whisper | standard | costume (default)",
       "modes: light, dark",
-      "dialects: book",
+      "dialects: willow, book",
       "use: Press and guild sites, Craft workshops, Long-form reading",
-      "never: Do not draw whiplash stems or a storybook landscape."
+      "never: Do not draw whiplash, a side illustration, or a storybook landscape."
     ]
   },
   "structure": {
@@ -149,8 +154,8 @@
       "enclosed": false
     },
     "switch": {
-      "trackRadius": "999px",
-      "thumbRadius": "999px",
+      "trackRadius": "0px",
+      "thumbRadius": "0px",
       "shadow": "none"
     },
     "tooltip": {

@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cloth Hall — Groovster Arts &amp; Crafts reference</title>
+<link rel="stylesheet" href="../../../packages/css/dist/era-widgets.css"><link rel="stylesheet" href="../crafts.css"><script src="../crafts.js" defer></script>
+</head><body><div class="ew-root" data-era="arts-and-crafts" data-dialect="willow" data-mode="light" data-fidelity-band="costume">
+<a class="ew-link ac-skip" href="#main">Skip to content</a>
+<div class="ac-wrap"><header class="ac-header"><strong class="ac-brand">Cloth Hall</strong>
+<nav class="ac-nav" aria-label="Primary"><a class="ew-link" href="#goods">Goods</a><a class="ew-link" href="#note">A note</a></nav>
+<div class="ac-settings">
+<label for="mode">Mode<select id="mode" data-mode-switch><option value="light">Light</option><option value="dark">Dark</option></select></label>
+<label for="dialect">Dialect<select id="dialect" data-dialect-switch><option value="">Weave</option><option value="willow" selected>Willow</option><option value="book">Book</option></select></label>
+<label for="band">Fidelity<select id="band" data-band-switch><option value="costume">Costume</option><option value="standard">Standard</option><option value="whisper">Whisper</option></select></label>
+<label for="density">Density<select id="density" data-density-switch><option value="">Comfortable</option><option value="compact">Compact</option></select></label>
+</div></header></div>
+<main id="main">
+<section class="ew-hero"><div class="ew-hero__backdrop" aria-hidden="true"></div><div class="ew-hero__stage" aria-hidden="true"></div><div class="ew-hero__panel"><div class="ew-hero__content">
+<p class="ew-hero__eyebrow">Printed cloth · Fictional stock</p>
+<h1 class="ew-hero__title">Lengths from the hall</h1>
+<p class="ew-hero__subtitle">Yardage, papers, and bound sheets. The basket adds numbers on this machine only.</p>
+<button type="button" class="ew-button" data-open-cart>Basket · <span data-cart-count>0</span></button>
+</div></div></section>
+<div class="ac-wrap">
+<section class="ac-section" id="goods"><p class="ac-kicker">The counter</p><h2 class="ac-heading">Choose a length.</h2>
+<div class="ac-controls">
+<div class="ac-field"><label for="kind">Kind</label><select id="kind" data-kind><option value="all">All goods</option><option value="cloth">Cloth</option><option value="paper">Paper</option></select></div>
+<label class="ac-field" for="stock"><span>In stock only</span><input id="stock" type="checkbox" data-stock></label>
+</div>
+<div class="ac-grid">
+<article class="ew-card ac-card" data-product data-kind="cloth" data-stock="true"><div class="ac-swatch" aria-hidden="true"></div><header class="ew-card__header"><p class="ac-kicker">Cloth · In stock</p><h3 class="ew-card__title">Willow yard</h3></header><p>A hanging repeat, printed in olive and ochre.</p><p class="ew-price ac-price" data-price="36">$36 / yard</p><button type="button" class="ew-button" data-add data-price="36">Add to basket</button></article>
+<article class="ew-card ac-card" data-product data-kind="cloth" data-stock="true"><div class="ac-swatch" aria-hidden="true"></div><header class="ew-card__header"><p class="ac-kicker">Cloth · In stock</p><h3 class="ew-card__title">Lattice runner</h3></header><p>A square diaper for a table or a stair.</p><p class="ew-price ac-price">$48 / yard</p><button type="button" class="ew-button" data-add data-price="48">Add to basket</button></article>
+<article class="ew-card ac-card" data-product data-kind="paper" data-stock="false"><div class="ac-swatch" aria-hidden="true"></div><header class="ew-card__header"><p class="ac-kicker">Paper · Seasonal</p><h3 class="ew-card__title">Press sheets</h3></header><p>Twelve printed leaves, unbound, for a folio.</p><p class="ew-price ac-price">$16</p><button type="button" class="ew-button" data-add data-price="16">Add to basket</button></article>
+</div>
+<p class="ac-note">This counter is fictional. No inventory is checked and no payment is collected.</p>
+</section>
+<section class="ac-section" id="note"><p class="ac-kicker">How an order works</p><h2 class="ac-heading">You confirm. Nothing is charged.</h2>
+<p class="ac-lead">The basket opens a dialog, totals the lengths you added, and then clears itself. The confirmation stays on this page.</p>
+</section>
+</div></main>
+<dialog class="ew-dialog ac-dialog" id="cart-dialog" aria-labelledby="cart-title"><h2 id="cart-title">Your basket</h2>
+<p>A local demonstration. No checkout service is contacted.</p>
+<p>Items: <strong data-cart-count>0</strong></p>
+<p>Total: <strong data-cart-total>$0.00</strong></p>
+<div class="ac-actions"><button type="button" class="ew-button" data-variant="secondary" data-close-cart>Close</button><button type="button" class="ew-button" data-checkout>Confirm fictional order</button></div></dialog>
+<div class="ac-wrap"><p class="ac-status" data-live role="status" aria-live="polite"></p>
+<footer class="ac-footer"><span>Cloth Hall · Fictional transactional reference</span><span class="ac-note">Payments shown here are not processed.</span></footer></div>
+</div></body></html>

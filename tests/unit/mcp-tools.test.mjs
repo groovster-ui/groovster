@@ -52,6 +52,9 @@ test('recommendTool keyword routing', () => {
   const book = recommendTool({ description: 'kelmscott press reading page' });
   assert.equal(book.era, 'arts-and-crafts');
   assert.equal(book.dialect, 'book');
+  const willow = recommendTool({ description: 'morris willow hanging pattern' });
+  assert.equal(willow.era, 'arts-and-crafts');
+  assert.equal(willow.dialect, 'willow');
 });
 
 test('recommendTool attaches a recipe without changing era routes', () => {

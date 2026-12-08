@@ -1126,7 +1126,7 @@
         "budget": "mcp.eraCard"
       },
       "mcp.eraCard:arts-and-crafts": {
-        "chars": 532,
+        "chars": 624,
         "budget": "mcp.eraCard"
       },
       "mcp.eraCard:bauhaus": {
@@ -1174,7 +1174,7 @@
         "budget": "mcp.eraCard"
       },
       "llms.index": {
-        "chars": 3894,
+        "chars": 3898,
         "budget": "llms.index"
       },
       "llms.recipeCard:chat": {
