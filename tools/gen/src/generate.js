@@ -533,7 +533,7 @@ function genLlmsIndex(components, eras, recipes = []) {
     '',
     '## Quick start',
     '- CSS: @groovster/css/era-widgets.css',
-    '- MCP: list_eras | get_era_spec | get_component | install | recommend | find_recipe | validate',
+    '- MCP: recommend | get_component | list_components | validate. list_eras and find_recipe are optional.',
     '- Rules: generated/rules/era-widgets.mdc',
     '',
     '## Eras (cards: generated/llms/era-<id>.card.txt)',

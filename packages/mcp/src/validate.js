@@ -4,7 +4,8 @@
  */
 import fs from 'node:fs';
 import path from 'node:path';
-import { getComponent, getEra, loadComponents, loadEras } from './load-spec.js';
+import { getComponent, getEra, loadComponents, loadEras, loadRecipes } from './load-spec.js';
+import { nearest } from './suggest.js';
 import { collectTokenValues, resolveValueAgainst } from './token-resolve.js';
 import { SPEC_ROOT, assertInsideSpec, safeId } from './paths.js';
 
@@ -228,7 +229,7 @@ export function validateMarkup(markup, eraName, opts = {}) {
       if (!c.ok) {
         push(
           `Contrast fail ${era.id}/${mode}` + (c.ratio != null ? ` (${c.ratio}:1)` : ` (${c.error})`),
-          `change ${era.id} ${mode} tier-1/2 colors so fg/default on bg/page is ≥ 4.5:1`
+          `change ${era.id} ${mode} tier-1/2 colors so fg/default on bg/page is ≥ 4.5:1. Do not restyle the page to compensate`
         );
       }
     }
@@ -240,11 +241,46 @@ export function validateMarkup(markup, eraName, opts = {}) {
 
   componentRules(html, push);
 
-  const known = new Set(loadComponents().map((c) => c.className));
+  const known = new Set(['ew-root', 'ew-toast-region', 'ew-hero', 'ew-script', 'ew-orbit']);
+  for (const comp of loadComponents()) {
+    known.add(comp.className);
+    for (const match of String(comp.canonicalHtml || '').matchAll(/class="([^"]+)"/g)) {
+      for (const cls of match[1].split(/\s+/)) {
+        if (cls.startsWith('ew-') && !cls.includes('__')) known.add(cls);
+      }
+    }
+  }
   for (const m of html.matchAll(/class=["']([^"']+)["']/g)) {
     for (const cls of m[1].split(/\s+/)) {
-      if (cls.startsWith('ew-') && !cls.includes('__') && !known.has(cls) && cls !== 'ew-root' && cls !== 'ew-toast-region') {
-        push(`Unknown class ${cls}`, `change ${cls} to one of: ${[...known].join(', ')}`);
+      if (cls.startsWith('ew-') && !cls.includes('__') && !known.has(cls)) {
+        const near = nearest(cls, [...known], 3);
+        push(`Unknown class ${cls}`, `change ${cls} to ${near.join(' or ')}`);
+      }
+    }
+  }
+
+  if (/outline\s*:\s*none/i.test(html)) {
+    push('outline removed', 'remove outline:none so focus stays visible');
+  }
+
+  if (opts.recipe) {
+    const recipes = loadRecipes();
+    const recipe = recipes.find((item) => item.id === opts.recipe);
+    if (!recipe) {
+      push(
+        `Unknown recipe "${opts.recipe}"`,
+        `change recipe to ${recipes.map((item) => item.id).join('|')}`
+      );
+    } else {
+      for (const id of recipe.components.required) {
+        const comp = getComponent(id);
+        if (comp && countClass(html, comp.className) < 1) {
+          push(`Missing ${comp.className}`, `add ${id}: call get_component name=${id}`);
+        }
+      }
+      const headings = html.match(/<h1\b/gi) || [];
+      if (headings.length !== 1) {
+        push(`Found ${headings.length} h1 elements`, 'change headings so the page has exactly one h1');
       }
     }
   }
