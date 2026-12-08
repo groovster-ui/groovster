@@ -46,6 +46,7 @@
     "mcp:smoke": "pnpm --filter @groovster/mcp smoke",
     "registry:serve": "python3 -m http.server 4174 --directory registry",
     "test:unit": "node --import tsx --test tests/unit/*.test.mjs",
+    "coverage:components": "node scripts/component-coverage.mjs",
     "registry:e2e": "node scripts/registry-e2e.mjs"
   },
   "license": "MIT",

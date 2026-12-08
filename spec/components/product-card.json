@@ -80,7 +80,7 @@
       "description": "Content."
     }
   ],
-  "canonicalHtml": "<div class=\"ew-product-card\"></div>",
+  "canonicalHtml": "<div class=\"ew-product-card\"><div class=\"ew-product-card__media\"></div><h3 class=\"ew-product-card__title\">Ceramic lamp</h3><p class=\"ew-price ew-product-card__price\">$36</p><p class=\"ew-product-card__meta\">In stock</p></div>",
   "imports": [
     "@groovster/css/product-card.css",
     "@groovster/css/eras/<era>.css"
