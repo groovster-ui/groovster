@@ -2,32 +2,6 @@ import { appComponentCss, densityDecoratorCss, isAppComponent } from './app-comp
 
 const HEADER = '/* GENERATED FILE — do not edit. Source: spec/. Run: pnpm gen */\n';
 
-/** Emit variant/size hooks from the component spec so CSS stays spec-driven. */
-function specDrivenHooks(comp) {
-  const cls = comp.className;
-  const lines = [];
-  for (const [key, def] of Object.entries(comp.variants || {})) {
-    const attr = def.attribute || `data-${key}`;
-    for (const value of def.values || []) {
-      lines.push(`  /* spec variant ${key}=${value} */`);
-      lines.push(`  .${cls}[${attr}="${value}"] { --ew-spec-variant-${key}: ${value}; }`);
-    }
-    if (def.default) {
-      lines.push(`  .${cls}:not([${attr}]) { --ew-spec-variant-${key}: ${def.default}; }`);
-    }
-  }
-  if (comp.sizes?.values) {
-    const attr = comp.sizes.attribute || 'data-size';
-    for (const value of comp.sizes.values) {
-      lines.push(`  .${cls}[${attr}="${value}"] { --ew-spec-size: ${value}; }`);
-    }
-    if (comp.sizes.default) {
-      lines.push(`  .${cls}:not([${attr}]) { --ew-spec-size: ${comp.sizes.default}; }`);
-    }
-  }
-  return lines.join('\n');
-}
-
 function reducedMotionBlock(cls) {
   return `  @media (prefers-reduced-motion: reduce) {
     .${cls}, .${cls} *, .${cls} *::before, .${cls} *::after {
@@ -75,8 +49,6 @@ export function genComponentCss(comp) {
   else if (isAppComponent(comp.id)) lines.push(appComponentCss(comp.id, cls));
   else lines.push(`  /* stub styles for ${comp.id} */`);
 
-  const hooks = specDrivenHooks(comp);
-  if (hooks) lines.push(hooks);
   lines.push(reducedMotionBlock(cls));
 
   lines.push(`}`);

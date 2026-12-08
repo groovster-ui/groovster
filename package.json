@@ -50,7 +50,10 @@
     "coverage:components": "node scripts/component-coverage.mjs",
     "agent:bench": "node benchmarks/agent-efficiency/measure.mjs",
     "registry:e2e": "node scripts/registry-e2e.mjs",
-    "test:destijl": "node --test tests/demos/destijl.test.mjs"
+    "test:destijl": "node --test tests/demos/destijl.test.mjs",
+    "perf": "node scripts/performance-metrics.mjs",
+    "perf:check": "node scripts/performance-metrics.mjs --check",
+    "perf:visual": "node scripts/visual-compare.mjs"
   },
   "license": "MIT",
   "devDependencies": {

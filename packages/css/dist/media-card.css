@@ -21,14 +21,6 @@
   @media (prefers-reduced-motion: reduce) {
     .ew-media-card:hover, .ew-media-card:focus-visible { transform: none; }
   }
-  /* spec variant ratio=poster */
-  .ew-media-card[data-ratio="poster"] { --ew-spec-variant-ratio: poster; }
-  /* spec variant ratio=wide */
-  .ew-media-card[data-ratio="wide"] { --ew-spec-variant-ratio: wide; }
-  .ew-media-card:not([data-ratio]) { --ew-spec-variant-ratio: poster; }
-  .ew-media-card[data-size="sm"] { --ew-spec-size: sm; }
-  .ew-media-card[data-size="md"] { --ew-spec-size: md; }
-  .ew-media-card:not([data-size]) { --ew-spec-size: md; }
   @media (prefers-reduced-motion: reduce) {
     .ew-media-card, .ew-media-card *, .ew-media-card *::before, .ew-media-card *::after {
       transition: none !important;

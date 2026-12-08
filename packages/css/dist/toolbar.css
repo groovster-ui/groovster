@@ -13,12 +13,6 @@
   .ew-toolbar__center { display: flex; justify-content: center; min-width: 0; flex: 0 1 auto; }
   .ew-toolbar[data-sticky="true"] { position: sticky; top: 0; z-index: 5; background: var(--ew-color-bg-page); }
   .ew-toolbar__overflow { margin-inline-start: auto; }
-  /* spec variant variant=default */
-  .ew-toolbar[data-variant="default"] { --ew-spec-variant-variant: default; }
-  .ew-toolbar:not([data-variant]) { --ew-spec-variant-variant: default; }
-  .ew-toolbar[data-size="sm"] { --ew-spec-size: sm; }
-  .ew-toolbar[data-size="md"] { --ew-spec-size: md; }
-  .ew-toolbar:not([data-size]) { --ew-spec-size: md; }
   @media (prefers-reduced-motion: reduce) {
     .ew-toolbar, .ew-toolbar *, .ew-toolbar *::before, .ew-toolbar *::after {
       transition: none !important;

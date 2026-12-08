@@ -13,14 +13,6 @@
   .ew-skeleton[data-variant="block"] { height: 96px; }
   @keyframes ew-skeleton { from { background-position: 100% 0; } to { background-position: -100% 0; } }
   @media (prefers-reduced-motion: reduce) { .ew-skeleton { animation: none; } }
-  /* spec variant variant=line */
-  .ew-skeleton[data-variant="line"] { --ew-spec-variant-variant: line; }
-  /* spec variant variant=block */
-  .ew-skeleton[data-variant="block"] { --ew-spec-variant-variant: block; }
-  .ew-skeleton:not([data-variant]) { --ew-spec-variant-variant: line; }
-  .ew-skeleton[data-size="sm"] { --ew-spec-size: sm; }
-  .ew-skeleton[data-size="md"] { --ew-spec-size: md; }
-  .ew-skeleton:not([data-size]) { --ew-spec-size: md; }
   @media (prefers-reduced-motion: reduce) {
     .ew-skeleton, .ew-skeleton *, .ew-skeleton *::before, .ew-skeleton *::after {
       transition: none !important;

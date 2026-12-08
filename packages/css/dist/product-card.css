@@ -25,12 +25,6 @@
   .ew-product-card.is-selected { box-shadow: inset 0 0 0 2px var(--ew-color-action-bg); }
   .ew-product-card:hover, .ew-product-card:focus-within { transform: translateY(-2px); }
   @media (prefers-reduced-motion: reduce) { .ew-product-card:hover, .ew-product-card:focus-within { transform: none; } }
-  /* spec variant variant=default */
-  .ew-product-card[data-variant="default"] { --ew-spec-variant-variant: default; }
-  .ew-product-card:not([data-variant]) { --ew-spec-variant-variant: default; }
-  .ew-product-card[data-size="sm"] { --ew-spec-size: sm; }
-  .ew-product-card[data-size="md"] { --ew-spec-size: md; }
-  .ew-product-card:not([data-size]) { --ew-spec-size: md; }
   @media (prefers-reduced-motion: reduce) {
     .ew-product-card, .ew-product-card *, .ew-product-card *::before, .ew-product-card *::after {
       transition: none !important;

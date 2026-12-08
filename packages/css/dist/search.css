@@ -13,12 +13,6 @@
   .ew-search__control { min-width: 0; flex: 1 1 8rem; width: 100%; }
   .ew-search__clear, .ew-search__scope { flex: 0 0 auto; }
   .ew-search__clear[hidden] { display: none; }
-  /* spec variant variant=default */
-  .ew-search[data-variant="default"] { --ew-spec-variant-variant: default; }
-  .ew-search:not([data-variant]) { --ew-spec-variant-variant: default; }
-  .ew-search[data-size="sm"] { --ew-spec-size: sm; }
-  .ew-search[data-size="md"] { --ew-spec-size: md; }
-  .ew-search:not([data-size]) { --ew-spec-size: md; }
   @media (prefers-reduced-motion: reduce) {
     .ew-search, .ew-search *, .ew-search *::before, .ew-search *::after {
       transition: none !important;

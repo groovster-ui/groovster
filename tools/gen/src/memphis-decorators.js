@@ -1,4 +1,4 @@
-import { bandSel, costumeSel, muteBandSel } from './band.js';
+import { costumeSel, muteBandSel, scopedBandGroup } from './band.js';
 
 /**
  * Memphis forms: enamel fills, a heavy keyline, and elementary shapes
@@ -19,12 +19,6 @@ export function memphisDecoratorCss() {
     const yellow = 'oklch(88% 0.16 100)';
     const blue = 'oklch(62% 0.15 255)';
     const pink = 'oklch(70% 0.17 350)';
-    let dots = '';
-    for (let y = 18; y < 640; y += 36) {
-      for (let x = 18; x < 640; x += 36) {
-        dots += `<circle cx='${x}' cy='${y}' r='3.4' fill='${dot}'/>`;
-      }
-    }
     const shapes = `
       <polygon points='70,36 176,36 176,150' fill='${red}'/>
       <rect x='220' y='78' width='72' height='72' fill='${yellow}'/>
@@ -33,7 +27,9 @@ export function memphisDecoratorCss() {
       <rect x='470' y='360' width='130' height='90' fill='${pink}'/>
       <polygon points='40,470 150,470 40,610' fill='${pink}'/>
       <rect x='330' y='540' width='36' height='36' fill='${yellow}'/>`;
-    const svg = `<svg xmlns='http://www.w3.org/2000/svg' width='640' height='640' viewBox='0 0 640 640'><g opacity='${dotOpacity}'>${dots}</g><g opacity='${shapeOpacity}'>${shapes}</g></svg>`;
+    // The dot field is a 36px grid (circle centers at 18, 54, …). One patterned
+    // circle paints the same dots as 324 separate circle elements.
+    const svg = `<svg xmlns='http://www.w3.org/2000/svg' width='640' height='640' viewBox='0 0 640 640'><defs><pattern id='ew-dots' width='36' height='36' patternUnits='userSpaceOnUse'><circle cx='18' cy='18' r='3.4' fill='${dot}'/></pattern></defs><rect width='640' height='640' fill='url(#ew-dots)' opacity='${dotOpacity}'/><g opacity='${shapeOpacity}'>${shapes}</g></svg>`;
     return `url("data:image/svg+xml,${encodeURIComponent(svg)}")`;
   };
   const squiggle = (ink) => {
@@ -46,13 +42,13 @@ export function memphisDecoratorCss() {
   const squiggleLight = squiggle('oklch(55% 0.14 255)');
   const squiggleDark = squiggle('oklch(78% 0.1 250)');
   const costumeDark = costumeSel('memphis').replaceAll('[data-era="memphis"]', '[data-era="memphis"][data-mode="dark"]');
-  const whisperFields = [
+  const whisperFields = scopedBandGroup('memphis', 'whisper', [
     ' .ew-text-field__control',
     ' .ew-textarea__control',
     ' .ew-select__trigger',
     ' .ew-select__control',
-  ].map((rest) => bandSel('memphis', 'whisper', rest)).join(',\n  ');
-  const whisperShadow = [
+  ]);
+  const whisperShadow = scopedBandGroup('memphis', 'whisper', [
     ' .ew-button',
     ' .ew-icon-button',
     ' .ew-checkbox__box',
@@ -67,7 +63,7 @@ export function memphisDecoratorCss() {
     ' .ew-card',
     ' .ew-alert',
     ' .ew-dialog',
-  ].map((rest) => bandSel('memphis', 'whisper', rest)).join(',\n  ');
+  ]);
 
   return `  [data-era="memphis"] {
     --ew-memphis-ink: oklch(18% 0.04 280);

@@ -1,4 +1,4 @@
-import { muteBandSel } from './band.js';
+import { muteBandGroup, muteBandSel } from './band.js';
 
 /**
  * 8-point starburst SVG. Pass raw #hex — encodeURIComponent once; never pre-encode as %23.
@@ -971,34 +971,36 @@ export function atomicDecoratorCss() {
   }
 
   /* Mute costume ornament under whisper/standard/default/signature */
-  ${mute(' .ew-hero__stage')},
-  ${mute(' .ew-hero__twotone')},
-  ${mute(' .ew-hero__starbursts')},
-  ${mute(' .ew-hero__arch')},
-  ${mute(' .ew-orbit')},
-  ${mute(' .ew-orbit--logo')},
-  ${mute(' .ew-orbit--empty')},
-  ${mute(' .ew-orbit--spin')},
-  ${mute(' .ew-script')},
-  ${mute(' .ew-section-heading::before')},
-  ${mute(' .ew-section::before')},
-  ${mute(' .ew-section--roofline::before')},
-  ${mute(' .ew-badge-new')},
-  ${mute(' .ew-hairpin')},
-  ${mute(' .ew-tabs [role="tablist"]::after')},
-  ${mute(' ew-tabs [role="tablist"]::after')},
-  ${mute(' .ew-dots')},
-  ${mute(' .ew-cutout')},
-  ${mute(' .ew-wordmark')},
-  ${mute(' .ew-card::before')},
-  ${mute(' .ew-card::after')},
-  ${mute(' .ew-button::before')},
-  ${mute(' .ew-dialog::before')},
-  ${mute(' .ew-toast::before')},
-  ${mute(' .ew-backdrop')},
-  ${mute(' .ew-backdrop::before')},
-  ${mute('.ew-backdrop')},
-  ${mute('.ew-backdrop::before')} {
+  ${muteBandGroup('mcm-atomic', [
+    ' .ew-hero__stage',
+    ' .ew-hero__twotone',
+    ' .ew-hero__starbursts',
+    ' .ew-hero__arch',
+    ' .ew-orbit',
+    ' .ew-orbit--logo',
+    ' .ew-orbit--empty',
+    ' .ew-orbit--spin',
+    ' .ew-script',
+    ' .ew-section-heading::before',
+    ' .ew-section::before',
+    ' .ew-section--roofline::before',
+    ' .ew-badge-new',
+    ' .ew-hairpin',
+    ' .ew-tabs [role="tablist"]::after',
+    ' ew-tabs [role="tablist"]::after',
+    ' .ew-dots',
+    ' .ew-cutout',
+    ' .ew-wordmark',
+    ' .ew-card::before',
+    ' .ew-card::after',
+    ' .ew-button::before',
+    ' .ew-dialog::before',
+    ' .ew-toast::before',
+    ' .ew-backdrop',
+    ' .ew-backdrop::before',
+    '.ew-backdrop',
+    '.ew-backdrop::before',
+  ])} {
     display: none !important;
   }
   ${mute(' .ew-card')} {

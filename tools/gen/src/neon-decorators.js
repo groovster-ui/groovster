@@ -1,4 +1,4 @@
-import { muteBandSel } from './band.js';
+import { muteBandGroup, muteBandSel } from './band.js';
 
 /** Wedge frame: 45° corner cuts — stroke follows the cut (mask, not clip-path). */
 const WEDGE_FRAME_SVG = encodeURIComponent(
@@ -829,36 +829,42 @@ export function neonDecoratorCss() {
   }
 
   /* Mute costume ornament under whisper/standard/default */
-  ${mute(' .ew-hero__stage')},
-  ${mute(' .ew-hero__grid')},
-  ${mute(' .ew-hero__sun')},
-  ${mute(' .ew-hero__mountains')},
-  ${mute(' .ew-hero__scanlines')},
-  ${mute(' .ew-card::after')},
-  ${mute(' .ew-card__header::after')},
-  ${mute(' .ew-button::after')},
-  ${mute(' .ew-dialog::after')},
-  ${mute(' .ew-tier-card::after')},
-  ${mute(' .ew-toast::before')},
-  ${mute(' .ew-scanlines::before')},
-  ${mute(' .ew-script')} {
+  ${muteBandGroup('neon', [
+    ' .ew-hero__stage',
+    ' .ew-hero__grid',
+    ' .ew-hero__sun',
+    ' .ew-hero__mountains',
+    ' .ew-hero__scanlines',
+    ' .ew-card::after',
+    ' .ew-card__header::after',
+    ' .ew-button::after',
+    ' .ew-dialog::after',
+    ' .ew-tier-card::after',
+    ' .ew-toast::before',
+    ' .ew-scanlines::before',
+    ' .ew-script',
+  ])} {
     display: none !important;
   }
-  ${mute(' .ew-card')},
-  ${mute(' .ew-button')},
-  ${mute(' .ew-dialog')},
-  ${mute(' .ew-tier-card')},
-  ${mute(' .ew-alert')},
-  ${mute(' .ew-toast')} {
+  ${muteBandGroup('neon', [
+    ' .ew-card',
+    ' .ew-button',
+    ' .ew-dialog',
+    ' .ew-tier-card',
+    ' .ew-alert',
+    ' .ew-toast',
+  ])} {
     box-shadow: none;
     filter: none;
   }
   ${mute(' .ew-hero')} {
     background: var(--ew-color-bg-page);
   }
-  ${mute(' .ew-hero__title')},
-  ${mute(' .ew-chrome')},
-  ${mute(' .ew-tier-card__price')} {
+  ${muteBandGroup('neon', [
+    ' .ew-hero__title',
+    ' .ew-chrome',
+    ' .ew-tier-card__price',
+  ])} {
     background: none;
     -webkit-text-fill-color: unset;
     -webkit-text-stroke: 0;
