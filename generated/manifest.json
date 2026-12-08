@@ -1346,47 +1346,47 @@
         "budget": "llms.index"
       },
       "llms.recipeCard:chat": {
-        "chars": 1528,
+        "chars": 1509,
         "budget": "llms.recipeCard"
       },
       "llms.recipeCard:commerce": {
-        "chars": 2053,
+        "chars": 2034,
         "budget": "llms.recipeCard"
       },
       "llms.recipeCard:dashboard": {
-        "chars": 2127,
+        "chars": 2108,
         "budget": "llms.recipeCard"
       },
       "llms.recipeCard:editorial": {
-        "chars": 2214,
+        "chars": 2195,
         "budget": "llms.recipeCard"
       },
       "llms.recipeCard:event": {
-        "chars": 2130,
+        "chars": 2111,
         "budget": "llms.recipeCard"
       },
       "llms.recipeCard:hospitality": {
-        "chars": 2156,
+        "chars": 2137,
         "budget": "llms.recipeCard"
       },
       "llms.recipeCard:mail": {
-        "chars": 1512,
+        "chars": 1493,
         "budget": "llms.recipeCard"
       },
       "llms.recipeCard:marketing": {
-        "chars": 1606,
+        "chars": 1587,
         "budget": "llms.recipeCard"
       },
       "llms.recipeCard:marketplace": {
-        "chars": 1620,
+        "chars": 1601,
         "budget": "llms.recipeCard"
       },
       "llms.recipeCard:personal": {
-        "chars": 1567,
+        "chars": 1548,
         "budget": "llms.recipeCard"
       },
       "llms.recipeCard:streaming": {
-        "chars": 1553,
+        "chars": 1534,
         "budget": "llms.recipeCard"
       }
     }

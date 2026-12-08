@@ -17,5 +17,5 @@ A11y: Presence dots differ by shape. The composer has a label. The toolbar sits 
 Ornament: Era palette, price, and chips. Avoid: Pattern behind body text. Full frames on every card.
 Deviations: deco|groovy|neon|mcm-atomic|memphis: Era character stays in palette, type, and one accent. Quiet cards inside compact density.
 Demo: demos/apps-dense/chat/index.html (neutral, light, whisper).
-Same HTML for every era. Set data-era, data-mode, and data-fidelity-band on the root.
+Same HTML across eras via data-era, data-mode, data-fidelity-band.
 Per component: references/llms/<id>.md. Hero unless whisper: references/hero.md. Skip anatomy.md.

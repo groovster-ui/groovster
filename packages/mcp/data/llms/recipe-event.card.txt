@@ -17,5 +17,5 @@ A11y: Ticket tiers are radios in a fieldset. Dialog is a native dialog with a na
 Ornament: Full costume hero, including neon stage or deco panel when that era is active. One divider before tickets. Avoid: Ornament inside table cells. Glow as the only way to see the selected tier.
 Deviations: neon|mcm-atomic: Hero includes .ew-hero__stage with sun, mountains, and grid plus atomic twotone, starbursts, arch, and orbit. deco: Hero copy sits in .ew-hero__panel. Lineup and schedule markup stay the same. art-nouveau: Organic hero uses the canonical .ew-hero__stage; keep forms unornamented.
 Demo: demos/recipes/event/index.html (neon, dark, costume).
-Same HTML for every era. Set data-era, data-mode, and data-fidelity-band on the root.
+Same HTML across eras via data-era, data-mode, data-fidelity-band.
 Per component: references/llms/<id>.md. Hero unless whisper: references/hero.md. Skip anatomy.md.
