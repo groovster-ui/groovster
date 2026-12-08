@@ -13,6 +13,12 @@
       "target": "styles/era-widgets/shelf.css"
     },
     {
+      "path": "era-widgets/ew-shelf.js",
+      "content": "/* ew-shelf.js — Era Widgets light-DOM WC. Generated/copied by scripts/bundle-elements.mjs. Must import nothing. */\n/**\n * <ew-shelf> — horizontal row, arrow keys, and prev/next buttons. No imports.\n */\n(() => {\n  const TAG = 'ew-shelf';\n  if (customElements.get(TAG)) return;\n\n  class EwShelf extends HTMLElement {\n    connectedCallback() {\n      this.classList.add('ew-shelf');\n      this.addEventListener('keydown', this.#onKey);\n      this.addEventListener('click', this.#onClick);\n    }\n\n    disconnectedCallback() {\n      this.removeEventListener('keydown', this.#onKey);\n      this.removeEventListener('click', this.#onClick);\n    }\n\n    #row() {\n      return this.querySelector('.ew-shelf__row');\n    }\n\n    #step(dir) {\n      const row = this.#row();\n      if (!row) return;\n      const card = row.querySelector(':scope > *');\n      const amount = (card?.getBoundingClientRect().width || 180) + 12;\n      const motion = matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';\n      row.scrollBy({ left: dir * amount, behavior: motion });\n    }\n\n    #onClick = (event) => {\n      if (event.target.closest?.('[data-shelf=\"prev\"]')) this.#step(-1);\n      if (event.target.closest?.('[data-shelf=\"next\"]')) this.#step(1);\n    };\n\n    #onKey = (event) => {\n      if (event.key === 'ArrowRight') { event.preventDefault(); this.#step(1); }\n      if (event.key === 'ArrowLeft') { event.preventDefault(); this.#step(-1); }\n    };\n  }\n\n  customElements.define(TAG, EwShelf);\n})();\n",
+      "type": "registry:file",
+      "target": "components/era-widgets/ew-shelf.js"
+    },
+    {
       "path": "era-widgets/shelf.example.html",
       "content": "<!-- Era Widgets Shelf — set data-era on an ancestor -->\n<section class=\"ew-shelf\" aria-label=\"Continue\"><h2 class=\"ew-shelf__title ew-title--section\">Continue</h2><div class=\"ew-shelf__row\" tabindex=\"0\"><a class=\"ew-media-card\" data-ratio=\"wide\" href=\"#night\"><span class=\"ew-media-card__title\">Night</span></a><a class=\"ew-media-card\" data-ratio=\"wide\" href=\"#day\"><span class=\"ew-media-card__title\">Day</span></a></div></section>\n",
       "type": "registry:file",

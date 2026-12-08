@@ -1,4 +1,5 @@
 /* ew-menu.js — Era Widgets light-DOM WC. Generated/copied by scripts/bundle-elements.mjs. Must import nothing. */
+/* global moveIndex */
 /**
  * <ew-menu> — light-DOM Menu Button (WAI-ARIA APG).
  * Public classes: ew-menu*. No dependencies. No imports. Zag.js: not used.
@@ -6,6 +7,15 @@
  * Typeahead jumps to matching menuitems.
  */
 (() => {
+  /** Shared index movement for roving-focus widgets. Inlined at build time. */
+function moveIndex(key, index, length, previousKey, nextKey) {
+  if (index < 0 || !length) return -1;
+  if (key === previousKey) return (index - 1 + length) % length;
+  if (key === nextKey) return (index + 1) % length;
+  if (key === 'Home') return 0;
+  if (key === 'End') return length - 1;
+  return -1;
+}
   const TAG = 'ew-menu';
   if (customElements.get(TAG)) return;
   let uid = 0;
@@ -50,7 +60,7 @@
     }
     get #items() {
       return [...(this.#panel?.querySelectorAll('[role="menuitem"]') || [])].filter(
-        (i) => i.getAttribute('aria-disabled') !== 'true'
+        (i) => !i.disabled && i.getAttribute('aria-disabled') !== 'true'
       );
     }
 
@@ -108,18 +118,10 @@
       const item = e.target.closest('[role="menuitem"]');
       if (!item) return;
       const i = items.indexOf(item);
-      if (e.key === 'ArrowDown') {
+      const next = moveIndex(e.key, i, items.length, 'ArrowUp', 'ArrowDown');
+      if (next !== -1) {
         e.preventDefault();
-        items[(i + 1) % items.length]?.focus();
-      } else if (e.key === 'ArrowUp') {
-        e.preventDefault();
-        items[(i - 1 + items.length) % items.length]?.focus();
-      } else if (e.key === 'Home') {
-        e.preventDefault();
-        items[0]?.focus();
-      } else if (e.key === 'End') {
-        e.preventDefault();
-        items[items.length - 1]?.focus();
+        items[next]?.focus();
       } else if (e.key === 'Enter' || e.key === ' ') {
         e.preventDefault();
         this.#activate(item);
@@ -157,6 +159,7 @@
     }
 
     #activate(item) {
+      if (!this.#items.includes(item)) return;
       this.dispatchEvent(
         new CustomEvent('ew-menu-select', {
           bubbles: true,

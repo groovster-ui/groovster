@@ -18,7 +18,18 @@
     "./ew-tooltip.js": "./dist/ew-tooltip.js",
     "./ew-toast.js": "./dist/ew-toast.js",
     "./ew-slider.js": "./dist/ew-slider.js",
-    "./ew-calendar.js": "./dist/ew-calendar.js"
+    "./ew-calendar.js": "./dist/ew-calendar.js",
+    "./ew-search.js": "./dist/ew-search.js",
+    "./ew-segmented.js": "./dist/ew-segmented.js",
+    "./ew-chip.js": "./dist/ew-chip.js",
+    "./ew-code.js": "./dist/ew-code.js",
+    "./ew-shelf.js": "./dist/ew-shelf.js",
+    "./ew-pagination.js": "./dist/ew-pagination.js",
+    "./ew-tree.js": "./dist/ew-tree.js",
+    "./ew-combobox.js": "./dist/ew-combobox.js",
+    "./ew-number-field.js": "./dist/ew-number-field.js",
+    "./ew-file-drop.js": "./dist/ew-file-drop.js",
+    "./ew-split.js": "./dist/ew-split.js"
   },
   "scripts": {
     "build": "node ../../scripts/bundle-elements.mjs"
