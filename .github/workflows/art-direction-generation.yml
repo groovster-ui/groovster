@@ -51,6 +51,12 @@ jobs:
                 await page.screenshot({path:'art-direction-review/'+[era,dialect||'default',mode,width].join('-')+'.jpg',type:'jpeg',quality:80});
               }
             }
+            await page.setViewportSize({width:390,height:844});
+            await page.goto(base+'/demos/recipes/editorial/index.html?embed=1&era=deco&mode=light&band=costume',{waitUntil:'load'});
+            await page.addStyleTag({url:base+'/packages/css/dist/era-widgets.css'});
+            await page.addScriptTag({url:base+'/packages/elements/src/ew-calendar.js'});
+            await page.evaluate(()=>{const box=document.createElement('div'); box.style.cssText='width:220px;margin:8px'; box.innerHTML='<ew-calendar class="ew-calendar"></ew-calendar>'; document.querySelector('[data-groovster-root]').prepend(box);});
+            await page.locator('.ew-calendar').first().screenshot({path:'art-direction-review/calendar-deco-narrow.jpg',type:'jpeg',quality:90});
           } finally { await browser.close(); server.close(); }
           JS
           git add -f art-direction-review

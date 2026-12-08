@@ -19,6 +19,7 @@ ${bandTokenCss()}
 }
 
 @layer overrides {
+  .ew-search__clear.ew-icon-button { background: transparent; border-color: transparent; box-shadow: none; color: var(--ew-color-fg-default); }
   @media (prefers-reduced-transparency: reduce) {
     [data-era] {
       --ew-color-overlay: var(--ew-color-bg-elevated);
