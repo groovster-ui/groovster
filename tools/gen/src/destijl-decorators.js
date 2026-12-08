@@ -102,6 +102,7 @@ export function destijlDecoratorCss() {
     border-radius: 0;
   }
   ${e} :is(.ew-card, .ew-product-card, .ew-media-card, .ew-dialog, .ew-sheet, .ew-button) { box-shadow: none; }
+  ${e} .ew-product-card.is-selected { box-shadow: inset 3px 0 0 var(--ew-color-fg-default); }
   ${e} .ew-card {
     border: 0;
     border-top: var(--stijl-mid) solid var(--ew-color-fg-default);
