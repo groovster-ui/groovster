@@ -625,7 +625,10 @@ export function atomicDecoratorCss() {
     z-index: 0;
     opacity: 1;
   }
-  /* Kidneys sit in the card's bottom padding, inside the border box, clear of the type. */
+  /* Ordinary cards preserve the TV silhouette without competing ornaments. */
+  [data-era="mcm-atomic"] .ew-card:not(.ew-feature):not([data-variant="raised"])::before,
+  [data-era="mcm-atomic"] .ew-card:not(.ew-feature):not([data-variant="raised"])::after { display: none; }
+  /* Kidneys sit in the featured card's bottom padding, inside the border box. */
   [data-era="mcm-atomic"] .ew-card::before {
     top: auto;
     bottom: 10px;
@@ -666,9 +669,10 @@ export function atomicDecoratorCss() {
   [data-era="mcm-atomic"] .ew-card__footer {
     position: relative;
     z-index: 2;
-    padding: var(--ew-card-pad, 16px) var(--ew-card-pad, 20px) 52px;
+    padding: var(--ew-card-pad, 16px) var(--ew-card-pad, 20px);
     background: transparent;
   }
+  [data-era="mcm-atomic"] .ew-card:is(.ew-feature,[data-variant="raised"]) > :is(.ew-card__body,.ew-card__footer):last-child { padding-block-end: 52px; }
   [data-era="mcm-atomic"] .ew-card > :not(.ew-card__header):not(.ew-card__body):not(.ew-card__footer) {
     position: relative;
     z-index: 1;
@@ -1008,6 +1012,7 @@ export function atomicDecoratorCss() {
   ${mute(' .ew-card')} {
     border-radius: var(--ew-structure-surface-radius, 24px);
   }
+  ${mute(' .ew-card:is(.ew-feature,[data-variant="raised"]) > :is(.ew-card__body,.ew-card__footer):last-child')} { padding-block-end: var(--ew-card-pad, 16px); }
   ${mute(' .ew-card[data-variant="raised"]')} {
     border-radius: var(--ew-structure-surface-radius, 24px);
   }

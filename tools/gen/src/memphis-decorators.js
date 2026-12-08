@@ -37,8 +37,8 @@ export function memphisDecoratorCss() {
     const svg = `<svg xmlns='http://www.w3.org/2000/svg' width='104' height='28' viewBox='0 0 104 28'><path d='${d}' fill='none' stroke='${ink}' stroke-width='6' stroke-linecap='square' opacity='0.72'/></svg>`;
     return `url("data:image/svg+xml,${encodeURIComponent(svg)}")`;
   };
-  const groundLight = dotField('#2b7ec9', '0.55', '0.38');
-  const groundDark = dotField('#85bcf5', '0.4', '0.28');
+  const groundLight = dotField('#2b7ec9', '0.24', '0.18');
+  const groundDark = dotField('#85bcf5', '0.22', '0.16');
   const squiggleLight = squiggle('#3072c1');
   const squiggleDark = squiggle('#85bcf5');
   const costumeDark = costumeSel('memphis').replaceAll('[data-era="memphis"]', '[data-era="memphis"][data-mode="dark"]');
@@ -388,11 +388,11 @@ export function memphisDecoratorCss() {
     box-shadow: 3px 3px 0 0 var(--ew-color-blue);
   }
   [data-era="memphis"] .ew-card {
-    border-width: 3px;
+    border-width: 2px;
     border-radius: 0;
-    box-shadow: 6px 6px 0 0 var(--ew-color-ink);
+    box-shadow: 2px 2px 0 0 var(--ew-color-ink);
   }
-  [data-era="memphis"] .ew-card[data-variant="raised"] {
+  [data-era="memphis"] .ew-card:is(.ew-feature,[data-variant="raised"]) {
     box-shadow: 6px 6px 0 0 var(--ew-color-pink);
   }
   ${muteBandSel('memphis', ' .ew-card__header::before')} { display: none; }
