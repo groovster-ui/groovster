@@ -27,7 +27,11 @@ if (!location.endsWith('/playground/')) throw new Error(`redirect location ${loc
 
 const checks = [
   ['/playground/', 'text/html'],
+  ['/playground/workbench.html', 'text/html'],
+  ['/playground/specimen.html', 'text/html'],
   ['/playground/playground.js', 'javascript'],
+  ['/playground/workbench.js', 'javascript'],
+  ['/playground/workbench-state.mjs', 'javascript'],
   ['/playground/preview-url.mjs', 'javascript'],
   ['/playground/catalog.json', 'json'],
   ['/playground/deploy.json', 'json'],
@@ -52,4 +56,11 @@ if (!deploy.sha || !deploy.demoCount || !deploy.eraCount || !deploy.repo) throw 
 if (process.env.EXPECT_SHA && deploy.sha !== process.env.EXPECT_SHA) throw new Error(`sha ${deploy.sha} != ${process.env.EXPECT_SHA}`);
 const catalog = await (await fetch(new URL('/playground/catalog.json', base), { cache: 'no-store' })).json();
 if (catalog.demos.length !== deploy.demoCount || catalog.eras.length !== deploy.eraCount) throw new Error('deploy counts do not match the catalog');
-console.log(`playground smoke ok ${deploy.shortSha} ${deploy.demoCount} demos ${deploy.eraCount} eras`);
+if (!catalog.components?.length) throw new Error('catalog has no components');
+const plated = catalog.demos.find((demo) => demo.plates?.length >= 2);
+if (!plated) throw new Error('expected one stored light/dark plate pair');
+const plate = await fetch(new URL(plated.plates[0].url, base));
+if (!plate.ok) throw new Error(`review plate ${plated.plates[0].url} ${plate.status}`);
+const baseline = await fetch(new URL('/demos/apps-dense/baselines/mail-neutral-light.jpg', base));
+if (baseline.status !== 404) throw new Error(`baselines must stay out of the image, got ${baseline.status}`);
+console.log(`playground smoke ok ${deploy.shortSha} ${deploy.demoCount} demos ${deploy.eraCount} eras ${catalog.components.length} components`);

@@ -5,7 +5,7 @@ export type SplitProps = Omit<React.ComponentPropsWithoutRef<'div'>, 'size'> & {
   size?: "sm" | "md";
 };
 
-/** Two-column app split that stacks under 800px. */
+/** Two-column app split that stacks under 800px. An optional separator resizes the panes. */
 export const Split = React.forwardRef<HTMLDivElement, SplitProps>(function Split(
   { className, variant, size, children, ...rest },
   ref

@@ -1,0 +1,15 @@
+/* Layout only. Component visuals come from the library. */
+.admin {
+  display: grid;
+  grid-template-columns: 11rem minmax(0, 1fr);
+  gap: 12px;
+  padding: 12px;
+  min-width: 0;
+}
+.admin-main, .admin-panel, .ew-split__side, .ew-split__main { min-width: 0; }
+.admin-panel { display: grid; gap: 12px; align-content: start; }
+.admin-bar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; min-width: 0; }
+.admin-detail { display: grid; gap: 8px; min-width: 0; padding: 12px; border: 1px solid var(--ew-color-border-subtle); background: var(--ew-color-bg-surface); }
+@media (max-width: 800px) {
+  .admin { grid-template-columns: minmax(0, 1fr); }
+}

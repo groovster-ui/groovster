@@ -1,0 +1,27 @@
+{
+  "name": "ew-accordion",
+  "type": "registry:ui",
+  "title": "Era Widgets — Accordion",
+  "description": "Stacked disclosures built from native details and summary.",
+  "dependencies": [],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "era-widgets/accordion.css",
+      "content": "/* GENERATED FILE — do not edit. Source: spec/. Run: pnpm gen */\n\n@layer components {\n  .ew-accordion {\n    /* anatomy: root, item, trigger, panel */\n  }\n  .ew-accordion { display: grid; min-width: 0; }\n  .ew-accordion__item { border-bottom: 1px solid var(--ew-color-border-subtle); }\n  .ew-accordion__trigger {\n    display: flex; align-items: center; width: 100%; min-height: 40px; padding: 8px 0;\n    font: 700 1rem/1.3 var(--ew-font-body, system-ui, sans-serif); cursor: pointer; list-style: none;\n  }\n  .ew-accordion__trigger::-webkit-details-marker { display: none; }\n  .ew-accordion__item[open] > .ew-accordion__trigger::before { content: \"\\25BE\\00a0\"; }\n  .ew-accordion__item:not([open]) > .ew-accordion__trigger::before { content: \"\\25B8\\00a0\"; }\n  .ew-accordion__trigger:focus-visible { outline: 2px solid var(--ew-color-field-focus, Highlight); outline-offset: 2px; }\n  .ew-accordion__panel { padding: 0 0 12px; min-width: 0; }\n  .ew-accordion[data-size=\"sm\"] .ew-accordion__trigger { min-height: 32px; padding-block: 4px; }\n  .ew-accordion[data-size=\"sm\"] .ew-accordion__panel { padding-bottom: 8px; }\n  /* spec variant variant=multiple */\n  .ew-accordion[data-variant=\"multiple\"] { --ew-spec-variant-variant: multiple; }\n  /* spec variant variant=single */\n  .ew-accordion[data-variant=\"single\"] { --ew-spec-variant-variant: single; }\n  .ew-accordion:not([data-variant]) { --ew-spec-variant-variant: multiple; }\n  .ew-accordion[data-size=\"sm\"] { --ew-spec-size: sm; }\n  .ew-accordion[data-size=\"md\"] { --ew-spec-size: md; }\n  .ew-accordion:not([data-size]) { --ew-spec-size: md; }\n  @media (prefers-reduced-motion: reduce) {\n    .ew-accordion, .ew-accordion *, .ew-accordion *::before, .ew-accordion *::after {\n      transition: none !important;\n      animation: none !important;\n    }\n  }\n}\n",
+      "type": "registry:file",
+      "target": "styles/era-widgets/accordion.css"
+    },
+    {
+      "path": "era-widgets/accordion.example.html",
+      "content": "<!-- Era Widgets Accordion — set data-era on an ancestor -->\n<div class=\"ew-accordion\"><details class=\"ew-accordion__item\" open><summary class=\"ew-accordion__trigger\">Access</summary><div class=\"ew-accordion__panel\"><p>Admins invite people.</p></div></details><details class=\"ew-accordion__item\"><summary class=\"ew-accordion__trigger\">Billing</summary><div class=\"ew-accordion__panel\"><p>Seats renew monthly.</p></div></details></div>\n",
+      "type": "registry:file",
+      "target": "components/era-widgets/accordion.example.html"
+    }
+  ],
+  "meta": {
+    "className": "ew-accordion",
+    "canonicalHtml": "<div class=\"ew-accordion\"><details class=\"ew-accordion__item\" open><summary class=\"ew-accordion__trigger\">Access</summary><div class=\"ew-accordion__panel\"><p>Admins invite people.</p></div></details><details class=\"ew-accordion__item\"><summary class=\"ew-accordion__trigger\">Billing</summary><div class=\"ew-accordion__panel\"><p>Seats renew monthly.</p></div></details></div>",
+    "cssPackage": "@groovster/css/accordion.css"
+  }
+}

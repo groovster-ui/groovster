@@ -38,6 +38,16 @@ test('react controls submit, toggle, and forward focus to native inputs', async 
     await page.goto(`http://127.0.0.1:${port}/`);
     const checkbox = page.locator('input.ew-checkbox__control').first();
     await checkbox.waitFor();
+    const summary = page.locator('details.ew-filter-group > summary');
+    assert.equal(await page.evaluate(() => window.__refs.filterGroup instanceof HTMLDetailsElement), true);
+    assert.equal(await summary.evaluate((el) => el.parentElement.open), true);
+    await summary.focus();
+    await page.keyboard.press('Enter');
+    await page.waitForFunction(() => window.__filterOpen === false);
+    assert.equal(await summary.evaluate((el) => el.parentElement.open), false);
+    await page.keyboard.press(' ');
+    await page.waitForFunction(() => window.__filterOpen === true);
+    assert.equal(await summary.evaluate((el) => el.parentElement.open), true);
     const refTag = await page.evaluate(() => window.__refs.checkbox?.tagName);
     assert.equal(refTag, 'INPUT');
     await checkbox.focus();

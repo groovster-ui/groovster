@@ -13,7 +13,33 @@
       },
       "pass": true
     },
+    "arts-and-crafts": {
+      "modes": {
+        "light": {
+          "pass": true,
+          "issues": []
+        },
+        "dark": {
+          "pass": true,
+          "issues": []
+        }
+      },
+      "pass": true
+    },
     "bauhaus": {
+      "modes": {
+        "light": {
+          "pass": true,
+          "issues": []
+        },
+        "dark": {
+          "pass": true,
+          "issues": []
+        }
+      },
+      "pass": true
+    },
+    "constructivist": {
       "modes": {
         "light": {
           "pass": true,
@@ -143,7 +169,7 @@
       },
       "pass": true
     },
-    "pop-art": {
+    "swiss": {
       "modes": {
         "light": {
           "pass": true,
@@ -156,7 +182,7 @@
       },
       "pass": true
     },
-    "swiss": {
+    "victorian": {
       "modes": {
         "light": {
           "pass": true,

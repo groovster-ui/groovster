@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Vitrine — fictional object shop</title>
+  <meta name="description" content="Vitrine is a fictional shop. Browse objects, filter and sort them, choose a variant, and place an order that charges nothing." />
+  <link rel="stylesheet" href="../../../packages/css/dist/era-widgets.css" />
+  <link rel="stylesheet" href="../../recipes/shared/shell.css" />
+  <link rel="stylesheet" href="../reference/layout.css" />
+  <script src="../../../packages/elements/dist/era-elements.js" defer></script>
+  <script src="../../recipes/shared/shell.js" defer></script>
+  <script src="vitrine.js" defer></script>
+</head>
+<body>
+  <div class="ew-root ref-app ref-app--shop" data-groovster-root data-recipe="vitrine" data-era="memphis" data-mode="light" data-fidelity-band="standard" data-density="comfortable">
+    <a class="ew-link ref-skip" href="#catalog">Skip to the objects</a>
+    <div data-skin-mount data-skin-open="false"></div>
+    <div class="ref-shell">
+      <nav class="ew-nav-rail" aria-label="Vitrine">
+        <a class="ew-nav-rail__item" href="#catalog" aria-current="page"><span class="ew-nav-rail__label">Shop</span></a>
+        <a class="ew-nav-rail__item" href="#cart" id="nav-cart"><span class="ew-nav-rail__label">Cart</span><span class="ew-badge" id="cart-count">0</span></a>
+        <a class="ew-nav-rail__item" href="#note"><span class="ew-nav-rail__label">About</span></a>
+      </nav>
+      <div class="ref-main">
+        <header class="ref-toolbar">
+          <div class="ew-toolbar" role="toolbar" aria-label="Shop">
+            <div class="ew-toolbar__start"><p class="ew-title--panel">Objects for a room</p></div>
+            <div class="ew-toolbar__center">
+              <ew-search class="ew-search" role="search">
+                <input id="shop-search" class="ew-text-field__control ew-search__control" type="search" aria-label="Search objects" />
+                <button type="button" class="ew-icon-button ew-search__clear" aria-label="Clear search">×</button>
+              </ew-search>
+            </div>
+            <div class="ew-toolbar__end">
+              <ew-select class="ew-select">
+                <label class="ew-select__label" for="shop-sort">Sort</label>
+                <select id="shop-sort">
+                  <option value="featured">Featured</option>
+                  <option value="price-asc">Price, low to high</option>
+                  <option value="price-desc">Price, high to low</option>
+                  <option value="name">Name</option>
+                </select>
+              </ew-select>
+              <button type="button" class="ew-button" id="open-cart">Cart <span id="cart-count-button">0</span></button>
+              <ew-segmented class="ew-segmented" role="radiogroup" aria-label="Density">
+                <button type="button" class="ew-segmented__item" role="radio" aria-checked="true" data-density-pick="comfortable">Comfortable</button>
+                <button type="button" class="ew-segmented__item" role="radio" aria-checked="false" data-density-pick="compact">Dense</button>
+              </ew-segmented>
+            </div>
+          </div>
+        </header>
+        <section class="ew-hero" id="masthead">
+          <div class="ew-hero__backdrop" aria-hidden="true"></div>
+          <div class="ew-hero__stage" aria-hidden="true">
+            <div class="ew-hero__sun"></div><div class="ew-hero__mountains"></div><div class="ew-hero__grid"></div>
+            <div class="ew-hero__scanlines"></div><div class="ew-hero__twotone"></div><div class="ew-hero__starbursts"></div>
+            <div class="ew-hero__arch"></div><div class="ew-orbit"></div>
+          </div>
+          <div class="ew-hero__panel">
+            <div class="ew-hero__rays" aria-hidden="true"></div>
+            <div class="ew-hero__content">
+              <div class="ew-hero__fan" aria-hidden="true"></div>
+              <p class="ew-script">Fictional shop</p>
+              <h1 class="ew-hero__title">Vitrine</h1>
+              <p class="ew-hero__subtitle">Eight objects. The cart is a list on this page. Checkout records a sample order and charges nothing.</p>
+            </div>
+          </div>
+        </section>
+        <div class="ref-stage">
+          <p id="shop-status" class="ref-status" aria-live="polite">8 objects.</p>
+          <div class="ref-market">
+            <aside aria-label="Filters">
+              <details class="ew-filter-group" open>
+                <summary>Category</summary>
+                <label class="ew-checkbox"><input class="ew-checkbox__control" type="checkbox" data-category value="ceramic" /><span class="ew-checkbox__box" aria-hidden="true"></span><span class="ew-checkbox__label">Ceramic</span></label>
+                <label class="ew-checkbox"><input class="ew-checkbox__control" type="checkbox" data-category value="lighting" /><span class="ew-checkbox__box" aria-hidden="true"></span><span class="ew-checkbox__label">Lighting</span></label>
+                <label class="ew-checkbox"><input class="ew-checkbox__control" type="checkbox" data-category value="textile" /><span class="ew-checkbox__box" aria-hidden="true"></span><span class="ew-checkbox__label">Textile</span></label>
+                <label class="ew-checkbox"><input class="ew-checkbox__control" type="checkbox" data-category value="furniture" /><span class="ew-checkbox__box" aria-hidden="true"></span><span class="ew-checkbox__label">Furniture</span></label>
+                <label class="ew-checkbox"><input class="ew-checkbox__control" type="checkbox" data-category value="metal" /><span class="ew-checkbox__box" aria-hidden="true"></span><span class="ew-checkbox__label">Metal</span></label>
+                <label class="ew-checkbox"><input class="ew-checkbox__control" type="checkbox" data-category value="paper" /><span class="ew-checkbox__box" aria-hidden="true"></span><span class="ew-checkbox__label">Paper</span></label>
+                <label class="ew-checkbox"><input class="ew-checkbox__control" type="checkbox" data-category value="hardware" /><span class="ew-checkbox__box" aria-hidden="true"></span><span class="ew-checkbox__label">Hardware</span></label>
+              </details>
+              <details class="ew-filter-group" open>
+                <summary>Price</summary>
+                <ew-slider class="ew-slider" data-size="sm">
+                  <label class="ew-slider__label" for="shop-max">Maximum price</label>
+                  <input id="shop-max" class="ew-slider__control" type="range" min="20" max="260" value="260" />
+                  <output class="ew-slider__value" id="shop-max-out" for="shop-max">$260</output>
+                </ew-slider>
+              </details>
+              <details class="ew-filter-group" open>
+                <summary>Availability</summary>
+                <label class="ew-checkbox"><input class="ew-checkbox__control" type="checkbox" id="shop-stock" /><span class="ew-checkbox__box" aria-hidden="true"></span><span class="ew-checkbox__label">In stock only</span></label>
+              </details>
+            </aside>
+            <div>
+              <div id="catalog" class="ref-products">
+                <article class="ew-product-card" data-product="sill-bowl" data-category="ceramic" data-price="48" data-name="Sill bowl" data-material="stoneware salt ink ochre" data-stock="in" data-order="1">
+                  <button type="button" class="ew-product-card__media" data-open-product="sill-bowl" aria-label="View Sill bowl"><img src="assets/sill-bowl.svg" alt="" /></button>
+                  <h2 class="ew-product-card__title">Sill bowl</h2>
+                  <p class="ew-price">$48</p>
+                  <p class="ew-product-card__meta">Stoneware · three glazes</p>
+                </article>
+                <article class="ew-product-card" data-product="cedar-lamp" data-category="lighting" data-price="176" data-name="Cedar lamp" data-material="cedar brass linen shade" data-stock="in" data-order="2">
+                  <button type="button" class="ew-product-card__media" data-open-product="cedar-lamp" aria-label="View Cedar lamp"><img src="assets/cedar-lamp.svg" alt="" /></button>
+                  <h2 class="ew-product-card__title">Cedar lamp</h2>
+                  <p class="ew-price">$176</p>
+                  <p class="ew-product-card__meta">Lighting · three finishes</p>
+                </article>
+                <article class="ew-product-card" data-product="river-linen" data-category="textile" data-price="64" data-name="River linen" data-material="linen throw runner indigo madder" data-stock="in" data-order="3">
+                  <button type="button" class="ew-product-card__media" data-open-product="river-linen" aria-label="View River linen"><img src="assets/river-linen.svg" alt="" /></button>
+                  <h2 class="ew-product-card__title">River linen</h2>
+                  <p class="ew-price">$64</p>
+                  <p class="ew-product-card__meta">Textile · size and dye</p>
+                </article>
+                <article class="ew-product-card" data-product="proofing-stool" data-category="furniture" data-price="220" data-name="Proofing stool" data-material="oak painted wood" data-stock="in" data-order="4">
+                  <button type="button" class="ew-product-card__media" data-open-product="proofing-stool" aria-label="View Proofing stool"><img src="assets/proofing-stool.svg" alt="" /></button>
+                  <h2 class="ew-product-card__title">Proofing stool</h2>
+                  <p class="ew-price">$220</p>
+                  <p class="ew-product-card__meta">Furniture · oak or painted</p>
+                </article>
+                <article class="ew-product-card" data-product="harbor-mug" data-category="ceramic" data-price="18" data-name="Harbor mug" data-material="porcelain pair single" data-stock="in" data-order="5">
+                  <button type="button" class="ew-product-card__media" data-open-product="harbor-mug" aria-label="View Harbor mug"><img src="assets/harbor-mug.svg" alt="" /></button>
+                  <h2 class="ew-product-card__title">Harbor mug</h2>
+                  <p class="ew-price">$18</p>
+                  <p class="ew-product-card__meta">Porcelain · single or pair</p>
+                </article>
+                <article class="ew-product-card" data-product="night-tray" data-category="metal" data-price="64" data-name="Night tray" data-material="brass tray small wide" data-stock="out" data-order="6">
+                  <button type="button" class="ew-product-card__media" data-open-product="night-tray" aria-label="View Night tray"><img src="assets/night-tray.svg" alt="" /></button>
+                  <h2 class="ew-product-card__title">Night tray</h2>
+                  <p class="ew-price">$64 <span class="ew-price__note">waitlist</span></p>
+                  <p class="ew-product-card__meta">Metal · not in stock</p>
+                </article>
+                <article class="ew-product-card" data-product="ledger" data-category="paper" data-price="22" data-name="Ledger notebook" data-material="paper ruled plain" data-stock="in" data-order="7">
+                  <button type="button" class="ew-product-card__media" data-open-product="ledger" aria-label="View Ledger notebook"><img src="assets/ledger.svg" alt="" /></button>
+                  <h2 class="ew-product-card__title">Ledger notebook</h2>
+                  <p class="ew-price">$22</p>
+                  <p class="ew-product-card__meta">Paper · ruled or plain</p>
+                </article>
+                <article class="ew-product-card" data-product="stair-rod" data-category="hardware" data-price="48" data-name="Stair rod" data-material="brass iron hardware" data-stock="in" data-order="8">
+                  <button type="button" class="ew-product-card__media" data-open-product="stair-rod" aria-label="View Stair rod"><img src="assets/stair-rod.svg" alt="" /></button>
+                  <h2 class="ew-product-card__title">Stair rod</h2>
+                  <p class="ew-price">$48</p>
+                  <p class="ew-product-card__meta">Hardware · brass or iron</p>
+                </article>
+              </div>
+              <div id="shop-empty" class="ew-empty-state" hidden>
+                <h2 class="ew-empty-state__title ew-title--panel">No objects match</h2>
+                <p class="ew-empty-state__body">Clear a filter or raise the maximum price.</p>
+              </div>
+            </div>
+          </div>
+          <section id="note">
+            <h2 class="ew-title--section">About this shop</h2>
+            <p class="ref-measure">Vitrine sells nothing. Names, prices, and variants are sample data for the interface. A checkout confirmation stays on this page and does not reach a bank, a shop, or a mailbox.</p>
+          </section>
+        </div>
+      </div>
+    </div>
+    <dialog id="product-dialog" class="ew-dialog" data-size="lg" aria-labelledby="product-title">
+      <header class="ew-dialog__header"><h2 id="product-title">Object</h2></header>
+      <div class="ew-dialog__body ref-dialog-grid">
+        <img id="product-image" alt="" src="assets/sill-bowl.svg" />
+        <div>
+          <p id="product-blurb"></p>
+          <div id="product-options"></div>
+          <p class="ew-price" id="product-price">$0</p>
+          <div id="product-stock" class="ew-alert" data-variant="warning" hidden role="status">
+            <strong class="ew-alert__title">Out of stock</strong>
+            <p class="ew-alert__body">This variant is a sample waitlist. It cannot be added.</p>
+          </div>
+          <div class="ew-text-field">
+            <label class="ew-text-field__label" for="product-qty">Quantity</label>
+            <input id="product-qty" class="ew-text-field__control" type="number" min="1" max="9" value="1" />
+          </div>
+        </div>
+      </div>
+      <footer class="ew-dialog__footer">
+        <button type="button" class="ew-button" data-variant="ghost" data-close-dialog>Close</button>
+        <button type="button" class="ew-button" id="product-add">Add to fictional cart</button>
+      </footer>
+    </dialog>
+    <dialog id="cart-dialog" class="ew-dialog" data-size="lg" aria-labelledby="cart-title">
+      <header class="ew-dialog__header"><h2 id="cart-title">Fictional cart</h2></header>
+      <div class="ew-dialog__body">
+        <p class="ref-note">Nothing in this list is reserved or charged.</p>
+        <div id="cart-empty" class="ew-empty-state">
+          <h2 class="ew-empty-state__title ew-title--panel">Cart is empty</h2>
+          <p class="ew-empty-state__body">Choose an object and a variant.</p>
+        </div>
+        <ul id="cart-lines" class="ref-lines"></ul>
+        <p id="cart-total" class="ew-price"></p>
+      </div>
+      <footer class="ew-dialog__footer">
+        <button type="button" class="ew-button" data-variant="ghost" data-close-dialog>Keep browsing</button>
+        <button type="button" class="ew-button" id="open-checkout">Fictional checkout</button>
+      </footer>
+    </dialog>
+    <dialog id="checkout-dialog" class="ew-dialog" data-size="lg" aria-labelledby="checkout-title">
+      <header class="ew-dialog__header"><h2 id="checkout-title">Fictional checkout</h2></header>
+      <form id="checkout-form" class="ew-dialog__body">
+        <p class="ref-note">Sample form. No payment is taken. No order is sent.</p>
+        <div class="ew-text-field"><label class="ew-text-field__label" for="buyer-name">Name</label><input id="buyer-name" class="ew-text-field__control" type="text" required autocomplete="name" /></div>
+        <div class="ew-text-field"><label class="ew-text-field__label" for="buyer-email">Email</label><input id="buyer-email" class="ew-text-field__control" type="email" required autocomplete="email" /></div>
+        <div class="ew-text-field"><label class="ew-text-field__label" for="buyer-address">Address</label><input id="buyer-address" class="ew-text-field__control" type="text" required autocomplete="street-address" /></div>
+        <div class="ew-text-field"><label class="ew-text-field__label" for="buyer-card">Fictional card number</label><input id="buyer-card" class="ew-text-field__control" type="text" inputmode="numeric" required minlength="4" autocomplete="off" placeholder="0000" /></div>
+        <label class="ew-checkbox"><input class="ew-checkbox__control" type="checkbox" id="buyer-ack" required /><span class="ew-checkbox__box" aria-hidden="true"></span><span class="ew-checkbox__label">I understand this checkout is fictional and charges nothing.</span></label>
+        <div id="checkout-status" class="ew-alert" data-variant="success" hidden role="status">
+          <strong class="ew-alert__title">Fictional order recorded</strong>
+          <p class="ew-alert__body"></p>
+        </div>
+      </form>
+      <footer class="ew-dialog__footer">
+        <button type="button" class="ew-button" data-variant="ghost" data-close-dialog>Cancel</button>
+        <button type="submit" class="ew-button" form="checkout-form">Place fictional order</button>
+      </footer>
+    </dialog>
+    <ew-toast-region class="ew-toast-region" aria-live="polite"></ew-toast-region>
+  </div>
+</body>
+</html>

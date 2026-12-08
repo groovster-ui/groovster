@@ -1,0 +1,172 @@
+{
+  "$schema": "../../../schema/tokens.schema.json",
+  "meta": {
+    "tier": 1,
+    "era": "de-stijl",
+    "mode": "dark",
+    "description": "de-stijl dark: paper, ink, and primary planes"
+  },
+  "color": {
+    "gray": {
+      "0": {
+        "$type": "color",
+        "$value": "#121211"
+      },
+      "1": {
+        "$type": "color",
+        "$value": "#1C1C1A"
+      },
+      "2": {
+        "$type": "color",
+        "$value": "#2A2A28"
+      },
+      "3": {
+        "$type": "color",
+        "$value": "#6A6964"
+      },
+      "4": {
+        "$type": "color",
+        "$value": "#8A8983"
+      },
+      "5": {
+        "$type": "color",
+        "$value": "#A7A69E"
+      },
+      "6": {
+        "$type": "color",
+        "$value": "#C8C6BC"
+      },
+      "7": {
+        "$type": "color",
+        "$value": "#E4E2DA"
+      },
+      "8": {
+        "$type": "color",
+        "$value": "#F4F3EF"
+      },
+      "9": {
+        "$type": "color",
+        "$value": "#FBFBF8"
+      }
+    },
+    "accent": {
+      "solid": {
+        "$type": "color",
+        "$value": "#F4F3EF"
+      },
+      "fg": {
+        "$type": "color",
+        "$value": "#141413"
+      }
+    },
+    "danger": {
+      "solid": {
+        "$type": "color",
+        "$value": "#FF8E88"
+      },
+      "fg": {
+        "$type": "color",
+        "$value": "#141413"
+      }
+    },
+    "primary": {
+      "red": {
+        "$type": "color",
+        "$value": "#EF3A34"
+      },
+      "yellow": {
+        "$type": "color",
+        "$value": "#F0C400"
+      },
+      "blue": {
+        "$type": "color",
+        "$value": "#3D78D8"
+      }
+    }
+  },
+  "space": {
+    "0": {
+      "$type": "dimension",
+      "$value": "0px"
+    },
+    "1": {
+      "$type": "dimension",
+      "$value": "4px"
+    },
+    "2": {
+      "$type": "dimension",
+      "$value": "8px"
+    },
+    "3": {
+      "$type": "dimension",
+      "$value": "12px"
+    },
+    "4": {
+      "$type": "dimension",
+      "$value": "16px"
+    },
+    "5": {
+      "$type": "dimension",
+      "$value": "24px"
+    },
+    "6": {
+      "$type": "dimension",
+      "$value": "32px"
+    },
+    "7": {
+      "$type": "dimension",
+      "$value": "48px"
+    },
+    "8": {
+      "$type": "dimension",
+      "$value": "64px"
+    }
+  },
+  "radius": {
+    "none": {
+      "$type": "dimension",
+      "$value": "0px"
+    },
+    "sm": {
+      "$type": "dimension",
+      "$value": "0px"
+    },
+    "md": {
+      "$type": "dimension",
+      "$value": "0px"
+    },
+    "lg": {
+      "$type": "dimension",
+      "$value": "0px"
+    },
+    "pill": {
+      "$type": "dimension",
+      "$value": "0px"
+    }
+  },
+  "font": {
+    "display": {
+      "$type": "fontFamily",
+      "$value": [
+        "Josefin Sans",
+        "Arial",
+        "sans-serif"
+      ]
+    },
+    "body": {
+      "$type": "fontFamily",
+      "$value": [
+        "Josefin Sans",
+        "Arial",
+        "sans-serif"
+      ]
+    },
+    "mono": {
+      "$type": "fontFamily",
+      "$value": [
+        "IBM Plex Mono",
+        "monospace"
+      ]
+    }
+  }
+}

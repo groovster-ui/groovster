@@ -4,7 +4,7 @@ Star rating with a written count.
 
 HTML:
 ```html
-<div class="ew-rating"></div>
+<div class="ew-rating"><span class="ew-rating__stars" aria-label="4 out of 5"></span><span class="ew-rating__count">4</span></div>
 ```
 
 CSS: @groovster/css/rating.css + @groovster/css/eras/<era>.css

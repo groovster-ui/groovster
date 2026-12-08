@@ -1,10 +1,10 @@
 ## Split pane (`ew-split`)
 
-Two-column app split that stacks under 800px.
+Two-column app split that stacks under 800px. An optional separator resizes the panes.
 
 HTML:
 ```html
-<div class="ew-split"><div class="ew-split__side"></div><div class="ew-split__main"></div></div>
+<div class="ew-split"><div class="ew-split__side"><p>Notes</p></div><div class="ew-split__main"><p>The piece on the table.</p></div></div>
 ```
 
 CSS: @groovster/css/split.css + @groovster/css/eras/<era>.css

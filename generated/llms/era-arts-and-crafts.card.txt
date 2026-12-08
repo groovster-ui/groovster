@@ -1,0 +1,11 @@
+era: arts-and-crafts
+voice: A printed title page: textile margin, mirrored friezes, and a square botanical device.
+shape: Squares. Controls, cards, avatars, and switches are right-angled.
+edge: Double rules. Costume adds a cloth margin and two frieze bands.
+ornament: Mirrored block-print: lattice cloth, hanging willow, or a book fleuron
+type: Source Serif 4 + Source Sans 3 + Source Code Pro
+fidelity: whisper | standard | costume (default)
+modes: light, dark
+dialects: willow, book
+use: Press and guild sites, Craft workshops, Long-form reading
+never: Do not draw whiplash, a side illustration, or a storybook landscape.

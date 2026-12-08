@@ -11,6 +11,7 @@ test('new style families and dialects are discoverable', () => {
     nordic: ['botanical-pop', 'minimal', 'folk'],
     futurist: ['mechanical', 'typographic', 'aero'],
     folklore: ['woodland', 'cottage', 'traditional'],
+    constructivist: ['spatial', 'typographic', 'montage'],
     'mcm-atomic': ['organic'], deco: ['riviera'], groovy: ['liquid'], memphis: ['new-wave'],
   })) {
     const era = catalog.get(id);
@@ -22,7 +23,7 @@ test('new style families and dialects are discoverable', () => {
 });
 
 test('new style sources have complete mode tokens, real dialect rules, and compact agent cards', () => {
-  for (const id of ['nordic','futurist','folklore']) {
+  for (const id of ['nordic','futurist','folklore','constructivist']) {
     const era = loadEraCatalog().find(e => e.id === id);
     assert.ok(era.card.lines.join('\n').length < 900);
     for (const file of era.tokenFiles) assert.ok(fs.existsSync(new URL('../../'+file,import.meta.url)),file);
@@ -44,6 +45,9 @@ test('explicit style recommendations resolve to an existing dialect', () => {
     ['Riviera travel poster','deco','riviera'],
     ['liquid psychedelic','groovy','liquid'],
     ['New Wave typography','memphis','new-wave'],
+    ['constructivist montage journal','constructivist','montage'],
+    ['Proun spatial construction','constructivist','spatial'],
+    ['constructivist typographic sheet','constructivist','typographic'],
   ]) {
     const result = recommendTool({ description });
     assert.equal(result.era,id);

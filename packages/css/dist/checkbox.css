@@ -13,6 +13,7 @@
     background: var(--ew-color-field-bg, #fff);
     display: inline-grid; place-items: center;
     box-shadow: var(--ew-structure-button-shadow, none);
+    pointer-events: none;
   }
   .ew-checkbox__box::after {
     content: ""; width: 10px; height: 6px; border: solid var(--ew-color-action-fg, #fff);
@@ -20,8 +21,12 @@
   }
   .ew-checkbox__control:checked + .ew-checkbox__box { background: var(--ew-color-action-bg); border-color: var(--ew-color-action-bg); }
   .ew-checkbox__control:checked + .ew-checkbox__box::after { transform: rotate(-45deg) scale(1); }
+  .ew-checkbox:hover .ew-checkbox__box { border-color: var(--ew-color-action-bg); }
+  .ew-checkbox__control:active + .ew-checkbox__box { transform: scale(0.96); }
   .ew-checkbox__control:focus-visible + .ew-checkbox__box { outline: 2px solid var(--ew-color-field-focus); outline-offset: 2px; }
+  .ew-checkbox__control:disabled + .ew-checkbox__box, .ew-checkbox__control[aria-disabled="true"] + .ew-checkbox__box { opacity: 0.5; cursor: not-allowed; }
   .ew-checkbox__label { color: var(--ew-color-fg-default); }
+  @media (prefers-reduced-motion: reduce) { .ew-checkbox__control:active + .ew-checkbox__box { transform: none; } }
   @media (prefers-reduced-motion: reduce) { .ew-checkbox__box::after { transition: none; } }
   /* spec variant variant=default */
   .ew-checkbox[data-variant="default"] { --ew-spec-variant-variant: default; }

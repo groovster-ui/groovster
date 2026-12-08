@@ -26,7 +26,9 @@ import { memphisDecoratorCss } from './memphis-decorators.js';
 import { groovyDecoratorCss } from './groovy-decorators.js';
 import { appEraCss } from './app-era.js';
 import { loadRecipes, recipeIndexLines, writeRecipeDocs } from './recipes.js';
+import { destijlDecoratorCss } from './destijl-decorators.js';
 import { additionalEraCss } from './additional-era-decorators.js';
+import { craftsDecoratorCss } from './crafts-decorators.js';
 import { loadEraCatalog } from './era-catalog.js';
 import { matrixDocument } from '../../../tests/a11y/matrix-html.mjs';
 
@@ -242,6 +244,10 @@ ${bandTokenCss()}
   }
   .ew-clamp-3 { -webkit-line-clamp: 3; line-clamp: 3; }
 
+  /* Component display values live in a later cascade layer than the user-agent
+     [hidden] rule, so display:grid kept filtered cards and empty states visible. */
+  .ew-root [hidden]:not([hidden="until-found"]) { display: none !important; }
+
   @media (prefers-reduced-motion: reduce) {
     .ew-root *, .ew-root *::before, .ew-root *::after {
       animation-duration: 0.01ms !important;
@@ -435,7 +441,8 @@ function genEraCss(era) {
     border-radius: var(--ew-structure-tooltip-radius, 6px);
     box-shadow: var(--ew-structure-tooltip-shadow, none);
   }
-  [data-era="neutral"] .ew-slider__control {
+  [data-era="neutral"] .ew-slider__control::-webkit-slider-runnable-track,
+  [data-era="neutral"] .ew-slider__control::-moz-range-track {
     height: var(--ew-structure-slider-track-height, 6px);
   }
   /* Off-state switch: knob + track edge ≥3:1 against the card surface */
@@ -453,6 +460,8 @@ function genEraCss(era) {
   }
   blocks.push(appEraCss(era.id));
   blocks.push(additionalEraCss(era.id));
+  if (era.id === 'de-stijl') blocks.push(destijlDecoratorCss());
+  if (era.id === 'arts-and-crafts') blocks.push(craftsDecoratorCss());
   blocks.push(`}`);
   return blocks.join('\n') + '\n';
 }
@@ -530,7 +539,7 @@ function genLlmsIndex(components, eras, recipes = []) {
     '',
     '## Quick start',
     '- CSS: @groovster/css/era-widgets.css',
-    '- MCP: list_eras | get_era_spec | get_component | install | recommend | find_recipe | validate',
+    '- MCP: recommend | get_component | list_components | validate. list_eras and find_recipe are optional.',
     '- Rules: generated/rules/era-widgets.mdc',
     '',
     '## Eras (cards: generated/llms/era-<id>.card.txt)',
@@ -540,8 +549,8 @@ function genLlmsIndex(components, eras, recipes = []) {
     '- Bands: `whisper|standard|costume` (costume default; `default`/`signature` → standard).',
     '- Costume heroes use `.ew-hero__stage` and `.ew-hero__panel`; see era cards.',
     '',
-    '## Components (one file each)',
-    ...components.map((c) => `- ${c.id}: generated/llms/${c.id}.md`),
+    '## Components (files: generated/llms/<id>.md)',
+    `${components.map((c) => c.id).join(', ')}.`,
     '',
     ...recipeIndexLines(recipes),
     '## Rules',

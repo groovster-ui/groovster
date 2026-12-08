@@ -1,5 +1,5 @@
 /* era-elements.js — Era Widgets light-DOM WC. Generated/copied by scripts/bundle-elements.mjs. Must import nothing. */
-/* Bundle of Tabs, Select, Menu, Popover, Tooltip, Toast, Slider, Search, Segmented, Chip, Code, Shelf, Pagination. Zag.js not used. */
+/* Bundle of Tabs, Select, Menu, Popover, Tooltip, Toast, Slider, Search, Segmented, Chip, Code, Shelf, Pagination, Tree, Combobox, Number field, File drop, and Split. Zag.js not used. */
 
 /* ---- ew-tabs.js ---- */
 /**
@@ -1162,7 +1162,7 @@
     }
 
     #resume(toast) {
-      if (toast._ewRemaining <= 0 || toast._ewTimer) return;
+      if (typeof toast._ewRemaining !== 'number' || toast._ewRemaining <= 0 || toast._ewTimer) return;
       toast._ewDeadline = Date.now() + toast._ewRemaining;
       toast._ewTimer = window.setTimeout(() => this.#dismiss(toast), toast._ewRemaining);
     }
@@ -1624,4 +1624,614 @@
   }
 
   customElements.define(TAG, EwPagination);
+})();
+
+
+/* ---- ew-tree.js ---- */
+/**
+ * <ew-tree> — light-DOM tree view (WAI-ARIA APG). No imports. Zag.js: not used.
+ * Arrow keys move among visible items. Right expands. Left collapses.
+ * Enter and Space select. Click selects and toggles a parent.
+ */
+(() => {
+  const TAG = 'ew-tree';
+  if (customElements.get(TAG)) return;
+
+  class EwTree extends HTMLElement {
+    #mo = null;
+
+    connectedCallback() {
+      this.classList.add('ew-tree');
+      if (!this.getAttribute('role')) this.setAttribute('role', 'tree');
+      this.addEventListener('click', this.#onClick);
+      this.addEventListener('keydown', this.#onKey);
+      this.#sync();
+      this.#mo?.disconnect();
+      this.#mo = new MutationObserver(() => this.#sync());
+      this.#mo.observe(this, { childList: true, subtree: true });
+    }
+
+    disconnectedCallback() {
+      this.#mo?.disconnect();
+      this.#mo = null;
+      this.removeEventListener('click', this.#onClick);
+      this.removeEventListener('keydown', this.#onKey);
+    }
+
+    #items() {
+      return [...this.querySelectorAll('[role="treeitem"]')];
+    }
+
+    #group(item) {
+      return [...item.children].find(
+        (el) => el.getAttribute?.('role') === 'group' || el.classList?.contains('ew-tree__group')
+      );
+    }
+
+    #visible(item) {
+      let parent = item.parentElement?.closest('[role="treeitem"]');
+      while (parent && this.contains(parent)) {
+        if (parent.getAttribute('aria-expanded') === 'false') return false;
+        parent = parent.parentElement?.closest('[role="treeitem"]');
+      }
+      return true;
+    }
+
+    #visibleItems() {
+      return this.#items().filter((item) => this.#visible(item));
+    }
+
+    #sync() {
+      const items = this.#items();
+      const visible = items.filter((item) => this.#visible(item));
+      let current = visible.find((item) => item.tabIndex === 0) || visible[0];
+      for (const item of items) {
+        const group = this.#group(item);
+        if (group) group.hidden = item.getAttribute('aria-expanded') === 'false';
+        item.tabIndex = item === current ? 0 : -1;
+      }
+    }
+
+    #focus(item) {
+      if (!item) return;
+      for (const other of this.#items()) other.tabIndex = other === item ? 0 : -1;
+      item.focus();
+    }
+
+    #select(item) {
+      for (const other of this.#items()) {
+        other.setAttribute('aria-selected', other === item ? 'true' : 'false');
+      }
+      this.#focus(item);
+      this.dispatchEvent(new Event('change', { bubbles: true }));
+    }
+
+    #setExpanded(item, open) {
+      if (!item.hasAttribute('aria-expanded')) return;
+      item.setAttribute('aria-expanded', open ? 'true' : 'false');
+      this.#sync();
+    }
+
+    #onClick = (event) => {
+      const item = event.target.closest?.('[role="treeitem"]');
+      if (!item || !this.contains(item)) return;
+      this.#select(item);
+      if (item.hasAttribute('aria-expanded')) {
+        this.#setExpanded(item, item.getAttribute('aria-expanded') !== 'true');
+      }
+    };
+
+    #onKey = (event) => {
+      const current = event.target.closest?.('[role="treeitem"]');
+      if (!current || !this.contains(current)) return;
+      const items = this.#visibleItems();
+      const index = items.indexOf(current);
+      if (index < 0) return;
+      const key = event.key;
+      if (key === 'ArrowDown' || key === 'ArrowUp' || key === 'Home' || key === 'End') {
+        event.preventDefault();
+        const next =
+          key === 'ArrowDown' ? items[Math.min(items.length - 1, index + 1)] :
+          key === 'ArrowUp' ? items[Math.max(0, index - 1)] :
+          key === 'Home' ? items[0] :
+          items[items.length - 1];
+        this.#focus(next);
+      } else if (key === 'ArrowRight') {
+        event.preventDefault();
+        if (current.getAttribute('aria-expanded') === 'false') this.#setExpanded(current, true);
+        else {
+          const child = this.#group(current)?.querySelector('[role="treeitem"]');
+          if (child) this.#focus(child);
+        }
+      } else if (key === 'ArrowLeft') {
+        event.preventDefault();
+        if (current.getAttribute('aria-expanded') === 'true') this.#setExpanded(current, false);
+        else {
+          const parent = current.parentElement?.closest('[role="treeitem"]');
+          if (parent && this.contains(parent)) this.#focus(parent);
+        }
+      } else if (key === 'Enter' || key === ' ') {
+        event.preventDefault();
+        this.#select(current);
+      }
+    };
+  }
+
+  customElements.define(TAG, EwTree);
+})();
+
+
+/* ---- ew-combobox.js ---- */
+/**
+ * <ew-combobox> — editable combobox with a filtered listbox (APG).
+ * Focus stays on the input. No imports. Zag.js: not used.
+ * Enter commits the active option and fires ew-commit.
+ */
+(() => {
+  const TAG = 'ew-combobox';
+  if (customElements.get(TAG)) return;
+  let uid = 0;
+
+  class EwCombobox extends HTMLElement {
+    #input = null;
+    #list = null;
+    #active = -1;
+    #bound = false;
+    #committing = false;
+    #mo = null;
+    #onDoc = (event) => {
+      if (!this.contains(event.target)) this.#close(false);
+    };
+
+    connectedCallback() {
+      this.classList.add('ew-combobox');
+      this.#upgrade();
+      this.#mo?.disconnect();
+      this.#mo = new MutationObserver(() => this.#upgrade());
+      this.#mo.observe(this, { childList: true, subtree: true });
+    }
+
+    disconnectedCallback() {
+      this.#mo?.disconnect();
+      this.#mo = null;
+      this.#teardown();
+    }
+
+    #teardown() {
+      this.#input?.removeEventListener('input', this.#onInput);
+      this.#input?.removeEventListener('keydown', this.#onKey);
+      this.#list?.removeEventListener('pointerdown', this.#onPick);
+      document.removeEventListener('pointerdown', this.#onDoc, true);
+      this.#bound = false;
+      this.#input = null;
+      this.#list = null;
+    }
+
+    #upgrade() {
+      const input = this.querySelector('.ew-combobox__control, input');
+      const list = this.querySelector('.ew-combobox__list, [role="listbox"]');
+      if (!input || !list) return;
+      if (this.#bound && this.#input === input && this.#list === list) {
+        this.#ensureOptions();
+        return;
+      }
+      this.#teardown();
+      this.#input = input;
+      this.#list = list;
+      if (!this.#list.id) this.#list.id = `${TAG}-${++uid}`;
+      this.#input.setAttribute('role', 'combobox');
+      this.#input.setAttribute('aria-autocomplete', 'list');
+      this.#input.setAttribute('aria-controls', this.#list.id);
+      this.#input.setAttribute('aria-expanded', 'false');
+      if (!this.#input.hasAttribute('autocomplete')) this.#input.setAttribute('autocomplete', 'off');
+      this.#list.setAttribute('role', 'listbox');
+      this.#list.hidden = true;
+      this.#ensureOptions();
+      this.#input.addEventListener('input', this.#onInput);
+      this.#input.addEventListener('keydown', this.#onKey);
+      this.#list.addEventListener('pointerdown', this.#onPick);
+      document.addEventListener('pointerdown', this.#onDoc, true);
+      this.#bound = true;
+    }
+
+    #ensureOptions() {
+      this.#options().forEach((option, index) => {
+        option.setAttribute('role', 'option');
+        if (!option.id) option.id = `${this.#list.id}-opt-${index}`;
+      });
+    }
+
+    #options() {
+      return [...(this.#list?.querySelectorAll('[role="option"], .ew-combobox__option') || [])];
+    }
+
+    #matches() {
+      const query = (this.#input?.value || '').trim().toLowerCase();
+      return this.#options().filter((option) => {
+        const show = !query || option.textContent.trim().toLowerCase().includes(query);
+        option.hidden = !show;
+        return show;
+      });
+    }
+
+    #setActive(index) {
+      const matches = this.#matches();
+      this.#active = index;
+      let activeId = '';
+      matches.forEach((option, i) => {
+        if (i === index) {
+          option.setAttribute('aria-selected', 'true');
+          activeId = option.id;
+        } else option.removeAttribute('aria-selected');
+      });
+      if (activeId) this.#input.setAttribute('aria-activedescendant', activeId);
+      else this.#input.removeAttribute('aria-activedescendant');
+    }
+
+    #open(matches) {
+      const open = matches.length > 0;
+      this.#list.hidden = !open;
+      this.#input.setAttribute('aria-expanded', open ? 'true' : 'false');
+      if (!open) this.#setActive(-1);
+    }
+
+    #close(clearActive) {
+      if (!this.#list || !this.#input) return;
+      this.#list.hidden = true;
+      this.#input.setAttribute('aria-expanded', 'false');
+      this.#input.removeAttribute('aria-activedescendant');
+      this.#active = -1;
+      if (clearActive) {
+        for (const option of this.#options()) option.removeAttribute('aria-selected');
+      }
+    }
+
+    #commit(option) {
+      if (!option || !this.#input) return;
+      this.#committing = true;
+      this.#input.value = option.textContent.trim();
+      this.#close(true);
+      this.#input.dispatchEvent(new Event('input', { bubbles: true }));
+      this.#input.dispatchEvent(new Event('change', { bubbles: true }));
+      this.dispatchEvent(new CustomEvent('ew-commit', { bubbles: true, detail: { value: this.#input.value } }));
+      this.#committing = false;
+      this.#close(true);
+      this.#input.focus();
+    }
+
+    #onInput = () => {
+      if (this.#committing) return;
+      const matches = this.#matches();
+      this.#open(matches);
+      if (matches.length) this.#setActive(0);
+    };
+
+    #onPick = (event) => {
+      const option = event.target.closest?.('[role="option"]');
+      if (!option || option.hidden || !this.#list.contains(option)) return;
+      event.preventDefault();
+      this.#commit(option);
+    };
+
+    #onKey = (event) => {
+      const matches = this.#matches();
+      if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
+        event.preventDefault();
+        this.#open(matches);
+        if (!matches.length) return;
+        const next = event.key === 'ArrowDown'
+          ? Math.min(matches.length - 1, this.#active < 0 ? 0 : this.#active + 1)
+          : Math.max(0, this.#active < 0 ? 0 : this.#active - 1);
+        this.#setActive(next);
+      } else if (event.key === 'Enter' && this.#input.getAttribute('aria-expanded') === 'true' && matches[this.#active]) {
+        event.preventDefault();
+        this.#commit(matches[this.#active]);
+      } else if (event.key === 'Escape' && this.#input.getAttribute('aria-expanded') === 'true') {
+        event.preventDefault();
+        this.#close(true);
+      } else if (event.key === 'Tab') {
+        this.#close(false);
+      }
+    };
+  }
+
+  customElements.define(TAG, EwCombobox);
+})();
+
+
+/* ---- ew-number-field.js ---- */
+/**
+ * <ew-number-field> — step buttons for a native number input. No imports.
+ * Arrow keys stay on the input. Buttons call stepDown and stepUp.
+ */
+(() => {
+  const TAG = 'ew-number-field';
+  if (customElements.get(TAG)) return;
+
+  class EwNumberField extends HTMLElement {
+    #input = null;
+    #bound = false;
+    #mo = null;
+
+    connectedCallback() {
+      this.classList.add('ew-number-field');
+      this.#upgrade();
+      this.#mo?.disconnect();
+      this.#mo = new MutationObserver(() => this.#upgrade());
+      this.#mo.observe(this, { childList: true, subtree: true });
+    }
+
+    disconnectedCallback() {
+      this.#mo?.disconnect();
+      this.#mo = null;
+      this.#teardown();
+    }
+
+    #teardown() {
+      this.removeEventListener('click', this.#onClick);
+      this.#input?.removeEventListener('input', this.#sync);
+      this.#bound = false;
+      this.#input = null;
+    }
+
+    #upgrade() {
+      const input = this.querySelector('input[type="number"]');
+      if (!input) return;
+      if (this.#bound && this.#input === input) {
+        this.#sync();
+        return;
+      }
+      this.#teardown();
+      this.#input = input;
+      this.addEventListener('click', this.#onClick);
+      this.#input.addEventListener('input', this.#sync);
+      this.#bound = true;
+      this.#sync();
+    }
+
+    #onClick = (event) => {
+      const button = event.target.closest?.('[data-step]');
+      if (!button || !this.contains(button) || !this.#input || button.disabled) return;
+      const dir = button.getAttribute('data-step');
+      if (dir === 'up' || dir === '1') this.#input.stepUp();
+      else this.#input.stepDown();
+      this.#input.dispatchEvent(new Event('input', { bubbles: true }));
+      this.#input.dispatchEvent(new Event('change', { bubbles: true }));
+      this.#sync();
+    };
+
+    #sync = () => {
+      if (!this.#input) return;
+      const value = this.#input.value === '' ? NaN : Number(this.#input.value);
+      const min = this.#input.min === '' ? null : Number(this.#input.min);
+      const max = this.#input.max === '' ? null : Number(this.#input.max);
+      for (const button of this.querySelectorAll('[data-step]')) {
+        const dir = button.getAttribute('data-step');
+        const decrease = dir === 'down' || dir === '-1';
+        const atMin = min != null && !Number.isNaN(value) && value <= min;
+        const atMax = max != null && !Number.isNaN(value) && value >= max;
+        button.disabled = decrease ? atMin : atMax;
+      }
+    };
+  }
+
+  customElements.define(TAG, EwNumberField);
+})();
+
+
+/* ---- ew-file-drop.js ---- */
+/**
+ * <ew-file-drop> — drop target around a native file input. No imports.
+ * Drop assigns input.files, fires change, and lists the names.
+ */
+(() => {
+  const TAG = 'ew-file-drop';
+  if (customElements.get(TAG)) return;
+
+  class EwFileDrop extends HTMLElement {
+    #input = null;
+    #list = null;
+    #bound = false;
+    #mo = null;
+
+    connectedCallback() {
+      this.classList.add('ew-file-drop');
+      this.#upgrade();
+      this.#mo?.disconnect();
+      this.#mo = new MutationObserver(() => this.#upgrade());
+      this.#mo.observe(this, { childList: true, subtree: true });
+    }
+
+    disconnectedCallback() {
+      this.#mo?.disconnect();
+      this.#mo = null;
+      this.#teardown();
+    }
+
+    #teardown() {
+      this.#input?.removeEventListener('change', this.#render);
+      this.removeEventListener('dragenter', this.#over);
+      this.removeEventListener('dragover', this.#over);
+      this.removeEventListener('dragleave', this.#leave);
+      this.removeEventListener('drop', this.#drop);
+      this.#bound = false;
+      this.#input = null;
+      this.#list = null;
+    }
+
+    #upgrade() {
+      const input = this.querySelector('input[type="file"]');
+      const list = this.querySelector('.ew-file-drop__files');
+      if (!input) return;
+      if (this.#bound && this.#input === input) {
+        this.#list = list;
+        return;
+      }
+      this.#teardown();
+      this.#input = input;
+      this.#list = list;
+      this.#input.addEventListener('change', this.#render);
+      this.addEventListener('dragenter', this.#over);
+      this.addEventListener('dragover', this.#over);
+      this.addEventListener('dragleave', this.#leave);
+      this.addEventListener('drop', this.#drop);
+      this.#bound = true;
+    }
+
+    #over = (event) => {
+      event.preventDefault();
+      this.dataset.drag = 'true';
+    };
+
+    #leave = (event) => {
+      if (!this.contains(event.relatedTarget)) delete this.dataset.drag;
+    };
+
+    #drop = (event) => {
+      event.preventDefault();
+      delete this.dataset.drag;
+      if (!this.#input || !event.dataTransfer) return;
+      const incoming = [...event.dataTransfer.files];
+      const files = this.#input.multiple ? incoming : incoming.slice(0, 1);
+      const transfer = new DataTransfer();
+      for (const file of files) transfer.items.add(file);
+      this.#input.files = transfer.files;
+      this.#input.dispatchEvent(new Event('change', { bubbles: true }));
+    };
+
+    #render = () => {
+      if (!this.#list || !this.#input) return;
+      this.#list.replaceChildren();
+      for (const file of this.#input.files || []) {
+        const item = document.createElement('li');
+        item.textContent = file.name;
+        this.#list.append(item);
+      }
+    };
+  }
+
+  customElements.define(TAG, EwFileDrop);
+})();
+
+
+/* ---- ew-split.js ---- */
+/**
+ * <ew-split> — optional resize handle for .ew-split. No imports.
+ * A plain div.ew-split stays static. Arrow keys change --ew-split-side.
+ */
+(() => {
+  const TAG = 'ew-split';
+  if (customElements.get(TAG)) return;
+
+  class EwSplit extends HTMLElement {
+    #separator = null;
+    #dragging = false;
+    #bound = false;
+    #mo = null;
+
+    connectedCallback() {
+      this.classList.add('ew-split');
+      this.#upgrade();
+      this.#mo?.disconnect();
+      this.#mo = new MutationObserver(() => this.#upgrade());
+      this.#mo.observe(this, { childList: true, subtree: true });
+    }
+
+    disconnectedCallback() {
+      this.#mo?.disconnect();
+      this.#mo = null;
+      this.#teardown();
+    }
+
+    #teardown() {
+      this.#separator?.removeEventListener('pointerdown', this.#down);
+      this.#separator?.removeEventListener('keydown', this.#key);
+      this.#release();
+      this.#bound = false;
+      this.#separator = null;
+    }
+
+    #upgrade() {
+      const separator = this.querySelector('.ew-split__separator');
+      if (!separator) return;
+      if (this.#bound && this.#separator === separator) return;
+      this.#teardown();
+      this.#separator = separator;
+      if (!this.#separator.getAttribute('role')) this.#separator.setAttribute('role', 'separator');
+      if (!this.#separator.hasAttribute('tabindex')) this.#separator.tabIndex = 0;
+      if (!this.#separator.getAttribute('aria-orientation')) {
+        this.#separator.setAttribute('aria-orientation', 'vertical');
+      }
+      if (!this.#separator.hasAttribute('aria-valuemin')) this.#separator.setAttribute('aria-valuemin', '20');
+      if (!this.#separator.hasAttribute('aria-valuemax')) this.#separator.setAttribute('aria-valuemax', '80');
+      if (!this.#separator.hasAttribute('aria-valuenow')) this.#separator.setAttribute('aria-valuenow', '32');
+      this.#apply(Number(this.#separator.getAttribute('aria-valuenow')));
+      this.#separator.addEventListener('pointerdown', this.#down);
+      this.#separator.addEventListener('keydown', this.#key);
+      this.#bound = true;
+    }
+
+    #min() {
+      return Number(this.#separator.getAttribute('aria-valuemin') || 20);
+    }
+
+    #max() {
+      return Number(this.#separator.getAttribute('aria-valuemax') || 80);
+    }
+
+    #apply(value) {
+      const next = Math.min(this.#max(), Math.max(this.#min(), Math.round(value)));
+      this.#separator.setAttribute('aria-valuenow', String(next));
+      this.style.setProperty('--ew-split-side', `${next}%`);
+    }
+
+    #down = (event) => {
+      if (event.button !== 0) return;
+      event.preventDefault();
+      this.#dragging = true;
+      this.#separator.setPointerCapture?.(event.pointerId);
+      window.addEventListener('pointermove', this.#move);
+      window.addEventListener('pointerup', this.#up);
+    };
+
+    #move = (event) => {
+      if (!this.#dragging) return;
+      const rect = this.getBoundingClientRect();
+      if (!rect.width) return;
+      const delta = getComputedStyle(this).direction === 'rtl' ? rect.right - event.clientX : event.clientX - rect.left;
+      this.#apply((delta / rect.width) * 100);
+    };
+
+    #up = () => {
+      this.#release();
+    };
+
+    #release() {
+      this.#dragging = false;
+      window.removeEventListener('pointermove', this.#move);
+      window.removeEventListener('pointerup', this.#up);
+    }
+
+    #key = (event) => {
+      const now = Number(this.#separator.getAttribute('aria-valuenow') || 32);
+      const rtl = getComputedStyle(this).direction === 'rtl';
+      const grow = rtl ? 'ArrowLeft' : 'ArrowRight';
+      const shrink = rtl ? 'ArrowRight' : 'ArrowLeft';
+      if (event.key === grow || event.key === 'ArrowUp') {
+        event.preventDefault();
+        this.#apply(now + 2);
+      } else if (event.key === shrink || event.key === 'ArrowDown') {
+        event.preventDefault();
+        this.#apply(now - 2);
+      } else if (event.key === 'Home') {
+        event.preventDefault();
+        this.#apply(this.#min());
+      } else if (event.key === 'End') {
+        event.preventDefault();
+        this.#apply(this.#max());
+      }
+    };
+  }
+
+  customElements.define(TAG, EwSplit);
 })();

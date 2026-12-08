@@ -27,7 +27,7 @@ jobs:
         uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
       
       - name: Setup Node.js
-        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version-file: .nvmrc
           cache: pnpm
@@ -90,6 +90,10 @@ jobs:
         timeout-minutes: 5
         run: node scripts/groovy-browser.mjs
 
+      - name: Verify charts across eras
+        timeout-minutes: 10
+        run: node scripts/charts-browser.mjs
+
       - name: Verify Pop Art reference sites
         timeout-minutes: 15
         run: node scripts/pop-art-browser.mjs
@@ -97,6 +101,10 @@ jobs:
       - name: Unit tests
         timeout-minutes: 10
         run: pnpm test:unit
+
+      - name: Playground browser tests
+        timeout-minutes: 15
+        run: pnpm exec playwright install --with-deps chromium && node scripts/playground-browser.mjs
 
       - name: Package size check
         timeout-minutes: 5
@@ -133,13 +141,29 @@ jobs:
       - name: Market grid
         run: pnpm test:market
 
+      - name: Reference applications
+        timeout-minutes: 10
+        run: pnpm test:reference
+
       - name: Verify Swiss and Bauhaus browser demos
         timeout-minutes: 5
         run: pnpm test:modernist
 
+      - name: Verify De Stijl browser demos
+        timeout-minutes: 10
+        run: pnpm test:destijl
+
       - name: Verify Art Nouveau browser demos
         timeout-minutes: 10
         run: node scripts/nouveau-browser.mjs
+
+      - name: Verify Arts and Crafts browser demos
+        timeout-minutes: 10
+        run: node scripts/crafts-browser.mjs
+
+      - name: Verify Constructivist sites
+        timeout-minutes: 10
+        run: node scripts/constructivist-browser.mjs
 
       - name: Run website instruction harness
         timeout-minutes: 5
@@ -148,6 +172,10 @@ jobs:
       - name: Install packed packages outside the workspace
         timeout-minutes: 10
         run: pnpm test:packages
+
+      - name: Verify external consumer installs
+        timeout-minutes: 15
+        run: pnpm test:consumers
 
       - name: Registry e2e
         timeout-minutes: 5
