@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Axis Assembly</title>
+  <meta name="description" content="A fictional three-day assembly about print construction, type, and exhibition design. Holds are not payments." />
+  <link rel="stylesheet" href="../../../packages/css/dist/era-widgets.css" />
+  <link rel="stylesheet" href="../site.css" />
+  <script src="../../../packages/elements/dist/era-elements.js" defer></script>
+  <script src="../site.js" defer></script>
+</head>
+<body>
+<div class="ew-root" data-era="constructivist" data-dialect="montage" data-mode="light" data-fidelity-band="costume" data-density="comfortable">
+  <a class="ew-link skip" href="#lineup">Skip to the lineup</a>
+  <div class="wrap">
+    <nav class="bar" aria-label="Primary">
+      <a class="brand" href="#masthead">Axis Assembly</a>
+      <div class="links">
+        <a class="ew-link" href="#lineup">Lineup</a>
+        <a class="ew-link" href="#schedule">Schedule</a>
+        <a class="ew-link" href="#hold">Hold</a>
+      </div>
+    </nav>
+    <div class="switches">
+      <label class="ew-select"><span class="ew-select__label">Mode</span>
+        <select class="ew-select__control" data-mode-switch><option value="light">Light</option><option value="dark">Dark</option></select>
+      </label>
+      <label class="ew-select"><span class="ew-select__label">Fidelity</span>
+        <select class="ew-select__control" data-band-switch><option value="costume">Costume</option><option value="standard">Standard</option><option value="whisper">Whisper</option></select>
+      </label>
+      <label class="ew-select"><span class="ew-select__label">Dialect</span>
+        <select class="ew-select__control" data-dialect-switch><option value="spatial">Spatial</option><option value="typographic">Typographic</option><option value="montage">Montage</option></select>
+      </label>
+      <label class="ew-select"><span class="ew-select__label">Density</span>
+        <select class="ew-select__control" data-density-switch><option value="comfortable">Comfortable</option><option value="compact">Compact</option></select>
+      </label>
+    </div>
+  </div>
+  <section class="ew-hero" id="masthead">
+    <div class="ew-hero__backdrop" aria-hidden="true"></div>
+    <div class="ew-hero__stage" aria-hidden="true"></div>
+    <div class="ew-hero__panel">
+      <div class="ew-hero__content">
+        <p class="ew-hero__eyebrow">12–14 March · North Hall</p>
+        <h1 class="ew-hero__title">Axis Assembly</h1>
+        <p class="ew-hero__subtitle">Three days on beams, crops, and the space a poster leaves open.</p>
+        <span class="ew-badge">Fictional</span>
+      </div>
+    </div>
+  </section>
+  <main class="wrap">
+    <section class="section" id="lineup">
+      <h2>Lineup</h2>
+      <div class="grid3">
+        <article class="ew-card"><header class="ew-card__header"><h3>Studio North</h3></header><div class="ew-card__body"><p>A talk on unequal rules and where a title is allowed to sit.</p><button class="ew-button" type="button" data-variant="secondary">Sample note</button></div></article>
+        <article class="ew-card"><header class="ew-card__header"><h3>Plate Room</h3></header><div class="ew-card__body"><p>How a circular crop can hold a drawing without becoming a seal.</p></div></article>
+        <article class="ew-card"><header class="ew-card__header"><h3>Field Study</h3></header><div class="ew-card__body"><p>Walking a gallery while the largest shape is the empty wall.</p></div></article>
+      </div>
+    </section>
+    <section class="section" id="schedule">
+      <h2>Schedule</h2>
+      <div class="table-wrap">
+        <table>
+          <caption class="note">Sample times. No venue is booked.</caption>
+          <thead><tr><th scope="col">Day</th><th scope="col">Room</th><th scope="col">Session</th></tr></thead>
+          <tbody>
+            <tr><td>Friday</td><td>Press hall</td><td>Opening beam</td></tr>
+            <tr><td>Saturday</td><td>East room</td><td>Crop and void</td></tr>
+            <tr><td>Sunday</td><td>Yard</td><td>A short bar, then paper</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+    <section class="section" id="hold">
+      <h2>A fictional hold</h2>
+      <p class="note">Choosing a hold does not charge a card and does not reserve a seat.</p>
+      <form class="form" data-fictional data-alert="#hold-alert" data-dialog="#hold-dialog">
+        <fieldset class="ew-radio-group">
+          <legend>Hold</legend>
+          <label class="ew-radio"><input class="ew-radio__control" type="radio" name="hold" value="day" checked /><span class="ew-radio__disc" aria-hidden="true"></span><span class="ew-radio__label">Day sheet · $24</span></label>
+          <label class="ew-radio"><input class="ew-radio__control" type="radio" name="hold" value="evening" /><span class="ew-radio__disc" aria-hidden="true"></span><span class="ew-radio__label">Evening · $16</span></label>
+          <label class="ew-radio"><input class="ew-radio__control" type="radio" name="hold" value="pass" /><span class="ew-radio__disc" aria-hidden="true"></span><span class="ew-radio__label">Three days · $40</span></label>
+        </fieldset>
+        <div class="ew-text-field">
+          <label class="ew-text-field__label" for="places">Places</label>
+          <input id="places" class="ew-text-field__control" type="number" min="1" value="2" data-tickets />
+        </div>
+        <p class="total" data-ticket-total>$48.00</p>
+        <p class="note">Sample total. Nothing is purchased.</p>
+        <div class="ew-alert" id="hold-alert" role="status" hidden>
+          <strong class="ew-alert__title">Noted locally</strong>
+          <p class="ew-alert__body">No hold was sent to a box office.</p>
+        </div>
+        <button class="ew-button" type="submit">Record the sample</button>
+      </form>
+    </section>
+    <footer class="foot"><p class="note">Axis Assembly · fictional program</p></footer>
+  </main>
+  <dialog class="ew-dialog" id="hold-dialog" aria-labelledby="hold-title">
+    <header class="ew-dialog__header"><h2 id="hold-title">Sample only</h2></header>
+    <div class="ew-dialog__body"><p>The total stayed on this page.</p></div>
+    <footer class="ew-dialog__footer"><button class="ew-button" type="button" onclick="this.closest('dialog').close()">Close</button></footer>
+  </dialog>
+</div>
+</body>
+</html>

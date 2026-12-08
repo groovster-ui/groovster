@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The Late Edition · Pop Art</title>
+  <meta name="description" content="Fictional nightly variety bill printed in process color. Tickets are a demonstration and take no payment.">
+  <link rel="stylesheet" href="../../../packages/css/dist/era-widgets.css">
+  <link rel="stylesheet" href="../pop-art.css">
+  <script src="../../../packages/elements/dist/era-elements.js" defer></script>
+  <script src="../pop-art.js" defer></script>
+</head>
+<body>
+<div class="ew-root" data-era="pop-art" data-mode="light" data-fidelity-band="costume" data-density="comfortable">
+  <a class="ew-link review-skip" href="#content">Skip to content</a>
+  <div class="review-wrap">
+    <header class="review-top">
+      <strong>GROOVSTER / POP ART</strong>
+      <div class="review-settings">
+        <label>Appearance<select class="ew-select__control" data-mode-switch><option value="light">Light</option><option value="dark">Dark</option></select></label>
+        <label>Expression<select class="ew-select__control" data-band-switch><option value="costume">Costume</option><option value="standard">Standard</option><option value="whisper">Whisper</option></select></label>
+        <label>Density<select class="ew-select__control" data-density-switch><option value="comfortable">Comfortable</option><option value="compact">Compact</option></select></label>
+      </div>
+    </header>
+    <section class="ew-hero">
+      <div class="ew-hero__backdrop" aria-hidden="true"></div>
+      <div class="ew-hero__stage" aria-hidden="true"></div>
+      <div class="ew-hero__panel">
+        <div class="ew-hero__content">
+          <p class="ew-hero__eyebrow">Friday night · Hall 2</p>
+          <h1 class="ew-hero__title">The Late Edition</h1>
+          <p class="ew-hero__subtitle">Three original sets, one printed bill. Holds are fictional and charge nothing.</p>
+        </div>
+      </div>
+    </section>
+    <nav class="review-nav" aria-label="Primary">
+      <a class="ew-link" data-variant="nav" aria-current="page" href="#content">Tonight</a>
+      <a class="ew-link" data-variant="nav" href="#bill">Bill</a>
+      <a class="ew-link" data-variant="nav" href="../pop-art-counter/index.html">Shop</a>
+      <a class="ew-link" data-variant="nav" href="../pop-art-desk/index.html">Desk</a>
+      <a class="ew-link" data-variant="nav" href="../../showcase/pop-art.html">Components</a>
+    </nav>
+    <main id="content" class="review-grid">
+      <article class="ew-card review-third">
+        <header class="ew-card__header"><h2>Color Hour</h2></header>
+        <div class="ew-card__body">
+          <a class="ew-media-card review-media" data-ratio="wide" href="#bill"><svg class="ew-media-card__media" viewBox="0 0 160 90" aria-hidden="true"><rect width="160" height="90" fill="#00AEEF"/><rect x="18" y="14" width="70" height="62" fill="#FFE14A" stroke="#161616" stroke-width="3"/><rect x="48" y="28" width="70" height="40" fill="#FF3D8A"/></svg><span class="ew-media-card__title">8:00 · Process trio</span></a>
+          <p>Forty minutes. No recording. Doors at 7:30.</p>
+          <p class="ew-price"><span>$18</span><span class="ew-price__note">Fictional</span></p>
+          <button class="ew-button" type="button" data-open-dialog="hold-dialog">Hold seats</button>
+        </div>
+      </article>
+      <article class="ew-card review-third">
+        <header class="ew-card__header"><h2>Panel Talk</h2></header>
+        <div class="ew-card__body">
+          <a class="ew-media-card review-media" data-ratio="wide" href="#bill"><svg class="ew-media-card__media" viewBox="0 0 160 90" aria-hidden="true"><rect width="160" height="90" fill="#FFFEF8"/><rect x="16" y="16" width="128" height="58" fill="none" stroke="#161616" stroke-width="4"/><rect x="36" y="28" width="88" height="34" fill="#FFE14A"/></svg><span class="ew-media-card__title">9:00 · Ink and paper</span></a>
+          <p>A conversation about commercial printing. Questions at the end.</p>
+          <p class="ew-price"><span>$12</span></p>
+          <button class="ew-button" type="button" data-variant="secondary" data-open-dialog="hold-dialog">Hold seats</button>
+        </div>
+      </article>
+      <article class="ew-card review-third">
+        <header class="ew-card__header"><h2>The Dot Set</h2></header>
+        <div class="ew-card__body">
+          <a class="ew-media-card review-media" data-ratio="wide" href="#bill"><svg class="ew-media-card__media" viewBox="0 0 160 90" aria-hidden="true"><rect width="160" height="90" fill="#FF3D8A"/><circle cx="48" cy="45" r="16" fill="#FFE14A" stroke="#161616" stroke-width="3"/><circle cx="112" cy="45" r="16" fill="#00AEEF" stroke="#161616" stroke-width="3"/></svg><span class="ew-media-card__title">10:15 · Closing</span></a>
+          <p>A short closing set. Standing room is marked on the bill.</p>
+          <p class="ew-price"><span>$8</span></p>
+          <span class="ew-badge">Late</span>
+        </div>
+      </article>
+      <article class="ew-card review-wide" id="bill">
+        <header class="ew-card__header"><h2>Tonight’s bill</h2></header>
+        <div class="ew-card__body">
+          <ew-tabs class="ew-tabs">
+            <div role="tablist" aria-label="Schedule">
+              <button type="button" role="tab" id="tab-tonight" aria-selected="true" aria-controls="panel-tonight">Tonight</button>
+              <button type="button" role="tab" id="tab-weekend" aria-selected="false" aria-controls="panel-weekend" tabindex="-1">Weekend</button>
+            </div>
+            <div role="tabpanel" id="panel-tonight" aria-labelledby="tab-tonight">
+              <div class="review-scroll" tabindex="0" aria-label="Friday times">
+                <table>
+                  <caption>Friday times</caption>
+                  <thead><tr><th scope="col">Set</th><th scope="col">Time</th><th scope="col">Room</th></tr></thead>
+                  <tbody>
+                    <tr><th scope="row">Color Hour</th><td>8:00</td><td>Hall 2</td></tr>
+                    <tr><th scope="row">Panel Talk</th><td>9:00</td><td>Hall 2</td></tr>
+                    <tr><th scope="row">The Dot Set</th><td>10:15</td><td>Lobby</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+            <div role="tabpanel" id="panel-weekend" aria-labelledby="tab-weekend" hidden>
+              <p>Saturday repeats Color Hour at 7:00. Sunday is dark.</p>
+            </div>
+          </ew-tabs>
+          <p class="review-note">Fictional program. No tickets are sold.</p>
+        </div>
+      </article>
+    </main>
+    <footer class="review-footer"><p>The Late Edition is a demonstration. Holds take no payment.</p></footer>
+    <dialog class="ew-dialog" id="hold-dialog" aria-labelledby="hold-title">
+      <header class="ew-dialog__header"><h2 id="hold-title">Fictional hold</h2></header>
+      <div class="ew-dialog__body"><p>This reserves nothing and charges nothing. Close the dialog to return to the bill.</p></div>
+      <footer class="ew-dialog__footer"><button class="ew-button" type="button" data-close-dialog>Done</button></footer>
+    </dialog>
+  </div>
+</div>
+</body>
+</html>

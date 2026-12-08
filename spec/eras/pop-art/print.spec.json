@@ -1,0 +1,33 @@
+{
+  "description": "Original commercial-print geometry. Screen angles follow process printing (cyan 15°, black 45°). No traced artwork, embedded words, photos, or runtime generation.",
+  "viewBox": "0 0 720 420",
+  "palette": {
+    "ink": "#161616",
+    "paper": "#FFFEF8",
+    "newsprint": "#F4F1E4",
+    "cyan": "#00AEEF",
+    "magenta": "#FF3D8A",
+    "yellow": "#FFE14A"
+  },
+  "halftone": {
+    "cyanGap": 8,
+    "cyanDot": 1.15,
+    "cyanAngle": 15,
+    "blackGap": 7,
+    "blackDot": 1.05,
+    "blackAngle": 45
+  },
+  "blocks": [
+    { "x": 28, "y": 36, "w": 250, "h": 300, "fill": "cyan" },
+    { "x": 46, "y": 22, "w": 250, "h": 300, "fill": "magenta" },
+    { "x": 16, "y": 50, "w": 250, "h": 300, "fill": "yellow" },
+    { "x": 34, "y": 36, "w": 250, "h": 300, "fill": "paper", "stroke": "ink", "strokeWidth": 6 }
+  ],
+  "banner": {
+    "points": "390,48 688,48 688,128 438,168",
+    "inset": "404,62 674,62 674,116 452,150"
+  },
+  "aside": { "x": 390, "y": 196, "w": 150, "h": 168 },
+  "registration": { "cx": 610, "cy": 300, "r": 36 },
+  "divider": { "width": 140, "height": 28 }
+}

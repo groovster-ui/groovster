@@ -1,0 +1,10 @@
+era: pop-art; voice: 1960s commercial print
+shape: hard panels and square controls; no pills or organic contours
+palette: newsprint, process cyan, magenta, yellow, black keyline
+ornament: halftone screens and misregistered plates; original SVG only
+type: Lilita One display; Source Sans 3 for text, fields, and compact controls
+fidelity: costume plates and dots | standard single plate | whisper square ink
+modes: light/dark; densities: comfortable/compact; costume default
+use: entertainment, retail, expressive dashboards
+details: docs/pop-art-grammar.md; no remote assets or copied artwork
+never: speech balloons, starbursts, squiggles, dots under text

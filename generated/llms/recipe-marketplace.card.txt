@@ -18,4 +18,4 @@ Ornament: Era palette, price, and chips. Avoid: Pattern behind body text. Full f
 Deviations: deco|groovy|neon|mcm-atomic|memphis: Era character stays in palette, type, and one accent. Quiet cards inside compact density.
 Demo: demos/apps-dense/market/index.html (neutral, light, whisper).
 Same HTML for every era. Set data-era, data-mode, and data-fidelity-band on the root.
-Anatomy: references/anatomy.md. Component notes: references/llms/<component>.md.
+Read references/llms/<id>.md per component. Hero: references/hero.md unless whisper. Do not open anatomy.md.

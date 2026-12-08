@@ -828,6 +828,14 @@ export function decoDecoratorCss() {
     box-shadow: none;
     background-image: none;
   }
+  ${whisper(' .ew-ornament-divider')} {
+    display: block;
+    height: 1px;
+    margin: 24px auto;
+    max-width: 680px;
+    background: var(--ew-color-gold, var(--ew-color-border-strong));
+    opacity: 1;
+  }
 
   @media (max-width: 640px) {
     [data-era="deco"] .ew-hero { min-height: 0; padding: 28px 14px 36px; }

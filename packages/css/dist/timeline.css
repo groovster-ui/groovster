@@ -1,0 +1,25 @@
+/* GENERATED FILE — do not edit. Source: spec/. Run: pnpm gen */
+
+@layer components {
+  .ew-timeline {
+    /* anatomy: root, item, time, title, body */
+  }
+  .ew-timeline { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; min-width: 0; }
+  .ew-timeline__item { display: grid; gap: 2px; min-width: 0; padding-inline-start: 14px; border-inline-start: 2px solid var(--ew-color-border-strong); }
+  .ew-timeline__time { color: var(--ew-color-fg-muted); font-size: 0.85rem; }
+  .ew-timeline__title, .ew-timeline__body { margin: 0; }
+  .ew-timeline__title { font-weight: 700; }
+  .ew-timeline[data-size="sm"] { gap: 8px; }
+  /* spec variant variant=default */
+  .ew-timeline[data-variant="default"] { --ew-spec-variant-variant: default; }
+  .ew-timeline:not([data-variant]) { --ew-spec-variant-variant: default; }
+  .ew-timeline[data-size="sm"] { --ew-spec-size: sm; }
+  .ew-timeline[data-size="md"] { --ew-spec-size: md; }
+  .ew-timeline:not([data-size]) { --ew-spec-size: md; }
+  @media (prefers-reduced-motion: reduce) {
+    .ew-timeline, .ew-timeline *, .ew-timeline *::before, .ew-timeline *::after {
+      transition: none !important;
+      animation: none !important;
+    }
+  }
+}

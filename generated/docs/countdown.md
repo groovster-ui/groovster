@@ -7,7 +7,7 @@ Time left, with an urgent state that is not colour alone.
 ## Canonical HTML
 
 ```html
-<div class="ew-countdown"></div>
+<div class="ew-countdown">02:14</div>
 ```
 
 ## Imports

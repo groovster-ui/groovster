@@ -1,0 +1,48 @@
+{
+  "$schema": "../../../schema/tokens.schema.json",
+  "meta": { "tier": 1, "era": "pop-art", "mode": "light" },
+  "color": {
+    "newsprint": { "$type": "color", "$value": "#F4F1E4" },
+    "paper": { "$type": "color", "$value": "#FFFEF8" },
+    "ink": { "$type": "color", "$value": "#161616" },
+    "stamp": { "$type": "color", "$value": "#161616" },
+    "cyan": { "$type": "color", "$value": "#00AEEF" },
+    "magenta": { "$type": "color", "$value": "#FF3D8A" },
+    "yellow": { "$type": "color", "$value": "#FFE14A" },
+    "cyanDeep": { "$type": "color", "$value": "#005E86" },
+    "magentaDeep": { "$type": "color", "$value": "#9C1258" },
+    "screen": { "$type": "color", "$value": "#D4CFC2" },
+    "muted": { "$type": "color", "$value": "#4A463C" },
+    "accent": {
+      "solid": { "$type": "color", "$value": "{color.cyan}" },
+      "fg": { "$type": "color", "$value": "{color.stamp}" }
+    },
+    "danger": {
+      "solid": { "$type": "color", "$value": "#8E1530" },
+      "fg": { "$type": "color", "$value": "#FFF8F2" }
+    }
+  },
+  "space": {
+    "0": { "$type": "dimension", "$value": "0px" },
+    "1": { "$type": "dimension", "$value": "4px" },
+    "2": { "$type": "dimension", "$value": "8px" },
+    "3": { "$type": "dimension", "$value": "12px" },
+    "4": { "$type": "dimension", "$value": "16px" },
+    "5": { "$type": "dimension", "$value": "24px" },
+    "6": { "$type": "dimension", "$value": "32px" },
+    "7": { "$type": "dimension", "$value": "48px" },
+    "8": { "$type": "dimension", "$value": "64px" }
+  },
+  "radius": {
+    "none": { "$type": "dimension", "$value": "0px" },
+    "sm": { "$type": "dimension", "$value": "0px" },
+    "md": { "$type": "dimension", "$value": "0px" },
+    "lg": { "$type": "dimension", "$value": "0px" },
+    "pill": { "$type": "dimension", "$value": "0px" }
+  },
+  "font": {
+    "display": { "$type": "fontFamily", "$value": ["Lilita One", "Impact", "sans-serif"] },
+    "body": { "$type": "fontFamily", "$value": ["Source Sans 3", "system-ui", "sans-serif"] },
+    "mono": { "$type": "fontFamily", "$value": ["IBM Plex Mono", "monospace"] }
+  }
+}

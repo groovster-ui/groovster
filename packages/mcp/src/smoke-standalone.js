@@ -102,7 +102,7 @@ export async function smokeStandalone() {
   child.stdin.write(frame({ jsonrpc: '2.0', method: 'notifications/initialized' }));
   const listed = await request('tools/list', {});
   const names = listed.tools.map((tool) => tool.name).sort();
-  const expected = ['find_recipe', 'get_component', 'get_era_spec', 'install', 'list_eras', 'recommend', 'validate'];
+  const expected = ['find_recipe', 'get_component', 'get_era_spec', 'install', 'list_components', 'list_eras', 'recommend', 'validate'];
   if (names.join() !== expected.join()) {
     throw new Error(`Unexpected tools: ${names.join(', ')}`);
   }

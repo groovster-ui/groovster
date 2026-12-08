@@ -315,12 +315,26 @@ export function memphisDecoratorCss() {
   [data-era="memphis"] .ew-slider__control {
     -webkit-appearance: none;
     appearance: none;
-    height: 14px;
+    height: 28px;
     margin: 8px 0;
+    background: transparent;
+    border: 0;
+    border-radius: 0;
+    accent-color: var(--ew-color-blue);
+  }
+  [data-era="memphis"] .ew-slider__control::-webkit-slider-runnable-track {
+    box-sizing: border-box;
+    height: 14px;
     background: var(--ew-color-yellow);
     border: 3px solid var(--ew-color-ink);
     border-radius: 0;
-    accent-color: var(--ew-color-blue);
+  }
+  [data-era="memphis"] .ew-slider__control::-moz-range-track {
+    box-sizing: border-box;
+    height: 14px;
+    background: var(--ew-color-yellow);
+    border: 3px solid var(--ew-color-ink);
+    border-radius: 0;
   }
   /* WebKit and Firefox thumbs stay in separate rules. A grouped selector is dropped by the engine that does not know the other pseudo. */
   [data-era="memphis"] .ew-slider__control::-webkit-slider-thumb {
@@ -328,7 +342,7 @@ export function memphisDecoratorCss() {
     appearance: none;
     width: 30px;
     height: 26px;
-    margin-top: 0;
+    margin-top: -6px;
     border: 0;
     border-radius: 0;
     background-color: transparent;

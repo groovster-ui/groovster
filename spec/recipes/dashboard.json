@@ -26,7 +26,10 @@
       "neon",
       "bauhaus",
       "futurist",
-      "nordic"
+      "nordic",
+      "constructivist",
+      "de-stijl",
+      "pop-art"
     ],
     "avoid": []
   },
@@ -87,7 +90,8 @@
       "link"
     ],
     "optional": [
-      "menu"
+      "menu",
+      "chart"
     ]
   },
   "typography": {
@@ -119,7 +123,7 @@
     ],
     "avoid": [
       "Full-bleed costume hero.",
-      "Sparkline libraries.",
+      "Third-party chart libraries.",
       "Status shown only by color."
     ]
   },

@@ -75,13 +75,16 @@ fs.writeFileSync(path.join(typesApp, 'tsconfig.json'), JSON.stringify({
   },
   files: ['demo.tsx'],
 }));
-fs.writeFileSync(path.join(typesApp, 'demo.tsx'), `import { EraRoot, Button, Checkbox, Select } from '@groovster/react';
+fs.writeFileSync(path.join(typesApp, 'demo.tsx'), `import { EraRoot, Button, Checkbox, FilterGroup, Select } from '@groovster/react';
 export function Demo() {
   return (
     <EraRoot era="deco" fidelityBand="whisper">
       <Checkbox label="Accept" name="terms" />
       <Button variant="ghost">Save</Button>
       <Select label="Country"><option value="us">US</option></Select>
+      <FilterGroup open onToggle={(event) => { const open: boolean = event.currentTarget.open; void open; }} ref={(node) => { if (node) node.open = true; }}>
+        <summary>Condition</summary><p>Used</p>
+      </FilterGroup>
     </EraRoot>
   );
 }
