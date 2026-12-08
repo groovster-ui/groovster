@@ -1,0 +1,58 @@
+name: Art direction generation (isolated review branch)
+on:
+  push:
+    branches: [design/art-direction-generation-2026-12]
+    paths: ['.github/workflows/art-direction-generation.yml']
+permissions:
+  contents: write
+jobs:
+  generate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm gen
+      - run: pnpm check && pnpm perf:check
+      - run: pnpm exec playwright install --with-deps chromium
+      - name: Check dialect illustration layering
+        run: node --test --test-name-pattern='MCM and Organic artwork' tests/unit/visual-geometry.test.mjs
+      - name: Commit deterministic generated outputs
+        run: |
+          git add -u
+          if ! git diff --cached --quiet; then
+            git -c user.name='groovster-audit[bot]' -c user.email='groovster-audit[bot]@users.noreply.github.com' commit -m 'Regenerate distribution for artistic refinement'
+          fi
+          git push origin HEAD:refs/heads/design/art-direction-generation-2026-12
+      - name: Capture targeted review evidence
+        run: |
+          node --input-type=module <<'JS'
+          import fs from 'node:fs';
+          import { chromium } from 'playwright';
+          import { serveFixtures } from './tests/helpers/fixture-server.mjs';
+          const server=await serveFixtures(process.cwd(),{directoryIndex:true});
+          const base='http://127.0.0.1:'+server.address().port;
+          const browser=await chromium.launch();
+          const page=await browser.newPage({viewport:{width:1280,height:900},deviceScaleFactor:1,reducedMotion:'reduce'});
+          fs.mkdirSync('art-direction-review',{recursive:true});
+          try {
+            for (const [era,dialect] of [['mcm-atomic',''],['mcm-atomic','mcm'],['mcm-atomic','organic'],['memphis',''],['memphis','new-wave'],['neon','miami'],['neon','synthwave']]) {
+              for (const mode of ['light','dark']) for (const width of [1280,390]) {
+                await page.setViewportSize({width,height:width===390?844:900});
+                await page.goto(base+'/demos/recipes/editorial/index.html?embed=1&era='+era+'&dialect='+dialect+'&mode='+mode+'&band=costume',{waitUntil:'load'});
+                await page.evaluate(()=>document.fonts.ready);
+                await page.screenshot({path:'art-direction-review/'+[era,dialect||'default',mode,width].join('-')+'.jpg',type:'jpeg',quality:80});
+              }
+            }
+          } finally { await browser.close(); server.close(); }
+          JS
+          git add -f art-direction-review
+          if ! git diff --cached --quiet; then
+            git -c user.name='groovster-audit[bot]' -c user.email='groovster-audit[bot]@users.noreply.github.com' commit -m 'Capture targeted visual evidence'
+            git push origin HEAD:refs/heads/design/art-direction-generation-2026-12
+          fi
