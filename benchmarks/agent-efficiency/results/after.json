@@ -7,8 +7,8 @@
     "liveAgents": "not invoked by this function"
   },
   "css": {
-    "fullBundleBytes": 563015,
-    "fullBundleGzip": 80353,
+    "fullBundleBytes": 565502,
+    "fullBundleGzip": 80719,
     "selectiveSwissMarketingBytes": 31415,
     "selectiveSwissMarketingGzip": 5921,
     "selectiveFiles": [
@@ -85,9 +85,9 @@
           "note": "llms.txt, the recipe card, and the component files the card names."
         },
         "skill": {
-          "chars": 8861,
-          "bytes": 8869,
-          "heuristicTokens": 3157,
+          "chars": 9562,
+          "bytes": 9570,
+          "heuristicTokens": 3421,
           "files": [
             "skills/groovster/SKILL.md",
             "skills/groovster/references/recipes.txt",
@@ -131,9 +131,9 @@
           "note": "Tool schema once, recommend, and get_component for each required widget. Extra files only when the brief omits layout or hero HTML."
         },
         "skillMcp": {
-          "chars": 8129,
-          "bytes": 8133,
-          "heuristicTokens": 3565,
+          "chars": 8834,
+          "bytes": 8838,
+          "heuristicTokens": 3830,
           "files": [
             "skills/groovster/SKILL.md"
           ],
@@ -162,8 +162,8 @@
           "files": [
             {
               "href": "packages/css/dist/era-widgets.css",
-              "bytes": 563015,
-              "gzip": 80353
+              "bytes": 565502,
+              "gzip": 80719
             },
             {
               "href": "demos/recipes/shared/shell.css",
@@ -171,7 +171,7 @@
               "gzip": 1707
             }
           ],
-          "bytes": 568746
+          "bytes": 571233
         }
       }
     },
@@ -210,9 +210,9 @@
           "note": "Tailwind docs are not vendored. Pretrained utility knowledge is not measured."
         },
         "docs": {
-          "chars": 11117,
-          "bytes": 11129,
-          "heuristicTokens": 4116,
+          "chars": 11135,
+          "bytes": 11147,
+          "heuristicTokens": 4122,
           "files": [
             "llms.txt",
             "generated/llms/recipe-dashboard.card.txt",
@@ -241,9 +241,9 @@
           "note": "llms.txt, the recipe card, and the component files the card names."
         },
         "skill": {
-          "chars": 11025,
-          "bytes": 11033,
-          "heuristicTokens": 3976,
+          "chars": 11744,
+          "bytes": 11752,
+          "heuristicTokens": 4246,
           "files": [
             "skills/groovster/SKILL.md",
             "skills/groovster/references/recipes.txt",
@@ -294,9 +294,9 @@
           "note": "Tool schema once, recommend, and get_component for each required widget. Extra files only when the brief omits layout or hero HTML."
         },
         "skillMcp": {
-          "chars": 9753,
-          "bytes": 9759,
-          "heuristicTokens": 4332,
+          "chars": 10458,
+          "bytes": 10464,
+          "heuristicTokens": 4597,
           "files": [
             "skills/groovster/SKILL.md"
           ],
@@ -328,8 +328,8 @@
           "files": [
             {
               "href": "packages/css/dist/era-widgets.css",
-              "bytes": 563015,
-              "gzip": 80353
+              "bytes": 565502,
+              "gzip": 80719
             },
             {
               "href": "demos/recipes/shared/shell.css",
@@ -337,7 +337,7 @@
               "gzip": 1707
             }
           ],
-          "bytes": 568746
+          "bytes": 571233
         }
       }
     },
@@ -376,9 +376,9 @@
           "note": "Tailwind docs are not vendored. Pretrained utility knowledge is not measured."
         },
         "docs": {
-          "chars": 11378,
-          "bytes": 11390,
-          "heuristicTokens": 4230,
+          "chars": 11396,
+          "bytes": 11408,
+          "heuristicTokens": 4236,
           "files": [
             "llms.txt",
             "generated/llms/recipe-commerce.card.txt",
@@ -409,9 +409,9 @@
           "note": "llms.txt, the recipe card, and the component files the card names."
         },
         "skill": {
-          "chars": 11286,
-          "bytes": 11294,
-          "heuristicTokens": 4090,
+          "chars": 12005,
+          "bytes": 12013,
+          "heuristicTokens": 4360,
           "files": [
             "skills/groovster/SKILL.md",
             "skills/groovster/references/recipes.txt",
@@ -464,9 +464,9 @@
           "note": "Tool schema once, recommend, and get_component for each required widget. Extra files only when the brief omits layout or hero HTML."
         },
         "skillMcp": {
-          "chars": 10051,
-          "bytes": 10055,
-          "heuristicTokens": 4491,
+          "chars": 10756,
+          "bytes": 10760,
+          "heuristicTokens": 4756,
           "files": [
             "skills/groovster/SKILL.md"
           ],
@@ -498,8 +498,8 @@
           "files": [
             {
               "href": "packages/css/dist/era-widgets.css",
-              "bytes": 563015,
-              "gzip": 80353
+              "bytes": 565502,
+              "gzip": 80719
             },
             {
               "href": "demos/recipes/shared/shell.css",
@@ -507,7 +507,7 @@
               "gzip": 1707
             }
           ],
-          "bytes": 568746
+          "bytes": 571233
         }
       }
     },
@@ -546,9 +546,9 @@
           "note": "Tailwind docs are not vendored. Pretrained utility knowledge is not measured."
         },
         "docs": {
-          "chars": 12698,
-          "bytes": 12710,
-          "heuristicTokens": 4776,
+          "chars": 12716,
+          "bytes": 12728,
+          "heuristicTokens": 4782,
           "files": [
             "llms.txt",
             "generated/llms/recipe-hospitality.card.txt",
@@ -583,9 +583,9 @@
           "note": "llms.txt, the recipe card, and the component files the card names."
         },
         "skill": {
-          "chars": 12606,
-          "bytes": 12614,
-          "heuristicTokens": 4636,
+          "chars": 13325,
+          "bytes": 13333,
+          "heuristicTokens": 4906,
           "files": [
             "skills/groovster/SKILL.md",
             "skills/groovster/references/recipes.txt",
@@ -644,9 +644,9 @@
           "note": "Tool schema once, recommend, and get_component for each required widget. Extra files only when the brief omits layout or hero HTML."
         },
         "skillMcp": {
-          "chars": 11089,
-          "bytes": 11093,
-          "heuristicTokens": 5037,
+          "chars": 11794,
+          "bytes": 11798,
+          "heuristicTokens": 5302,
           "files": [
             "skills/groovster/SKILL.md"
           ],
@@ -680,8 +680,8 @@
           "files": [
             {
               "href": "packages/css/dist/era-widgets.css",
-              "bytes": 563015,
-              "gzip": 80353
+              "bytes": 565502,
+              "gzip": 80719
             },
             {
               "href": "demos/recipes/shared/shell.css",
@@ -689,7 +689,7 @@
               "gzip": 1707
             }
           ],
-          "bytes": 568746
+          "bytes": 571233
         }
       }
     },
@@ -751,9 +751,9 @@
           "note": "llms.txt, the recipe card, and the component files the card names."
         },
         "skill": {
-          "chars": 7744,
-          "bytes": 7749,
-          "heuristicTokens": 2722,
+          "chars": 8445,
+          "bytes": 8450,
+          "heuristicTokens": 2986,
           "files": [
             "skills/groovster/SKILL.md",
             "skills/groovster/references/recipes.txt",
@@ -792,9 +792,9 @@
           "note": "Tool schema once, recommend, and get_component for each required widget. Extra files only when the brief omits layout or hero HTML."
         },
         "skillMcp": {
-          "chars": 7615,
-          "bytes": 7620,
-          "heuristicTokens": 3252,
+          "chars": 8320,
+          "bytes": 8325,
+          "heuristicTokens": 3517,
           "files": [
             "skills/groovster/SKILL.md"
           ],
@@ -822,8 +822,8 @@
           "files": [
             {
               "href": "packages/css/dist/era-widgets.css",
-              "bytes": 563015,
-              "gzip": 80353
+              "bytes": 565502,
+              "gzip": 80719
             },
             {
               "href": "demos/apps-dense/shared/layout.css",
@@ -831,7 +831,7 @@
               "gzip": 777
             }
           ],
-          "bytes": 565192
+          "bytes": 567679
         }
       }
     },
@@ -870,9 +870,9 @@
           "note": "Tailwind docs are not vendored. Pretrained utility knowledge is not measured."
         },
         "docs": {
-          "chars": 12636,
-          "bytes": 12650,
-          "heuristicTokens": 4702,
+          "chars": 12654,
+          "bytes": 12668,
+          "heuristicTokens": 4708,
           "files": [
             "llms.txt",
             "generated/llms/recipe-editorial.card.txt",
@@ -907,9 +907,9 @@
           "note": "llms.txt, the recipe card, and the component files the card names."
         },
         "skill": {
-          "chars": 12544,
-          "bytes": 12554,
-          "heuristicTokens": 4562,
+          "chars": 13263,
+          "bytes": 13273,
+          "heuristicTokens": 4832,
           "files": [
             "skills/groovster/SKILL.md",
             "skills/groovster/references/recipes.txt",
@@ -968,9 +968,9 @@
           "note": "Tool schema once, recommend, and get_component for each required widget. Extra files only when the brief omits layout or hero HTML."
         },
         "skillMcp": {
-          "chars": 10804,
-          "bytes": 10808,
-          "heuristicTokens": 4904,
+          "chars": 11509,
+          "bytes": 11513,
+          "heuristicTokens": 5169,
           "files": [
             "skills/groovster/SKILL.md"
           ],
@@ -1004,8 +1004,8 @@
           "files": [
             {
               "href": "packages/css/dist/era-widgets.css",
-              "bytes": 563015,
-              "gzip": 80353
+              "bytes": 565502,
+              "gzip": 80719
             },
             {
               "href": "demos/recipes/shared/shell.css",
@@ -1013,7 +1013,7 @@
               "gzip": 1707
             }
           ],
-          "bytes": 568746
+          "bytes": 571233
         }
       }
     }

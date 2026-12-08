@@ -4,7 +4,8 @@ description: >-
   Builds distinctive, responsive, accessible websites with Groovster era skins
   and website recipes. Use when the user asks for a website, landing page,
   magazine, festival, shop, hotel, booking flow, dashboard, chat, or a visual
-  era such as art deco, synthwave, Memphis, mid-century, or groovy. Works without
+  era such as art deco, synthwave, Memphis, mid-century, groovy, Nordic,
+  Futurist, Folklore, Bauhaus, Swiss, or Art Nouveau. Works without
   an account, API key, or frontend framework.
 ---
 
@@ -22,6 +23,16 @@ Groovster skins HTML. Do not add React, Tailwind, or a component library. One HT
 6. Stack below 800px. Do not set `outline: none`.
 7. Check: one `h1`, visible labels, native buttons and dialogs, no remote images or fonts, fictional payments labeled as fictional.
 8. Switch `data-era` on that same tree. Do not fork the HTML per era.
+
+## Era and fidelity
+
+Eras: `art-nouveau`, `bauhaus`, `deco`, `folklore`, `futurist`, `groovy`, `mcm-atomic`, `memphis`, `neon`, `neutral`, `nordic`, `swiss`.
+
+Pick one recipe: `chat`, `commerce`, `dashboard`, `editorial`, `event`, `hospitality`, `mail`, `marketing`, `marketplace`, `personal`, `streaming`.
+
+Bands: `whisper`, `standard`, `costume`. Costume is the default when the attribute is absent. Optional `data-dialect` selects a substyle named on that era's card. Omit it for the default.
+
+Costume heroes keep one structure: backdrop, stage, and panel. Read `references/hero.md` for that tree. Each era's CSS places it. Dashboards omit `.ew-hero`.
 
 ## CSS
 

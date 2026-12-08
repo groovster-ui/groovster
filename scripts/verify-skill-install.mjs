@@ -44,7 +44,8 @@ try {
   for (const item of installed) {
     const skill = fs.readFileSync(path.join(item.dest, 'SKILL.md'), 'utf8');
     if (!skill.startsWith('---\nname: groovster\n')) throw new Error(`${item.platform} skill frontmatter`);
-    for (const id of ['editorial', 'event', 'commerce', 'hospitality', 'dashboard']) {
+    const recipeIds = fs.readdirSync(path.join(repo, 'spec/recipes')).filter((name) => name.endsWith('.json')).map((name) => name.slice(0, -5));
+    for (const id of recipeIds) {
       const ref = path.join(item.dest, 'references', `${id}.md`);
       if (!fs.existsSync(ref)) throw new Error(`missing ${item.platform} reference ${id}`);
     }

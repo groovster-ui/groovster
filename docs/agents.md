@@ -36,7 +36,7 @@ Hard widgets (tabs, select, menu, popover, tooltip, toast, slider) need `package
 
 Optional. The server is `packages/mcp/src/server.js` over stdio.
 
-Call `recommend` once. The reply includes the era, fidelity, sections, components, layout, and accessibility rules, plus hero HTML when the page is not whisper. Do not open the recipe card after that. Call `get_component` only for a widget you are about to write. Call `list_components` only to find an id. Call `validate` with the recipe id when the page is drafted.
+Call `recommend` once. The reply includes the era, fidelity, sections, components, layout, and accessibility rules, plus hero HTML when the page is not whisper. Do not open the recipe card after that. Call `get_component` only for a widget you are about to write. Call `list_components` only to find an id. `find_recipe` ranks recipes when you already know the product and want the other hits. Call `validate` with the recipe id when the page is drafted.
 
 ## Limits
 
