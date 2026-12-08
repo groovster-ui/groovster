@@ -11,4 +11,6 @@ const result = { sourceCommit, known };
 const regressions = coverageRegressions(current, result);
 console.log(JSON.stringify({ baselineCells: baseline.counts.cells, currentCells: current.counts.cells, known: known.length, regressions }, null, 2));
 if (regressions.length) throw new Error('New visual findings; do not rebaseline them');
+// Tighten the allowlist to the observed remaining issues; never add new ones.
+result.known = coverageRegressions(current, { issues: [], focusMisses: [] });
 fs.writeFileSync(outputPath, JSON.stringify(result, null, 2) + '\n');

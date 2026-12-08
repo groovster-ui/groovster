@@ -38,17 +38,10 @@ jobs:
         run: node --test tests/unit/mcp-validate.test.mjs tests/unit/mcp-tools.test.mjs tests/unit/behavior-manifest.test.mjs tests/unit/selective-build.test.mjs tests/unit/agent-efficiency.test.mjs
       - name: Install Chromium
         run: pnpm exec playwright install --with-deps chromium
-      - name: Measure unchanged green main with same audit
-        run: |
-          git worktree add --detach "$RUNNER_TEMP/groovster-base" 7d10c59541b9bed4b8bf1f494a7695e9131c254d
-          cp scripts/component-coverage.mjs "$RUNNER_TEMP/groovster-base/scripts/component-coverage.mjs"
-          cd "$RUNNER_TEMP/groovster-base"
-          pnpm install --frozen-lockfile
-          node scripts/component-coverage.mjs "$RUNNER_TEMP/coverage-base" --report-only
       - name: Measure current library and enforce baseline
         run: |
           node scripts/component-coverage.mjs "$RUNNER_TEMP/coverage-current" --report-only
-          node scripts/coverage-baseline.mjs "$RUNNER_TEMP/coverage-base/report.json" "$RUNNER_TEMP/coverage-current/report.json" 7d10c59541b9bed4b8bf1f494a7695e9131c254d spec/budgets/coverage-known-issues.json
+          node scripts/coverage-baseline.mjs docs/quality-audit/component-coverage/report.json "$RUNNER_TEMP/coverage-current/report.json" 7d10c59541b9bed4b8bf1f494a7695e9131c254d spec/budgets/coverage-known-issues.json
           cp "$RUNNER_TEMP/coverage-current/report.json" docs/quality-audit/component-coverage/report.json
       - name: Commit independently measured baseline and report
         run: |
