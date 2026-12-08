@@ -42,7 +42,7 @@ export function decoDialectCss(id) {
     + '  '+s+' :is(.ew-card,.ew-dialog,.ew-media-card) { border-radius: 4px; }\n'
     + '  '+s+' .ew-card__header { border-block-end: 3px double var(--ew-color-border-strong); }\n'
     + '  '+s+' .ew-table th { letter-spacing: .08em; }\n'
-    + '  '+muted(id,'riviera',' .ew-hero__backdrop')+' { background: none; }\n';
+    + '  '+muted(id,'riviera',' .ew-hero__backdrop')+' { background: none; display: none; }\n';
 }
 
 export function groovyDialectCss(id) {
