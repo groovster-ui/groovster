@@ -129,6 +129,10 @@ jobs:
       - name: Market grid
         run: pnpm test:market
 
+      - name: Reference applications
+        timeout-minutes: 10
+        run: pnpm test:reference
+
       - name: Verify Swiss and Bauhaus browser demos
         timeout-minutes: 5
         run: pnpm test:modernist
