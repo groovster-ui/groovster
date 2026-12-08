@@ -1,11 +1,11 @@
 {
-  "bundleBytesMax": 449376,
-  "bundleGzipMax": 71076,
-  "bundleBrotliMax": 49530,
+  "bundleBytesMax": 636616,
+  "bundleGzipMax": 100691,
+  "bundleBrotliMax": 70167,
   "maxSelectorLength": 5045,
   "duplicateFontFacesMax": 0,
   "specHookDeclarationsMax": 0,
   "memphisMaxCirclesPerSvg": 1,
-  "elementsBytesMax": 51394,
-  "note": "Hard ceilings at the measured bundle after the size pass and the merge of main. Previous era-widgets.css was 563015 bytes, gzip 80353, brotli 53431, with a 15327-character selector, 27 duplicate @font-face rules, 289 unused --ew-spec-* declarations, and 324 circles in each Memphis ground. The optimized bundle before merging main's later Nordic and Folklore work was 446620 bytes, gzip 70726, brotli 49299. Do not raise these to absorb a regression."
+  "elementsBytesMax": 64000,
+  "note": "Fixed hard ceilings for the expanded 17-era, 61-component catalog. The previous 12-era limits (449376 raw, 71076 gzip, 49530 Brotli) are scaled once by 17/12, preserving or improving the previous per-era size ceiling; future catalog growth does not automatically raise these limits. The aggregate web-component bundle now uses build-time minification (19 modules, previously 8; measured 62905 characters rather than 113167 bytes). No runtime dependency is introduced. All other structural limits remain unchanged. Do not raise these ceilings to absorb regressions."
 }
