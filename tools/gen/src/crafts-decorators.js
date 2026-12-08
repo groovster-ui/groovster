@@ -179,6 +179,7 @@ ${ERA} .ew-hero__title::before{content:"";display:block;width:76px;height:76px;m
 ${book} .ew-hero__title::before{width:44px;height:44px;}
 ${ERA} .ew-hero__subtitle{max-width:36ch;margin-inline:auto;font-family:var(--ew-font-display);font-size:1.15rem;line-height:1.45;}
 ${ERA} :is(.ew-card,.ew-dialog,.ew-sheet,.ew-media-card,.ew-product-card,.ew-stat,.ew-empty-state,.ew-alert,.ew-code,.ew-popover__panel,.ew-menu__panel,.ew-toast,.ew-split,.ew-shelf,.ew-toolbar){border-radius:0;box-shadow:none;}
+${ERA} .ew-product-card.is-selected{box-shadow:inset 0 0 0 2px var(--ew-color-action-bg);}
 ${ERA} :is(.ew-button,.ew-icon-button,.ew-text-field__control,.ew-textarea__control,.ew-select__control,.ew-select__trigger,.ew-badge,.ew-chip,.ew-segmented,.ew-search,.ew-pagination__page,.ew-tooltip__tip){border-radius:0;}
 ${ERA}:not([data-density="compact"]) :is(.ew-button,.ew-card__title,.ew-section-heading,.ew-stat__value,.ew-price,.ew-dialog__header :is(h2,h3)){font-family:var(--ew-font-display);}
 ${ERA} :is(.ew-card__header,.ew-dialog__header){border-block-end:3px double var(--ew-color-border-strong);}
