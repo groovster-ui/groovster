@@ -94,6 +94,10 @@ jobs:
         timeout-minutes: 10
         run: pnpm test:unit
 
+      - name: Playground browser tests
+        timeout-minutes: 15
+        run: pnpm exec playwright install --with-deps chromium && node scripts/playground-browser.mjs
+
       - name: Package size check
         timeout-minutes: 5
         run: pnpm sizes:check
