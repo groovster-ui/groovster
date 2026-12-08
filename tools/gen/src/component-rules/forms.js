@@ -225,8 +225,8 @@ export function selectCss(cls) {
   }
   .${cls}__label { font-size: 14px; font-weight: 600; color: var(--ew-color-fg-default); }
   .${cls}__control {
-    appearance: none;
-    padding: var(--ew-field-padding-y, 8px) 36px var(--ew-field-padding-y, 8px) var(--ew-field-padding-x, 12px);
+    appearance: auto;
+    padding-block: var(--ew-field-padding-y, 8px); padding-inline: var(--ew-field-padding-x, 12px) 36px;
     border: var(--ew-structure-field-border-width, 1px) var(--ew-structure-field-border-style, solid) var(--ew-color-field-border);
     border-radius: var(--ew-structure-field-radius, 8px);
     background: var(--ew-color-field-bg);
@@ -234,14 +234,16 @@ export function selectCss(cls) {
     min-width: 0; max-width: 100%; width: 100%; box-sizing: border-box;
   }
   .${cls}__trigger {
-    appearance: none; text-align: start; cursor: pointer; font: inherit;
-    padding: var(--ew-field-padding-y, 8px) 36px var(--ew-field-padding-y, 8px) var(--ew-field-padding-x, 12px);
+    appearance: none; position: relative; text-align: start; cursor: pointer; font: inherit;
+    padding-block: var(--ew-field-padding-y, 8px); padding-inline: var(--ew-field-padding-x, 12px) 36px;
     border: var(--ew-structure-field-border-width, 1px) var(--ew-structure-field-border-style, solid) var(--ew-color-field-border);
     border-radius: var(--ew-structure-field-radius, 8px);
     background: var(--ew-color-field-bg); color: var(--ew-color-fg-default);
     min-width: 0; max-width: 100%; width: 100%; box-sizing: border-box;
     anchor-name: --ew-select-trigger;
   }
+  .${cls}__trigger::after { content: ""; position: absolute; inset-inline-end: 14px; inset-block-start: 50%; width: 8px; height: 8px; border: solid currentColor; border-width: 0 2px 2px 0; transform: translateY(-75%) rotate(45deg); pointer-events: none; }
+  .${cls}__trigger[aria-expanded="true"]::after { transform: translateY(-25%) rotate(225deg); }
   .${cls}__trigger:hover, .${cls}__control:hover { border-color: color-mix(in oklch, var(--ew-color-action-bg) 45%, var(--ew-color-field-border, currentColor)); }
   .${cls}__trigger:focus-visible, .${cls}__control:focus-visible {
     outline: 2px solid var(--ew-color-field-focus); outline-offset: 1px;

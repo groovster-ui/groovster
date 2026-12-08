@@ -8,6 +8,7 @@ function futuristComposition(id) {
   const e = scope(id);
   const shadow = costumeSel(id, ' .ew-button:not([data-variant="ghost"])');
   return '  '+e+' .ew-hero__stage { width: 56%; clip-path: polygon(22% 0, 100% 0, 100% 100%, 0 100%); }\n'
+    + '  @media (max-width:620px) { '+e+' .ew-hero__stage { width: 100%; clip-path: none; } }\n'
     + '  '+shadow+' { box-shadow: 4px 4px 0 var(--ew-color-fg-default); }\n';
 }
 

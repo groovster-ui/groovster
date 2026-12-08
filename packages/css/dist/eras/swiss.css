@@ -243,7 +243,6 @@
   [data-era="swiss"] .ew-code, [data-era="swiss"] .ew-code code { font-family: var(--ew-font-mono, ui-monospace, monospace); }
   [data-era="swiss"] .ew-skeleton { background: color-mix(in oklch, var(--ew-color-fg-muted) 18%, var(--ew-color-bg-surface)); }
   [data-era="swiss"] .ew-empty-state { border: 1px dashed var(--ew-color-border-subtle); }
-  [data-era="swiss"] .ew-meter__bar, [data-era="swiss"] .ew-progress__bar { border-radius: 999px; }
   [data-era="swiss"] .ew-tree [aria-selected="true"], [data-era="swiss"] .ew-stepper__step[aria-current="step"] { font-weight: 700; }
 
   [data-era="swiss"] :is(.ew-chip, .ew-badge, .ew-segmented, .ew-search, .ew-toolbar, .ew-code, .ew-table) { border-radius: 0; }

@@ -16,7 +16,6 @@ export function appEraCss(eraId) {
   ${e} .ew-code, ${e} .ew-code code { font-family: var(--ew-font-mono, ui-monospace, monospace); }
   ${e} .ew-skeleton { background: color-mix(in oklch, var(--ew-color-fg-muted) 18%, var(--ew-color-bg-surface)); }
   ${e} .ew-empty-state { border: 1px dashed var(--ew-color-border-subtle); }
-  ${e} .ew-meter__bar, ${e} .ew-progress__bar { border-radius: ${eraId === 'pop-art' ? '0' : '999px'}; }
   ${e} .ew-tree [aria-selected="true"], ${e} .ew-stepper__step[aria-current="step"] { font-weight: 700; }`;
   const look = {
     deco: `
@@ -62,7 +61,7 @@ export function appEraCss(eraId) {
   ${e} .ew-table th { border-bottom: 2px solid var(--ew-color-fg-default); }
   ${e} :is(.ew-stat__value, .ew-price, .ew-pagination__page[aria-current="page"]) { color: var(--ew-color-action-bg); }`,
     neutral: `
-  ${e} .ew-hero { min-height: min(42vh, 420px); display: grid; align-items: center; padding: clamp(28px, 5vw, 64px); background: var(--ew-color-bg-surface); border-bottom: 1px solid var(--ew-color-border-subtle); }
+  ${e} .ew-hero { min-height: min(42vh, 420px); display: grid; align-items: center; padding: clamp(28px, 5vw, 64px); background: linear-gradient(var(--ew-color-bg-surface),var(--ew-color-bg-page)); border-bottom: 1px solid var(--ew-color-border-subtle); }
   ${e} .ew-hero__content { display: grid; gap: 12px; justify-items: start; }
   ${e} .ew-hero__title { font-size: clamp(2.5rem, 5vw, 4.25rem); letter-spacing: -0.04em; line-height: 1.05; max-width: 16ch; margin: 0; }
   ${e} .ew-hero__subtitle { max-width: 48ch; font-size: 1.125rem; margin: 0; }

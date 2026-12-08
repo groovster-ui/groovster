@@ -202,7 +202,7 @@ export function destijlDecoratorCss() {
     width: 8px; height: 8px; border: 0 solid var(--ew-color-action-fg); background: var(--ew-color-action-fg); transform: scale(0);
   }
   ${e} .ew-checkbox__control:checked + .ew-checkbox__box::after { transform: scale(1); }
-  ${e} .ew-radio__disc, ${e} .ew-radio__disc::after { border-radius: 0; }
+  ${e} .ew-radio__disc, ${e} .ew-radio__disc::after { border-radius: 50%; }
   ${e} .ew-slider__control {
     appearance: none; height: 4px; border-radius: 0; background: var(--ew-color-fg-default); accent-color: var(--ew-color-primary-red);
   }
@@ -342,7 +342,7 @@ export function destijlDecoratorCss() {
   ${e} .ew-media-card__progress { height: 6px; background: var(--ew-color-primary-red); }
   ${e} .ew-nav-rail__item[aria-current="page"] {
     background: transparent;
-    box-shadow: inset var(--stijl-thick) 0 0 var(--ew-color-fg-default);
+    box-shadow: inset var(--stijl-mid) 0 0 var(--ew-color-fg-default);
   }
   ${e} .ew-pagination__page[aria-current="page"] { background: var(--ew-color-primary-yellow); color: #141413; box-shadow: none; }
   ${e} .ew-ornament-divider { height: var(--stijl-hair); background: var(--ew-color-fg-default); }
