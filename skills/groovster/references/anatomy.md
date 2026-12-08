@@ -5,7 +5,7 @@ GENERATED FILE — do not edit. Source: spec/recipes/. Run: pnpm gen
 Canonical HTML only. Load the section you are writing. Full notes are in references/llms/<id>.md.
 Set data-era on a root. Fidelity bands: whisper, standard, costume.
 One hero tree for every era. Era CSS places the backdrop, stage, and panel.
-Hard widgets need @groovster/elements/era-elements.js: ew-tabs, ew-select, ew-menu, ew-popover, ew-tooltip, ew-toast-region, ew-slider.
+Hard widgets need dist/era-elements.js (export @groovster/elements/era-elements.js): ew-tabs, ew-select, ew-menu, ew-popover, ew-tooltip, ew-toast-region, ew-slider.
 
 ## hero
 
@@ -92,7 +92,7 @@ Hard widgets need @groovster/elements/era-elements.js: ew-tabs, ew-select, ew-me
 ## countdown
 
 ```html
-<div class="ew-countdown">02:14</div>
+<div class="ew-countdown"></div>
 ```
 ## density
 
@@ -116,7 +116,7 @@ Hard widgets need @groovster/elements/era-elements.js: ew-tabs, ew-select, ew-me
 ## filter-group
 
 ```html
-<details class="ew-filter-group" open><summary>Color</summary><div class="ew-filter-group__row"><span>Red</span><span>4</span></div></details>
+<div class="ew-filter-group"></div>
 ```
 ## icon-button
 
@@ -184,12 +184,12 @@ Hard widgets need @groovster/elements/era-elements.js: ew-tabs, ew-select, ew-me
 ## price
 
 ```html
-<div class="ew-price"><span class="ew-price__was">$48</span> $36 <span class="ew-price__note">Member</span></div>
+<div class="ew-price"></div>
 ```
 ## product-card
 
 ```html
-<div class="ew-product-card"><div class="ew-product-card__media"></div><h3 class="ew-product-card__title">Ceramic lamp</h3><p class="ew-price ew-product-card__price">$36</p><p class="ew-product-card__meta">In stock</p></div>
+<div class="ew-product-card"></div>
 ```
 ## radio
 
@@ -203,7 +203,7 @@ Hard widgets need @groovster/elements/era-elements.js: ew-tabs, ew-select, ew-me
 ## rating
 
 ```html
-<div class="ew-rating"><span class="ew-rating__stars" aria-label="4 out of 5"></span><span class="ew-rating__count">4</span></div>
+<div class="ew-rating"></div>
 ```
 ## search
 
@@ -229,12 +229,12 @@ Hard widgets need @groovster/elements/era-elements.js: ew-tabs, ew-select, ew-me
 ## sheet
 
 ```html
-<div class="ew-sheet"><div class="ew-sheet__head"><strong>Details</strong></div><div class="ew-sheet__body"><p>The piece on the table.</p></div></div>
+<div class="ew-sheet"><div class="ew-sheet__head"></div><div class="ew-sheet__body"></div></div>
 ```
 ## shelf
 
 ```html
-<section class="ew-shelf" aria-label="Continue"><h2 class="ew-shelf__title ew-title--section">Continue</h2><div class="ew-shelf__row" tabindex="0"><a class="ew-media-card" data-ratio="wide" href="#night"><span class="ew-media-card__title">Night</span></a><a class="ew-media-card" data-ratio="wide" href="#day"><span class="ew-media-card__title">Day</span></a></div></section>
+<section class="ew-shelf" aria-label="Continue"><h2 class="ew-shelf__title ew-title--section">Continue</h2><div class="ew-shelf__row" tabindex="0"></div></section>
 ```
 ## skeleton
 
@@ -253,7 +253,7 @@ Hard widgets need @groovster/elements/era-elements.js: ew-tabs, ew-select, ew-me
 ## split
 
 ```html
-<div class="ew-split"><div class="ew-split__side"><p>Notes</p></div><div class="ew-split__main"><p>The piece on the table.</p></div></div>
+<div class="ew-split"><div class="ew-split__side"></div><div class="ew-split__main"></div></div>
 ```
 ## stat
 
@@ -305,12 +305,13 @@ Hard widgets need @groovster/elements/era-elements.js: ew-tabs, ew-select, ew-me
 ## toast
 
 ```html
-<ew-toast-region class="ew-toast-region" aria-live="polite"><div class="ew-toast" role="status" data-variant="info"><strong class="ew-toast__title">Saved</strong><p class="ew-toast__body">Draft stored on this device.</p></div></ew-toast-region>
+<ew-toast-region class="ew-toast-region" aria-live="polite"></ew-toast-region>
+<!-- region.show({ title, body, variant }) -->
 ```
 ## toolbar
 
 ```html
-<header><div class="ew-toolbar" role="toolbar" aria-label="Mailbox" data-sticky="true"><div class="ew-toolbar__start"><button type="button" class="ew-button" data-variant="ghost">Inbox</button></div><div class="ew-toolbar__center"><span class="ew-title--panel">Mailbox</span></div><div class="ew-toolbar__end"><button type="button" class="ew-icon-button" aria-label="Compose"><span class="ew-icon-button__icon" aria-hidden="true">+</span></button></div></div></header>
+<header><div class="ew-toolbar" role="toolbar" aria-label="Mailbox" data-sticky="true"><div class="ew-toolbar__start"></div><div class="ew-toolbar__center"></div><div class="ew-toolbar__end"></div></div></header>
 ```
 ## tooltip
 

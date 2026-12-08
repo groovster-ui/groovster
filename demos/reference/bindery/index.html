@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bindery desk — Groovster Arts &amp; Crafts reference</title>
+<link rel="stylesheet" href="../../../packages/css/dist/era-widgets.css"><link rel="stylesheet" href="../crafts.css"><script src="../crafts.js" defer></script>
+</head><body><div class="ew-root" data-era="arts-and-crafts" data-dialect="book" data-mode="light" data-fidelity-band="whisper" data-density="compact">
+<a class="ew-link ac-skip" href="#main">Skip to content</a>
+<div class="ac-wrap"><header class="ac-header"><strong class="ac-brand">Bindery desk</strong>
+<nav class="ac-nav" aria-label="Primary"><a class="ew-link" href="#queue">Queue</a><a class="ew-link" href="#press">Press</a></nav>
+<div class="ac-settings">
+<label for="mode">Mode<select id="mode" data-mode-switch><option value="light">Light</option><option value="dark">Dark</option></select></label>
+<label for="dialect">Dialect<select id="dialect" data-dialect-switch><option value="">Weave</option><option value="willow">Willow</option><option value="book" selected>Book</option></select></label>
+<label for="band">Fidelity<select id="band" data-band-switch><option value="costume">Costume</option><option value="standard">Standard</option><option value="whisper" selected>Whisper</option></select></label>
+<label for="density">Density<select id="density" data-density-switch><option value="">Comfortable</option><option value="compact" selected>Compact</option></select></label>
+</div></header></div>
+<main id="main" class="ac-wrap">
+<header class="ac-section"><p class="ac-kicker">Workshop board · Fictional jobs</p><h1 class="ac-heading">Today at the bench</h1>
+<p class="ac-lead">A dense desk. Ornament stays quiet so the queue can be read.</p></header>
+<div class="ac-dash">
+<nav class="ew-nav-rail ac-side" aria-label="Desk"><a class="ew-nav-rail__item" href="#queue" aria-current="page"><span class="ew-nav-rail__label">Orders</span><span class="ew-badge">3</span></a><a class="ew-nav-rail__item" href="#press"><span class="ew-nav-rail__label">Press</span></a><a class="ew-nav-rail__item" href="#paper"><span class="ew-nav-rail__label">Paper</span></a></nav>
+<div>
+<div class="ac-stats">
+<div class="ew-stat"><p class="ew-stat__label">Open jobs</p><p class="ew-stat__value">18</p><p class="ew-stat__delta" data-dir="up">3 today</p></div>
+<div class="ew-stat"><p class="ew-stat__label">At the press</p><p class="ew-stat__value">6</p><p class="ew-stat__delta" data-dir="down">1 held</p></div>
+<div class="ew-stat"><p class="ew-stat__label">Bound this week</p><p class="ew-stat__value">41</p><p class="ew-stat__delta" data-dir="up">9</p></div>
+</div>
+<section id="queue" class="ac-section"><h2 class="ew-section-heading">Order queue</h2>
+<div class="ac-toolbar"><label for="q">Filter jobs</label><input id="q" class="ew-text-field__control" type="search" data-order-filter placeholder="Search title or client"></div>
+<table class="ew-table ac-table"><caption>Jobs on the bench</caption><thead><tr><th scope="col">Job</th><th scope="col">Client</th><th scope="col">Title</th><th scope="col">Status</th><th scope="col">Action</th></tr></thead>
+<tbody>
+<tr data-order><td>1042</td><td>North bindery</td><td>Orchard book</td><td data-status>At press</td><td><button type="button" class="ew-button" data-advance>Advance</button></td></tr>
+<tr data-order><td>1043</td><td>West hall</td><td>Willow notes</td><td data-status>At press</td><td><button type="button" class="ew-button" data-advance>Advance</button></td></tr>
+<tr data-order><td>1044</td><td>East guild</td><td>Ledger</td><td data-status>Bound</td><td><button type="button" class="ew-button" data-advance>Advance</button></td></tr>
+</tbody></table>
+<nav class="ew-pagination" aria-label="Queue pages"><button type="button" class="ew-pagination__page" aria-current="page">1</button><button type="button" class="ew-pagination__page">2</button></nav>
+</section>
+<section id="press" class="ac-section"><h2 class="ew-section-heading">Press notes</h2>
+<div class="ew-alert" role="status"><strong class="ew-alert__title">Form locked</strong><p class="ew-alert__body">The afternoon form is set. This note is local sample copy.</p></div>
+</section>
+<section id="paper" class="ac-section"><h2 class="ew-section-heading">Paper</h2>
+<div class="ew-meter"><span class="ew-meter__label" id="paper-stock">Laid paper remaining</span><meter class="ew-meter__bar" min="0" max="100" value="62" aria-labelledby="paper-stock">62%</meter></div>
+</section>
+</div></div>
+</main>
+<div class="ac-wrap"><p class="ac-status" data-live role="status" aria-live="polite"></p>
+<footer class="ac-footer"><span>Bindery desk · Fictional dense dashboard</span><span class="ac-note">Job data is sample text and is not stored.</span></footer></div>
+</div></body></html>

@@ -50,6 +50,7 @@
   ],
   "eras": [
     "art-nouveau",
+    "arts-and-crafts",
     "bauhaus",
     "deco",
     "folklore",
@@ -135,6 +136,7 @@
     "generated/llms/dialog.md",
     "generated/llms/empty-state.md",
     "generated/llms/era-art-nouveau.card.txt",
+    "generated/llms/era-arts-and-crafts.card.txt",
     "generated/llms/era-bauhaus.card.txt",
     "generated/llms/era-deco.card.txt",
     "generated/llms/era-folklore.card.txt",
@@ -267,6 +269,7 @@
     "packages/css/dist/empty-state.css",
     "packages/css/dist/era-widgets.css",
     "packages/css/dist/eras/art-nouveau.css",
+    "packages/css/dist/eras/arts-and-crafts.css",
     "packages/css/dist/eras/bauhaus.css",
     "packages/css/dist/eras/deco.css",
     "packages/css/dist/eras/folklore.css",
@@ -425,6 +428,7 @@
     "packages/mcp/data/components/tooltip.json",
     "packages/mcp/data/components/typing-indicator.json",
     "packages/mcp/data/eras/art-nouveau/era.spec.json",
+    "packages/mcp/data/eras/arts-and-crafts/era.spec.json",
     "packages/mcp/data/eras/bauhaus/era.spec.json",
     "packages/mcp/data/eras/deco/era.spec.json",
     "packages/mcp/data/eras/folklore/era.spec.json",
@@ -459,6 +463,8 @@
     "packages/mcp/data/recipes/streaming.json",
     "packages/mcp/data/tokens/tier1/art-nouveau.dark.tokens.json",
     "packages/mcp/data/tokens/tier1/art-nouveau.light.tokens.json",
+    "packages/mcp/data/tokens/tier1/arts-and-crafts.dark.tokens.json",
+    "packages/mcp/data/tokens/tier1/arts-and-crafts.light.tokens.json",
     "packages/mcp/data/tokens/tier1/bauhaus.dark.tokens.json",
     "packages/mcp/data/tokens/tier1/bauhaus.light.tokens.json",
     "packages/mcp/data/tokens/tier1/deco.dark.tokens.json",
@@ -483,6 +489,8 @@
     "packages/mcp/data/tokens/tier1/swiss.light.tokens.json",
     "packages/mcp/data/tokens/tier2/art-nouveau.dark.tokens.json",
     "packages/mcp/data/tokens/tier2/art-nouveau.light.tokens.json",
+    "packages/mcp/data/tokens/tier2/arts-and-crafts.dark.tokens.json",
+    "packages/mcp/data/tokens/tier2/arts-and-crafts.light.tokens.json",
     "packages/mcp/data/tokens/tier2/bauhaus.dark.tokens.json",
     "packages/mcp/data/tokens/tier2/bauhaus.light.tokens.json",
     "packages/mcp/data/tokens/tier2/deco.dark.tokens.json",
@@ -559,6 +567,8 @@
     "packages/tokens/dist/index.json",
     "packages/tokens/dist/tier1/art-nouveau.dark.tokens.json",
     "packages/tokens/dist/tier1/art-nouveau.light.tokens.json",
+    "packages/tokens/dist/tier1/arts-and-crafts.dark.tokens.json",
+    "packages/tokens/dist/tier1/arts-and-crafts.light.tokens.json",
     "packages/tokens/dist/tier1/bauhaus.dark.tokens.json",
     "packages/tokens/dist/tier1/bauhaus.light.tokens.json",
     "packages/tokens/dist/tier1/deco.dark.tokens.json",
@@ -583,6 +593,8 @@
     "packages/tokens/dist/tier1/swiss.light.tokens.json",
     "packages/tokens/dist/tier2/art-nouveau.dark.tokens.json",
     "packages/tokens/dist/tier2/art-nouveau.light.tokens.json",
+    "packages/tokens/dist/tier2/arts-and-crafts.dark.tokens.json",
+    "packages/tokens/dist/tier2/arts-and-crafts.light.tokens.json",
     "packages/tokens/dist/tier2/bauhaus.dark.tokens.json",
     "packages/tokens/dist/tier2/bauhaus.light.tokens.json",
     "packages/tokens/dist/tier2/deco.dark.tokens.json",
@@ -814,11 +826,11 @@
         "budget": "mcp.defaultReply"
       },
       "llms.section:countdown": {
-        "chars": 426,
+        "chars": 421,
         "budget": "llms.section"
       },
       "mcp.defaultReply:countdown": {
-        "chars": 226,
+        "chars": 221,
         "budget": "mcp.defaultReply"
       },
       "llms.section:density": {
@@ -846,11 +858,11 @@
         "budget": "mcp.defaultReply"
       },
       "llms.section:filter-group": {
-        "chars": 537,
+        "chars": 431,
         "budget": "llms.section"
       },
       "mcp.defaultReply:filter-group": {
-        "chars": 394,
+        "chars": 233,
         "budget": "mcp.defaultReply"
       },
       "llms.section:icon-button": {
@@ -934,19 +946,19 @@
         "budget": "mcp.defaultReply"
       },
       "llms.section:price": {
-        "chars": 483,
+        "chars": 398,
         "budget": "llms.section"
       },
       "mcp.defaultReply:price": {
-        "chars": 294,
+        "chars": 205,
         "budget": "mcp.defaultReply"
       },
       "llms.section:product-card": {
-        "chars": 619,
+        "chars": 430,
         "budget": "llms.section"
       },
       "mcp.defaultReply:product-card": {
-        "chars": 430,
+        "chars": 233,
         "budget": "mcp.defaultReply"
       },
       "llms.section:radio": {
@@ -958,11 +970,11 @@
         "budget": "mcp.defaultReply"
       },
       "llms.section:rating": {
-        "chars": 486,
+        "chars": 385,
         "budget": "llms.section"
       },
       "mcp.defaultReply:rating": {
-        "chars": 316,
+        "chars": 209,
         "budget": "mcp.defaultReply"
       },
       "llms.section:search": {
@@ -990,19 +1002,19 @@
         "budget": "mcp.defaultReply"
       },
       "llms.section:sheet": {
-        "chars": 518,
+        "chars": 464,
         "budget": "llms.section"
       },
       "mcp.defaultReply:sheet": {
-        "chars": 354,
+        "chars": 300,
         "budget": "mcp.defaultReply"
       },
       "llms.section:shelf": {
-        "chars": 753,
+        "chars": 541,
         "budget": "llms.section"
       },
       "mcp.defaultReply:shelf": {
-        "chars": 617,
+        "chars": 389,
         "budget": "mcp.defaultReply"
       },
       "llms.section:skeleton": {
@@ -1022,11 +1034,11 @@
         "budget": "mcp.defaultReply"
       },
       "llms.section:split": {
-        "chars": 507,
+        "chars": 465,
         "budget": "llms.section"
       },
       "mcp.defaultReply:split": {
-        "chars": 332,
+        "chars": 290,
         "budget": "mcp.defaultReply"
       },
       "llms.section:stat": {
@@ -1078,19 +1090,19 @@
         "budget": "mcp.defaultReply"
       },
       "llms.section:toast": {
-        "chars": 608,
+        "chars": 489,
         "budget": "llms.section"
       },
       "mcp.defaultReply:toast": {
-        "chars": 422,
+        "chars": 294,
         "budget": "mcp.defaultReply"
       },
       "llms.section:toolbar": {
-        "chars": 867,
+        "chars": 611,
         "budget": "llms.section"
       },
       "mcp.defaultReply:toolbar": {
-        "chars": 704,
+        "chars": 430,
         "budget": "mcp.defaultReply"
       },
       "llms.section:tooltip": {
@@ -1111,6 +1123,10 @@
       },
       "mcp.eraCard:art-nouveau": {
         "chars": 662,
+        "budget": "mcp.eraCard"
+      },
+      "mcp.eraCard:arts-and-crafts": {
+        "chars": 624,
         "budget": "mcp.eraCard"
       },
       "mcp.eraCard:bauhaus": {
@@ -1158,7 +1174,7 @@
         "budget": "mcp.eraCard"
       },
       "llms.index": {
-        "chars": 3792,
+        "chars": 3898,
         "budget": "llms.index"
       },
       "llms.recipeCard:chat": {
@@ -1174,7 +1190,7 @@
         "budget": "llms.recipeCard"
       },
       "llms.recipeCard:editorial": {
-        "chars": 2169,
+        "chars": 2186,
         "budget": "llms.recipeCard"
       },
       "llms.recipeCard:event": {
@@ -1182,7 +1198,7 @@
         "budget": "llms.recipeCard"
       },
       "llms.recipeCard:hospitality": {
-        "chars": 2111,
+        "chars": 2128,
         "budget": "llms.recipeCard"
       },
       "llms.recipeCard:mail": {
