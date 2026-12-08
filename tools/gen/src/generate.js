@@ -758,6 +758,8 @@ export function generateAll() {
     }
   }
 
+  if (fs.existsSync(path.join(outRoot, 'packages/elements/package.json'))) outputs.push('packages/elements/package.json');
+
   const manifest = {
     generatedAt: 'deterministic-build',
     components: components.map((c) => c.id),

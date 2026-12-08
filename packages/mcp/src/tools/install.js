@@ -1,26 +1,19 @@
+import fs from 'node:fs';
+import path from 'node:path';
+import { SPEC_ROOT } from '../paths.js';
 import { getComponent } from '../load-spec.js';
 import { pin } from './shared.js';
 
 const REGISTRY_BASE = (process.env.GROOVSTER_REGISTRY_URL || 'https://groovsterui.com/r').replace(/\/$/, '');
 
-function hardWidgetScript(compId) {
-  const map = {
-    tabs: 'ew-tabs.js',
-    select: 'ew-select.js',
-    menu: 'ew-menu.js',
-    popover: 'ew-popover.js',
-    tooltip: 'ew-tooltip.js',
-    toast: 'ew-toast.js',
-    slider: 'ew-slider.js',
-  };
-  return map[compId] || null;
-}
+const behavior = JSON.parse(fs.readFileSync(path.join(SPEC_ROOT, 'behavior.json'), 'utf8'));
+const widgetScripts = new Map(behavior.modules.flatMap(({ file, components }) => components.map((id) => [id, file])));
 
 export function installTool({ name, target } = {}) {
   const tgt = (target || 'npm').toLowerCase();
   const comp = name ? getComponent(name) : null;
   const lines = [];
-  const script = comp ? hardWidgetScript(comp.id) : null;
+  const script = comp ? widgetScripts.get(comp.id) : null;
   if (tgt === 'registry' || tgt === 'shadcn') {
     const id = comp ? comp.id : 'button';
     lines.push(`npx shadcn@latest add ${REGISTRY_BASE}/${id}.json`);

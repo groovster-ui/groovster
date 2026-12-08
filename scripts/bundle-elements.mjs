@@ -25,27 +25,22 @@ const outRoot = resolveOutRoot();
 const srcDir = path.join(repoRoot, 'packages/elements/src');
 const distDir = path.join(outRoot, 'packages/elements/dist');
 
-const ORDER = [
-  'ew-tabs.js',
-  'ew-select.js',
-  'ew-menu.js',
-  'ew-popover.js',
-  'ew-tooltip.js',
-  'ew-toast.js',
-  'ew-slider.js',
-  'ew-calendar.js',
-  'ew-search.js',
-  'ew-segmented.js',
-  'ew-chip.js',
-  'ew-code.js',
-  'ew-shelf.js',
-  'ew-pagination.js',
-  'ew-tree.js',
-  'ew-combobox.js',
-  'ew-number-field.js',
-  'ew-file-drop.js',
-  'ew-split.js',
-];
+const behavior = JSON.parse(fs.readFileSync(path.join(repoRoot, 'spec/behavior.json'), 'utf8'));
+const ORDER = behavior.modules.map((entry) => entry.file);
+const actual = fs.readdirSync(srcDir).filter((name) => /^ew-.*\.js$/.test(name)).sort();
+if (new Set(ORDER).size !== ORDER.length || JSON.stringify([...ORDER].sort()) !== JSON.stringify(actual)) {
+  throw new Error('Element source files and spec/behavior.json must agree exactly');
+}
+const components = behavior.modules.flatMap((entry) => entry.components);
+if (new Set(components).size !== components.length || components.some((id) => !fs.existsSync(path.join(repoRoot, 'spec/components', id + '.json')))) {
+  throw new Error('Invalid or duplicate component in behavior manifest');
+}
+const packagePath = path.join(repoRoot, 'packages/elements/package.json');
+const pkg = JSON.parse(fs.readFileSync(packagePath, 'utf8'));
+pkg.exports = { '.': './dist/era-elements.js', './era-elements.js': './dist/era-elements.js' };
+for (const file of ORDER) pkg.exports['./' + file] = './dist/' + file;
+fs.mkdirSync(path.join(outRoot, 'packages/elements'), { recursive: true });
+fs.writeFileSync(path.join(outRoot, 'packages/elements/package.json'), JSON.stringify(pkg, null, 2) + '\n');
 
 const IMPORT_RE =
   /\bimport\s*(?:[\s\w*{,}$]*\s*from\s*)?['"][^'"]+['"]|\bexport\s+[\s\w*{,}$]*\s*from\s*['"][^'"]+['"]|\brequire\s*\(\s*['"][^'"]+['"]\s*\)/;

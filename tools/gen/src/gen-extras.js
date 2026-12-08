@@ -23,6 +23,8 @@ function publishMcpData(outputs) {
       outputs.push(rel(getOutRoot(), dest));
     }
   }
+  fs.copyFileSync(path.join(SPEC_ROOT, 'behavior.json'), path.join(destRoot, 'behavior.json'));
+  outputs.push(rel(getOutRoot(), path.join(destRoot, 'behavior.json')));
   const cardDir = outPath('generated/llms');
   const cardDest = path.join(destRoot, 'llms');
   fs.mkdirSync(cardDest, { recursive: true });
