@@ -10,6 +10,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { transformSync } from 'esbuild';
 
 const repoRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 
@@ -88,5 +89,8 @@ if (IMPORT_RE.test(bundle)) {
   console.error('Bundle unexpectedly contains imports');
   process.exit(1);
 }
-fs.writeFileSync(path.join(distDir, 'era-elements.js'), bundle);
-console.log('wrote dist/era-elements.js', bundle.length, 'bytes');
+// Keep individual modules readable; ship the aggregate bundle compactly.
+const compact = transformSync(bundle, { loader: 'js', minify: true, target: 'es2022', legalComments: 'inline' }).code;
+if (IMPORT_RE.test(compact)) throw new Error('Compact bundle unexpectedly contains imports');
+fs.writeFileSync(path.join(distDir, 'era-elements.js'), banner('era-elements.js') + compact);
+console.log('wrote dist/era-elements.js', Buffer.byteLength(banner('era-elements.js') + compact), 'bytes');
