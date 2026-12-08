@@ -13,7 +13,7 @@ const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const shots = process.env.GROOVSTER_SHOTS === '1';
 const shotDir = path.join(root, 'demos/apps-dense/baselines');
 const APPS = ['mail', 'market', 'chat', 'stream', 'site', 'home', 'admin'];
-const NARROW = new Set(['mail', 'chat', 'home', 'admin']);
+const NARROW = new Set(APPS);
 const ERAS = eraSwitchEntries(root).map(([id]) => id);
 const MODES = ['light', 'dark'];
 
@@ -54,6 +54,10 @@ try {
             if (document.documentElement.scrollWidth > view + 1) {
               found.push(`scroll ${document.documentElement.scrollWidth}`);
             }
+            const themeBar = document.querySelector('.dense-switch');
+            if (themeBar && themeBar.getBoundingClientRect().height > 96) found.push('appearance controls too tall');
+            const dash = document.querySelector('.dash');
+            if (dash && view >= 360 && view < 801 && getComputedStyle(dash).gridTemplateColumns.split(' ').length !== 2) found.push('dashboard loses compact two-column layout');
             const button = document.querySelector('.ew-button');
             if (button?.closest('[data-density="compact"], .ew-app')) {
               const style = getComputedStyle(button);

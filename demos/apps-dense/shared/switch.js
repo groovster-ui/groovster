@@ -43,6 +43,8 @@ const bar = document.querySelector('[data-era-switch]');
 if (root && bar && document.documentElement.dataset.embed !== '1') {
   const eraBox = document.createElement('div');
   eraBox.className = 'dense-switch';
+  eraBox.setAttribute('role', 'group');
+  eraBox.setAttribute('aria-label', 'Appearance');
   for (const [id, name] of ERAS) {
     const button = document.createElement('button');
     button.type = 'button';
@@ -65,10 +67,13 @@ if (root && bar && document.documentElement.dataset.embed !== '1') {
   }
   root.prepend(eraBox);
   bar.remove();
+  const sync = () => eraBox.querySelectorAll('button').forEach(button => button.setAttribute('aria-pressed', String(button.dataset.setEra ? button.dataset.setEra === root.dataset.era : button.dataset.setMode === root.dataset.mode)));
+  sync();
+  new MutationObserver(sync).observe(root, { attributes: true, attributeFilter: ['data-era', 'data-mode'] });
   eraBox.addEventListener('click', (event) => {
     const button = event.target.closest('button');
     if (!button) return;
-    if (button.dataset.setEra) root.dataset.era = button.dataset.setEra;
+    if (button.dataset.setEra) { root.dataset.era = button.dataset.setEra; delete root.dataset.dialect; }
     if (button.dataset.setMode) root.dataset.mode = button.dataset.setMode;
   });
 } else {

@@ -44,8 +44,9 @@
 }
 
 .ref-app .ew-hero {
-  min-height: clamp(280px, 42vw, 460px);
+  min-height: clamp(200px, 32vw, 380px);
 }
+.ref-app:is([data-fidelity-band="whisper"],[data-fidelity-band="standard"]) .ew-hero { min-height: 0; }
 
 .ref-app--player .ew-hero {
   min-height: clamp(168px, 22vw, 240px);
@@ -56,7 +57,7 @@
 }
 
 .ref-app--editorial .ew-hero {
-  min-height: clamp(420px, 58vw, 640px);
+  min-height: clamp(300px, 42vw, 520px);
 }
 
 /* The Folklore chapter artwork occupies its own in-flow plate. Do not
@@ -384,6 +385,9 @@ button.ref-media-button {
   }
   .ref-app--player .ref-shell { padding-bottom: 128px; }
   .ref-market aside { position: static; }
+  .ref-stage { padding: 12px; gap: 12px; }
+  .ref-stack { gap: 12px; }
+  .ref-app .ew-hero { min-height: 0; }
   .ref-essay { font-size: 1rem; }
   .ref-player__now img { width: 40px; height: 40px; }
 }
