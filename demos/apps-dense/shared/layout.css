@@ -29,6 +29,9 @@ html, body { margin: 0; }
 .market-filters { display: none; }
 .bid-bar { display: none; }
 @media (max-width: 800px) {
+  .dense-switch { flex-wrap: nowrap; overflow-x: auto; max-width: 100%; padding-block: 8px; }
+  .dense-switch > button { flex: 0 0 auto; }
+  .ew-toolbar .ew-title--page { flex: 0 1 auto; min-width: 0; white-space: normal; }
   .panes, .market, .chat { grid-template-columns: minmax(0, 1fr); }
   .product-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .market > aside { display: none; }

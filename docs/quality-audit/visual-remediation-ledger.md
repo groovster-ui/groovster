@@ -1,0 +1,174 @@
+# Visual remediation ledger — December 2026
+
+This is an in-progress implementation record, not a certification. A source-level correction is not closed until current browser and visual evidence support it. Never treat successful screenshot generation as inspection.
+
+## Baseline
+
+- Main at start: `a46371f6ab028672552e990f14dbaba0f20935ca`.
+- Existing coverage: [component coverage report](component-coverage/report.json): 17 eras, 26 named dialects (43 total skins), 61 components, 24 axes, 62,952 cells; no reported automated issues or focus misses. This is historical automated evidence, not fresh artistic sign-off.
+- [Audit workflow 48013259662](https://github.com/groovster-ui/groovster/actions/runs/48013259662) completed successfully at `58489a33b6eb8ad4ed91a093453f75e6ddd63b95`; its artifact list was empty when checked.
+- Current session cannot clone the repository or run its full browser/build suite locally; GitHub CI must verify the patch. No fresh visual inspection or before/after imagery is claimed.
+- No new runtime dependencies or generated output changes in this initial batch.
+
+## Concrete defects
+
+| ID | Severity | Finding | Area | Status |
+| --- | --- | --- | --- | --- |
+| V01 | High | Architectural headline word split | demos/reference/nouveau.css; scripts/nouveau-browser.mjs | Implementation committed; new Range test pending |
+| V02 | High | Grand Meridian blank CTA foreground | demos/reference/grand-meridian/index.html; scripts/test-reference-apps.mjs | Source cause confirmed: unlayered anchor color. Implementation committed; test and render pending |
+| V03 | High | Atomic and Memphis excessive patterns | Era decorators and actual render matrix | Open |
+| V04 | High | Neon alert oversized frame | Neon alert matrix | Open; historical defect not yet reproduced |
+| V05 | High | Dashboard cards oversized or sparse | Dense app demos | Open |
+| V06 | High | Mobile theme controls dominate layout; tall cards | demos/apps-dense/shared/layout.css | Scrollable single-row switch and flexible toolbar title committed; tall cards and visual verification open |
+| V07 | Medium | Generic rounded geometry in angular eras | Bauhaus, Constructivist, De Stijl, Swiss | Open |
+| V08 | Medium | Weak numerical typography | Stat, price, calendar, countdown, chart, table | Open |
+| V09 | Medium | Repeated botanical/geometric artwork | All SVG and mask assets | Open |
+| V10 | High | Quarto Folklore excess empty space below art | demos/apps/reference/layout.css | Remove generic editorial min-height for in-flow Folklore artwork; visual review pending |
+| V11 | Medium | Quarto Futurist artwork dominates content | Futurist Quarto render | Open |
+| V12 | Medium | Unintended generic blue links in De Stijl | De Stijl reference and components | Open |
+
+## Family and dialect acceptance ledger
+
+All 43 skins are included. Each row remains open until each named skin has individually reviewed light/dark, Whisper/Standard/Costume, responsive, component and demo evidence. The family-level recommendations supplement existing authoritative era specifications, not replace them.
+
+| Family and skins | Art direction | Status |
+| --- | --- | --- |
+| art-nouveau (default, botanical, architectural) | Refine botanical/whiplash linework; distinguish organic poster from structural ironwork; avoid circular generic motifs. | Headline change committed; visual review pending |
+| arts-and-crafts (default, willow, book) | Flat woven foliage, repeating textile rhythm; letterpress, initials, double rules and reading margins; distinguish from Nouveau. | Open |
+| bauhaus | Extend asymmetric geometry, modular typography and square functional controls to data and navigation; preserve excellent compositions. | Open |
+| constructivist (default, spatial, typographic, montage) | Separate spatial beams, type-led composition and layered montage; differentiate from Futurist motion. | Open |
+| de-stijl | Orthogonal grid, color planes, consistent rules, theme-aware links and smaller control geometry. | Open |
+| deco (default, streamline, riviera) | Preserve luxury and restrained steps; streamline horizontal motion; Riviera travel-poster identity. | CTA cascade change committed; other findings open |
+| folklore (default, woodland, cottage, traditional) | Sophisticated storybook illustration; forest silhouettes, domestic textiles, bilateral folk rhythm; integrate artwork and content. | Quarto masthead min-height change committed; other findings open |
+| futurist (default, mechanical, typographic, aero) | Directional energy, engineering geometry, dynamic type, swept forms; reduce dominant mechanical art; distinguish from Constructivist and Deco. | Open |
+| groovy (default, liquid) | Preserve benchmark; reduce repetitive contours; Liquid fluid rather than floral; maintain Whisper identity. | Open |
+| mcm-atomic (default, mcm, atomic, organic) | Restrict competing starbursts and orbits; distinguish warm furniture-inspired MCM, optimistic Googie Atomic and sculptural Organic. | Open |
+| memphis (default, new-wave) | Reduce confetti and patterned functional surfaces; emphasize unexpected geometry; New Wave editorial type. | Open |
+| neon (default, synthwave, miami) | Reserve glow for emphasis; verify alert containment; retain grid atmosphere; Miami light pastels rather than dark glow. | Open |
+| neutral | Improve contemporary type, alignment, spacing, surface depth and enterprise polish. | Open |
+| nordic (default, botanical-pop, minimal, folk) | Warm function, graphic botanical forms, proportion-led minimalism, traditional folk rhythm; differentiate from Neutral and Folklore. | Open |
+| pop-art | Use bold print-registration and halftones selectively; refine dense layouts and ordinary borders. | Open |
+| swiss | Strengthen modular grids, alignment, restrained red accents and data presentation. | Open |
+| victorian (default, parlor) | Formal engraved ornament and serif hierarchy versus warm literary Parlor; distinguish from Deco. | Open |
+
+## Component acceptance ledger
+
+All 61 registered components below require current render review across applicable states, skins, modes, fidelity and density. The historical report above does not close these items.
+
+### Forms and controls
+
+| Component | Finding / required action | Status |
+| --- | --- | --- |
+| button | Proportion, secondary action, icon alignment | Open |
+| icon-button | Icon weight and silhouette | Open |
+| checkbox | Selection visibility and distinction from radio | Open |
+| radio | Circular selection and era geometry | Open |
+| switch | Track/thumb proportions and active state | Open |
+| slider | Track and handle design | Open |
+| text-field | Padding, label spacing, focus | Open |
+| textarea | Field consistency and geometry | Open |
+| number-field | Integrated increment controls | Open |
+| select | Indicator visibility and alignment | Open |
+| combobox | Input, suggestion and selection consistency | Open |
+| search | Integrated icon and clear control | Open |
+| file-drop | Drop hierarchy and state | Open |
+| filter-group | Grouping and active filters | Open |
+| segmented | Selected state consistent with tabs | Open |
+
+### Surfaces and navigation
+
+| Component | Finding / required action | Status |
+| --- | --- | --- |
+| card | Ordinary versus featured hierarchy | Open |
+| accordion | Indicator and spacing | Open |
+| dialog | Vertical space and action alignment | Open |
+| sheet | Page integration | Open |
+| popover | Trigger/panel relationship | Open |
+| tooltip | Readable restrained framing | Open |
+| menu | Spacing, separators and selection | Open |
+| tabs | Selection emphasis | Open |
+| nav-rail | Hierarchy and active state | Open |
+| breadcrumb | Quiet separators and theme links | Open |
+| pagination | Alignment and selected/disabled states | Open |
+| toolbar | Grouped actions and separators | Open |
+| split | Divider and pane alignment | Open |
+| shelf | Content framing and titles | Open |
+| density | Intelligent compact spacing | Open |
+| stepper | Completed/current/future states | Open |
+| tree | Indentation, branches and selection | Open |
+| link | Palette and interaction states | Open |
+
+### Data and content
+
+| Component | Finding / required action | Status |
+| --- | --- | --- |
+| chart | Typography, grid and readable palettes | Open |
+| stat | Numerical type and trends | Open |
+| table | Header hierarchy, numeric alignment, dense layout | Open |
+| list | Separators, type and selected rows | Open |
+| meter | Track/fill balance | Open |
+| progress | Determinate/indeterminate distinction | Open |
+| badge | Emphasis, size and shape | Open |
+| chip | Era geometry | Open |
+| avatar | Borders and initials | Open |
+| product-card | Image/title/price/action hierarchy | Open |
+| media-card | Image proportions and captions | Open |
+| price | Amount/currency/discount hierarchy | Open |
+| rating | Recognizable icons | Open |
+| code | Mono legibility and restrained copy action | Open |
+| countdown | Numerical character | Open |
+
+### Time and scheduling
+
+| Component | Finding / required action | Status |
+| --- | --- | --- |
+| calendar | Grid and date selection | Open |
+| date-picker | Field/calendar consistency | Open |
+| date-range | Start/end/interior clarity | Open |
+| time-picker | Form and number alignment | Open |
+| week-schedule | Event colors, divisions, density | Open |
+| agenda | Reading rhythm and metadata | Open |
+| timeline | Era-aware line and markers | Open |
+
+### Feedback and decorative
+
+| Component | Finding / required action | Status |
+| --- | --- | --- |
+| alert | Severity hierarchy and ornament containment | Open |
+| toast | Distinction from cards | Open |
+| empty-state | Illustration/type/action hierarchy | Open |
+| skeleton | Match final geometry | Open |
+| typing-indicator | Restrained presentation | Open |
+| ornament-divider | Artwork quality | Open |
+
+## Cross-cutting acceptance gates
+
+| Gate | Required evidence | Status |
+| --- | --- | --- |
+| Baseline | Latest main, registry counts and workflow status | Metadata verified; current renders missing |
+| Concrete defects | Reproduce and fix historical defects, or demonstrate already fixed | Partial source changes; verification pending |
+| Art direction | Distinct visual grammar for all families and dialects | Open |
+| Fidelity | Recognizable Whisper, branded Standard, integrated Costume | Open |
+| Typography | Display/body/numeric hierarchy, wrapping, fonts, alignment | Partial headline change; open |
+| Artwork | SVG craft, historic appropriateness, restraint, optimized assets | Open |
+| Applications | Review every demo; real layouts, responsive density and hierarchy | Partial shared mobile and Folklore changes; open |
+| Responsive | 320/390/430/768/1024/1440/1920 and landscape where applicable | Open |
+| Comparative review | Identical-content and grayscale dialect comparisons | Open |
+| Accessibility | WCAG AA contrast, focus, semantic states, keyboard, zoom, reduced motion | Open |
+| Performance | Before/after bundle, dependency, build and render metrics | Open |
+| Visual verification | Rendered contact sheets inspected; exact coverage and before/after evidence | Open |
+| Independent review | Evidence-backed rubric by family/dialect; no invented scores | Open |
+| Integration | Required CI green, visual review, merge and main verification | Pending |
+ 
+## Verification protocol
+
+For each row, record baseline source revision, specific reproduction, severity, change/commit, actual screenshot path or workflow artifact, automated result, visual review result and outstanding concerns. Mark already-fixed findings only with current evidence. Do not alter visual baselines to conceal regressions. Continue through all registered cases, without adding eras, components or runtime dependencies. A 9/10 artistic score is a goal, not a measured test result.
+
+## Initial commits
+
+- `df0df0742b9e0b325a77490bfe74d39feb70911c`: remove unlayered Deco anchor color override.
+- `a8134cc7f146c4ed164c71eb32bf5510d9c8b4b2`: column-relative sizing for architectural reference headings.
+- `5994d4085897b1e9d34b4c53c0c010f1cdb973fe`: regression assertion against word fragmentation and overflow.
+- `7aaaa84a2747dee9de16862c610b13427f398cf0`: compact mobile theme controls and flexible toolbar titles.
+- `12bcebcae2e7eceaa97bf58635ab93e9328e613d`: stop forcing editorial masthead height on Folklore.
+- `6e955f5ec04fa292ac7f34dcc9cec636f310d4c5`: CTA color parity regression assertion.

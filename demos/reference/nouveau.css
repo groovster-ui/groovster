@@ -53,4 +53,7 @@
 [data-era="art-nouveau"][data-dialect="architectural"] .nv-kicker{font-style:normal;font-weight:400;letter-spacing:.16em;text-transform:uppercase;font-size:.82rem;color:var(--ew-color-peacock)}
 @media(max-width:830px){.nv-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.nv-two,.nv-layout-grace{grid-template-columns:1fr}.nv-feature-art{height:340px}}
 @media(max-width:590px){.nv-grid{grid-template-columns:1fr}.nv-form{grid-template-columns:1fr}.nv-header{align-items:start}.nv-wrap{width:min(100% - 30px,1250px)}.nv-item .nv-visual{height:180px}.nv-feature-art{height:280px}}
+/* Fit architectural signage to its actual text column, not the viewport. */
+.nv-root[data-dialect="architectural"] .nv-shell-hero .ew-hero__content{container-type:inline-size}
+.nv-root[data-dialect="architectural"] .nv-shell-hero .ew-hero__title{font-size:clamp(1.5rem,10cqi,5.7rem);max-width:100%;overflow-wrap:normal;word-break:normal;text-wrap:balance}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}

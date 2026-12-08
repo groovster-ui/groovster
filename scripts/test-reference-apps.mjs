@@ -64,6 +64,29 @@ try {
     sessionStorage.clear();
   });
 
+  // Reference anchor CTAs must retain the same foreground as equivalent buttons.
+  await page.goto(`http://127.0.0.1:${port}/demos/reference/grand-meridian/index.html`, { waitUntil: 'networkidle' });
+  for (const mode of ['light', 'dark']) {
+    for (const band of ['whisper', 'standard', 'costume']) {
+      const mismatches = await page.evaluate(({ mode, band }) => {
+        document.documentElement.dataset.mode = mode;
+        document.documentElement.dataset.fidelityBand = band;
+        return [...document.querySelectorAll('.ew-hero__cta a.ew-button')].filter((link) => {
+          const probe = document.createElement('button');
+          probe.className = link.className;
+          if (link.dataset.variant) probe.dataset.variant = link.dataset.variant;
+          probe.style.position = 'absolute';
+          probe.style.visibility = 'hidden';
+          link.after(probe);
+          const mismatch = getComputedStyle(link).color !== getComputedStyle(probe).color;
+          probe.remove();
+          return mismatch;
+        }).map((link) => link.textContent.trim());
+      }, { mode, band });
+      if (mismatches.length) failures.push(`grand-meridian ${mode} ${band} CTA color mismatch: ${mismatches.join(', ')}`);
+    }
+  }
+
   await page.goto(`http://127.0.0.1:${port}/demos/apps/waxroom/index.html?embed=1#album/sill-salt`, { waitUntil: 'networkidle' });
   await page.waitForSelector('[data-ready="true"]');
   await page.getByRole('button', { name: 'Play album' }).click();
