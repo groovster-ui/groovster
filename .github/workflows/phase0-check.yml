@@ -45,6 +45,11 @@ jobs:
         timeout-minutes: 5
         run: pnpm lint
 
+      - name: Source and runtime dependency audit
+        if: matrix.suite == 'core'
+        timeout-minutes: 2
+        run: pnpm audit:source
+
       - name: Audit dependencies
         if: matrix.suite == 'core'
         timeout-minutes: 5
