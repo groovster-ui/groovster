@@ -12,7 +12,7 @@ Shots from this pass: `/tmp/groovster-audit/before/` (local, not committed).
 
 | Problem | Status |
 |---|---|
-| Skill listed 9 eras and 5 recipes | Fixed. `skills/groovster/SKILL.md` names all 12 eras and 10 recipes. Platform copies are symlinks to that file. |
+| Skill listed 9 eras and 5 recipes | Fixed. `skills/groovster/SKILL.md` names every era in `spec/eras` and all 10 recipes. Platform copies are symlinks to that file. |
 | Dense switcher hardcoded 9 eras | Fixed. `pnpm gen` stamps `demos/apps-dense/shared/switch.js` from `spec/eras`. |
 | README said 21 components and six MCP tools | Fixed. README, MCP readme, `docs/agents.md`, `llms.txt`, and the registry readme match the spec and `TOOL_DEFS`. |
 | Validator floor still said 21 | Removed. Drift check already guards the packaged catalog. |
@@ -59,4 +59,16 @@ The baseline above is this branch. The follow-up is `quality/era-craft`:
 2. Style Lab nests the hero panel and content. Art Nouveau and Swiss were re-shot after that and no longer collide.
 3. Bundle gzip on that branch is 80719 bytes, against a baseline of 80353 and a guard of 96424.
 
-Still open: component galleries were not reviewed frame by frame. Phone layouts of the older eras were not captured. No new era was added. Agent token experiments were not run.
+Still open on the older eras: component galleries were not reviewed frame by frame, and phone layouts were not captured. Agent token experiments were not run.
+
+## Arts & Crafts
+
+Id `arts-and-crafts`. Costume is a title page: cloth only in the margin, a double rule, horizontal friezes, and a square botanical device. Standard keeps the rule and drops the pictures. Whisper left-aligns. `willow` hangs leaves from a straight stem and uses indigo. `book` is the quiet reading page. Display is Source Serif 4, already packaged. No new font files. The prints are original and stay off body type and form controls.
+
+Reference pages: `demos/reference/bramble-press` (marketing), `demos/reference/cloth-hall` (fictional shop), `demos/reference/bindery` (dense whisper dashboard). Style Lab discovers the era, both dialects, and all 46 components from the generated catalog.
+
+## Victorian
+
+Added on `quality/victorian`, stacked on the Arts and Crafts branch. Costume centers the title in a gilt double frame with ink corner blocks. Whisper left-aligns and drops the frame. The `parlor` dialect stays left-aligned in costume and uses a forest action. Display is Cormorant Garamond, already packaged for Art Nouveau. The frame is the difference.
+
+Style Lab, inspected: light costume, dark costume, dark whisper, parlor (frame and centering gone, forest button), and 390px light costume. Gzip of `era-widgets.css` is 83382, guard 96424. Editorial card is 2197 characters, budget 2200.

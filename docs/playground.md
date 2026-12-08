@@ -10,10 +10,14 @@ The playground is a static site at `/playground/`. It lists the HTML demonstrati
 | `playground/overrides.json` | Optional `exclude` globs and per-path `title`, `description`, `category`, and `featured` |
 | `playground/index.html` | Searchable catalog |
 | `playground/compare.html` | Single and side-by-side previews |
+| `playground/workbench.html` | One-axis comparison of a component or a website |
+| `playground/specimen.html` | Isolated component preview used by the workbench |
 | `playground/frame.html` | Full-screen demo with the controls outside the page |
 | `Dockerfile` | `node:20-alpine` runs `pnpm install --frozen-lockfile`, `pnpm gen`, and the catalog script. `nginx:1.27-alpine` serves the result on port 8080 as user `nginx` |
 
-Demo pages keep their own relative links to `packages/css` and `packages/elements`. The image preserves those paths. Screenshot baselines are not demos. The image omits `demos/**/baselines/` and copies one thumbnail per demo into `playground/thumbs/` when a matching screenshot exists.
+Demo pages keep their own relative links to `packages/css` and `packages/elements`. The image preserves those paths. Screenshot baselines are not demos. The image omits `demos/**/baselines/`. It copies one thumbnail per demo into `playground/thumbs/` when a matching screenshot exists, and at most one light/dark pair per demo into `playground/review/` (48 images at most). That pair is the workbench's stored before-and-after plate. It is not a coverage matrix, and the baselines directory itself is not in the image.
+
+The workbench reads eras, dialects, and components from `spec/` through `catalog.json`. A comparison varies one axis: era, dialect, fidelity, mode, density, or viewport. Other values stay shared, and any of them can be locked. The opening era comparison is three eras in a sideways row. Every era is an explicit choice, still one row, not a grid of every combination. The address bar is the shareable configuration. Full screen opens `frame.html`. Canonical HTML is the component spec's `canonicalHtml`. Stored plates support side-by-side, overlay, and a canvas difference. Live overlay compares the first two panes when no plates exist.
 
 Appearance controls are separate from the iframe. Query parameters are added only for controls that demo already accepts (`shell.js`, `switch.js`, or a script that reads the same parameters). `embed=1` hides the in-page switcher on those demos. Reference sites that are authored for one era stay that way, and the workspace says so.
 

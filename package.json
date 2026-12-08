@@ -27,6 +27,8 @@
     "fidelity:density": "node scripts/fidelity-density.mjs",
     "skill:install": "node scripts/install-skill.mjs",
     "skill:verify": "node scripts/verify-skill-install.mjs",
+    "adopt": "node scripts/install-app.mjs",
+    "test:consumers": "node scripts/verify-consumers.mjs",
     "no-imports": "pnpm --filter @groovster/gen exec node src/cli.js no-imports",
     "contrast": "pnpm --filter @groovster/contrast contrast",
     "a11y": "pnpm --filter @groovster/a11y test",

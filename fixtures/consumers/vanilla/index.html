@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Groovster</title>
+  <link rel="stylesheet" href="node_modules/@groovster/css/dist/era-widgets.css">
+</head>
+<body>
+  <div class="ew-root" id="root" data-era="deco" data-mode="light" data-fidelity-band="costume" data-density="comfortable">
+    <div>
+      <button type="button" class="ew-button" data-set-era="deco">Deco</button>
+      <button type="button" class="ew-button" data-set-era="neon">Neon</button>
+      <button type="button" class="ew-button" data-set-mode="light">Light</button>
+      <button type="button" class="ew-button" data-set-mode="dark">Dark</button>
+      <button type="button" class="ew-button" data-set-fidelity="costume">Costume</button>
+      <button type="button" class="ew-button" data-set-fidelity="whisper">Whisper</button>
+      <button type="button" class="ew-button" data-set-density="comfortable">Comfortable</button>
+      <button type="button" class="ew-button" data-set-density="compact">Compact</button>
+      <button type="button" class="ew-button" data-open-dialog="notes">Note</button>
+    </div>
+    <section class="ew-hero">
+      <div class="ew-hero__backdrop" aria-hidden="true"></div>
+      <div class="ew-hero__stage" aria-hidden="true"></div>
+      <div class="ew-hero__panel">
+        <div class="ew-hero__rays" aria-hidden="true"></div>
+        <div class="ew-hero__content">
+          <div class="ew-hero__fan" aria-hidden="true"></div>
+          <p class="ew-script">Vanilla JS</p>
+          <h1 class="ew-hero__title">Groovster</h1>
+          <p class="ew-hero__subtitle">Tabs from the element script.</p>
+        </div>
+      </div>
+    </section>
+    <ew-tabs>
+      <div role="tablist" aria-label="Plans">
+        <button type="button" role="tab" id="t-basic" aria-selected="true" aria-controls="p-basic">Basic</button>
+        <button type="button" role="tab" id="t-pro" aria-selected="false" aria-controls="p-pro" tabindex="-1">Pro</button>
+      </div>
+      <div role="tabpanel" id="p-basic" aria-labelledby="t-basic">Basic plan</div>
+      <div role="tabpanel" id="p-pro" aria-labelledby="t-pro" hidden>Pro plan</div>
+    </ew-tabs>
+    <article class="ew-card">
+      <div class="ew-card__body"><p>Full CSS bundle plus era-elements.js.</p></div>
+    </article>
+    <dialog class="ew-dialog" id="notes">
+      <form method="dialog">
+        <p>Fictional note. No payment is processed.</p>
+        <button type="submit" class="ew-button">Close</button>
+      </form>
+    </dialog>
+  </div>
+  <script src="node_modules/@groovster/elements/dist/era-elements.js"></script>
+  <script src="switch.js"></script>
+</body>
+</html>
