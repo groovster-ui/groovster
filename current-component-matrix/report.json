@@ -1,0 +1,277 @@
+{
+  "generatedAt": "2026-12-08T14:26:20.607Z",
+  "fingerprint": "688539076911a50b21bec77083622e239e582ccfc1c5583ba2b7a0794b4d581a",
+  "eras": [
+    "art-nouveau",
+    "arts-and-crafts",
+    "bauhaus",
+    "constructivist",
+    "de-stijl",
+    "deco",
+    "folklore",
+    "futurist",
+    "groovy",
+    "mcm-atomic",
+    "memphis",
+    "neon",
+    "neutral",
+    "nordic",
+    "pop-art",
+    "swiss",
+    "victorian"
+  ],
+  "dialects": [
+    "art-nouveau/botanical",
+    "art-nouveau/architectural",
+    "arts-and-crafts/willow",
+    "arts-and-crafts/book",
+    "constructivist/spatial",
+    "constructivist/typographic",
+    "constructivist/montage",
+    "deco/streamline",
+    "deco/riviera",
+    "folklore/woodland",
+    "folklore/cottage",
+    "folklore/traditional",
+    "futurist/mechanical",
+    "futurist/typographic",
+    "futurist/aero",
+    "groovy/liquid",
+    "mcm-atomic/mcm",
+    "mcm-atomic/atomic",
+    "mcm-atomic/organic",
+    "memphis/new-wave",
+    "neon/synthwave",
+    "neon/miami",
+    "nordic/botanical-pop",
+    "nordic/minimal",
+    "nordic/folk",
+    "victorian/parlor"
+  ],
+  "components": [
+    "accordion",
+    "agenda",
+    "alert",
+    "avatar",
+    "badge",
+    "breadcrumb",
+    "button",
+    "calendar",
+    "card",
+    "chart",
+    "checkbox",
+    "chip",
+    "code",
+    "combobox",
+    "countdown",
+    "date-picker",
+    "date-range",
+    "density",
+    "dialog",
+    "empty-state",
+    "file-drop",
+    "filter-group",
+    "icon-button",
+    "link",
+    "list",
+    "media-card",
+    "menu",
+    "meter",
+    "nav-rail",
+    "number-field",
+    "ornament-divider",
+    "pagination",
+    "popover",
+    "price",
+    "product-card",
+    "progress",
+    "radio",
+    "rating",
+    "search",
+    "segmented",
+    "select",
+    "sheet",
+    "shelf",
+    "skeleton",
+    "slider",
+    "split",
+    "stat",
+    "stepper",
+    "switch",
+    "table",
+    "tabs",
+    "text-field",
+    "textarea",
+    "time-picker",
+    "timeline",
+    "toast",
+    "toolbar",
+    "tooltip",
+    "tree",
+    "typing-indicator",
+    "week-schedule"
+  ],
+  "axes": [
+    {
+      "mode": "light",
+      "band": "whisper",
+      "density": "",
+      "width": 1280
+    },
+    {
+      "mode": "light",
+      "band": "whisper",
+      "density": "",
+      "width": 390
+    },
+    {
+      "mode": "light",
+      "band": "whisper",
+      "density": "compact",
+      "width": 1280
+    },
+    {
+      "mode": "light",
+      "band": "whisper",
+      "density": "compact",
+      "width": 390
+    },
+    {
+      "mode": "light",
+      "band": "standard",
+      "density": "",
+      "width": 1280
+    },
+    {
+      "mode": "light",
+      "band": "standard",
+      "density": "",
+      "width": 390
+    },
+    {
+      "mode": "light",
+      "band": "standard",
+      "density": "compact",
+      "width": 1280
+    },
+    {
+      "mode": "light",
+      "band": "standard",
+      "density": "compact",
+      "width": 390
+    },
+    {
+      "mode": "light",
+      "band": "costume",
+      "density": "",
+      "width": 1280
+    },
+    {
+      "mode": "light",
+      "band": "costume",
+      "density": "",
+      "width": 390
+    },
+    {
+      "mode": "light",
+      "band": "costume",
+      "density": "compact",
+      "width": 1280
+    },
+    {
+      "mode": "light",
+      "band": "costume",
+      "density": "compact",
+      "width": 390
+    },
+    {
+      "mode": "dark",
+      "band": "whisper",
+      "density": "",
+      "width": 1280
+    },
+    {
+      "mode": "dark",
+      "band": "whisper",
+      "density": "",
+      "width": 390
+    },
+    {
+      "mode": "dark",
+      "band": "whisper",
+      "density": "compact",
+      "width": 1280
+    },
+    {
+      "mode": "dark",
+      "band": "whisper",
+      "density": "compact",
+      "width": 390
+    },
+    {
+      "mode": "dark",
+      "band": "standard",
+      "density": "",
+      "width": 1280
+    },
+    {
+      "mode": "dark",
+      "band": "standard",
+      "density": "",
+      "width": 390
+    },
+    {
+      "mode": "dark",
+      "band": "standard",
+      "density": "compact",
+      "width": 1280
+    },
+    {
+      "mode": "dark",
+      "band": "standard",
+      "density": "compact",
+      "width": 390
+    },
+    {
+      "mode": "dark",
+      "band": "costume",
+      "density": "",
+      "width": 1280
+    },
+    {
+      "mode": "dark",
+      "band": "costume",
+      "density": "",
+      "width": 390
+    },
+    {
+      "mode": "dark",
+      "band": "costume",
+      "density": "compact",
+      "width": 1280
+    },
+    {
+      "mode": "dark",
+      "band": "costume",
+      "density": "compact",
+      "width": 390
+    }
+  ],
+  "counts": {
+    "skins": 43,
+    "components": 61,
+    "axes": 24,
+    "cells": 62952,
+    "expected": 62952
+  },
+  "issues": [],
+  "focusMisses": [],
+  "notes": [
+    "Countdown, price, filter group, toast, and split canonical examples were empty and rendered as blank era surfaces. They now include the text and parts their CSS styles.",
+    "A toast authored in HTML is not started on a dismiss timer. Only region.show() sets the timer.",
+    "Slider tracks use appearance:none so the native range no longer reports a scroll width wider than its cell.",
+    "Split columns use auto-fit and stack under 800px, so a narrow container does not overlap the two panes.",
+    "Groovy costume frames sit inside the card. Deco whisper keeps a single brass hairline instead of the costume rules.",
+    "Menu items and select options report no outline under programmatic focus. Their :focus-visible rules remain in the component CSS."
+  ]
+}
