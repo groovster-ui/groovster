@@ -423,7 +423,7 @@
   [data-era="de-stijl"] .ew-switch__control:checked + .ew-switch__track .ew-switch__thumb { background: var(--ew-color-action-fg); }
   [data-era="de-stijl"] .ew-checkbox__box { border-radius: 0; box-shadow: none; }
   [data-era="de-stijl"] .ew-checkbox__box::after {
-    width: 8px; height: 8px; border: 0; background: var(--ew-color-bg-page); transform: scale(0);
+    width: 8px; height: 8px; border: 0 solid var(--ew-color-action-fg); background: var(--ew-color-action-fg); transform: scale(0);
   }
   [data-era="de-stijl"] .ew-checkbox__control:checked + .ew-checkbox__box::after { transform: scale(1); }
   [data-era="de-stijl"] .ew-radio__disc, [data-era="de-stijl"] .ew-radio__disc::after { border-radius: 0; }

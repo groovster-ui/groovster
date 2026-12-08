@@ -279,6 +279,7 @@
 [data-era="arts-and-crafts"] :is(.ew-alert,.ew-toast){border-inline-start:8px solid var(--ew-color-action-bg);}
 [data-era="arts-and-crafts"] .ew-ornament-divider[data-variant="ornament"]{height:36px;border:0;background:var(--ew-ac-frieze) center / auto 36px repeat-x;}
 [data-era="arts-and-crafts"] :is(.ew-breadcrumb,.ew-list,.ew-list-item,.ew-filter-group,.ew-rating,.ew-shelf,.ew-split,.ew-sheet,.ew-toolbar,.ew-code,.ew-density,.ew-empty-state,.ew-menu__item,.ew-popover__panel){border-radius:0;}
+[data-era="arts-and-crafts"] :is(.ew-accordion,.ew-agenda,.ew-calendar,.ew-chart,.ew-combobox,.ew-date-picker,.ew-date-range,.ew-file-drop,.ew-number-field,.ew-progress,.ew-stepper,.ew-time-picker,.ew-timeline,.ew-tree,.ew-week){border-radius:0;box-shadow:none;}
 [data-era="arts-and-crafts"]:is([data-fidelity-band="whisper"], [data-fidelity-band="standard"], [data-fidelity-band="default"], [data-fidelity-band="signature"]) .ew-hero,
   :is([data-fidelity-band="whisper"], [data-fidelity-band="standard"], [data-fidelity-band="default"], [data-fidelity-band="signature"]) [data-era="arts-and-crafts"] .ew-hero{background-image:none;background-color:var(--ew-color-bg-page);padding:clamp(24px,5vw,48px);}
 [data-era="arts-and-crafts"]:is([data-fidelity-band="whisper"], [data-fidelity-band="standard"], [data-fidelity-band="default"], [data-fidelity-band="signature"]) .ew-hero__panel,
