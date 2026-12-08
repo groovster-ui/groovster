@@ -105,9 +105,9 @@ pnpm mcp
 pnpm mcp:smoke
 ```
 
-`pnpm mcp:smoke` calls the six tools in the repo and again from a packed install outside the repo. Cursor can launch `packages/mcp/src/server.js` over stdio. A published install uses `npx era-widgets-mcp` and the packaged `data/` directory.
+`pnpm mcp:smoke` calls every tool in the repo and again from a packed install outside the repo. Cursor can launch `packages/mcp/src/server.js` over stdio. A published install uses `npx era-widgets-mcp` and the packaged `data/` directory.
 
-Tools: `list_eras`, `get_era_spec`, `get_component`, `install`, `recommend`, `validate`.
+Tools: `list_eras`, `get_era_spec`, `get_component`, `install`, `recommend`, `find_recipe`, `validate`.
 
 ## Change a component
 
@@ -139,7 +139,7 @@ pnpm sizes              # uncompressed, gzip, and brotli sizes
 
 ## Known limits
 
-- Era skins are the ids in `spec/eras`. Twenty-one components.
+- Era skins are the ids in `spec/eras`. Component specs are the JSON files in `spec/components` (46). Recipe ids are the files in `spec/recipes` (10). `generated/manifest.json` lists the same catalogs after `pnpm gen`.
 - Vue and Svelte wrappers are not implemented.
 - Real-model evaluation is optional and is not a release gate.
 - Era spec files still store legacy numeric fidelity ranges because the era schema requires them. Public HTML, React, MCP, and examples use bands.

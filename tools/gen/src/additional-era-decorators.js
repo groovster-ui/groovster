@@ -1,4 +1,4 @@
-import { muteBandSel, bandSel } from './band.js';
+import { muteBandSel, bandSel, costumeSel } from './band.js';
 import { constructivistCss } from './constructivist-decorators.js';
 
 /* Original, self-contained print motifs. Deliberately not copies of reference artwork. */
@@ -72,6 +72,31 @@ const palette = (s, light, dark) => {
 };
 const variant = (s, art, radius, rule, tracking) => '  '+s+' { --ew-expansion-art: '+art+'; --ew-expansion-radius: '+radius+'; --ew-expansion-rule: '+rule+'; --ew-structure-button-letter-spacing: '+tracking+'; }\n';
 
+/* The shared family() paints a side plate. These three compositions replace that plate
+ * so the eras are not the same layout with a different picture. */
+function nordicComposition(id) {
+  const e = scope(id);
+  return '  '+e+' .ew-hero { background: var(--ew-color-bg-page); }\n'
+    + '  '+e+' .ew-hero__stage { width: min(48%, 460px); background-color: transparent; background-image: var(--ew-expansion-art); background-repeat: no-repeat; background-position: right center; background-size: contain; }\n';
+}
+
+function futuristComposition(id) {
+  const e = scope(id);
+  const shadow = costumeSel(id, ' .ew-button:not([data-variant="ghost"])');
+  return '  '+e+' .ew-hero__stage { width: 56%; clip-path: polygon(22% 0, 100% 0, 100% 100%, 0 100%); }\n'
+    + '  '+shadow+' { box-shadow: 4px 4px 0 var(--ew-color-fg-default); }\n';
+}
+
+function folkloreComposition(id) {
+  const e = scope(id);
+  const plate = costumeSel(id, ' .ew-hero__stage');
+  return '  '+e+' .ew-hero { display: flex; flex-direction: column; align-items: stretch; justify-content: flex-start; min-height: 0; padding: 0; }\n'
+    + '  '+e+' .ew-hero__stage { position: relative; inset: auto; width: 100%; height: 0; }\n'
+    + '  '+e+' .ew-hero__content, '+e+' .ew-hero:has(.ew-hero__stage) .ew-hero__content { max-width: 40rem; padding: clamp(20px, 4vw, 48px); }\n'
+    + '  '+plate+' { height: 220px; background-color: var(--ew-print-ink); background-position: center 18%; background-size: cover; }\n'
+    + '  @media (max-width: 620px) { '+e+' .ew-hero__stage { position: relative; inset: auto; width: 100%; height: 0; } '+e+' .ew-hero:has(.ew-hero__stage) { padding-bottom: 0; } '+plate+' { height: 148px; background-position: center 30%; } }\n';
+}
+
 export function additionalEraCss(id) {
   const e = scope(id);
   if (id === 'nordic') {
@@ -91,7 +116,8 @@ export function additionalEraCss(id) {
       + '  '+e+' .ew-hero__title { letter-spacing: -.055em; }\n'
       + '  '+e+' .ew-stat { border: 1px solid var(--ew-color-border-subtle); }\n'
       + '  '+e+' .ew-stat__label { font-weight: 700; letter-spacing: .035em; }\n'
-      + '  '+pop+' .ew-button:not([data-variant]) { border-radius: 999px; }\n';
+      + '  '+pop+' .ew-button:not([data-variant]) { border-radius: 999px; }\n'
+      + nordicComposition(id);
   }
   if (id === 'futurist') {
     const mech=scope(id,'mechanical'), type=scope(id,'typographic'), air=scope(id,'aero');
@@ -110,7 +136,8 @@ export function additionalEraCss(id) {
       + '  '+e+' .ew-hero__title { text-transform: uppercase; line-height: .96; }\n'
       + '  '+e+' .ew-stat { border: 1px solid var(--ew-color-border-strong); border-inline-start: 5px solid var(--ew-color-action-bg); }\n'
       + '  '+e+' .ew-stat__label { font-weight: 700; text-transform: uppercase; letter-spacing: .07em; }\n'
-      + '  '+band(id,'whisper',' .ew-stat')+' { border-inline-start-width: 1px; }\n';
+      + '  '+band(id,'whisper',' .ew-stat')+' { border-inline-start-width: 1px; }\n'
+      + futuristComposition(id);
   }
   if (id === 'folklore') {
     const woods=scope(id,'woodland'), cot=scope(id,'cottage'), trad=scope(id,'traditional');
@@ -126,7 +153,8 @@ export function additionalEraCss(id) {
       + '  '+e+' .ew-stat { border: 1px solid var(--ew-color-border-subtle); }\n'
       + '  '+e+' .ew-stat__label { font-style: italic; }\n'
       + '  '+e+' .ew-card__header { border-block-end: 3px double var(--ew-color-border-subtle); }\n'
-      + '  '+band(id,'whisper',' .ew-card__header')+' { border-block-end: 1px solid var(--ew-color-border-subtle); }\n';
+      + '  '+band(id,'whisper',' .ew-card__header')+' { border-block-end: 1px solid var(--ew-color-border-subtle); }\n'
+      + folkloreComposition(id);
   }
   if (id === 'mcm-atomic') {
     const s=scope(id,'organic');
