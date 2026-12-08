@@ -266,6 +266,9 @@
  --ew-nv-primary:var(--ew-nv-spray);
  --ew-nv-secondary:var(--ew-nv-whiplash);
 }
+[data-era="art-nouveau"][data-dialect="botanical"]{
+ --ew-nv-primary:var(--ew-nv-vine);
+}
 [data-era="art-nouveau"][data-dialect="architectural"]{
  --ew-font-display:"Bellefair",Palatino,"Palatino Linotype",serif;
  --ew-nv-ink:var(--ew-color-sage);
@@ -329,14 +332,20 @@
  background:var(--ew-nv-metal);
  -webkit-mask:var(--ew-nv-medallion) center / contain no-repeat;
  mask:var(--ew-nv-medallion) center / contain no-repeat;
- opacity:.72;
+ opacity:.35;
 }
 [data-era="art-nouveau"] .ew-hero__panel::before{
- content:"";position:absolute;left:-.25rem;top:-1.5rem;width:clamp(84px,10vw,128px);aspect-ratio:1;
+ content:"";position:absolute;left:0;top:-1.5rem;width:clamp(48px,6vw,76px);aspect-ratio:1;
  background:var(--ew-nv-metal);pointer-events:none;opacity:.8;
  -webkit-mask:var(--ew-nv-corner) center / contain no-repeat;
  mask:var(--ew-nv-corner) center / contain no-repeat;
 }
+[data-era="art-nouveau"][data-dialect="botanical"] .ew-hero{
+ background:linear-gradient(105deg,var(--ew-color-bg-page) 48%,color-mix(in oklch,var(--ew-color-sage) 20%,var(--ew-color-bg-page)) 100%);
+}
+[data-era="art-nouveau"][data-dialect="botanical"] .ew-hero__backdrop::before{display:none}
+[data-era="art-nouveau"][data-dialect="botanical"] .ew-hero__stage::before{right:12%;width:min(40%,440px)}
+[data-era="art-nouveau"][data-dialect="botanical"] .ew-hero::after{right:3%;width:min(26%,280px);opacity:.65}
 [data-era="art-nouveau"][data-dialect="architectural"] .ew-hero{
  background:linear-gradient(102deg, var(--ew-color-bg-page) 0 60%, color-mix(in oklch, var(--ew-color-peacock) 16%, var(--ew-color-bg-page)) 72% 100%);
 }
@@ -352,7 +361,7 @@
  right:2%;top:0;width:min(36%,420px);height:100%;opacity:.92;
 }
 [data-era="art-nouveau"][data-dialect="architectural"] .ew-hero__stage::after{
- left:auto;right:0;bottom:auto;top:-4%;width:min(46%,520px);height:108%;opacity:.42;
+ left:auto;right:0;bottom:auto;top:0;width:min(46%,520px);height:100%;opacity:.6;
  -webkit-mask:var(--ew-nv-secondary) center / contain no-repeat;
  mask:var(--ew-nv-secondary) center / contain no-repeat;
 }
