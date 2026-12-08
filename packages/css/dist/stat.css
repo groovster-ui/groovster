@@ -11,12 +11,6 @@
   .ew-stat__delta[data-dir="up"]::before { content: "\25B2\00a0"; }
   .ew-stat__delta[data-dir="down"]::before { content: "\25BC\00a0"; }
   .ew-stat__spark { min-width: 0; height: 28px; }
-  /* spec variant variant=default */
-  .ew-stat[data-variant="default"] { --ew-spec-variant-variant: default; }
-  .ew-stat:not([data-variant]) { --ew-spec-variant-variant: default; }
-  .ew-stat[data-size="sm"] { --ew-spec-size: sm; }
-  .ew-stat[data-size="md"] { --ew-spec-size: md; }
-  .ew-stat:not([data-size]) { --ew-spec-size: md; }
   @media (prefers-reduced-motion: reduce) {
     .ew-stat, .ew-stat *, .ew-stat *::before, .ew-stat *::after {
       transition: none !important;

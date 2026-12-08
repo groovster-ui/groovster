@@ -39,3 +39,6 @@ playground/catalog.json
 playground/deploy.json
 playground/thumbs/
 playground/shots/
+
+# Local before/after screenshots for the performance comparison.
+tmp/perf-visual/

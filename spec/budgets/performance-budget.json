@@ -1,0 +1,11 @@
+{
+  "bundleBytesMax": 446620,
+  "bundleGzipMax": 70726,
+  "bundleBrotliMax": 49299,
+  "maxSelectorLength": 5045,
+  "duplicateFontFacesMax": 0,
+  "specHookDeclarationsMax": 0,
+  "memphisMaxCirclesPerSvg": 1,
+  "elementsBytesMax": 51394,
+  "note": "Hard ceilings at the measured bundle after the size pass. Previous era-widgets.css was 563015 bytes, gzip 80353, brotli 53431, with a 15327-character selector, 27 duplicate @font-face rules, 289 unused --ew-spec-* declarations, and 324 circles in each Memphis ground. Do not raise these to absorb a regression."
+}

@@ -26,12 +26,6 @@
     background: var(--ew-color-fg-default); color: var(--ew-color-bg-page);
     font: 600 0.75rem/1.2 var(--ew-font-body, system-ui, sans-serif);
   }
-  /* spec variant variant=default */
-  .ew-nav-rail[data-variant="default"] { --ew-spec-variant-variant: default; }
-  .ew-nav-rail:not([data-variant]) { --ew-spec-variant-variant: default; }
-  .ew-nav-rail[data-size="sm"] { --ew-spec-size: sm; }
-  .ew-nav-rail[data-size="md"] { --ew-spec-size: md; }
-  .ew-nav-rail:not([data-size]) { --ew-spec-size: md; }
   @media (prefers-reduced-motion: reduce) {
     .ew-nav-rail, .ew-nav-rail *, .ew-nav-rail *::before, .ew-nav-rail *::after {
       transition: none !important;

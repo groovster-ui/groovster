@@ -98,6 +98,10 @@ jobs:
         timeout-minutes: 5
         run: pnpm sizes:check
 
+      - name: Performance budget
+        timeout-minutes: 5
+        run: pnpm perf:check
+
       - name: Fail on generated drift after gen
         timeout-minutes: 5
         run: pnpm gen && git diff --exit-code && test -z "$(git status --porcelain)"

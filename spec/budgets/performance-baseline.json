@@ -1,0 +1,27 @@
+{
+  "note": "Deterministic measurements are the CI gate. Browser, generator, and MCP timings are noisy and are recorded here only.",
+  "before": {
+    "bundle": { "bytes": 563015, "gzip": 80353, "brotli": 53431 },
+    "selectors": { "rules": 1744, "selectors": 3662, "maxLen": 15327 },
+    "fontFaces": { "unique": 42, "duplicateRules": 27 },
+    "specHookDeclarationsInBundle": 289,
+    "specHookDeclarationsInComponents": 289,
+    "memphisMaxCircles": 324,
+    "elements": { "bytes": 51394, "gzip": 9576, "brotli": 8256 },
+    "fontCount": 50,
+    "fontBytes": 805088,
+    "runtime": { "kind": "noisy", "generatorMs": 1049, "mcpStartupMs": 625 }
+  },
+  "after": {
+    "bundle": { "bytes": 446620, "gzip": 70726, "brotli": 49299 },
+    "selectors": { "rules": 1462, "selectors": 3283, "maxLen": 5045 },
+    "fontFaces": { "unique": 42, "duplicateRules": 0 },
+    "specHookDeclarationsInBundle": 0,
+    "specHookDeclarationsInComponents": 0,
+    "memphisMaxCircles": 1,
+    "elements": { "bytes": 51394, "gzip": 9576, "brotli": 8256 },
+    "fontCount": 50,
+    "fontBytes": 805088,
+    "runtime": { "kind": "noisy", "generatorMs": 1611, "mcpStartupMs": 1321 }
+  }
+}

@@ -10,12 +10,6 @@
   @media (max-width: 600px) {
     .ew-sheet[data-variant="mobile"] { position: fixed; inset: auto 0 0 0; z-index: 20; max-height: 85vh; overflow: auto; border-radius: 12px 12px 0 0; }
   }
-  /* spec variant variant=default */
-  .ew-sheet[data-variant="default"] { --ew-spec-variant-variant: default; }
-  .ew-sheet:not([data-variant]) { --ew-spec-variant-variant: default; }
-  .ew-sheet[data-size="sm"] { --ew-spec-size: sm; }
-  .ew-sheet[data-size="md"] { --ew-spec-size: md; }
-  .ew-sheet:not([data-size]) { --ew-spec-size: md; }
   @media (prefers-reduced-motion: reduce) {
     .ew-sheet, .ew-sheet *, .ew-sheet *::before, .ew-sheet *::after {
       transition: none !important;

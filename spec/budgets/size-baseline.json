@@ -1,8 +1,8 @@
 {
   "bundle": {
-    "bytes": 563015,
-    "gzip": 80353,
-    "brotli": 53431
+    "bytes": 446620,
+    "gzip": 70726,
+    "brotli": 49299
   },
-  "note": "Reviewed baseline for the twelve-era bundle after Nordic, Futurist, and Folklore. Retains the existing 20% gzip growth guard; fonts are measured separately."
+  "note": "Lowered after the shared-infrastructure size pass. Previous era-widgets.css was 563015 bytes, gzip 80353, brotli 53431. The 20% gzip growth guard is unchanged and now applies to gzip 70726."
 }
