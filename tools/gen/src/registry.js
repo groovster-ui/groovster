@@ -22,6 +22,12 @@ function itemFor(comp) {
     tooltip: 'ew-tooltip.js',
     toast: 'ew-toast.js',
     slider: 'ew-slider.js',
+    calendar: 'ew-calendar.js',
+    'date-picker': 'ew-calendar.js',
+    'date-range': 'ew-calendar.js',
+    'time-picker': 'ew-calendar.js',
+    'week-schedule': 'ew-calendar.js',
+    agenda: 'ew-calendar.js',
   };
   const wcFile = wcByComp[comp.id];
   if (wcFile) {

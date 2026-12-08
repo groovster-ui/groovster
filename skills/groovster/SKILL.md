@@ -20,7 +20,7 @@ Groovster skins HTML. Do not add React, Tailwind, or a component library. One HT
 4. Set fidelity from the card. Dashboards and tables default to `whisper`.
 5. Write the required sections in order.
 6. Mark up controls from `references/anatomy.md` or `references/llms/<component>.md`. Copy one component at a time.
-7. Add the smallest vanilla script for filters, dialogs, and fictional submits. Load `@groovster/elements/era-elements.js` for tabs, select, menu, popover, tooltip, toast, or slider.
+7. Add the smallest vanilla script for filters, dialogs, and fictional submits. Load `@groovster/elements/era-elements.js` for tabs, select, menu, popover, tooltip, toast, slider, or scheduling (calendar, date picker, date range, time picker, week, agenda).
 8. Stack below 800px. Do not set `outline: none`.
 9. Check: one `h1`, visible labels, native buttons and dialogs, hero hooks for costume neon/atomic/deco, no remote images or fonts, fictional payments labeled as fictional.
 10. Switch `data-era` across the eras. Do not fork the HTML per era.

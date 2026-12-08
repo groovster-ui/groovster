@@ -1,3 +1,5 @@
+import { scheduleBody } from './schedule-css.js';
+
 const HEADER = '/* GENERATED FILE — do not edit. Source: spec/. Run: pnpm gen */\n';
 
 /** Emit variant/size hooks from the component spec so CSS stays spec-driven. */
@@ -70,7 +72,10 @@ export function genComponentCss(comp) {
   }[comp.id];
 
   if (body) lines.push(body(cls));
-  else lines.push(`  /* stub styles for ${comp.id} */`);
+  else {
+    const scheduled = scheduleBody(comp.id, cls);
+    lines.push(scheduled || `  /* stub styles for ${comp.id} */`);
+  }
 
   const hooks = specDrivenHooks(comp);
   if (hooks) lines.push(hooks);

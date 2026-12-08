@@ -1,0 +1,64 @@
+/* GENERATED FILE — do not edit. Source: spec/. Run: pnpm gen */
+
+@layer components {
+  .ew-agenda {
+    /* anatomy: root, title, list, item, empty */
+  }
+  .ew-agenda {
+    min-width: 0;
+    max-width: 100%;
+    color: var(--ew-color-fg-default, inherit);
+    background: var(--ew-color-bg-surface, transparent);
+    border: 1px solid var(--ew-color-border-subtle, currentColor);
+    border-radius: var(--ew-structure-surface-radius, 12px);
+    font-family: var(--ew-font-body, system-ui, sans-serif);
+  }
+  .ew-agenda { display: grid; gap: 8px; padding: 12px; }
+  .ew-agenda__title { margin: 0; font-size: 1.05rem; font-family: var(--ew-font-body, system-ui, sans-serif); }
+  .ew-agenda__list { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+  .ew-agenda__item {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    width: 100%;
+    min-height: 44px;
+    padding: 8px 10px;
+    border: 1px solid var(--ew-color-border-subtle, currentColor);
+    border-radius: var(--ew-structure-control-radius, 8px);
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    text-align: start;
+    cursor: pointer;
+  }
+  .ew-agenda__item time { font-variant-numeric: tabular-nums; font-weight: 700; }
+  .ew-agenda__item:focus-visible { outline: 2px solid var(--ew-color-field-focus, Highlight); outline-offset: 2px; }
+  .ew-agenda__empty {
+    padding: 16px;
+    border: 1px dashed var(--ew-color-border-subtle, currentColor);
+    border-radius: var(--ew-structure-surface-radius, 12px);
+  }
+  .ew-agenda__empty-title { margin: 0 0 4px; font-weight: 700; }
+  .ew-agenda__empty p { margin: 0; }
+  .ew-agenda.is-empty .ew-agenda__list { display: none; }
+  .ew-agenda[data-size="sm"] .ew-agenda__item, [data-density="compact"] .ew-agenda__item { min-height: 32px; }
+  @media (pointer: coarse) { .ew-agenda__item { min-height: 44px; } }
+  [data-era="deco"] .ew-agenda, [data-era="bauhaus"] .ew-agenda, [data-era="swiss"] .ew-agenda, [data-era="memphis"] .ew-agenda { border-radius: 0; }
+  [data-era="groovy"] .ew-agenda, [data-era="groovy"] .ew-agenda__item { border-radius: 18px; }
+  [data-era="neon"] .ew-agenda { box-shadow: 0 0 0 1px var(--ew-color-action-bg); }
+  [data-era="art-nouveau"] .ew-agenda { border-radius: 24px 24px 8px 8px; }
+  [data-fidelity-band="whisper"] .ew-agenda, [data-fidelity-band="whisper"] .ew-agenda__item { border-radius: var(--ew-structure-surface-radius, 8px); box-shadow: none; }
+  /* spec variant variant=default */
+  .ew-agenda[data-variant="default"] { --ew-spec-variant-variant: default; }
+  .ew-agenda:not([data-variant]) { --ew-spec-variant-variant: default; }
+  .ew-agenda[data-size="sm"] { --ew-spec-size: sm; }
+  .ew-agenda[data-size="md"] { --ew-spec-size: md; }
+  .ew-agenda:not([data-size]) { --ew-spec-size: md; }
+  @media (prefers-reduced-motion: reduce) {
+    .ew-agenda, .ew-agenda *, .ew-agenda *::before, .ew-agenda *::after {
+      transition: none !important;
+      animation: none !important;
+    }
+  }
+}

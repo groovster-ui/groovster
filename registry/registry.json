@@ -4,6 +4,30 @@
   "homepage": "https://groovsterui.com",
   "items": [
     {
+      "name": "ew-agenda",
+      "type": "registry:ui",
+      "title": "Era Widgets — Agenda",
+      "description": "One day's appointments, with a named empty state when the day is open.",
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "era-widgets/agenda.css",
+          "type": "registry:file",
+          "target": "styles/era-widgets/agenda.css"
+        },
+        {
+          "path": "era-widgets/ew-calendar.js",
+          "type": "registry:file",
+          "target": "components/era-widgets/ew-calendar.js"
+        },
+        {
+          "path": "era-widgets/agenda.example.html",
+          "type": "registry:file",
+          "target": "components/era-widgets/agenda.example.html"
+        }
+      ]
+    },
+    {
       "name": "ew-alert",
       "type": "registry:ui",
       "title": "Era Widgets — Alert",
@@ -80,6 +104,30 @@
       ]
     },
     {
+      "name": "ew-calendar",
+      "type": "registry:ui",
+      "title": "Era Widgets — Calendar",
+      "description": "Month grid with today, selection, disabled and unavailable days, event counts, and month or year navigation.",
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "era-widgets/calendar.css",
+          "type": "registry:file",
+          "target": "styles/era-widgets/calendar.css"
+        },
+        {
+          "path": "era-widgets/ew-calendar.js",
+          "type": "registry:file",
+          "target": "components/era-widgets/ew-calendar.js"
+        },
+        {
+          "path": "era-widgets/calendar.example.html",
+          "type": "registry:file",
+          "target": "components/era-widgets/calendar.example.html"
+        }
+      ]
+    },
+    {
       "name": "ew-card",
       "type": "registry:ui",
       "title": "Era Widgets — Card",
@@ -114,6 +162,54 @@
           "path": "era-widgets/checkbox.example.html",
           "type": "registry:file",
           "target": "components/era-widgets/checkbox.example.html"
+        }
+      ]
+    },
+    {
+      "name": "ew-date-picker",
+      "type": "registry:ui",
+      "title": "Era Widgets — Date picker",
+      "description": "Native date input plus a calendar popover for events, disabled days, and keyboard month navigation.",
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "era-widgets/date-picker.css",
+          "type": "registry:file",
+          "target": "styles/era-widgets/date-picker.css"
+        },
+        {
+          "path": "era-widgets/ew-calendar.js",
+          "type": "registry:file",
+          "target": "components/era-widgets/ew-calendar.js"
+        },
+        {
+          "path": "era-widgets/date-picker.example.html",
+          "type": "registry:file",
+          "target": "components/era-widgets/date-picker.example.html"
+        }
+      ]
+    },
+    {
+      "name": "ew-date-range",
+      "type": "registry:ui",
+      "title": "Era Widgets — Date range",
+      "description": "Start and end native date inputs kept in sync with a range calendar.",
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "era-widgets/date-range.css",
+          "type": "registry:file",
+          "target": "styles/era-widgets/date-range.css"
+        },
+        {
+          "path": "era-widgets/ew-calendar.js",
+          "type": "registry:file",
+          "target": "components/era-widgets/ew-calendar.js"
+        },
+        {
+          "path": "era-widgets/date-range.example.html",
+          "type": "registry:file",
+          "target": "components/era-widgets/date-range.example.html"
         }
       ]
     },
@@ -390,6 +486,30 @@
       ]
     },
     {
+      "name": "ew-time-picker",
+      "type": "registry:ui",
+      "title": "Era Widgets — Time picker",
+      "description": "Native time input with optional slots. Slot labels can be formatted with Intl.",
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "era-widgets/time-picker.css",
+          "type": "registry:file",
+          "target": "styles/era-widgets/time-picker.css"
+        },
+        {
+          "path": "era-widgets/ew-calendar.js",
+          "type": "registry:file",
+          "target": "components/era-widgets/ew-calendar.js"
+        },
+        {
+          "path": "era-widgets/time-picker.example.html",
+          "type": "registry:file",
+          "target": "components/era-widgets/time-picker.example.html"
+        }
+      ]
+    },
+    {
       "name": "ew-toast",
       "type": "registry:ui",
       "title": "Era Widgets — Toast",
@@ -434,6 +554,30 @@
           "path": "era-widgets/tooltip.example.html",
           "type": "registry:file",
           "target": "components/era-widgets/tooltip.example.html"
+        }
+      ]
+    },
+    {
+      "name": "ew-week-schedule",
+      "type": "registry:ui",
+      "title": "Era Widgets — Week schedule",
+      "description": "Seven-day schedule with event buttons, an empty day label, and previous or next week.",
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "era-widgets/week-schedule.css",
+          "type": "registry:file",
+          "target": "styles/era-widgets/week-schedule.css"
+        },
+        {
+          "path": "era-widgets/ew-calendar.js",
+          "type": "registry:file",
+          "target": "components/era-widgets/ew-calendar.js"
+        },
+        {
+          "path": "era-widgets/week-schedule.example.html",
+          "type": "registry:file",
+          "target": "components/era-widgets/week-schedule.example.html"
         }
       ]
     }

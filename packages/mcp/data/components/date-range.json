@@ -1,0 +1,44 @@
+{
+  "$schema": "../schema/component.schema.json",
+  "id": "date-range",
+  "name": "Date range",
+  "summary": "Start and end native date inputs kept in sync with a range calendar.",
+  "className": "ew-date-range",
+  "nativeElement": "ew-date-range",
+  "behavior": "web-component",
+  "anatomy": [
+    { "part": "root", "required": true, "selector": ".ew-date-range", "description": "Range field." },
+    { "part": "start", "required": true, "selector": ".ew-date-range__start", "description": "Start date input." },
+    { "part": "end", "required": true, "selector": ".ew-date-range__end", "description": "End date input." },
+    { "part": "calendar", "required": true, "selector": ".ew-calendar", "description": "Range grid. First click sets the start, second sets the end." }
+  ],
+  "variants": {
+    "variant": { "attribute": "data-variant", "values": ["default"], "default": "default", "description": "Field chrome." }
+  },
+  "sizes": { "attribute": "data-size", "values": ["sm", "md"], "default": "md" },
+  "states": [
+    { "name": "selected", "selector": "[aria-pressed=true]", "description": "Range endpoints." },
+    { "name": "in-range", "selector": "[data-in-range=true]", "description": "Days between the endpoints." },
+    { "name": "focus-visible", "selector": ":focus-visible", "description": "Keyboard focus." }
+  ],
+  "aria": {
+    "role": "group",
+    "requiredAttributes": ["label for each input"],
+    "notes": [
+      "Two native date inputs hold the range. The calendar uses data-selection=range."
+    ]
+  },
+  "keyboard": [
+    { "keys": "Tab", "action": "Move between the two inputs and the calendar." },
+    { "keys": "Arrow keys", "action": "Move the calendar focus, then Enter sets start or end." }
+  ],
+  "slots": [
+    { "name": "label", "kind": "content", "description": "Start and end labels." },
+    { "name": "default", "kind": "content", "description": "Native date inputs." }
+  ],
+  "canonicalHtml": "<ew-date-range class=\"ew-date-range\">\n  <label class=\"ew-date-range__label\" for=\"from\">Start</label>\n  <input id=\"from\" class=\"ew-date-range__start\" type=\"date\" value=\"2026-12-06\">\n  <label class=\"ew-date-range__label\" for=\"to\">End</label>\n  <input id=\"to\" class=\"ew-date-range__end\" type=\"date\" value=\"2026-12-09\">\n</ew-date-range>",
+  "imports": ["@groovster/css/date-range.css", "@groovster/css/calendar.css", "@groovster/css/eras/<era>.css"],
+  "do": ["Keep both values as date-only ISO strings.", "Swap the ends when the second date is earlier."],
+  "dont": ["Do not invent a third control for the submitted range."],
+  "tokenDeps": ["color.fg.*", "color.bg.*", "color.action.*"]
+}

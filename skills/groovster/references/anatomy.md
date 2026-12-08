@@ -5,7 +5,7 @@ GENERATED FILE — do not edit. Source: spec/recipes/. Run: pnpm gen
 Canonical HTML only. Load the section you are writing. Full notes are in references/llms/<id>.md.
 Set data-era on a root. Fidelity bands: whisper, standard, costume.
 One hero tree for every era. Era CSS places the backdrop, stage, and panel.
-Hard widgets need @groovster/elements/era-elements.js: ew-tabs, ew-select, ew-menu, ew-popover, ew-tooltip, ew-toast-region, ew-slider.
+Hard widgets need @groovster/elements/era-elements.js: ew-tabs, ew-select, ew-menu, ew-popover, ew-tooltip, ew-toast-region, ew-slider, ew-calendar, ew-date-picker, ew-date-range, ew-time-picker, ew-week, ew-agenda.
 
 ## hero
 
@@ -25,6 +25,15 @@ Hard widgets need @groovster/elements/era-elements.js: ew-tabs, ew-select, ew-me
 </section>
 ```
 
+## agenda
+
+```html
+<ew-agenda class="ew-agenda" value="2026-12-08" locale="en">
+  <ul class="ew-agenda__sources">
+    <li class="ew-agenda__event" data-date="2026-12-08" data-time="09:30">Cut</li>
+  </ul>
+</ew-agenda>
+```
 ## alert
 
 ```html
@@ -56,6 +65,15 @@ Hard widgets need @groovster/elements/era-elements.js: ew-tabs, ew-select, ew-me
 ```html
 <button type="button" class="ew-button">Save</button>
 ```
+## calendar
+
+```html
+<ew-calendar class="ew-calendar" value="2026-12-06" month="2026-12" locale="en">
+  <ul class="ew-calendar__sources">
+    <li class="ew-calendar__event" data-date="2026-12-06">Studio visit</li>
+  </ul>
+</ew-calendar>
+```
 ## card
 
 ```html
@@ -73,6 +91,24 @@ Hard widgets need @groovster/elements/era-elements.js: ew-tabs, ew-select, ew-me
   <span class="ew-checkbox__box" aria-hidden="true"></span>
   <span class="ew-checkbox__label">Accept terms</span>
 </label>
+```
+## date-picker
+
+```html
+<ew-date-picker class="ew-date-picker">
+  <label class="ew-date-picker__label" for="appt">Date</label>
+  <input id="appt" class="ew-date-picker__native" type="date" value="2026-12-06">
+</ew-date-picker>
+```
+## date-range
+
+```html
+<ew-date-range class="ew-date-range">
+  <label class="ew-date-range__label" for="from">Start</label>
+  <input id="from" class="ew-date-range__start" type="date" value="2026-12-06">
+  <label class="ew-date-range__label" for="to">End</label>
+  <input id="to" class="ew-date-range__end" type="date" value="2026-12-09">
+</ew-date-range>
 ```
 ## dialog
 
@@ -187,6 +223,17 @@ Hard widgets need @groovster/elements/era-elements.js: ew-tabs, ew-select, ew-me
   <textarea id="bio" class="ew-textarea__control" rows="4"></textarea>
 </div>
 ```
+## time-picker
+
+```html
+<ew-time-picker class="ew-time-picker" locale="en">
+  <label class="ew-time-picker__label" for="when">Time</label>
+  <input id="when" class="ew-time-picker__control" type="time" value="09:30" step="1800">
+  <div class="ew-time-picker__slots" role="listbox" aria-label="Times">
+    <button type="button" class="ew-time-picker__slot" role="option" data-time="09:30">9:30 AM</button>
+  </div>
+</ew-time-picker>
+```
 ## toast
 
 ```html
@@ -200,4 +247,13 @@ Hard widgets need @groovster/elements/era-elements.js: ew-tabs, ew-select, ew-me
   <button type="button" class="ew-button" aria-describedby="tip-1">Info</button>
   <span id="tip-1" class="ew-tooltip__tip" role="tooltip">More detail</span>
 </ew-tooltip>
+```
+## week-schedule
+
+```html
+<ew-week class="ew-week" value="2026-12-08" locale="en" week-start="1">
+  <ul class="ew-week__sources">
+    <li class="ew-week__event" data-date="2026-12-08" data-time="09:30">Cut</li>
+  </ul>
+</ew-week>
 ```

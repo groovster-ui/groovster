@@ -1,12 +1,16 @@
 {
   "generatedAt": "deterministic-build",
   "components": [
+    "agenda",
     "alert",
     "avatar",
     "breadcrumb",
     "button",
+    "calendar",
     "card",
     "checkbox",
+    "date-picker",
+    "date-range",
     "dialog",
     "icon-button",
     "link",
@@ -20,8 +24,10 @@
     "tabs",
     "text-field",
     "textarea",
+    "time-picker",
     "toast",
-    "tooltip"
+    "tooltip",
+    "week-schedule"
   ],
   "eras": [
     "art-nouveau",
@@ -42,12 +48,16 @@
     "hospitality"
   ],
   "outputs": [
+    "generated/docs/agenda.md",
     "generated/docs/alert.md",
     "generated/docs/avatar.md",
     "generated/docs/breadcrumb.md",
     "generated/docs/button.md",
+    "generated/docs/calendar.md",
     "generated/docs/card.md",
     "generated/docs/checkbox.md",
+    "generated/docs/date-picker.md",
+    "generated/docs/date-range.md",
     "generated/docs/dialog.md",
     "generated/docs/icon-button.md",
     "generated/docs/link.md",
@@ -61,14 +71,20 @@
     "generated/docs/tabs.md",
     "generated/docs/text-field.md",
     "generated/docs/textarea.md",
+    "generated/docs/time-picker.md",
     "generated/docs/toast.md",
     "generated/docs/tooltip.md",
+    "generated/docs/week-schedule.md",
+    "generated/llms/agenda.md",
     "generated/llms/alert.md",
     "generated/llms/avatar.md",
     "generated/llms/breadcrumb.md",
     "generated/llms/button.md",
+    "generated/llms/calendar.md",
     "generated/llms/card.md",
     "generated/llms/checkbox.md",
+    "generated/llms/date-picker.md",
+    "generated/llms/date-range.md",
     "generated/llms/dialog.md",
     "generated/llms/era-art-nouveau.card.txt",
     "generated/llms/era-bauhaus.card.txt",
@@ -82,12 +98,16 @@
     "generated/llms/icon-button.md",
     "generated/llms/link.md",
     "generated/llms/llms.txt",
+    "generated/llms/mcp-agenda.default.txt",
     "generated/llms/mcp-alert.default.txt",
     "generated/llms/mcp-avatar.default.txt",
     "generated/llms/mcp-breadcrumb.default.txt",
     "generated/llms/mcp-button.default.txt",
+    "generated/llms/mcp-calendar.default.txt",
     "generated/llms/mcp-card.default.txt",
     "generated/llms/mcp-checkbox.default.txt",
+    "generated/llms/mcp-date-picker.default.txt",
+    "generated/llms/mcp-date-range.default.txt",
     "generated/llms/mcp-dialog.default.txt",
     "generated/llms/mcp-icon-button.default.txt",
     "generated/llms/mcp-link.default.txt",
@@ -101,8 +121,10 @@
     "generated/llms/mcp-tabs.default.txt",
     "generated/llms/mcp-text-field.default.txt",
     "generated/llms/mcp-textarea.default.txt",
+    "generated/llms/mcp-time-picker.default.txt",
     "generated/llms/mcp-toast.default.txt",
     "generated/llms/mcp-tooltip.default.txt",
+    "generated/llms/mcp-week-schedule.default.txt",
     "generated/llms/menu.md",
     "generated/llms/ornament-divider.md",
     "generated/llms/popover.md",
@@ -118,8 +140,10 @@
     "generated/llms/tabs.md",
     "generated/llms/text-field.md",
     "generated/llms/textarea.md",
+    "generated/llms/time-picker.md",
     "generated/llms/toast.md",
     "generated/llms/tooltip.md",
+    "generated/llms/week-schedule.md",
     "generated/manifest.json",
     "generated/recipes/commerce.md",
     "generated/recipes/dashboard.md",
@@ -129,13 +153,17 @@
     "generated/rules/AGENTS.md",
     "generated/rules/era-widgets.mdc",
     "llms.txt",
+    "packages/css/dist/agenda.css",
     "packages/css/dist/alert.css",
     "packages/css/dist/avatar.css",
     "packages/css/dist/base.css",
     "packages/css/dist/breadcrumb.css",
     "packages/css/dist/button.css",
+    "packages/css/dist/calendar.css",
     "packages/css/dist/card.css",
     "packages/css/dist/checkbox.css",
+    "packages/css/dist/date-picker.css",
+    "packages/css/dist/date-range.css",
     "packages/css/dist/dialects.css",
     "packages/css/dist/dialog.css",
     "packages/css/dist/era-widgets.css",
@@ -212,10 +240,13 @@
     "packages/css/dist/tabs.css",
     "packages/css/dist/text-field.css",
     "packages/css/dist/textarea.css",
+    "packages/css/dist/time-picker.css",
     "packages/css/dist/toast.css",
     "packages/css/dist/tokens-components.css",
     "packages/css/dist/tooltip.css",
+    "packages/css/dist/week-schedule.css",
     "packages/elements/dist/era-elements.js",
+    "packages/elements/dist/ew-calendar.js",
     "packages/elements/dist/ew-menu.js",
     "packages/elements/dist/ew-popover.js",
     "packages/elements/dist/ew-select.js",
@@ -223,12 +254,16 @@
     "packages/elements/dist/ew-tabs.js",
     "packages/elements/dist/ew-toast.js",
     "packages/elements/dist/ew-tooltip.js",
+    "packages/mcp/data/components/agenda.json",
     "packages/mcp/data/components/alert.json",
     "packages/mcp/data/components/avatar.json",
     "packages/mcp/data/components/breadcrumb.json",
     "packages/mcp/data/components/button.json",
+    "packages/mcp/data/components/calendar.json",
     "packages/mcp/data/components/card.json",
     "packages/mcp/data/components/checkbox.json",
+    "packages/mcp/data/components/date-picker.json",
+    "packages/mcp/data/components/date-range.json",
     "packages/mcp/data/components/dialog.json",
     "packages/mcp/data/components/icon-button.json",
     "packages/mcp/data/components/link.json",
@@ -242,8 +277,10 @@
     "packages/mcp/data/components/tabs.json",
     "packages/mcp/data/components/text-field.json",
     "packages/mcp/data/components/textarea.json",
+    "packages/mcp/data/components/time-picker.json",
     "packages/mcp/data/components/toast.json",
     "packages/mcp/data/components/tooltip.json",
+    "packages/mcp/data/components/week-schedule.json",
     "packages/mcp/data/eras/art-nouveau/era.spec.json",
     "packages/mcp/data/eras/bauhaus/era.spec.json",
     "packages/mcp/data/eras/deco/era.spec.json",
@@ -303,12 +340,16 @@
     "packages/mcp/data/tokens/tier3/components.shared.tokens.json",
     "packages/react/README.md",
     "packages/react/package.json",
+    "packages/react/src/Agenda.tsx",
     "packages/react/src/Alert.tsx",
     "packages/react/src/Avatar.tsx",
     "packages/react/src/Breadcrumb.tsx",
     "packages/react/src/Button.tsx",
+    "packages/react/src/Calendar.tsx",
     "packages/react/src/Card.tsx",
     "packages/react/src/Checkbox.tsx",
+    "packages/react/src/DatePicker.tsx",
+    "packages/react/src/DateRange.tsx",
     "packages/react/src/Dialog.tsx",
     "packages/react/src/EraRoot.tsx",
     "packages/react/src/IconButton.tsx",
@@ -323,8 +364,10 @@
     "packages/react/src/Tabs.tsx",
     "packages/react/src/TextField.tsx",
     "packages/react/src/Textarea.tsx",
+    "packages/react/src/TimePicker.tsx",
     "packages/react/src/Toast.tsx",
     "packages/react/src/Tooltip.tsx",
+    "packages/react/src/WeekSchedule.tsx",
     "packages/react/src/index.ts",
     "packages/tokens/dist/index.json",
     "packages/tokens/dist/tier1/art-nouveau.dark.tokens.json",
@@ -365,12 +408,16 @@
     "packages/tokens/dist/tier2/swiss.light.tokens.json",
     "packages/tokens/dist/tier3/components.shared.tokens.json",
     "registry/README.md",
+    "registry/r/agenda.json",
     "registry/r/alert.json",
     "registry/r/avatar.json",
     "registry/r/breadcrumb.json",
     "registry/r/button.json",
+    "registry/r/calendar.json",
     "registry/r/card.json",
     "registry/r/checkbox.json",
+    "registry/r/date-picker.json",
+    "registry/r/date-range.json",
     "registry/r/dialog.json",
     "registry/r/icon-button.json",
     "registry/r/link.json",
@@ -384,8 +431,10 @@
     "registry/r/tabs.json",
     "registry/r/text-field.json",
     "registry/r/textarea.json",
+    "registry/r/time-picker.json",
     "registry/r/toast.json",
     "registry/r/tooltip.json",
+    "registry/r/week-schedule.json",
     "registry/registry.json",
     "skills/groovster/references/anatomy.md",
     "skills/groovster/references/commerce.md",
@@ -393,12 +442,16 @@
     "skills/groovster/references/editorial.md",
     "skills/groovster/references/event.md",
     "skills/groovster/references/hospitality.md",
+    "skills/groovster/references/llms/agenda.md",
     "skills/groovster/references/llms/alert.md",
     "skills/groovster/references/llms/avatar.md",
     "skills/groovster/references/llms/breadcrumb.md",
     "skills/groovster/references/llms/button.md",
+    "skills/groovster/references/llms/calendar.md",
     "skills/groovster/references/llms/card.md",
     "skills/groovster/references/llms/checkbox.md",
+    "skills/groovster/references/llms/date-picker.md",
+    "skills/groovster/references/llms/date-range.md",
     "skills/groovster/references/llms/dialog.md",
     "skills/groovster/references/llms/icon-button.md",
     "skills/groovster/references/llms/link.md",
@@ -412,8 +465,10 @@
     "skills/groovster/references/llms/tabs.md",
     "skills/groovster/references/llms/text-field.md",
     "skills/groovster/references/llms/textarea.md",
+    "skills/groovster/references/llms/time-picker.md",
     "skills/groovster/references/llms/toast.md",
     "skills/groovster/references/llms/tooltip.md",
+    "skills/groovster/references/llms/week-schedule.md",
     "tests/a11y/fixtures/matrix.html"
   ],
   "budgetReport": {
@@ -431,8 +486,8 @@
         "description": "Per-component llms.txt section."
       },
       "llms.index": {
-        "maxChars": 2500,
-        "description": "Top-level llms.txt index."
+        "maxChars": 2900,
+        "description": "Top-level llms.txt index. Raised for the scheduling component family."
       },
       "llms.recipeCard": {
         "maxChars": 2200,
@@ -444,6 +499,14 @@
       }
     },
     "measured": {
+      "llms.section:agenda": {
+        "chars": 563,
+        "budget": "llms.section"
+      },
+      "mcp.defaultReply:agenda": {
+        "chars": 400,
+        "budget": "mcp.defaultReply"
+      },
       "llms.section:alert": {
         "chars": 517,
         "budget": "llms.section"
@@ -476,6 +539,14 @@
         "chars": 240,
         "budget": "mcp.defaultReply"
       },
+      "llms.section:calendar": {
+        "chars": 630,
+        "budget": "llms.section"
+      },
+      "mcp.defaultReply:calendar": {
+        "chars": 427,
+        "budget": "mcp.defaultReply"
+      },
       "llms.section:card": {
         "chars": 752,
         "budget": "llms.section"
@@ -490,6 +561,22 @@
       },
       "mcp.defaultReply:checkbox": {
         "chars": 375,
+        "budget": "mcp.defaultReply"
+      },
+      "llms.section:date-picker": {
+        "chars": 660,
+        "budget": "llms.section"
+      },
+      "mcp.defaultReply:date-picker": {
+        "chars": 432,
+        "budget": "mcp.defaultReply"
+      },
+      "llms.section:date-range": {
+        "chars": 742,
+        "budget": "llms.section"
+      },
+      "mcp.defaultReply:date-range": {
+        "chars": 558,
         "budget": "mcp.defaultReply"
       },
       "llms.section:dialog": {
@@ -596,6 +683,14 @@
         "chars": 311,
         "budget": "mcp.defaultReply"
       },
+      "llms.section:time-picker": {
+        "chars": 813,
+        "budget": "llms.section"
+      },
+      "mcp.defaultReply:time-picker": {
+        "chars": 666,
+        "budget": "mcp.defaultReply"
+      },
       "llms.section:toast": {
         "chars": 489,
         "budget": "llms.section"
@@ -610,6 +705,14 @@
       },
       "mcp.defaultReply:tooltip": {
         "chars": 379,
+        "budget": "mcp.defaultReply"
+      },
+      "llms.section:week-schedule": {
+        "chars": 593,
+        "budget": "llms.section"
+      },
+      "mcp.defaultReply:week-schedule": {
+        "chars": 439,
         "budget": "mcp.defaultReply"
       },
       "mcp.eraCard:art-nouveau": {
@@ -649,7 +752,7 @@
         "budget": "mcp.eraCard"
       },
       "llms.index": {
-        "chars": 2445,
+        "chars": 2701,
         "budget": "llms.index"
       },
       "llms.recipeCard:commerce": {

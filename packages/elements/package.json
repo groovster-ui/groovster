@@ -17,7 +17,8 @@
     "./ew-popover.js": "./dist/ew-popover.js",
     "./ew-tooltip.js": "./dist/ew-tooltip.js",
     "./ew-toast.js": "./dist/ew-toast.js",
-    "./ew-slider.js": "./dist/ew-slider.js"
+    "./ew-slider.js": "./dist/ew-slider.js",
+    "./ew-calendar.js": "./dist/ew-calendar.js"
   },
   "scripts": {
     "build": "node ../../scripts/bundle-elements.mjs"

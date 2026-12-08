@@ -80,7 +80,7 @@ globs:
 - Set personality with \`data-era\` on a root (${eraIds}). Do not rewrite markup per era.
 - Fidelity bands only: \`data-fidelity-band="whisper|standard|costume"\` (costume default when absent; \`default\`/\`signature\` deprecated aliases of \`standard\`; ancestor bands inherit).
 - Zero attributes = defaults. Prefer native \`<button>\`, \`<dialog>\`, \`<input>\`.
-- Hard widgets (APG light-DOM WCs, Zag.js not used): \`ew-tabs\`, \`ew-select\`, \`ew-menu\`, \`ew-popover\`, \`ew-tooltip\`, \`ew-toast-region\`, \`ew-slider\` via \`@groovster/elements/era-elements.js\` (published JS imports nothing).
+- Hard widgets (APG light-DOM WCs, Zag.js not used): \`ew-tabs\`, \`ew-select\`, \`ew-menu\`, \`ew-popover\`, \`ew-tooltip\`, \`ew-toast-region\`, \`ew-slider\`, \`ew-calendar\`, \`ew-date-picker\`, \`ew-date-range\`, \`ew-time-picker\`, \`ew-week\`, \`ew-agenda\` via \`@groovster/elements/era-elements.js\` (published JS imports nothing).
 - CSS: link \`@groovster/css/era-widgets.css\` (published CSS must not use at-import). Packaged OFL WOFF2 faces ship under \`@groovster/css/fonts/\`.
 - Ornament classes live on the era packs (Neon: \`.ew-hero__stage\` **required** around sun/mountains/grid, plus \`.ew-chrome\` / \`.ew-script\`; Deco: \`.ew-hero__panel\`, stepped frames) — never demo-only \`<style>\`.
 - Glow never counts as contrast; no display faces on controls.

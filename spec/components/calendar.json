@@ -1,0 +1,57 @@
+{
+  "$schema": "../schema/component.schema.json",
+  "id": "calendar",
+  "name": "Calendar",
+  "summary": "Month grid with today, selection, disabled and unavailable days, event counts, and month or year navigation.",
+  "className": "ew-calendar",
+  "nativeElement": "ew-calendar",
+  "behavior": "web-component",
+  "anatomy": [
+    { "part": "root", "required": true, "selector": ".ew-calendar", "description": "Month calendar." },
+    { "part": "header", "required": true, "selector": ".ew-calendar__header", "description": "Previous, next, month, and year." },
+    { "part": "grid", "required": true, "selector": ".ew-calendar__grid", "description": "Day table." },
+    { "part": "day", "required": true, "selector": ".ew-calendar__day", "description": "One civil date." },
+    { "part": "sources", "required": false, "selector": ".ew-calendar__sources", "description": "Event list keyed by data-date." }
+  ],
+  "variants": {
+    "selection": {
+      "attribute": "data-selection",
+      "values": ["single", "range"],
+      "default": "single",
+      "description": "One date or a start and end."
+    }
+  },
+  "sizes": { "attribute": "data-size", "values": ["sm", "md"], "default": "md" },
+  "states": [
+    { "name": "today", "selector": ".is-today", "description": "Local today, also named in the accessible label." },
+    { "name": "selected", "selector": "[aria-pressed=true], [aria-selected=true]", "description": "Chosen date or range endpoint." },
+    { "name": "in-range", "selector": "[data-in-range=true]", "description": "Day inside a selected range." },
+    { "name": "disabled", "selector": "[aria-disabled=true]", "description": "Closed or outside min and max." },
+    { "name": "unavailable", "selector": "[data-unavailable=true]", "description": "Booked or blocked, and named as unavailable." },
+    { "name": "focus-visible", "selector": ":focus-visible", "description": "Keyboard focus." }
+  ],
+  "aria": {
+    "role": "grid",
+    "requiredAttributes": ["aria-label on each day"],
+    "notes": [
+      "Day buttons name the date, today, event count, and disabled or unavailable state.",
+      "Arrow keys move by day or week. PageUp and PageDown change month. Shift changes year.",
+      "Dates are ISO civil dates and are not parsed with new Date(iso)."
+    ]
+  },
+  "keyboard": [
+    { "keys": "ArrowLeft/ArrowRight/ArrowUp/ArrowDown", "action": "Move one day or one week." },
+    { "keys": "Home/End", "action": "Move to the start or end of the week." },
+    { "keys": "PageUp/PageDown", "action": "Previous or next month. Shift moves a year." },
+    { "keys": "Enter/Space", "action": "Select the focused day." }
+  ],
+  "slots": [
+    { "name": "default", "kind": "content", "description": "Event sources." },
+    { "name": "indicator", "kind": "decorator", "cssRenderable": true, "description": "Event count." }
+  ],
+  "canonicalHtml": "<ew-calendar class=\"ew-calendar\" value=\"2026-12-06\" month=\"2026-12\" locale=\"en\">\n  <ul class=\"ew-calendar__sources\">\n    <li class=\"ew-calendar__event\" data-date=\"2026-12-06\">Studio visit</li>\n  </ul>\n</ew-calendar>",
+  "imports": ["@groovster/css/calendar.css", "@groovster/css/eras/<era>.css"],
+  "do": ["Keep value, month, min, and max as YYYY-MM-DD.", "Name events in text, not only with a dot."],
+  "dont": ["Do not parse a date-only string with new Date.", "Do not use color as the only event cue."],
+  "tokenDeps": ["color.fg.*", "color.bg.*", "color.action.*", "radius.*"]
+}

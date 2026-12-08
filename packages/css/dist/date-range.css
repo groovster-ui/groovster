@@ -1,0 +1,36 @@
+/* GENERATED FILE — do not edit. Source: spec/. Run: pnpm gen */
+
+@layer components {
+  .ew-date-range {
+    /* anatomy: root, start, end, calendar */
+  }
+  .ew-date-range { display: grid; gap: 6px; min-width: 0; max-width: 100%; font-family: var(--ew-font-body, system-ui, sans-serif); }
+  .ew-date-range__label, .ew-date-range__legend { color: var(--ew-color-fg-default, inherit); font-size: 14px; font-weight: 600; }
+  .ew-date-range__start, .ew-date-range__end {
+    width: 100%;
+    min-height: 44px;
+    box-sizing: border-box;
+    padding: 8px 12px;
+    border: var(--ew-structure-field-border-width, 1px) solid var(--ew-color-field-border, currentColor);
+    border-radius: var(--ew-structure-field-radius, var(--ew-structure-control-radius, 8px));
+    background: var(--ew-color-field-bg, transparent);
+    color: var(--ew-color-fg-default, inherit);
+    font: inherit;
+  }
+  .ew-date-range__start:focus-visible, .ew-date-range__end:focus-visible { outline: 2px solid var(--ew-color-field-focus, Highlight); outline-offset: 2px; }
+  .ew-date-range { gap: 10px; }
+  .ew-date-range__fields { display: grid; grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr)); gap: 8px; min-width: 0; }
+  .ew-date-range .ew-calendar { margin-top: 4px; }
+  /* spec variant variant=default */
+  .ew-date-range[data-variant="default"] { --ew-spec-variant-variant: default; }
+  .ew-date-range:not([data-variant]) { --ew-spec-variant-variant: default; }
+  .ew-date-range[data-size="sm"] { --ew-spec-size: sm; }
+  .ew-date-range[data-size="md"] { --ew-spec-size: md; }
+  .ew-date-range:not([data-size]) { --ew-spec-size: md; }
+  @media (prefers-reduced-motion: reduce) {
+    .ew-date-range, .ew-date-range *, .ew-date-range *::before, .ew-date-range *::after {
+      transition: none !important;
+      animation: none !important;
+    }
+  }
+}
