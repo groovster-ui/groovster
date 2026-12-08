@@ -5,13 +5,12 @@
  */
 import fs from 'node:fs';
 import path from 'node:path';
-import { createServer } from 'node:http';
 import { fileURLToPath } from 'node:url';
 import { createRequire } from 'node:module';
 import { loadEraCatalog } from '../tools/gen/src/era-catalog.js';
 import { loadComponents } from '../tools/gen/src/component-catalog.js';
 export { loadComponents };
-import { safePath } from '../tests/helpers/safe-path.mjs';
+import { serveFixtures } from '../tests/helpers/fixture-server.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const require = createRequire(path.join(root, 'tools/a11y/package.json'));
@@ -108,26 +107,6 @@ function pageHtml(base, components, skins, axis) {
   </style></head><body>${blocks}<script src="${base}/packages/elements/dist/era-elements.js" defer></script></body></html>`;
 }
 
-function serve(repoRoot) {
-  const types = {
-    '.html': 'text/html; charset=utf-8', '.css': 'text/css; charset=utf-8',
-    '.js': 'text/javascript; charset=utf-8', '.mjs': 'text/javascript; charset=utf-8',
-    '.json': 'application/json; charset=utf-8', '.woff2': 'font/woff2', '.svg': 'image/svg+xml',
-  };
-  const server = createServer((req, res) => {
-    const url = new URL(req.url || '/', 'http://127.0.0.1');
-    let file = safePath(repoRoot, decodeURIComponent(url.pathname.replace(/^\//, '')));
-    if (file && fs.existsSync(file) && fs.statSync(file).isDirectory()) file = path.join(file, 'index.html');
-    if (!file || !fs.existsSync(file) || !fs.statSync(file).isFile()) {
-      res.writeHead(404, { 'content-type': 'text/plain' });
-      res.end('not found');
-      return;
-    }
-    res.writeHead(200, { 'content-type': types[path.extname(file)] || 'application/octet-stream' });
-    res.end(fs.readFileSync(file));
-  });
-  return new Promise((resolve) => server.listen(0, '127.0.0.1', () => resolve(server)));
-}
 
 async function reveal(page) {
   await page.evaluate(() => {
@@ -186,7 +165,7 @@ export async function runCoverage(outDir = path.join(root, 'docs/quality-audit/c
   const eras = loadEraCatalog(root);
   const components = loadComponents(root);
   const skins = skinsFor(eras);
-  const server = await serve(root);
+  const server = await serveFixtures(root, { directoryIndex: true });
   const base = `http://127.0.0.1:${server.address().port}`;
   fs.mkdirSync(outDir, { recursive: true });
   const browser = await chromium.launch();
