@@ -5,11 +5,10 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import assert from 'node:assert/strict';
-import { createServer } from 'node:http';
 import { createRequire } from 'node:module';
 import { fileURLToPath } from 'node:url';
 import { chromium } from 'playwright';
-import { safePath } from '../tests/helpers/safe-path.mjs';
+import { serveFixtures } from '../tests/helpers/fixture-server.mjs';
 import { listEraIds } from '../tools/gen/src/era-catalog.js';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -19,26 +18,7 @@ const capture = process.argv.includes('--capture');
 const outDir = path.join(root, 'generated/a11y/charts');
 if (capture) fs.mkdirSync(outDir, { recursive: true });
 
-const server = createServer((req, res) => {
-  const pathname = new URL(req.url, 'http://localhost').pathname;
-  const file = safePath(root, pathname.replace(/^\//, ''));
-  if (!file || !fs.existsSync(file) || fs.statSync(file).isDirectory()) {
-    res.writeHead(404);
-    res.end();
-    return;
-  }
-  const type = {
-    '.html': 'text/html',
-    '.css': 'text/css',
-    '.js': 'text/javascript',
-    '.mjs': 'text/javascript',
-    '.woff2': 'font/woff2',
-    '.svg': 'image/svg+xml',
-  }[path.extname(file)] || 'application/octet-stream';
-  res.writeHead(200, { 'content-type': type });
-  res.end(fs.readFileSync(file));
-});
-await new Promise((resolve) => server.listen(0, '127.0.0.1', resolve));
+const server = await serveFixtures(root);
 const origin = `http://127.0.0.1:${server.address().port}`;
 
 function probeCharts() {

@@ -1,9 +1,8 @@
 import fs from 'node:fs';
-import http from 'node:http';
 import path from 'node:path';
 import { createRequire } from 'node:module';
 import { fileURLToPath } from 'node:url';
-import { safePath } from '../tests/helpers/safe-path.mjs';
+import { serveFixtures } from '../tests/helpers/fixture-server.mjs';
 
 const require = createRequire(path.join(path.dirname(fileURLToPath(import.meta.url)), '../tools/a11y/package.json'));
 const { chromium } = require('playwright');
@@ -11,17 +10,6 @@ const { AxeBuilder } = require('@axe-core/playwright');
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const shots = process.argv.includes('--shots');
-const TYPES = {
-  '.html': 'text/html; charset=utf-8',
-  '.css': 'text/css; charset=utf-8',
-  '.js': 'text/javascript; charset=utf-8',
-  '.mjs': 'text/javascript; charset=utf-8',
-  '.svg': 'image/svg+xml',
-  '.woff2': 'font/woff2',
-  '.json': 'application/json',
-  '.jpg': 'image/jpeg',
-  '.png': 'image/png',
-};
 
 const APPS = [
   {
@@ -44,21 +32,6 @@ const APPS = [
   },
 ];
 
-function serve() {
-  const server = http.createServer((req, res) => {
-    const url = new URL(req.url || '/', 'http://127.0.0.1');
-    const file = safePath(root, decodeURIComponent(url.pathname).replace(/^\/+/, '') || 'index.html');
-    if (!file || !fs.existsSync(file) || !fs.statSync(file).isFile()) {
-      res.writeHead(404);
-      res.end('not found');
-      return;
-    }
-    const type = TYPES[path.extname(file)] || 'application/octet-stream';
-    res.writeHead(200, { 'content-type': type });
-    fs.createReadStream(file).pipe(res);
-  });
-  return new Promise((resolve) => server.listen(0, '127.0.0.1', () => resolve(server)));
-}
 
 async function overflow(page) {
   return page.evaluate(() => {
@@ -81,7 +54,7 @@ async function shot(page, app, era, mode, band, width) {
 }
 
 const failures = [];
-const server = await serve();
+const server = await serveFixtures(root);
 const { port } = server.address();
 const browser = await chromium.launch();
 const page = await browser.newContext().then((context) => context.newPage());

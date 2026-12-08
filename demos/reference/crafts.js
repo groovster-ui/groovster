@@ -1,16 +1,9 @@
 /* Reference-page interactions. No imports, no network. */
 const root = document.querySelector('[data-era="arts-and-crafts"]');
-const say = (text) => {
-  const el = document.querySelector('[data-live]');
-  if (el) el.textContent = text;
-};
-for (const [selector, key] of [['[data-mode-switch]', 'mode'], ['[data-band-switch]', 'fidelityBand'], ['[data-dialect-switch]', 'dialect'], ['[data-density-switch]', 'density']]) {
-  document.querySelector(selector)?.addEventListener('change', (event) => {
-    if (key === 'density' && !event.target.value) delete root.dataset.density;
-    else root.dataset[key] = event.target.value;
-    say(key + ' set to ' + (event.target.value || 'comfortable'));
-  });
-}
+const { announce: say, bindSkinChanges } = window.GroovsterDemo;
+bindSkinChanges(root, [['[data-mode-switch]', 'mode'], ['[data-band-switch]', 'fidelityBand'], ['[data-dialect-switch]', 'dialect'], ['[data-density-switch]', 'density']], (key, value) => {
+  say(key + ' set to ' + (value || 'comfortable'));
+}, { clearEmpty: ['density'] });
 const money = (value) => new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD' }).format(value);
 let cart = 0;
 let items = 0;

@@ -2,29 +2,16 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import assert from 'node:assert/strict';
-import { createServer } from 'node:http';
 import { createRequire } from 'node:module';
 import { fileURLToPath } from 'node:url';
 import { chromium } from 'playwright';
-import { safePath } from '../tests/helpers/safe-path.mjs';
+import { serveFixtures } from '../tests/helpers/fixture-server.mjs';
 import { inspectPopArtPage } from '../tests/pop-art/probes.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const requireA11y = createRequire(path.join(root, 'tools/a11y/package.json'));
 const AxeBuilder = requireA11y('@axe-core/playwright').default;
-const server = createServer((req, res) => {
-  const pathname = new URL(req.url, 'http://localhost').pathname;
-  const file = safePath(root, pathname.replace(/^\//, ''));
-  if (!file || !fs.existsSync(file) || fs.statSync(file).isDirectory()) {
-    res.writeHead(404);
-    res.end();
-    return;
-  }
-  const type = { '.html': 'text/html', '.css': 'text/css', '.js': 'text/javascript', '.mjs': 'text/javascript', '.woff2': 'font/woff2' }[path.extname(file)] || 'application/octet-stream';
-  res.writeHead(200, { 'content-type': type });
-  res.end(fs.readFileSync(file));
-});
-await new Promise((resolve) => server.listen(0, '127.0.0.1', resolve));
+const server = await serveFixtures(root);
 const origin = `http://127.0.0.1:${server.address().port}`;
 const report = { cases: [], interactions: [], errors: [] };
 const capture = process.argv.includes('--capture');

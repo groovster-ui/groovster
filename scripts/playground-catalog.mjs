@@ -1,7 +1,13 @@
 import fs from 'node:fs';
 import path from 'node:path';
-import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
+import { loadComponents as loadComponentSpecs } from '../tools/gen/src/component-catalog.js';
+
+import { authoredFrom, scriptBodies, detectControls, chooseTitle, chooseDescription } from './playground/html-metadata.mjs';
+import { REVIEW_CAP, REVIEW_PAIR, chooseReviewPlates, baselineFiles, demoStem, findThumbnail, thumbPublic } from './playground/review-plates.mjs';
+import { buildDeploy } from './playground/deployment.mjs';
+export { detectControls, buildDeploy };
+export { parsePlateName, chooseReviewPlates } from './playground/review-plates.mjs';
 
 const DEFAULT_EXCLUDE = ['**/baselines/**', '**/node_modules/**'];
 const CATEGORIES = [
@@ -51,31 +57,6 @@ function readOverrides(root) {
   };
 }
 
-function textOf(value) {
-  return String(value || '')
-    .replace(/<script[\s\S]*?<\/script>/gi, ' ')
-    .replace(/<style[\s\S]*?<\/style>/gi, ' ')
-    .replace(/<[^>]+>/g, ' ')
-    .replace(/&(#x?[0-9a-f]+|[a-z]+);/gi, (all, ent) => {
-      const named = { amp: '&', lt: '<', gt: '>', quot: '"', apos: "'", nbsp: ' ' };
-      if (named[ent.toLowerCase()]) return named[ent.toLowerCase()];
-      if (ent[0] === '#') {
-        const code = ent[1] === 'x' || ent[1] === 'X' ? Number.parseInt(ent.slice(2), 16) : Number.parseInt(ent.slice(1), 10);
-        return Number.isFinite(code) ? String.fromCodePoint(code) : all;
-      }
-      return all;
-    })
-    .replace(/\s+/g, ' ')
-    .trim();
-}
-
-function clip(value, max) {
-  if (value.length <= max) return value;
-  const cut = value.slice(0, max);
-  const space = cut.lastIndexOf(' ');
-  return `${(space > 80 ? cut.slice(0, space) : cut).trim()}…`;
-}
-
 function eraRecord(spec) {
   return {
     id: spec.id,
@@ -107,10 +88,9 @@ function loadEras(root) {
     for (const id of manifest.eras || []) {
       if (!known.has(id)) eras.push({ id, name: id, summary: '', modes: [], bands: [], neverDo: [], dialects: [] });
     }
-    const specIds = new Set(eras.map((era) => era.id));
     const manifestIds = new Set(manifest.eras || []);
     const onlySpec = [...known].filter((id) => !manifestIds.has(id));
-    const onlyManifest = [...manifestIds].filter((id) => !specIds.has(id) && known.has(id));
+    const onlyManifest = [...manifestIds].filter((id) => !known.has(id));
     if (onlySpec.length) console.error(`playground catalog: eras in spec but not generated/manifest.json: ${onlySpec.join(', ')}`);
     if (onlyManifest.length) console.error(`playground catalog: eras in manifest without a name in spec: ${onlyManifest.join(', ')}`);
   }
@@ -118,184 +98,16 @@ function loadEras(root) {
   return eras;
 }
 
-function authoredFrom(html) {
-  const rootTag = html.match(/<[^>]*\bdata-groovster-root\b[^>]*>/i)?.[0]
-    || html.match(/<[^>]*\bdata-era="[^"]+"[^>]*>/i)?.[0]
-    || '';
-  const pick = (name) => rootTag.match(new RegExp(`\\b${name}="([^"]*)"`))?.[1] || null;
-  const eras = [...html.matchAll(/\bdata-era="([^"]+)"/g)].map((match) => match[1]);
-  const unique = [...new Set(eras)];
-  const era = unique.length > 1 && !html.includes('data-groovster-root') ? null : pick('data-era');
-  return {
-    era,
-    mode: pick('data-mode'),
-    fidelity: pick('data-fidelity-band'),
-    dialect: pick('data-dialect'),
-    density: pick('data-density') || 'comfortable',
-    ...(unique.length > 1 ? { eras: unique } : {}),
-  };
-}
-
-function scriptBodies(root, id, html) {
-  const bodies = [];
-  const sources = [...html.matchAll(/<script\b[^>]*\bsrc=["']([^"']+)["'][^>]*>/gi)].map((match) => match[1]);
-  const demoDir = path.dirname(path.join(root, id));
-  for (const src of sources) {
-    if (!src || src.startsWith('http:') || src.startsWith('https:') || src.startsWith('//')) continue;
-    const file = path.resolve(demoDir, src.split('?')[0]);
-    const safeRoot = path.resolve(root);
-    if (file !== safeRoot && !file.startsWith(`${safeRoot}${path.sep}`)) continue;
-    if (fs.existsSync(file) && fs.statSync(file).isFile()) bodies.push(fs.readFileSync(file, 'utf8'));
-  }
-  for (const match of html.matchAll(/<script\b(?![^>]*\bsrc=)[^>]*>([\s\S]*?)<\/script>/gi)) bodies.push(match[1]);
-  return { sources, blob: bodies.join('\n') };
-}
-
-function blankControls() {
-  return { era: false, mode: false, fidelity: false, dialect: false, density: false, embed: false };
-}
-
-function scriptName(src) {
-  return src.split('?')[0].split('/').pop();
-}
-
-export function detectControls(html, sources, blob) {
-  if (sources.some((src) => scriptName(src) === 'style-lab.js')) {
-    return { era: 'page', mode: 'page', fidelity: 'page', dialect: 'page', density: 'page', embed: false };
-  }
-  if (sources.some((src) => scriptName(src) === 'shell.js' || scriptName(src) === 'switch.js')) {
-    return { era: 'query', mode: 'query', fidelity: 'query', dialect: 'query', density: 'query', embed: true };
-  }
-  const controls = blankControls();
-  if (/URLSearchParams/.test(blob) && /params\.get\(/.test(blob)) {
-    for (const key of ['era', 'mode', 'dialect', 'density']) {
-      if (blob.includes(`'${key}'`) || blob.includes(`"${key}"`)) controls[key] = 'query';
-    }
-    if (['band', 'fidelity'].some((key) => blob.includes(`'${key}'`) || blob.includes(`"${key}"`))) controls.fidelity = 'query';
-    if (blob.includes('embed')) controls.embed = true;
-  }
-  if (controls.era !== 'query' && /data-era-switch|data-skin-mount|data-pick-era|data-skin-era/.test(html)) controls.era = 'page';
-  if (controls.mode !== 'query' && /data-mode-switch|data-skin-mode|data-pick-mode|data-set-mode/.test(html)) controls.mode = 'page';
-  if (controls.fidelity !== 'query' && /data-band-switch|data-skin-band|data-fidelity/.test(html)) controls.fidelity = 'page';
-  if (controls.dialect !== 'query' && /data-dialect-switch/.test(html)) controls.dialect = 'page';
-  if (controls.density !== 'query' && /id=["']density["']|data-density-switch/.test(html)) controls.density = 'page';
-  return controls;
-}
-
 function categoryFor(id, override) {
   if (override && CATEGORIES.some(([key]) => key === override)) return override;
   return CATEGORIES.find(([, , test]) => test(id))[0];
-}
-
-function chooseTitle(html, id) {
-  const title = textOf(html.match(/<title[^>]*>([\s\S]*?)<\/title>/i)?.[1] || '');
-  const h1 = textOf(html.match(/<h1\b[^>]*>([\s\S]*?)<\/h1>/i)?.[1] || '');
-  if (title && !/^(home|index|demo|test)$/i.test(title)) return title;
-  if (h1) return h1;
-  if (title) return title;
-  const parts = id.split('/');
-  return parts.at(-1) === 'index.html' ? parts.at(-2) : parts.at(-1).replace(/\.html$/, '');
-}
-
-function chooseDescription(html, title, categoryLabel, authored, eraName) {
-  const meta = html.match(/<meta\b[^>]*name=["']description["'][^>]*>/i)?.[0]
-    || html.match(/<meta\b[^>]*content=["'][^"']*["'][^>]*name=["']description["'][^>]*>/i)?.[0]
-    || '';
-  const content = meta.match(/content=["']([^"']*)["']/i)?.[1];
-  if (content && textOf(content)) return clip(textOf(content), 180);
-  for (const match of html.matchAll(/<p\b[^>]*>([\s\S]*?)<\/p>/gi)) {
-    const text = textOf(match[1]);
-    if (text.length > 40) return clip(text, 180);
-  }
-  const era = authored.era ? ` Authored for ${eraName(authored.era)}.` : '';
-  return clip(`${title}. ${categoryLabel}.${era}`, 180);
-}
-
-const REVIEW_PAIR = 2;
-const REVIEW_CAP = 48;
-
-export function parsePlateName(filename, stem, eraIds) {
-  const base = filename.replace(/\.[^.]+$/, '');
-  if (/(^|-)390($|-)/.test(base)) return null;
-  if (base !== stem && !base.startsWith(`${stem}-`)) return null;
-  let rest = base === stem ? '' : base.slice(stem.length + 1);
-  let mode = '';
-  if (rest.endsWith('-light')) { mode = 'light'; rest = rest.slice(0, -'-light'.length); }
-  else if (rest.endsWith('-dark')) { mode = 'dark'; rest = rest.slice(0, -'-dark'.length); }
-  else if (rest === 'light' || rest === 'dark') { mode = rest; rest = ''; }
-  if (rest && eraIds.length && !eraIds.includes(rest)) return null;
-  return { era: rest, mode };
-}
-
-export function chooseReviewPlates(files, stem, eraIds, authoredEra) {
-  const parsed = [];
-  for (const file of files) {
-    const plate = parsePlateName(path.basename(file), stem, eraIds);
-    if (!plate) continue;
-    parsed.push({ file, era: plate.era, mode: plate.mode });
-  }
-  const byEra = new Map();
-  for (const plate of parsed) {
-    if (!plate.mode) continue;
-    const bucket = byEra.get(plate.era) || {};
-    if (!bucket[plate.mode]) bucket[plate.mode] = plate;
-    byEra.set(plate.era, bucket);
-  }
-  const preferred = [authoredEra, ...[...byEra.keys()].filter(Boolean).sort()];
-  for (const era of preferred) {
-    const bucket = byEra.get(era);
-    if (bucket?.light && bucket?.dark) return [bucket.light, bucket.dark];
-  }
-  return parsed.slice(0, REVIEW_PAIR);
-}
-
-function baselineFiles(root, id) {
-  const dir = path.dirname(id);
-  const folders = [path.join(root, path.dirname(dir), 'baselines'), path.join(root, dir, 'baselines')];
-  const files = [];
-  for (const folder of folders) {
-    if (!fs.existsSync(folder)) continue;
-    for (const file of fs.readdirSync(folder)) {
-      if (!/\.(jpe?g|png|webp)$/i.test(file)) continue;
-      files.push(path.join(folder, file));
-    }
-  }
-  return files;
-}
-
-function demoStem(id) {
-  const dir = path.dirname(id);
-  return path.basename(id) === 'index.html' ? path.basename(dir) : path.basename(id, '.html');
-}
-
-function findThumbnail(root, id, era) {
-  const dir = path.dirname(id);
-  const name = path.basename(id) === 'index.html' ? path.basename(dir) : path.basename(id, '.html');
-  const folders = [path.join(root, path.dirname(dir), 'baselines'), path.join(root, dir, 'baselines')];
-  const files = [];
-  for (const folder of folders) {
-    if (!fs.existsSync(folder)) continue;
-    for (const file of fs.readdirSync(folder)) {
-      if (!/\.(jpe?g|png|webp)$/i.test(file) || /390/.test(file)) continue;
-      if (file === name || file.startsWith(`${name}-`) || file.startsWith(`${name}.`)) files.push(path.join(folder, file));
-    }
-  }
-  if (!files.length) return null;
-  const prefer = [`${name}-${era}-light.`, `${name}-light.`, `${name}-${era}.`];
-  for (const stem of prefer) {
-    const hit = files.find((file) => path.basename(file).startsWith(stem));
-    if (hit) return hit;
-  }
-  return files.sort()[0];
 }
 
 function loadComponents(root) {
   const dir = path.join(root, 'spec', 'components');
   if (!fs.existsSync(dir)) return [];
   const components = [];
-  for (const file of fs.readdirSync(dir)) {
-    if (!file.endsWith('.json')) continue;
-    const spec = JSON.parse(fs.readFileSync(path.join(dir, file), 'utf8'));
+  for (const spec of loadComponentSpecs(root)) {
     if (!spec.id || typeof spec.canonicalHtml !== 'string') continue;
     const group = Object.values(spec.variants || {}).find((item) => Array.isArray(item?.values) && item.values.length);
     components.push({
@@ -318,12 +130,6 @@ function loadComponents(root) {
   }
   components.sort((a, b) => a.name.localeCompare(b.name) || a.id.localeCompare(b.id));
   return components;
-}
-
-function thumbPublic(id, source) {
-  const ext = path.extname(source).toLowerCase() || '.jpg';
-  const name = `${id.replace(/\.html$/, '').replace(/[^a-z0-9]+/gi, '-').replace(/^-|-$/g, '')}${ext}`;
-  return { name, url: `/playground/thumbs/${name}` };
 }
 
 export function buildCatalog(root, extra = {}) {
@@ -388,31 +194,6 @@ export function buildCatalog(root, extra = {}) {
     eras,
     components,
     demos,
-  };
-}
-
-function git(root, args) {
-  try {
-    return execFileSync('git', ['-C', root, ...args], { encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] }).trim();
-  } catch {
-    return '';
-  }
-}
-
-export function buildDeploy(root, catalog, env = process.env) {
-  const sha = String(env.GIT_SHA || git(root, ['rev-parse', 'HEAD']) || 'local').trim();
-  const branch = String(env.GIT_BRANCH || git(root, ['rev-parse', '--abbrev-ref', 'HEAD']) || 'local').trim();
-  const builtAt = String(env.SOURCE_DATE || git(root, ['log', '-1', '--format=%cI']) || 'unknown').trim();
-  const realSha = /^[0-9a-f]{7,40}$/i.test(sha);
-  return {
-    sha,
-    shortSha: realSha ? sha.slice(0, 7) : sha,
-    branch,
-    builtAt,
-    repo: 'https://github.com/groovster-ui/groovster',
-    commitUrl: realSha ? `https://github.com/groovster-ui/groovster/commit/${sha}` : null,
-    demoCount: catalog.demos.length,
-    eraCount: catalog.eras.length,
   };
 }
 

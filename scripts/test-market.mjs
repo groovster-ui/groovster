@@ -1,9 +1,7 @@
-import fs from 'node:fs';
-import http from 'node:http';
 import path from 'node:path';
 import { createRequire } from 'node:module';
 import { fileURLToPath } from 'node:url';
-import { safePath } from '../tests/helpers/safe-path.mjs';
+import { serveFixtures } from '../tests/helpers/fixture-server.mjs';
 import { eraSwitchEntries } from '../tools/gen/src/era-catalog.js';
 
 const require = createRequire(path.join(path.dirname(fileURLToPath(import.meta.url)), '../tools/a11y/package.json'));
@@ -15,24 +13,9 @@ const ERAS = eraSwitchEntries(root).map(([id]) => id);
 const MODES = ['light', 'dark'];
 const WIDTHS = [[1440, 900], [390, 844]];
 
-function serve() {
-  const server = http.createServer((req, res) => {
-    const url = new URL(req.url || '/', 'http://127.0.0.1');
-    const file = safePath(root, decodeURIComponent(url.pathname).replace(/^\/+/, ''));
-    if (!file || !fs.existsSync(file) || !fs.statSync(file).isFile()) {
-      res.writeHead(404);
-      res.end('not found');
-      return;
-    }
-    const type = path.extname(file) === '.css' ? 'text/css' : path.extname(file) === '.js' ? 'text/javascript' : 'text/html';
-    res.writeHead(200, { 'content-type': `${type}; charset=utf-8` });
-    fs.createReadStream(file).pipe(res);
-  });
-  return new Promise((resolve) => server.listen(0, '127.0.0.1', () => resolve(server)));
-}
 
 const failures = [];
-const server = await serve();
+const server = await serveFixtures(root);
 const { port } = server.address();
 const browser = await chromium.launch();
 const page = await browser.newContext().then((context) => context.newPage());

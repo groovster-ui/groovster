@@ -5,39 +5,15 @@
  */
 import fs from 'node:fs';
 import path from 'node:path';
-import { createServer } from 'node:http';
 import { fileURLToPath } from 'node:url';
 import { chromium } from 'playwright';
 import { listEraIds } from '../tools/gen/src/era-catalog.js';
-import { safePath } from '../tests/helpers/safe-path.mjs';
+import { serveFixtures } from '../tests/helpers/fixture-server.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const outDir = path.resolve(process.argv[2] || path.join(root, 'docs/quality-audit/shots'));
-const types = {
-  '.html': 'text/html; charset=utf-8',
-  '.css': 'text/css; charset=utf-8',
-  '.js': 'text/javascript; charset=utf-8',
-  '.mjs': 'text/javascript; charset=utf-8',
-  '.json': 'application/json; charset=utf-8',
-  '.svg': 'image/svg+xml',
-  '.woff2': 'font/woff2',
-  '.png': 'image/png',
-  '.txt': 'text/plain; charset=utf-8',
-};
 
-const server = createServer((req, res) => {
-  const url = new URL(req.url || '/', 'http://127.0.0.1');
-  let file = safePath(root, decodeURIComponent(url.pathname.replace(/^\//, '')));
-  if (file && fs.existsSync(file) && fs.statSync(file).isDirectory()) file = path.join(file, 'index.html');
-  if (!file || !fs.existsSync(file) || !fs.statSync(file).isFile()) {
-    res.writeHead(404, { 'content-type': 'text/plain' });
-    res.end('not found');
-    return;
-  }
-  res.writeHead(200, { 'content-type': types[path.extname(file)] || 'application/octet-stream' });
-  res.end(fs.readFileSync(file));
-});
-await new Promise((resolve) => server.listen(0, '127.0.0.1', resolve));
+const server = await serveFixtures(root, { directoryIndex: true });
 const base = `http://127.0.0.1:${server.address().port}`;
 fs.mkdirSync(outDir, { recursive: true });
 
@@ -52,10 +28,6 @@ await page.addStyleTag({ content: '*,*::before,*::after{animation:none!important
 
 async function shoot(name) {
   await page.locator('#status').waitFor();
-  const status = await page.locator('#status').innerText();
-  if (!status.includes(name.split('-')[0]) && !status.startsWith(name.split('-')[0])) {
-    /* status is era / dialect / mode / band / density */
-  }
   const hero = page.locator('#stage .ew-hero');
   const box = await hero.boundingBox();
   if (!box) throw new Error(`hero missing for ${name}`);

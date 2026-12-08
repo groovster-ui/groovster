@@ -1,25 +1,8 @@
 /* Local fixture behavior only. No network, decoration, or library changes. */
 const root = document.querySelector('[data-era="pop-art"]');
 const params = new URLSearchParams(location.search);
-for (const key of ['mode', 'band', 'density']) {
-  const control = document.querySelector(`[data-${key}-switch]`);
-  if (!control || !root) continue;
-  const attribute = key === 'band' ? 'fidelityBand' : key;
-  const incoming = params.get(key);
-  if (incoming && [...control.options].some((option) => option.value === incoming)) control.value = incoming;
-  const apply = () => { root.dataset[attribute] = control.value; };
-  control.addEventListener('change', apply);
-  apply();
-}
-document.querySelectorAll('input[role="switch"]').forEach((input) => {
-  input.addEventListener('change', () => input.setAttribute('aria-checked', String(input.checked)));
-});
-document.querySelectorAll('[data-open-dialog]').forEach((button) => {
-  button.addEventListener('click', () => document.getElementById(button.dataset.openDialog).showModal());
-});
-document.querySelectorAll('[data-close-dialog]').forEach((button) => {
-  button.addEventListener('click', () => button.closest('dialog').close());
-});
+window.GroovsterDemo.bindQuerySkin(root, params, ['mode','band','density']);
+window.GroovsterDemo.bindSwitchesAndDialogs();
 document.querySelector('[data-toast]')?.addEventListener('click', () => {
   document.querySelector('ew-toast-region')?.show({ title: 'Saved locally', body: 'Demonstration only. Nothing was sent.', variant: 'success' });
 });
