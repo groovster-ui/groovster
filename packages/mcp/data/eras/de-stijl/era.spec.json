@@ -1,0 +1,159 @@
+{
+  "$schema": "../../schema/era.schema.json",
+  "id": "de-stijl",
+  "name": "De Stijl",
+  "aliases": [
+    "neoplasticism",
+    "the-style",
+    "mondrian"
+  ],
+  "identity": {
+    "oneLiner": "De Stijl holds unequal rectangles with black lines of different weight, open corners, and primary planes.",
+    "summary": "Dutch De Stijl, 1917–31: neoplastic equilibrium. Horizontal and vertical members of unequal weight divide the field into rectangles. Most of the field is paper, black, or gray. Red, yellow, and blue are planes, not decoration. Lines stop short of a closed frame. No diagonals, circles, or uniform borders.",
+    "bestFit": [
+      "Architecture exhibitions",
+      "Furniture and design shops",
+      "Studio production boards"
+    ],
+    "authenticityNotes": "Josefin Sans is a bundled geometric stand-in for van Doesburg's rectilinear alphabet, which had no curves. Elementarism's diagonal is a later break, not a dialect of this family. No artwork is copied."
+  },
+  "axes": {
+    "shape": "Rectangles only, asymmetric and open at the corner",
+    "edge": "Black lines of unequal weight that do not box every part",
+    "surface": "Continuous paper or night ground; planes sit in the field",
+    "elevation": "Flat. A second plane is a color or a line, not a shadow",
+    "ornament": "The composition is the ornament: lines, planes, and empty ground",
+    "typeVoice": "Uppercase geometric blocks for display; tracked labels; readable body",
+    "motion": "None beyond a state change",
+    "density": "Comfortable field, or a thinner member when compact",
+    "iconography": "Squares and bars. No arrows, stars, or circles"
+  },
+  "fonts": {
+    "display": "Josefin Sans",
+    "body": "Josefin Sans",
+    "mono": "IBM Plex Mono",
+    "license": "OFL-1.1 (already bundled locally)",
+    "sources": [
+      "https://fonts.google.com/specimen/Josefin+Sans"
+    ]
+  },
+  "fidelity": {
+    "recommended": {
+      "min": 67,
+      "max": 100,
+      "default": 84
+    },
+    "bands": [
+      {
+        "id": "whisper",
+        "min": 0,
+        "max": 25,
+        "description": "Hairline cross and type. Primary planes leave the field."
+      },
+      {
+        "id": "standard",
+        "min": 26,
+        "max": 66,
+        "description": "The asymmetric cross remains, with one red plane."
+      },
+      {
+        "id": "costume",
+        "min": 67,
+        "max": 100,
+        "description": "Full neoplastic field: unequal lines, open corner, red, yellow, blue, and gray."
+      }
+    ]
+  },
+  "modes": [
+    "light",
+    "dark"
+  ],
+  "neverDo": [
+    "No diagonals, circles, triangles, or rotated controls.",
+    "No identical thick frame on every component.",
+    "No gradients, shadows, or gloss.",
+    "No Swiss equal columns, Bauhaus elementary stickers, or Futurist speed lines.",
+    "No primary color as small text on a pale ground."
+  ],
+  "tokenFiles": [
+    "spec/tokens/tier1/de-stijl.light.tokens.json",
+    "spec/tokens/tier1/de-stijl.dark.tokens.json",
+    "spec/tokens/tier2/de-stijl.light.tokens.json",
+    "spec/tokens/tier2/de-stijl.dark.tokens.json",
+    "spec/tokens/tier3/components.shared.tokens.json"
+  ],
+  "card": {
+    "lines": [
+      "era: de-stijl",
+      "movement: Dutch De Stijl, 1917–31, neoplasticism",
+      "voice: unequal rectangles in equilibrium",
+      "geometry: horizontal and vertical lines of unequal weight, open corners",
+      "type: Josefin Sans blocks; IBM Plex Mono figures",
+      "color: paper, black, gray, red, yellow, blue as planes",
+      "whisper: hairline cross; standard: one red plane; costume: full field",
+      "modes: light, dark; costume default; no palette dialects",
+      "use: architecture exhibitions, furniture, studio boards",
+      "never: diagonals, uniform frames, Swiss columns, Futurist speed"
+    ]
+  },
+  "structure": {
+    "controlRadius": "0px",
+    "surfaceRadius": "0px",
+    "button": {
+      "borderWidth": "0px",
+      "borderStyle": "solid",
+      "letterSpacing": "0.06em",
+      "textTransform": "uppercase",
+      "fontWeight": "700",
+      "shadow": "none",
+      "clipPath": "none",
+      "paddingX": "16px",
+      "paddingY": "10px"
+    },
+    "card": {
+      "borderWidth": "0px",
+      "borderStyle": "solid",
+      "shadow": "none",
+      "raisedShadow": "none",
+      "clipPath": "none",
+      "padding": "16px",
+      "headerRule": false,
+      "titleTracking": "-0.03em",
+      "ornament": "none"
+    },
+    "field": {
+      "borderWidth": "2px",
+      "borderStyle": "solid",
+      "radius": "0px",
+      "underline": true
+    },
+    "dialog": {
+      "borderWidth": "0px",
+      "borderStyle": "solid",
+      "radius": "0px",
+      "shadow": "none",
+      "clipPath": "none"
+    },
+    "tabs": {
+      "indicatorHeight": "6px",
+      "indicatorStyle": "solid",
+      "radius": "0px",
+      "enclosed": false
+    },
+    "switch": {
+      "trackRadius": "0px",
+      "thumbRadius": "0px",
+      "shadow": "none"
+    },
+    "tooltip": {
+      "radius": "0px",
+      "shadow": "none",
+      "padding": "8px 10px"
+    },
+    "slider": {
+      "trackHeight": "4px",
+      "thumbSize": "16px",
+      "trackRadius": "0px"
+    }
+  }
+}

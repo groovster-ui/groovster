@@ -39,6 +39,8 @@ A page fixed to one era can link `dist/base.css`, the component files it uses, a
 
 Hard widgets (tabs, select, menu, popover, tooltip, toast, slider, tree, combobox, number field, file drop, and a resizable split) need `packages/elements/dist/era-elements.js`. Accordion, stepper, timeline, and progress stay on native `details`, `ol`, and `progress`. A command palette is a dialog around a combobox. A notification center is a popover, list, and badge. Sortable tables, bulk selection, and pagination compose the existing table, checkbox, search, and pagination components.
 
+Charts are the `ew-chart` figure: line, area, bar, horizontal bar, sparkline, donut, and gauge. Read `generated/llms/chart.md`. Geometry lives in `packages/charts` and does not set color. Era CSS paints the SVG. Pages ship the SVG statically. `renderChart` is the optional update path. See [Charts](charts.md).
+
 ## MCP
 
 Optional. The server is `packages/mcp/src/server.js` over stdio.

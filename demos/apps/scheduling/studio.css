@@ -1,0 +1,13 @@
+/* Layout only. Era color, type, and radius stay in Groovster CSS. */
+.studio-board {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  gap: 16px;
+  align-items: start;
+}
+.studio-span { grid-column: 1 / -1; }
+.studio-card { min-width: 0; }
+.studio-status { min-height: 1.5rem; }
+@media (max-width: 800px) {
+  .studio-board { grid-template-columns: minmax(0, 1fr); }
+}

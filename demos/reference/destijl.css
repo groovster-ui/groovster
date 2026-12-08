@@ -1,0 +1,79 @@
+/* Layout for the three De Stijl reference sites. Composition lives in the era decorator. */
+.ds-skip {
+  position: absolute;
+  left: 16px;
+  top: -48px;
+  z-index: 4;
+  background: var(--ew-color-primary-yellow);
+  color: #141413;
+  padding: 6px 8px;
+}
+.ds-skip:focus { top: 12px; }
+.ds-mast {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  gap: 16px 24px;
+  align-items: end;
+  padding: 16px 20px 14px 28px;
+}
+.ds-mark {
+  margin: 0;
+  font-weight: 700;
+  letter-spacing: -0.04em;
+  line-height: 0.9;
+  text-transform: uppercase;
+}
+.ds-mark i {
+  display: block;
+  width: 2.4rem;
+  height: 0.5rem;
+  margin-bottom: 6px;
+  background: var(--ew-color-primary-red);
+  font-style: normal;
+}
+.ds-nav { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; }
+.ds-controls { display: flex; flex-wrap: wrap; gap: 10px; align-items: end; justify-content: flex-end; }
+.ds-controls label, .ds-field {
+  display: grid;
+  gap: 4px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+.ds-controls select {
+  min-width: 7.5rem;
+  padding: 4px 0;
+  border: 0;
+  border-bottom: 2px solid currentColor;
+  border-radius: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+}
+.ds-live {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+}
+.ds-wrap { padding: 8px 20px 64px 28px; }
+.ds-rooms, .ds-shop { display: grid; gap: 18px; }
+.ds-rooms { grid-template-columns: 1.35fr 0.75fr 1fr; }
+.ds-shop { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.ds-board { display: grid; grid-template-columns: 176px minmax(0, 1fr); gap: 18px; align-items: start; }
+.ds-stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+.ds-pair { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr); gap: 18px; }
+.ds-stack { display: grid; gap: 14px; }
+.ds-actions { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+.ew-product-card__media { aspect-ratio: 4 / 3; overflow: hidden; }
+.ew-media-card { min-height: 210px; }
+[data-fidelity-band="whisper"] .ew-media-card,
+[data-fidelity-band="whisper"] .ew-product-card__media { min-height: 0; }
+[data-fidelity-band="whisper"] .ew-product-card__media { display: none; }
+[data-fidelity-band="whisper"] .ds-mark i { height: 2px; background: var(--ew-color-fg-default); }
+@media (max-width: 800px) {
+  .ds-mast, .ds-rooms, .ds-shop, .ds-board, .ds-stats, .ds-pair { grid-template-columns: minmax(0, 1fr); }
+  .ds-controls { justify-content: flex-start; }
+}

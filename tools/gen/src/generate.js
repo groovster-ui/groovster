@@ -26,6 +26,7 @@ import { memphisDecoratorCss } from './memphis-decorators.js';
 import { groovyDecoratorCss } from './groovy-decorators.js';
 import { appEraCss } from './app-era.js';
 import { loadRecipes, recipeIndexLines, writeRecipeDocs } from './recipes.js';
+import { destijlDecoratorCss } from './destijl-decorators.js';
 import { additionalEraCss } from './additional-era-decorators.js';
 import { craftsDecoratorCss } from './crafts-decorators.js';
 import { loadEraCatalog } from './era-catalog.js';
@@ -361,6 +362,49 @@ function tokenFileFor(era, tierDir, mode) {
   return path.join(REPO_ROOT, ...match.split('/'));
 }
 
+/** Declare a repeated data-URI once on the era root. Selective era files keep the art. */
+function shareRepeatedSvg(css, eraId) {
+  const needle = 'url("data:image/svg+xml,';
+  const found = [];
+  let cursor = 0;
+  while (cursor < css.length) {
+    const at = css.indexOf(needle, cursor);
+    if (at < 0) break;
+    const end = css.indexOf('")', at + needle.length);
+    if (end < 0) break;
+    found.push(css.slice(at, end + 2));
+    cursor = end + 2;
+  }
+  const counts = new Map();
+  for (const url of found) counts.set(url, (counts.get(url) || 0) + 1);
+  const repeated = [...counts.entries()]
+    .filter(([url, count]) => count >= 2 && url.length > 180)
+    .sort((a, b) => b[0].length - a[0].length);
+  if (!repeated.length) return css;
+  let next = css;
+  const decls = [];
+  repeated.forEach(([url], index) => {
+    const name = `--ew-shared-svg-${index + 1}`;
+    next = next.replaceAll(url, `var(${name})`);
+    decls.push(`  ${name}: ${url};`);
+  });
+  const block = `/* Repeated SVG ornaments, declared once and inherited. */\n[data-era="${eraId}"] {\n${decls.join('\n')}\n}\n`;
+  const layerAt = next.indexOf('@layer');
+  if (layerAt < 0) return block + next;
+  return `${next.slice(0, layerAt)}${block}${next.slice(layerAt)}`;
+}
+
+/** Identical @font-face rules survive era concatenation. Keep the first of each. */
+function dedupeExactFontFaces(css) {
+  const seen = new Set();
+  return css.replace(/@font-face\s*\{[^}]*\}/g, (block) => {
+    const key = block.replace(/\s+/g, ' ').trim();
+    if (seen.has(key)) return '';
+    seen.add(key);
+    return block;
+  });
+}
+
 function genEraCss(era) {
   const faces = fontFaceBlock(era);
   const blocks = [HEADER];
@@ -459,9 +503,10 @@ function genEraCss(era) {
   }
   blocks.push(appEraCss(era.id));
   blocks.push(additionalEraCss(era.id));
+  if (era.id === 'de-stijl') blocks.push(destijlDecoratorCss());
   if (era.id === 'arts-and-crafts') blocks.push(craftsDecoratorCss());
   blocks.push(`}`);
-  return blocks.join('\n') + '\n';
+  return shareRepeatedSvg(blocks.join('\n') + '\n', era.id);
 }
 
 function genDocsStub(comp) {
@@ -647,7 +692,10 @@ export function generateAll() {
   }
   const bundlePath = path.join(GEN_CSS, 'era-widgets.css');
   // Era CSS uses ../fonts/ (from dist/eras/); rewrite for dist/era-widgets.css.
-  const bundleCss = bundleParts.join('\n').replaceAll('url("../fonts/', 'url("./fonts/');
+  // Standalone era files keep their own @font-face so a selective import still loads its faces.
+  const bundleCss = dedupeExactFontFaces(
+    bundleParts.join('\n').replaceAll('url("../fonts/', 'url("./fonts/'),
+  );
   // Existing build-time esbuild removes repetition in the all-era delivery bundle.
   // Standalone era/component CSS files stay readable and are not minified here.
   const compactBundle = transformSync(bundleCss, { loader: 'css', minify: true, charset: 'utf8' }).code;

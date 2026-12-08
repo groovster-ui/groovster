@@ -1,0 +1,45 @@
+{
+  "$schema": "../schema/component.schema.json",
+  "id": "time-picker",
+  "name": "Time picker",
+  "summary": "Native time input with optional slots. Slot labels can be formatted with Intl.",
+  "className": "ew-time-picker",
+  "nativeElement": "ew-time-picker",
+  "behavior": "web-component",
+  "anatomy": [
+    { "part": "root", "required": true, "selector": ".ew-time-picker", "description": "Time field." },
+    { "part": "label", "required": true, "selector": ".ew-time-picker__label", "description": "Visible label." },
+    { "part": "control", "required": true, "selector": ".ew-time-picker__control", "description": "input type=time." },
+    { "part": "slots", "required": false, "selector": ".ew-time-picker__slots", "description": "Optional list of times." },
+    { "part": "slot", "required": false, "selector": ".ew-time-picker__slot", "description": "One time option." }
+  ],
+  "variants": {
+    "variant": { "attribute": "data-variant", "values": ["default"], "default": "default", "description": "Field chrome." }
+  },
+  "sizes": { "attribute": "data-size", "values": ["sm", "md"], "default": "md" },
+  "states": [
+    { "name": "selected", "selector": "[aria-selected=true]", "description": "Chosen slot." },
+    { "name": "focus-visible", "selector": ":focus-visible", "description": "Keyboard focus." },
+    { "name": "disabled", "selector": ":disabled", "description": "Native input disabled." }
+  ],
+  "aria": {
+    "role": "group",
+    "requiredAttributes": ["label for the time input"],
+    "optionalAttributes": ["role=listbox on the slot group"],
+    "notes": [
+      "The native time input is the value. Slots are an optional listbox and copy their time into that input."
+    ]
+  },
+  "keyboard": [
+    { "keys": "ArrowUp/ArrowDown/Home/End", "action": "Move between time slots and update the native input.", "when": "A slot is focused" }
+  ],
+  "slots": [
+    { "name": "label", "kind": "content", "description": "Label." },
+    { "name": "default", "kind": "content", "description": "Native time input and optional slots." }
+  ],
+  "canonicalHtml": "<ew-time-picker class=\"ew-time-picker\" locale=\"en\">\n  <label class=\"ew-time-picker__label\" for=\"when\">Time</label>\n  <input id=\"when\" class=\"ew-time-picker__control\" type=\"time\" value=\"09:30\" step=\"1800\">\n  <div class=\"ew-time-picker__slots\" role=\"listbox\" aria-label=\"Times\">\n    <button type=\"button\" class=\"ew-time-picker__slot\" role=\"option\" data-time=\"09:30\">9:30 AM</button>\n  </div>\n</ew-time-picker>",
+  "imports": ["@groovster/css/time-picker.css", "@groovster/css/eras/<era>.css"],
+  "do": ["Use input type=time for the submitted value.", "Give the slot list an accessible name."],
+  "dont": ["Do not build a custom clock when the native time input is enough."],
+  "tokenDeps": ["color.fg.*", "color.bg.*", "color.action.*"]
+}

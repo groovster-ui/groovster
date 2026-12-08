@@ -1,0 +1,156 @@
+{
+  "kind": "screenshot-pixel-diff",
+  "note": "Same machine, reduced motion, animations paused. A non-zero count is a visual difference. Not a CI gate.",
+  "shots": 18,
+  "review": "memphis-lot and memphis-whisper differ only on the light dot field, and every differing pixel is a single channel step (max delta 1). Shapes, type, and controls match. memphis-costume (dark) and the other 15 shots match exactly. The step comes from painting the same 36px grid with one SVG pattern instead of 324 circles.",
+  "rows": [
+    {
+      "id": "memphis-lot",
+      "mismatch": 13835,
+      "total": 1152000,
+      "width": 1280,
+      "height": 900,
+      "ratio": 0.012009548611111111
+    },
+    {
+      "id": "memphis-studio",
+      "mismatch": 0,
+      "total": 1152000,
+      "width": 1280,
+      "height": 900,
+      "ratio": 0
+    },
+    {
+      "id": "groovy-gallery",
+      "mismatch": 0,
+      "total": 1152000,
+      "width": 1280,
+      "height": 900,
+      "ratio": 0
+    },
+    {
+      "id": "nouveau-atelier",
+      "mismatch": 0,
+      "total": 1152000,
+      "width": 1280,
+      "height": 900,
+      "ratio": 0
+    },
+    {
+      "id": "bauhaus-studio",
+      "mismatch": 0,
+      "total": 1152000,
+      "width": 1280,
+      "height": 900,
+      "ratio": 0
+    },
+    {
+      "id": "neon-rex",
+      "mismatch": 0,
+      "total": 1152000,
+      "width": 1280,
+      "height": 900,
+      "ratio": 0
+    },
+    {
+      "id": "deco-meridian",
+      "mismatch": 0,
+      "total": 1152000,
+      "width": 1280,
+      "height": 900,
+      "ratio": 0
+    },
+    {
+      "id": "nordic-costume",
+      "mismatch": 0,
+      "total": 1152000,
+      "width": 1280,
+      "height": 900,
+      "ratio": 0
+    },
+    {
+      "id": "futurist-costume",
+      "mismatch": 0,
+      "total": 1152000,
+      "width": 1280,
+      "height": 900,
+      "ratio": 0
+    },
+    {
+      "id": "folklore-costume",
+      "mismatch": 0,
+      "total": 1152000,
+      "width": 1280,
+      "height": 900,
+      "ratio": 0
+    },
+    {
+      "id": "atomic-costume",
+      "mismatch": 0,
+      "total": 1152000,
+      "width": 1280,
+      "height": 900,
+      "ratio": 0
+    },
+    {
+      "id": "atomic-whisper",
+      "mismatch": 0,
+      "total": 1152000,
+      "width": 1280,
+      "height": 900,
+      "ratio": 0
+    },
+    {
+      "id": "neon-whisper",
+      "mismatch": 0,
+      "total": 1152000,
+      "width": 1280,
+      "height": 900,
+      "ratio": 0
+    },
+    {
+      "id": "memphis-whisper",
+      "mismatch": 4561,
+      "total": 1152000,
+      "width": 1280,
+      "height": 900,
+      "ratio": 0.003959201388888889
+    },
+    {
+      "id": "memphis-costume",
+      "mismatch": 0,
+      "total": 1152000,
+      "width": 1280,
+      "height": 900,
+      "ratio": 0
+    },
+    {
+      "id": "swiss-standard",
+      "mismatch": 0,
+      "total": 1152000,
+      "width": 1280,
+      "height": 900,
+      "ratio": 0
+    },
+    {
+      "id": "neutral-costume",
+      "mismatch": 0,
+      "total": 1152000,
+      "width": 1280,
+      "height": 900,
+      "ratio": 0
+    },
+    {
+      "id": "groovy-whisper",
+      "mismatch": 0,
+      "total": 1152000,
+      "width": 1280,
+      "height": 900,
+      "ratio": 0
+    }
+  ],
+  "mismatchedShots": [
+    "memphis-lot",
+    "memphis-whisper"
+  ]
+}

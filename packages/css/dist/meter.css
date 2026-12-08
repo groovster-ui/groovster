@@ -19,14 +19,6 @@
     width: 36px; height: 36px; border-radius: 50%;
     background: conic-gradient(var(--ew-color-action-bg) calc(var(--ew-meter-value, 40) * 1%), var(--ew-color-border-subtle) 0);
   }
-  /* spec variant variant=linear */
-  .ew-meter[data-variant="linear"] { --ew-spec-variant-variant: linear; }
-  /* spec variant variant=radial */
-  .ew-meter[data-variant="radial"] { --ew-spec-variant-variant: radial; }
-  .ew-meter:not([data-variant]) { --ew-spec-variant-variant: linear; }
-  .ew-meter[data-size="sm"] { --ew-spec-size: sm; }
-  .ew-meter[data-size="md"] { --ew-spec-size: md; }
-  .ew-meter:not([data-size]) { --ew-spec-size: md; }
   @media (prefers-reduced-motion: reduce) {
     .ew-meter, .ew-meter *, .ew-meter *::before, .ew-meter *::after {
       transition: none !important;

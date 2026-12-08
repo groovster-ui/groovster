@@ -14,6 +14,7 @@ Load only needed sections; avoid full-library context.
 - arts-and-crafts: A printed title page: textile margin, mirrored friezes, and a square botanical device.
 - bauhaus: Bauhaus: one paper sheet, an ink spine, and three elementary forms sharing its edges.
 - constructivist: Constructivist print construction: a diagonal beam, a crossing bar, a circular aperture, and a reserved void.
+- de-stijl: De Stijl holds unequal rectangles with black lines of different weight, open corners, and primary planes.
 - deco: Jazz-age geometry: stepped edges, vertical emphasis, brass on lacquer.
 - folklore: Handcrafted storybook folk aesthetic: woodland silhouettes, ink contours and natural pigments.
 - futurist: Futurist poster geometry: directional diagonals, mechanical rhythm and bold compressed lettering.
@@ -23,6 +24,7 @@ Load only needed sections; avoid full-library context.
 - neon: 80s synthwave: perspective grid, striped sunset sun, chrome type, neon tubes.
 - neutral: Quiet modern system skin — the default before personality.
 - nordic: Scandinavian Modern: bold botanical silhouettes, tactile matte color and functional simplicity.
+- pop-art: 1960s commercial pop print: process color, halftone screens, and heavy keylines.
 - swiss: Swiss: asymmetric typographic grids, objective clarity, measured red accents.
 - victorian: A centered title inside a gilt rectangular frame, with corner blocks and an oxblood action.
 
@@ -31,7 +33,7 @@ Load only needed sections; avoid full-library context.
 - Costume heroes use `.ew-hero__stage` and `.ew-hero__panel`; see era cards.
 
 ## Components (files: generated/llms/<id>.md)
-accordion, alert, avatar, badge, breadcrumb, button, card, checkbox, chip, code, combobox, countdown, density, dialog, empty-state, file-drop, filter-group, icon-button, link, list, media-card, menu, meter, nav-rail, number-field, ornament-divider, pagination, popover, price, product-card, progress, radio, rating, search, segmented, select, sheet, shelf, skeleton, slider, split, stat, stepper, switch, table, tabs, text-field, textarea, timeline, toast, toolbar, tooltip, tree, typing-indicator.
+accordion, agenda, alert, avatar, badge, breadcrumb, button, calendar, card, chart, checkbox, chip, code, combobox, countdown, date-picker, date-range, density, dialog, empty-state, file-drop, filter-group, icon-button, link, list, media-card, menu, meter, nav-rail, number-field, ornament-divider, pagination, popover, price, product-card, progress, radio, rating, search, segmented, select, sheet, shelf, skeleton, slider, split, stat, stepper, switch, table, tabs, text-field, textarea, time-picker, timeline, toast, toolbar, tooltip, tree, typing-indicator., week-schedule
 
 ## Recipes (cards: generated/llms/recipe-<id>.card.txt)
 chat, commerce, dashboard, editorial, event, hospitality, mail, marketing, marketplace, personal, streaming. Composition, not a new era.

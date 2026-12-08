@@ -15,12 +15,6 @@
   @media (prefers-reduced-motion: reduce) {
     .ew-typing-indicator i { animation: none; opacity: 0.8; }
   }
-  /* spec variant variant=default */
-  .ew-typing-indicator[data-variant="default"] { --ew-spec-variant-variant: default; }
-  .ew-typing-indicator:not([data-variant]) { --ew-spec-variant-variant: default; }
-  .ew-typing-indicator[data-size="sm"] { --ew-spec-size: sm; }
-  .ew-typing-indicator[data-size="md"] { --ew-spec-size: md; }
-  .ew-typing-indicator:not([data-size]) { --ew-spec-size: md; }
   @media (prefers-reduced-motion: reduce) {
     .ew-typing-indicator, .ew-typing-indicator *, .ew-typing-indicator *::before, .ew-typing-indicator *::after {
       transition: none !important;

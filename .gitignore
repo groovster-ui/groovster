@@ -33,6 +33,7 @@ generated/eval/latest.json
 
 # Groovy browser-run reports and optional captures (review screenshots live in demos/).
 generated/a11y/groovy/
+generated/a11y/charts/
 
 # Playground build output. Regenerate with pnpm playground:catalog.
 playground/catalog.json
@@ -40,3 +41,6 @@ playground/deploy.json
 playground/thumbs/
 playground/review/
 playground/shots/
+
+# Local before/after screenshots for the performance comparison.
+tmp/perf-visual/

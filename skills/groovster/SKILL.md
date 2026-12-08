@@ -4,7 +4,7 @@ description: >-
   Builds distinctive, responsive, accessible websites with Groovster era skins
   and website recipes. Use when the user asks for a website, landing page,
   magazine, festival, shop, hotel, booking flow, dashboard, chat, or a visual
-  era such as art deco, synthwave, Memphis, mid-century, groovy, Nordic,
+  era such as art deco, De Stijl, synthwave, Memphis, mid-century, groovy, Nordic,
   Futurist, Folklore, Bauhaus, Swiss, Art Nouveau, Arts and Crafts, or Victorian. Works without
   an account, API key, or frontend framework.
 ---
@@ -19,14 +19,14 @@ Groovster skins HTML. Do not add React, Tailwind, or a component library. One HT
 2. Read only `references/<id>.md`. Use its era, fidelity, sections, and components. Dashboards and tables stay `whisper`.
 3. Write the required sections in order.
 4. For each required component, read only `references/llms/<id>.md` and copy that HTML. When the card's page fidelity is `standard` or `costume`, also read `references/hero.md`. Do not open `anatomy.md`.
-5. Add the smallest vanilla script for filters, dialogs, and fictional submits. Load `dist/era-elements.js` (`@groovster/elements/era-elements.js`) for tabs, select, menu, popover, tooltip, toast, slider, tree, combobox, number field, file drop, or a resizable split.
+5. Add the smallest vanilla script for filters, dialogs, and fictional submits. Load `dist/era-elements.js` (`@groovster/elements/era-elements.js`) for tabs, select, menu, popover, tooltip, toast, slider, tree, combobox, number field, file drop, a resizable split, or scheduling (calendar, date picker, date range, time picker, week, agenda).
 6. Stack below 800px. Do not set `outline: none`.
 7. Check: one `h1`, visible labels, native buttons and dialogs, no remote images or fonts, fictional payments labeled as fictional.
 8. Switch `data-era` on that same tree. Do not fork the HTML per era.
 
 ## Era and fidelity
 
-Eras: `art-nouveau`, `arts-and-crafts`, `bauhaus`, `constructivist`, `deco`, `folklore`, `futurist`, `groovy`, `mcm-atomic`, `memphis`, `neon`, `neutral`, `nordic`, `swiss`, `victorian`.
+Eras: `art-nouveau`, `arts-and-crafts`, `bauhaus`, `constructivist`, `de-stijl`, `deco`, `folklore`, `futurist`, `groovy`, `mcm-atomic`, `memphis`, `neon`, `neutral`, `nordic`, `pop-art`, `swiss`, `victorian`.
 
 Pick one recipe: `chat`, `commerce`, `dashboard`, `editorial`, `event`, `hospitality`, `mail`, `marketing`, `marketplace`, `personal`, `streaming`.
 

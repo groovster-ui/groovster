@@ -1,0 +1,45 @@
+{
+  "$schema": "../schema/component.schema.json",
+  "id": "date-picker",
+  "name": "Date picker",
+  "summary": "Native date input plus a calendar popover for events, disabled days, and keyboard month navigation.",
+  "className": "ew-date-picker",
+  "nativeElement": "ew-date-picker",
+  "behavior": "web-component",
+  "anatomy": [
+    { "part": "root", "required": true, "selector": ".ew-date-picker", "description": "Picker." },
+    { "part": "label", "required": true, "selector": ".ew-date-picker__label", "description": "Visible label." },
+    { "part": "native", "required": true, "selector": ".ew-date-picker__native", "description": "input type=date, the form value." },
+    { "part": "open", "required": true, "selector": ".ew-date-picker__open", "description": "Opens the calendar." },
+    { "part": "panel", "required": true, "selector": ".ew-date-picker__panel", "description": "Popover calendar." }
+  ],
+  "variants": {
+    "variant": { "attribute": "data-variant", "values": ["default"], "default": "default", "description": "Field chrome." }
+  },
+  "sizes": { "attribute": "data-size", "values": ["sm", "md"], "default": "md" },
+  "states": [
+    { "name": "focus-visible", "selector": ":focus-visible", "description": "Keyboard focus." },
+    { "name": "disabled", "selector": ":disabled", "description": "Native input disabled." }
+  ],
+  "aria": {
+    "role": "group",
+    "requiredAttributes": ["aria-expanded", "aria-controls", "aria-haspopup"],
+    "notes": [
+      "The native date input remains the submitted value. The calendar button opens a dialog popover."
+    ]
+  },
+  "keyboard": [
+    { "keys": "Tab", "action": "Move through the input and calendar button." },
+    { "keys": "Enter/Space", "action": "Open the calendar from the button.", "when": "Calendar button focused" },
+    { "keys": "Escape", "action": "Close the calendar and return to the button." }
+  ],
+  "slots": [
+    { "name": "label", "kind": "content", "description": "Label." },
+    { "name": "default", "kind": "content", "description": "Native date input." }
+  ],
+  "canonicalHtml": "<ew-date-picker class=\"ew-date-picker\">\n  <label class=\"ew-date-picker__label\" for=\"appt\">Date</label>\n  <input id=\"appt\" class=\"ew-date-picker__native\" type=\"date\" value=\"2026-12-06\">\n</ew-date-picker>",
+  "imports": ["@groovster/css/date-picker.css", "@groovster/css/calendar.css", "@groovster/css/eras/<era>.css"],
+  "do": ["Submit the native date input.", "Load era-elements.js so the calendar popover works."],
+  "dont": ["Do not replace the native input with a text field that reimplements date parsing."],
+  "tokenDeps": ["color.fg.*", "color.bg.*", "color.action.*"]
+}

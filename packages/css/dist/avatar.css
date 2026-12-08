@@ -28,15 +28,6 @@
   .ew-avatar__presence[data-presence="offline"] { background: transparent; border-radius: 999px; box-shadow: inset 0 0 0 2px var(--ew-color-fg-muted); }
   .ew-avatar-group { display: flex; padding-inline-start: 8px; }
   .ew-avatar-group .ew-avatar { margin-inline-start: -8px; }
-  /* spec variant variant=circle */
-  .ew-avatar[data-variant="circle"] { --ew-spec-variant-variant: circle; }
-  /* spec variant variant=square */
-  .ew-avatar[data-variant="square"] { --ew-spec-variant-variant: square; }
-  .ew-avatar:not([data-variant]) { --ew-spec-variant-variant: circle; }
-  .ew-avatar[data-size="sm"] { --ew-spec-size: sm; }
-  .ew-avatar[data-size="md"] { --ew-spec-size: md; }
-  .ew-avatar[data-size="lg"] { --ew-spec-size: lg; }
-  .ew-avatar:not([data-size]) { --ew-spec-size: md; }
   @media (prefers-reduced-motion: reduce) {
     .ew-avatar, .ew-avatar *, .ew-avatar *::before, .ew-avatar *::after {
       transition: none !important;

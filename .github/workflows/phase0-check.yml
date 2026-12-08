@@ -90,6 +90,14 @@ jobs:
         timeout-minutes: 5
         run: node scripts/groovy-browser.mjs
 
+      - name: Verify charts across eras
+        timeout-minutes: 10
+        run: node scripts/charts-browser.mjs
+
+      - name: Verify Pop Art reference sites
+        timeout-minutes: 15
+        run: node scripts/pop-art-browser.mjs
+
       - name: Unit tests
         timeout-minutes: 10
         run: pnpm test:unit
@@ -101,6 +109,10 @@ jobs:
       - name: Package size check
         timeout-minutes: 5
         run: pnpm sizes:check
+
+      - name: Performance budget
+        timeout-minutes: 5
+        run: pnpm perf:check
 
       - name: Fail on generated drift after gen
         timeout-minutes: 5
@@ -140,6 +152,10 @@ jobs:
       - name: Verify Swiss and Bauhaus browser demos
         timeout-minutes: 5
         run: pnpm test:modernist
+
+      - name: Verify De Stijl browser demos
+        timeout-minutes: 10
+        run: pnpm test:destijl
 
       - name: Verify Art Nouveau browser demos
         timeout-minutes: 10

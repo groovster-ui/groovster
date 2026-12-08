@@ -1,0 +1,10 @@
+era: de-stijl
+movement: Dutch De Stijl, 1917–31, neoplasticism
+voice: unequal rectangles in equilibrium
+geometry: horizontal and vertical lines of unequal weight, open corners
+type: Josefin Sans blocks; IBM Plex Mono figures
+color: paper, black, gray, red, yellow, blue as planes
+whisper: hairline cross; standard: one red plane; costume: full field
+modes: light, dark; costume default; no palette dialects
+use: architecture exhibitions, furniture, studio boards
+never: diagonals, uniform frames, Swiss columns, Futurist speed

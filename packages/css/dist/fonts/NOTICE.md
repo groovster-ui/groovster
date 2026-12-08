@@ -21,6 +21,7 @@ See `OFL.txt` for the full license text and per-family copyright notices.
 | Nordic | Josefin Sans (400/700), Work Sans (400/700), Courier Prime (400) |
 | Futurist | Oswald (400/700), Work Sans (400/700), Courier Prime (400) |
 | Folklore | Fraunces (400/700), Work Sans (400/700), Courier Prime (400) |
+| Pop Art | Lilita One (400), Source Sans 3 (400/700), IBM Plex Mono (400/700) |
 
 Bold (700) faces are shipped so `font-weight: 600/700` is not synthesized by the browser.
 

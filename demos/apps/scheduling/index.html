@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Lumen Studio — scheduling</title>
+  <link rel="stylesheet" href="../../../packages/css/dist/era-widgets.css" />
+  <link rel="stylesheet" href="../../recipes/shared/shell.css" />
+  <link rel="stylesheet" href="../shared/apps.css" />
+  <link rel="stylesheet" href="studio.css" />
+  <script src="../../../packages/elements/dist/era-elements.js" defer></script>
+  <script src="../../recipes/shared/shell.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <div class="ew-root recipe-dashboard" data-groovster-root data-recipe="lumen-studio" data-era="neutral" data-mode="light" data-fidelity-band="standard" data-density="comfortable">
+    <a class="ew-link site-skip" href="#content">Skip to content</a>
+    <div class="site-wrap">
+      <div data-skin-mount data-skin-open="true"></div>
+      <header class="site-bar">
+        <div>
+          <p class="site-kicker">Lumen Studio</p>
+          <h1>Book a wheel</h1>
+        </div>
+        <div class="site-actions">
+          <div role="group" aria-label="Density">
+            <button type="button" class="ew-button" data-variant="ghost" data-size="sm" data-density-set="comfortable" aria-pressed="true">Comfortable</button>
+            <button type="button" class="ew-button" data-variant="ghost" data-size="sm" data-density-set="compact" aria-pressed="false">Compact</button>
+          </div>
+          <a class="ew-link" href="../index.html">All applications</a>
+        </div>
+      </header>
+      <main id="content">
+        <div class="ew-alert" role="status">
+          <strong class="ew-alert__title">Fictional studio</strong>
+          <p class="ew-alert__body">Appointments stay in this browser. Nothing is reserved and no payment is taken.</p>
+        </div>
+        <p id="picked" class="studio-status" role="status"></p>
+        <div class="studio-board">
+          <section class="studio-card" aria-labelledby="month-title">
+            <h2 id="month-title">Month</h2>
+            <ew-calendar id="month" class="ew-calendar" locale="en-US" value="2026-12-06" month="2026-12" disabled-dates="2026-12-07 2026-12-14 2026-12-21 2026-12-28" unavailable-dates="2026-12-24">
+              <ul id="cal-sources" class="ew-calendar__sources"></ul>
+            </ew-calendar>
+          </section>
+          <section class="studio-card">
+            <h2>Request a hold</h2>
+            <form id="book">
+              <ew-date-picker class="ew-date-picker" locale="en-US" disabled-dates="2026-12-07 2026-12-14 2026-12-21 2026-12-28" unavailable-dates="2026-12-24">
+                <label class="ew-date-picker__label" for="when">Date</label>
+                <input id="when" class="ew-date-picker__native" type="date" name="date" required value="2026-12-06">
+              </ew-date-picker>
+              <ew-time-picker class="ew-time-picker" locale="en-US">
+                <label class="ew-time-picker__label" for="time">Time</label>
+                <input id="time" class="ew-time-picker__control" type="time" name="time" required value="10:00" step="1800">
+                <div class="ew-time-picker__slots" role="listbox" aria-label="Open times">
+                  <button type="button" class="ew-time-picker__slot" role="option" data-time="09:00">9:00 AM</button>
+                  <button type="button" class="ew-time-picker__slot" role="option" data-time="10:00">10:00 AM</button>
+                  <button type="button" class="ew-time-picker__slot" role="option" data-time="13:00">1:00 PM</button>
+                  <button type="button" class="ew-time-picker__slot" role="option" data-time="16:00">4:00 PM</button>
+                </div>
+              </ew-time-picker>
+              <div class="ew-text-field">
+                <label class="ew-text-field__label" for="who">Name</label>
+                <input id="who" class="ew-text-field__control" name="name" required autocomplete="name" value="Ada">
+              </div>
+              <fieldset class="ew-radio-group">
+                <legend>Service</legend>
+                <label class="ew-radio"><input class="ew-radio__control" type="radio" name="service" value="wheel" checked><span class="ew-radio__disc" aria-hidden="true"></span><span class="ew-radio__label">Wheel</span></label>
+                <label class="ew-radio"><input class="ew-radio__control" type="radio" name="service" value="glaze"><span class="ew-radio__disc" aria-hidden="true"></span><span class="ew-radio__label">Glaze</span></label>
+                <label class="ew-radio"><input class="ew-radio__control" type="radio" name="service" value="kiln"><span class="ew-radio__disc" aria-hidden="true"></span><span class="ew-radio__label">Kiln</span></label>
+                <label class="ew-radio"><input class="ew-radio__control" type="radio" name="service" value="hand"><span class="ew-radio__disc" aria-hidden="true"></span><span class="ew-radio__label">Handbuilding</span></label>
+              </fieldset>
+              <button type="submit" class="ew-button">Request hold</button>
+            </form>
+          </section>
+          <section class="studio-span" aria-label="Service filter">
+            <div class="site-filters" role="group" aria-label="Service">
+              <button type="button" class="ew-button" data-variant="secondary" data-size="sm" data-filter="all" aria-pressed="true">All</button>
+              <button type="button" class="ew-button" data-variant="ghost" data-size="sm" data-filter="wheel" aria-pressed="false">Wheel</button>
+              <button type="button" class="ew-button" data-variant="ghost" data-size="sm" data-filter="glaze" aria-pressed="false">Glaze</button>
+              <button type="button" class="ew-button" data-variant="ghost" data-size="sm" data-filter="kiln" aria-pressed="false">Kiln</button>
+              <button type="button" class="ew-button" data-variant="ghost" data-size="sm" data-filter="hand" aria-pressed="false">Handbuilding</button>
+            </div>
+          </section>
+          <section class="studio-card">
+            <h2>Week</h2>
+            <ew-week id="week" class="ew-week" locale="en-US" value="2026-12-06">
+              <ul id="week-sources" class="ew-week__sources"></ul>
+            </ew-week>
+          </section>
+          <section class="studio-card">
+            <h2>Agenda</h2>
+            <ew-agenda id="agenda" class="ew-agenda" locale="en-US" value="2026-12-06">
+              <ul id="agenda-sources" class="ew-agenda__sources"></ul>
+            </ew-agenda>
+          </section>
+          <section class="studio-span">
+            <h2>Show a span</h2>
+            <ew-date-range id="span" class="ew-date-range" locale="en-US">
+              <label class="ew-date-range__label" for="from">Start</label>
+              <input id="from" class="ew-date-range__start" type="date" value="">
+              <label class="ew-date-range__label" for="to">End</label>
+              <input id="to" class="ew-date-range__end" type="date" value="">
+            </ew-date-range>
+          </section>
+        </div>
+      </main>
+    </div>
+    <dialog id="hold-dialog" class="ew-dialog" aria-labelledby="hold-title">
+      <header class="ew-dialog__header"><h2 id="hold-title">Hold requested</h2></header>
+      <div class="ew-dialog__body"><p data-summary>This request is fictional.</p></div>
+      <footer class="ew-dialog__footer">
+        <form method="dialog"><button type="submit" class="ew-button">Close</button></form>
+      </footer>
+    </dialog>
+  </div>
+</body>
+</html>
