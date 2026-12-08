@@ -2,9 +2,9 @@
    The shared recipe shell flattens commerce and editorial heroes. These pages
    give that picture its height back so each era can show its own drawing. */
 
-.recipe-commerce[data-era] .site-hero.ew-hero,
-.recipe-editorial[data-era] .site-hero.ew-hero {
-  min-height: clamp(460px, 62vw, 740px);
+.recipe-commerce[data-era][data-fidelity-band="costume"] .site-hero.ew-hero,
+.recipe-editorial[data-era][data-fidelity-band="costume"] .site-hero.ew-hero {
+  min-height: clamp(320px, 42vw, 560px);
   padding-top: 0;
 }
 
@@ -478,9 +478,10 @@
 }
 
 .site-grid > .ew-card {
-  height: 100%;
-  grid-template-rows: auto auto 1fr auto;
+  min-width: 0;
+  align-self: start;
 }
+.site-grid:has(> .ew-card .site-art) > .ew-card { align-self: stretch; }
 
 .site-grid .site-art {
   height: 132px;
@@ -660,6 +661,8 @@ tr[hidden],
   }
 
   .app-reader {
-    min-height: 220px;
+    min-height: 160px;
   }
+  .recipe-commerce[data-era][data-fidelity-band="costume"] .site-hero.ew-hero,
+  .recipe-editorial[data-era][data-fidelity-band="costume"] .site-hero.ew-hero { min-height: 0; }
 }

@@ -6,10 +6,15 @@
   padding: 12px;
   min-width: 0;
 }
+.ew-app > a[href="#content"] { position: absolute; inset-inline-start: 12px; top: -80px; z-index: 10; padding: 8px 12px; background: var(--ew-color-bg-surface); }
+.ew-app > a[href="#content"]:focus { top: 8px; }
 .admin-main, .admin-panel, .ew-split__side, .ew-split__main { min-width: 0; }
 .admin-panel { display: grid; gap: 12px; align-content: start; }
 .admin-bar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; min-width: 0; }
 .admin-detail { display: grid; gap: 8px; min-width: 0; padding: 12px; border: 1px solid var(--ew-color-border-subtle); background: var(--ew-color-bg-surface); }
 @media (max-width: 800px) {
-  .admin { grid-template-columns: minmax(0, 1fr); }
+  .admin { grid-template-columns: minmax(0, 1fr); gap: 8px; }
+  .admin > .ew-nav-rail { flex-direction: row; align-items: start; overflow-x: auto; }
+  .admin > .ew-nav-rail > details { flex: 0 0 auto; }
+  .admin-panel > h2 { margin-block: 0 4px; }
 }

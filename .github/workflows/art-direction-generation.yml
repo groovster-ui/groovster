@@ -2,7 +2,7 @@ name: Art direction generation (isolated review branch)
 on:
   push:
     branches: [design/art-direction-generation-2026-12]
-    paths: ['.github/workflows/art-direction-generation.yml', 'tools/gen/src/**', 'tests/unit/visual-geometry.test.mjs', 'demos/recipes/shared/shell.css']
+    paths: ['.github/workflows/art-direction-generation.yml', 'tools/gen/src/**', 'tests/unit/visual-geometry.test.mjs', 'demos/recipes/shared/shell.css', 'demos/apps/**', 'demos/apps-dense/**', 'scripts/apps-dense-browser.mjs']
 permissions:
   contents: write
 jobs:
@@ -56,6 +56,12 @@ jobs:
               await page.goto(base+'/demos/recipes/editorial/index.html?embed=1&era='+era+'&dialect='+dialect+'&mode=light&band='+band,{waitUntil:'load'});
               await page.evaluate(()=>document.fonts.ready);
               await page.screenshot({path:'art-direction-review/'+[era,dialect||'default',band].join('-')+'.jpg',type:'jpeg',quality:80});
+            }
+            for (const app of ['home','mail','chat','admin','market','site','stream']) for(const width of [1440,390]) {
+              await page.setViewportSize({width,height:width===390?844:900});
+              await page.goto(base+'/demos/apps-dense/'+app+'/index.html?era=neutral&mode=light&band=whisper',{waitUntil:'networkidle'});
+              await page.evaluate(()=>document.fonts.ready);
+              await page.screenshot({path:'art-direction-review/dense-'+app+'-'+width+'.jpg',type:'jpeg',quality:80});
             }
             await page.setViewportSize({width:390,height:844});
             await page.goto(base+'/demos/recipes/editorial/index.html?embed=1&era=deco&mode=light&band=costume',{waitUntil:'load'});
