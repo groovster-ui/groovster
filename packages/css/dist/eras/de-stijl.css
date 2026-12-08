@@ -291,7 +291,7 @@
     background: var(--ew-color-bg-page);
     border-right: var(--stijl-thick) solid var(--ew-color-fg-default);
   }
-  [data-era="de-stijl"] .ew-hero__content { min-width: 0; max-width: 38rem; }
+  [data-era="de-stijl"] .ew-hero__content { min-width: 0; width: 100%; max-width: 38rem; container-type: inline-size; }
   [data-era="de-stijl"] .ew-hero__content::before {
     content: "";
     display: block;
@@ -302,9 +302,9 @@
     box-shadow: 0 2px 0 var(--ew-color-fg-default);
   }
   [data-era="de-stijl"] .ew-hero__title {
-    max-width: 7.2ch;
+    max-width: 100%;
     margin: 0.08em 0 0.28em;
-    font-size: clamp(2.7rem, 6vw, 5.4rem);
+    font-size: clamp(1.75rem, 14cqi, 5.4rem);
     overflow-wrap: anywhere;
   }
   [data-era="de-stijl"] .ew-hero__subtitle { max-width: 36ch; margin: 0 0 1.1rem; font-size: 1.05rem; line-height: 1.5; }
@@ -665,7 +665,6 @@
     [data-era="de-stijl"] .ew-hero { grid-template-columns: minmax(0, 1fr); min-height: 0; }
     [data-era="de-stijl"] .ew-hero__panel { margin-top: 0; border-right: 0; border-bottom: var(--stijl-mid) solid var(--ew-color-fg-default); }
     [data-era="de-stijl"] .ew-hero__stage { min-height: 148px; }
-    [data-era="de-stijl"] .ew-hero__title { font-size: clamp(2.4rem, 12vw, 4rem); }
     [data-era="de-stijl"] .ew-table :is(th, td):first-child { border-right: 0; }
   }
   @media (forced-colors: active) {
