@@ -1,7 +1,9 @@
 /* Reference-app interactions only. Zero external imports or network calls. */
 const root=document.querySelector('[data-era="art-nouveau"]');
-const say=text=>{const el=document.querySelector('[data-live]');if(el)el.textContent=text;};
-for(const [selector,key] of [['[data-mode-switch]','mode'],['[data-band-switch]','fidelityBand'],['[data-dialect-switch]','dialect']])document.querySelector(selector)?.addEventListener('change',event=>{root.dataset[key]=event.target.value;say(key+' set to '+event.target.value);});
+const { announce: say, bindSkinChanges } = window.GroovsterDemo;
+bindSkinChanges(root, [['[data-mode-switch]', 'mode'], ['[data-band-switch]', 'fidelityBand'], ['[data-dialect-switch]', 'dialect']], (key, value) => {
+  say(key + ' set to ' + value);
+});
 const money=value=>new Intl.NumberFormat('en-US',{style:'currency',currency:'USD'}).format(value);
 let cart=0;let items=0;
 function applyFilters(){const cat=document.querySelector('[data-category]')?.value||'all',stock=document.querySelector('[data-stock]')?.checked||false;document.querySelectorAll('[data-product]').forEach(el=>{el.hidden=(cat!=='all'&&el.dataset.category!==cat)||(stock&&el.dataset.stock!=='true')});}

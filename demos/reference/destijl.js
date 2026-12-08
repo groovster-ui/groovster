@@ -1,19 +1,8 @@
 const root = document.querySelector('[data-era]');
-const say = (message) => {
-  const node = document.querySelector('[data-live]');
-  if (node) node.textContent = message;
-};
-document.querySelector('[data-mode-switch]')?.addEventListener('change', (event) => {
-  root.dataset.mode = event.target.value;
-  say('Mode ' + event.target.value);
-});
-document.querySelector('[data-band-switch]')?.addEventListener('change', (event) => {
-  root.dataset.fidelityBand = event.target.value;
-  say('Fidelity ' + event.target.value);
-});
-document.querySelector('[data-density-switch]')?.addEventListener('change', (event) => {
-  root.dataset.density = event.target.value;
-  say('Density ' + event.target.value);
+const { announce: say, bindSkinChanges } = window.GroovsterDemo;
+const labels = { mode: 'Mode', fidelityBand: 'Fidelity', density: 'Density' };
+bindSkinChanges(root, [['[data-mode-switch]', 'mode'], ['[data-band-switch]', 'fidelityBand'], ['[data-density-switch]', 'density']], (key, value) => {
+  say(labels[key] + ' ' + value);
 });
 document.querySelector('[data-filter]')?.addEventListener('input', (event) => {
   const term = event.target.value.toLowerCase();
