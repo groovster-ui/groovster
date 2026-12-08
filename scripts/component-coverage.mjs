@@ -168,19 +168,23 @@ async function measure(page) {
 }
 
 async function focusCheck(page) {
-  const handles = await page.locator(`[data-cell] ${FOCUSABLE}`).all();
-  const missing = [];
-  for (const handle of handles) {
-    const meta = await handle.evaluate((el) => {
+  // Batch the same focus measurements in the browser instead of making a
+  // Playwright round trip per control across the entire catalog.
+  return page.evaluate((focusable) => {
+    const missing = [];
+    for (const el of document.querySelectorAll(`[data-cell] ${focusable}`)) {
       el.focus();
       const style = getComputedStyle(el);
       const host = el.closest('[data-cell]');
       const painted = style.outlineStyle !== 'none' && parseFloat(style.outlineWidth) > 0;
-      return { cell: host?.dataset.cell, painted, outline: `${style.outlineWidth} ${style.outlineStyle} ${style.outlineColor}` };
-    });
-    if (meta && !meta.painted) missing.push(meta);
-  }
-  return missing;
+      if (!painted) missing.push({
+        cell: host?.dataset.cell,
+        painted,
+        outline: `${style.outlineWidth} ${style.outlineStyle} ${style.outlineColor}`,
+      });
+    }
+    return missing;
+  }, FOCUSABLE);
 }
 
 export async function runCoverage(outDir = path.join(root, 'docs/quality-audit/component-coverage'), { reportOnly = false } = {}) {
