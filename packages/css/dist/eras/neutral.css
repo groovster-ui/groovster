@@ -222,6 +222,7 @@
   }
 }
 @layer decorators {
+  [data-era="neutral"] .ew-checkbox__box { border-radius: 4px; }
   [data-era="neutral"] .ew-button {
     border-radius: var(--ew-structure-control-radius, 8px);
   }
@@ -257,7 +258,6 @@
   [data-era="neutral"] .ew-code, [data-era="neutral"] .ew-code code { font-family: var(--ew-font-mono, ui-monospace, monospace); }
   [data-era="neutral"] .ew-skeleton { background: color-mix(in oklch, var(--ew-color-fg-muted) 18%, var(--ew-color-bg-surface)); }
   [data-era="neutral"] .ew-empty-state { border: 1px dashed var(--ew-color-border-subtle); }
-  [data-era="neutral"] .ew-meter__bar, [data-era="neutral"] .ew-progress__bar { border-radius: 999px; }
   [data-era="neutral"] .ew-tree [aria-selected="true"], [data-era="neutral"] .ew-stepper__step[aria-current="step"] { font-weight: 700; }
 
   [data-era="neutral"] .ew-hero { min-height: min(42vh, 420px); display: grid; align-items: center; padding: clamp(28px, 5vw, 64px); background: var(--ew-color-bg-surface); border-bottom: 1px solid var(--ew-color-border-subtle); }

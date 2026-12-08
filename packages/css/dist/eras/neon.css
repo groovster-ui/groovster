@@ -1108,7 +1108,6 @@
   [data-era="neon"] .ew-code, [data-era="neon"] .ew-code code { font-family: var(--ew-font-mono, ui-monospace, monospace); }
   [data-era="neon"] .ew-skeleton { background: color-mix(in oklch, var(--ew-color-fg-muted) 18%, var(--ew-color-bg-surface)); }
   [data-era="neon"] .ew-empty-state { border: 1px dashed var(--ew-color-border-subtle); }
-  [data-era="neon"] .ew-meter__bar, [data-era="neon"] .ew-progress__bar { border-radius: 999px; }
   [data-era="neon"] .ew-tree [aria-selected="true"], [data-era="neon"] .ew-stepper__step[aria-current="step"] { font-weight: 700; }
 
   [data-era="neon"] :is(.ew-chip, .ew-segmented, .ew-search, .ew-code) { box-shadow: 0 0 0 1px var(--ew-color-magenta, var(--ew-color-action-bg)); }
