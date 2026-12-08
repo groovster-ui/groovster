@@ -1,4 +1,5 @@
 import { muteBandSel, bandSel, costumeSel } from './band.js';
+import { constructivistCss } from './constructivist-decorators.js';
 
 /* Original, self-contained print motifs. Deliberately not copies of reference artwork. */
 const svg = (body) => 'url("data:image/svg+xml,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 160">'+body+'</svg>') + '")';
@@ -234,6 +235,7 @@ export function additionalEraCss(id) {
       + '  '+s+' .ew-table { box-shadow: none; }\n'
       + '  '+muted(id,'new-wave',' .ew-hero__stage')+' { background: none; }\n';
   }
+  if (id === 'constructivist') return constructivistCss();
   if (id === 'victorian') return victorianCss(id);
   return '';
 }

@@ -1,0 +1,49 @@
+{
+  "$schema": "../../../schema/tokens.schema.json",
+  "meta": {
+    "tier": 2,
+    "era": "constructivist",
+    "mode": "dark",
+    "description": "Constructivist dark roles. The beam is paper-colored ink on a black field."
+  },
+  "color": {
+    "fg": {
+      "default": { "$type": "color", "$value": "{color.ink}" },
+      "muted": { "$type": "color", "$value": "color-mix(in oklch, {color.ink} 78%, {color.paper})" },
+      "inverse": { "$type": "color", "$value": "{color.paper}" }
+    },
+    "bg": {
+      "page": { "$type": "color", "$value": "{color.paper}" },
+      "surface": { "$type": "color", "$value": "{color.sheet}" },
+      "elevated": { "$type": "color", "$value": "{color.white}" }
+    },
+    "border": {
+      "subtle": { "$type": "color", "$value": "color-mix(in oklch, {color.ink} 28%, {color.paper})" },
+      "strong": { "$type": "color", "$value": "{color.ink}" }
+    },
+    "action": {
+      "bg": { "$type": "color", "$value": "{color.accent.solid}" },
+      "fg": { "$type": "color", "$value": "{color.accent.fg}" },
+      "hover": { "$type": "color", "$value": "color-mix(in oklch, {color.accent.solid} 86%, {color.paper})" }
+    },
+    "field": {
+      "bg": { "$type": "color", "$value": "{color.white}" },
+      "border": { "$type": "color", "$value": "{color.ink}" },
+      "focus": { "$type": "color", "$value": "{color.red}" }
+    },
+    "overlay": { "$type": "color", "$value": "color-mix(in oklch, {color.paper} 72%, transparent)" },
+    "track": {
+      "off": { "$type": "color", "$value": "{color.silver}" },
+      "on": { "$type": "color", "$value": "{color.accent.solid}" }
+    },
+    "danger": {
+      "bg": { "$type": "color", "$value": "{color.danger.solid}" },
+      "fg": { "$type": "color", "$value": "{color.danger.fg}" }
+    }
+  },
+  "elevation": {
+    "1": { "$type": "shadow", "$value": [{ "offsetX": "0px", "offsetY": "0px", "blur": "0px", "spread": "0px", "color": "transparent" }] },
+    "2": { "$type": "shadow", "$value": [{ "offsetX": "0px", "offsetY": "0px", "blur": "0px", "spread": "0px", "color": "transparent" }] },
+    "dialog": { "$type": "shadow", "$value": [{ "offsetX": "0px", "offsetY": "0px", "blur": "0px", "spread": "0px", "color": "transparent" }] }
+  }
+}

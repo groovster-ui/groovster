@@ -149,6 +149,10 @@ jobs:
         timeout-minutes: 10
         run: node scripts/crafts-browser.mjs
 
+      - name: Verify Constructivist sites
+        timeout-minutes: 10
+        run: node scripts/constructivist-browser.mjs
+
       - name: Run website instruction harness
         timeout-minutes: 5
         run: pnpm eval:sites

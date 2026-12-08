@@ -281,6 +281,10 @@ export function findRecipeTool({ query } = {}) {
 export function recommendTool({ description } = {}) {
   const text = String(description || '').toLowerCase();
   const rules = [
+    { test: /(constructivist typographic|typographic construction)/, era: 'constructivist', fidelityBand: 'standard', dialect: 'typographic' },
+    { test: /(constructivist montage|photomontage)/, era: 'constructivist', fidelityBand: 'standard', dialect: 'montage' },
+    { test: /(constructivist spatial|proun)/, era: 'constructivist', fidelityBand: 'standard', dialect: 'spatial' },
+    { test: /(constructivist|constructivism|lissitzky|rodchenko|popova|stepanova)/, era: 'constructivist', fidelityBand: 'standard', dialect: 'spatial' },
     { test: /(nordic botanical|scandinavian pop|botanical pop)/, era: 'nordic', fidelityBand: 'standard', dialect: 'botanical-pop' },
     { test: /(nordic minimal|scandinavian minimal)/, era: 'nordic', fidelityBand: 'standard', dialect: 'minimal' },
     { test: /(scandinavian folk)/, era: 'nordic', fidelityBand: 'standard', dialect: 'folk' },

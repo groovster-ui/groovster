@@ -1,0 +1,11 @@
+era: constructivist
+voice: Type block, diagonal beam, reserved void
+geometry: one diagonal crossed by a bar; a circular aperture
+type: Archivo Black + Source Sans 3; labels stay horizontal
+surface: ink, paper, one red; overlap, no drop shadow
+distinct: not Futurist streaks, Bauhaus solids, or De Stijl right angles
+fidelity: whisper one rule; standard keeps beams; costume adds the aperture
+modes: light, dark
+dialects: spatial | typographic | montage
+use: journals, design assemblies, production desks
+never: no rotated controls, political emblems, or clipped focus

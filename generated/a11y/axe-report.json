@@ -22,12 +22,42 @@
       "violations": []
     },
     {
+      "id": "case-constructivist-light",
+      "pass": true,
+      "violations": []
+    },
+    {
+      "id": "case-constructivist-dark",
+      "pass": true,
+      "violations": []
+    },
+    {
       "id": "case-deco-light",
       "pass": true,
       "violations": []
     },
     {
       "id": "case-deco-dark",
+      "pass": true,
+      "violations": []
+    },
+    {
+      "id": "case-folklore-light",
+      "pass": true,
+      "violations": []
+    },
+    {
+      "id": "case-folklore-dark",
+      "pass": true,
+      "violations": []
+    },
+    {
+      "id": "case-futurist-light",
+      "pass": true,
+      "violations": []
+    },
+    {
+      "id": "case-futurist-dark",
       "pass": true,
       "violations": []
     },
@@ -82,6 +112,16 @@
       "violations": []
     },
     {
+      "id": "case-nordic-light",
+      "pass": true,
+      "violations": []
+    },
+    {
+      "id": "case-nordic-dark",
+      "pass": true,
+      "violations": []
+    },
+    {
       "id": "case-swiss-light",
       "pass": true,
       "violations": []
@@ -112,12 +152,42 @@
       "violations": []
     },
     {
+      "id": "case-constructivist-light-whisper",
+      "pass": true,
+      "violations": []
+    },
+    {
+      "id": "case-constructivist-dark-whisper",
+      "pass": true,
+      "violations": []
+    },
+    {
       "id": "case-deco-light-whisper",
       "pass": true,
       "violations": []
     },
     {
       "id": "case-deco-dark-whisper",
+      "pass": true,
+      "violations": []
+    },
+    {
+      "id": "case-folklore-light-whisper",
+      "pass": true,
+      "violations": []
+    },
+    {
+      "id": "case-folklore-dark-whisper",
+      "pass": true,
+      "violations": []
+    },
+    {
+      "id": "case-futurist-light-whisper",
+      "pass": true,
+      "violations": []
+    },
+    {
+      "id": "case-futurist-dark-whisper",
       "pass": true,
       "violations": []
     },
@@ -168,6 +238,16 @@
     },
     {
       "id": "case-neutral-dark-whisper",
+      "pass": true,
+      "violations": []
+    },
+    {
+      "id": "case-nordic-light-whisper",
+      "pass": true,
+      "violations": []
+    },
+    {
+      "id": "case-nordic-dark-whisper",
       "pass": true,
       "violations": []
     },

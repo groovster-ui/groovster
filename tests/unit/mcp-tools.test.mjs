@@ -42,6 +42,7 @@ test('recommendTool keyword routing', () => {
     ['scandinavian botanical pop', 'nordic'],
     ['futurist mechanical poster', 'futurist'],
     ['woodland storybook journal', 'folklore'],
+    ['constructivist photomontage journal', 'constructivist'],
     ['cafe lifestyle mid-century atomic', 'mcm-atomic'],
     ['admin settings saas dashboard', 'neutral'],
     ['something unrelated bland', 'neutral'],
