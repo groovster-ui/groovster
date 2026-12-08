@@ -14,7 +14,9 @@ ARG SOURCE_DATE=unknown
 ENV GIT_SHA=$GIT_SHA \
     GIT_BRANCH=$GIT_BRANCH \
     SOURCE_DATE=$SOURCE_DATE
-RUN pnpm gen && node scripts/playground-catalog.mjs
+RUN pnpm gen && node scripts/playground-catalog.mjs \
+ && find /src/demos -type d -name baselines -prune -exec rm -rf {} + \
+ && rm -rf /src/playground/server /src/playground/shots
 
 FROM nginx:1.27-alpine
 ARG GIT_SHA=local
@@ -34,10 +36,8 @@ COPY --from=build /src/spec/eras /usr/share/nginx/html/spec/eras
 COPY --from=build /src/spec/components /usr/share/nginx/html/spec/components
 COPY --from=build /src/demos /usr/share/nginx/html/demos
 COPY --from=build /src/playground /usr/share/nginx/html/playground
-# Baselines stay out of the image. Catalog build keeps one thumbnail and one light/dark pair per demo.
-RUN find /usr/share/nginx/html/demos -type d -name baselines -prune -exec rm -rf {} + \
- && rm -rf /usr/share/nginx/html/playground/server /usr/share/nginx/html/playground/shots \
- && mkdir -p /tmp/nginx-client /tmp/nginx-proxy /tmp/nginx-fastcgi /tmp/nginx-uwsgi /tmp/nginx-scgi \
+# Baselines were pruned in the build stage, so they never enter a final image layer.
+RUN mkdir -p /tmp/nginx-client /tmp/nginx-proxy /tmp/nginx-fastcgi /tmp/nginx-uwsgi /tmp/nginx-scgi \
  && nginx -t \
  && chown -R nginx:nginx /usr/share/nginx/html /var/cache/nginx /var/log/nginx \
       /tmp/nginx-client /tmp/nginx-proxy /tmp/nginx-fastcgi /tmp/nginx-uwsgi /tmp/nginx-scgi

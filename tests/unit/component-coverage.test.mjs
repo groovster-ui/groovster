@@ -5,7 +5,7 @@ import os from 'node:os';
 import test from 'node:test';
 import { fileURLToPath } from 'node:url';
 import { loadEraCatalog } from '../../tools/gen/src/era-catalog.js';
-import { BANDS, DENSITIES, MODES, WIDTHS, axes, loadComponents, skinsFor, runCoverage } from '../../scripts/component-coverage.mjs';
+import { BANDS, DENSITIES, MODES, WIDTHS, axes, loadComponents, skinsFor, runCoverage, coverageFingerprint, coverageRegressions } from '../../scripts/component-coverage.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 
@@ -24,7 +24,8 @@ test('component coverage matrix names every era, dialect, and axis', async () =>
   // for current coverage. If catalog dimensions changed, measure the current
   // matrix in Chromium rather than inventing or accepting stale measurements.
   const expected = skins.length * components.length * axes().length;
-  const fresh = JSON.stringify(archived.eras) === JSON.stringify(eraIds)
+  const fresh = archived.fingerprint === coverageFingerprint()
+    && JSON.stringify(archived.eras) === JSON.stringify(eraIds)
     && JSON.stringify(archived.components) === JSON.stringify(componentIds)
     && JSON.stringify(archived.dialects) === JSON.stringify(dialectIds)
     && JSON.stringify(archived.axes) === JSON.stringify(axes())
@@ -45,7 +46,14 @@ test('component coverage matrix names every era, dialect, and axis', async () =>
   assert.equal(report.counts.skins, skins.length);
   assert.equal(report.counts.expected, skins.length * components.length * axes().length);
   assert.equal(report.counts.cells, report.counts.expected);
+  assert.deepEqual(coverageRegressions(report, archived), [], 'New component coverage failures compared to reviewed baseline');
   for (const name of ['identity', 'dark', 'whisper', 'standard', 'compact', 'mobile', 'mobile-dark']) {
     assert.ok(fs.existsSync(path.join(root, 'docs/quality-audit/component-coverage/sheets', name, 'button.png')), name);
   }
+});
+
+test('coverage comparison detects new issue types and increased focus misses', () => {
+  const baseline = { issues: [{ cell: 'a', empty: true }], focusMisses: [{ cell: 'b' }] };
+  const current = { issues: [{ cell: 'a', empty: true, overflow: true }], focusMisses: [{ cell: 'b' }, { cell: 'b' }] };
+  assert.deepEqual(coverageRegressions(current, baseline), ['a|overflow', 'b|focus|2']);
 });

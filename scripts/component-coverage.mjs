@@ -5,6 +5,7 @@
  */
 import fs from 'node:fs';
 import path from 'node:path';
+import { createHash } from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 import { createRequire } from 'node:module';
 import { loadEraCatalog } from '../tools/gen/src/era-catalog.js';
@@ -15,6 +16,48 @@ import { serveFixtures } from '../tests/helpers/fixture-server.mjs';
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const require = createRequire(path.join(root, 'tools/a11y/package.json'));
 const { chromium } = require('playwright');
+
+/** Fingerprint actual rendering inputs, including font and browser versions. */
+export function coverageFingerprint(repoRoot = root) {
+  const hash = createHash('sha256');
+  function visit(relative) {
+    const absolute = path.join(repoRoot, relative);
+    if (fs.statSync(absolute).isDirectory()) {
+      for (const name of fs.readdirSync(absolute).sort()) visit(path.posix.join(relative, name));
+    } else {
+      hash.update(relative + '\0');
+      hash.update(fs.readFileSync(absolute));
+      hash.update('\0');
+    }
+  }
+  for (const file of [
+    'spec/components', 'spec/eras', 'packages/css/dist/era-widgets.css', 'packages/css/dist/fonts',
+    'packages/elements/dist/era-elements.js', 'scripts/component-coverage.mjs',
+    'tests/helpers/fixture-server.mjs', 'tests/helpers/safe-path.mjs', 'pnpm-lock.yaml',
+  ]) visit(file);
+  return hash.digest('hex');
+}
+
+/** Existing known findings are a baseline, not a license to add new failures. */
+export function coverageRegressions(current, baseline) {
+  const keys = (report) => {
+    const list = [];
+    for (const row of report.issues) {
+      if (row.empty) list.push(row.cell + '|empty');
+      if (row.overflow) list.push(row.cell + '|overflow');
+    }
+    const focusCounts = new Map();
+    for (const row of report.focusMisses) {
+      const key = row.cell + '|focus';
+      const count = (focusCounts.get(key) || 0) + 1;
+      focusCounts.set(key, count);
+      list.push(key + '|' + count);
+    }
+    return new Set(list);
+  };
+  const allowed = keys(baseline);
+  return [...keys(current)].filter((key) => !allowed.has(key)).sort();
+}
 
 export const MODES = ['light', 'dark'];
 export const BANDS = ['whisper', 'standard', 'costume'];
@@ -201,6 +244,7 @@ export async function runCoverage(outDir = path.join(root, 'docs/quality-audit/c
   const issues = cells.filter((cell) => cell.overflow || cell.empty);
   const report = {
     generatedAt: new Date().toISOString(),
+    fingerprint: coverageFingerprint(),
     eras: eras.map((era) => era.id),
     dialects: skins.filter((skin) => skin.dialect).map((skin) => `${skin.era}/${skin.dialect}`),
     components: components.map((component) => component.id),
