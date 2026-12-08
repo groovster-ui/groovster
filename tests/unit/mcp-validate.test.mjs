@@ -77,3 +77,15 @@ test('valid markup returns no issues', () => {
   assert.deepEqual(out.fixes, []);
   assert.equal(out.issues?.length ?? 0, 0);
 });
+
+test('component validation scopes labels and controls to each instance', () => {
+  const html = '<div data-era=neutral><div class=ew-text-field><label>Good</label><input></div><div class=ew-text-field><input></div><button>Other</button><div role=button class=ew-button>Bad</div></div>';
+  const result = validateMarkup(html, 'neutral', { detail: 'full' });
+  assert.equal(result.pass, false);
+  assert.ok(result.issues.some((issue) => issue.problem === 'TextField missing label'));
+  assert.ok(result.fixes.includes('change element to <button type="button" class="ew-button">'));
+});
+test('markup scanning ignores comments, scripts and class-name prefixes', () => {
+  const result = validateMarkup('<div data-era=neutral><!-- <div class="ew-dialog">fake</div> --><script>const x = "<div class=ew-dialog>";</script><span class="ew-text-field__control">x</span></div>', 'neutral', { detail: 'full' });
+  assert.equal(result.pass, true);
+});

@@ -6,12 +6,12 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { getComponent, getEra, loadComponents, loadEras, loadRecipes } from './load-spec.js';
 import { nearest } from './suggest.js';
+import { scanMarkup, isWithin } from './markup-tree.js';
 import { collectTokenValues, resolveValueAgainst } from './token-resolve.js';
 import { SPEC_ROOT, assertInsideSpec, safeId } from './paths.js';
 
-function countClass(html, cls) {
-  const re = new RegExp(`class=["'][^"']*\\b${cls}\\b`, 'g');
-  return [...(html || '').matchAll(re)].length;
+function countClass(nodes, cls) {
+  return nodes.filter((node) => node.classes.has(cls)).length;
 }
 
 function parseOklch(str) {
@@ -123,98 +123,96 @@ function contrastCheck(eraId, mode = 'light') {
   }
 }
 
-function componentRules(html, push) {
+function componentRules(nodes, push) {
   const comps = loadComponents();
   for (const comp of comps) {
-    if (countClass(html, comp.className) < 1) continue;
+    for (const root of nodes.filter((node) => node.classes.has(comp.className))) {
+    const scope = nodes.filter((node) => isWithin(node, root));
+    const hasTag = (tag) => scope.some((node) => node.tag === tag);
+    const hasAttr = (key, value) => scope.some((node) => value === undefined ? key in node.attrs : node.attrs[key]?.toLowerCase() === value);
     // Shared native preferences
-    if (comp.nativeElement === 'button' && /role=["']button["']/i.test(html) && !/<button\b/i.test(html)) {
+    if (comp.nativeElement === 'button' && root.attrs.role === 'button' && root.tag !== 'button') {
       push(`${comp.name}: non-native button`, `change element to <button type="button" class="${comp.className}">`);
     }
-    if (comp.id === 'dialog' && !/<dialog\b/i.test(html)) {
+    if (comp.id === 'dialog' && root.tag !== 'dialog') {
       push('ew-dialog not on <dialog>', 'change root to <dialog class="ew-dialog">');
     }
     if (comp.id === 'text-field') {
-      if (!/<label\b/i.test(html)) {
+      if (!hasTag('label')) {
         push('TextField missing label', 'change markup to include <label class="ew-text-field__label" for="…">');
       }
-      if (!/<input\b/i.test(html)) {
+      if (!hasTag('input')) {
         push('TextField missing input', 'change to include <input class="ew-text-field__control">');
       }
     }
-    if (comp.id === 'textarea' && !/<textarea\b/i.test(html)) {
+    if (comp.id === 'textarea' && !hasTag('textarea')) {
       push('Textarea missing control', 'change to include <textarea class="ew-textarea__control">');
     }
     if (comp.id === 'switch') {
-      if (!/type=["']checkbox["']/i.test(html)) {
+      if (!scope.some((node) => node.tag === 'input' && node.attrs.type?.toLowerCase() === 'checkbox')) {
         push('Switch not native checkbox', 'change control to <input type="checkbox" class="ew-switch__control" role="switch">');
       }
-      if (/role=["']switch["']/.test(html) && !/aria-checked=/.test(html)) {
+      if (scope.some((node) => node.attrs.role === 'switch' && !('aria-checked' in node.attrs))) {
         push('role=switch missing aria-checked', 'change input to include aria-checked="true|false" synced with checked');
       }
     }
-    if (comp.id === 'checkbox' && !/type=["']checkbox["']/i.test(html)) {
+    if (comp.id === 'checkbox' && !scope.some((node) => node.tag === 'input' && node.attrs.type?.toLowerCase() === 'checkbox')) {
       push('Checkbox missing input', 'change to include <input type="checkbox" class="ew-checkbox__control">');
     }
-    if (comp.id === 'radio' && !/type=["']radio["']/i.test(html)) {
+    if (comp.id === 'radio' && !scope.some((node) => node.tag === 'input' && node.attrs.type?.toLowerCase() === 'radio')) {
       push('Radio missing input', 'change to include <input type="radio" class="ew-radio__control">');
     }
     if (comp.id === 'tabs') {
-      if (!/role=["']tablist["']/.test(html)) push('Tabs missing tablist', 'change to include role="tablist"');
-      if (!/role=["']tab["']/.test(html)) push('Tabs missing tab', 'change to add role="tab" buttons');
-      if (!/role=["']tabpanel["']/.test(html)) push('Tabs missing tabpanel', 'change to add role="tabpanel"');
+      if (!hasAttr('role', 'tablist')) push('Tabs missing tablist', 'change to include role="tablist"');
+      if (!hasAttr('role', 'tab')) push('Tabs missing tab', 'change to add role="tab" buttons');
+      if (!hasAttr('role', 'tabpanel')) push('Tabs missing tabpanel', 'change to add role="tabpanel"');
     }
-    if (comp.id === 'select' && !/<select\b/i.test(html) && !/role=["']combobox["']/.test(html)) {
+    if (comp.id === 'select' && !hasTag('select') && !hasAttr('role', 'combobox')) {
       push('Select missing native or combobox', 'change to include <select class="ew-select__control"> (enhanced by ew-select)');
     }
-    if (comp.id === 'menu' && !/role=["']menu["']/.test(html)) {
+    if (comp.id === 'menu' && !hasAttr('role', 'menu')) {
       push('Menu missing role=menu', 'change panel to role="menu" with role="menuitem" children');
     }
-    if (comp.id === 'slider' && !/type=["']range["']/i.test(html)) {
+    if (comp.id === 'slider' && !scope.some((node) => node.tag === 'input' && node.attrs.type?.toLowerCase() === 'range')) {
       push('Slider missing range input', 'change to include <input type="range" class="ew-slider__control">');
     }
-    if (comp.id === 'accordion' && !/<details\b/i.test(html)) {
+    if (comp.id === 'accordion' && !hasTag('details')) {
       push('Accordion missing details', 'change items to <details class="ew-accordion__item"><summary class="ew-accordion__trigger">');
     }
-    if (comp.id === 'tree' && !/role=["']tree["']/.test(html)) {
+    if (comp.id === 'tree' && !hasAttr('role', 'tree')) {
       push('Tree missing role=tree', 'change the root to role="tree" with role="treeitem" children');
     }
-    if (comp.id === 'combobox' && !/role=["']combobox["']/.test(html)) {
+    if (comp.id === 'combobox' && !hasAttr('role', 'combobox')) {
       push('Combobox missing input', 'change to include <input class="ew-combobox__control" role="combobox">');
     }
-    if (comp.id === 'number-field' && !/type=["']number["']/i.test(html)) {
+    if (comp.id === 'number-field' && !scope.some((node) => node.tag === 'input' && node.attrs.type?.toLowerCase() === 'number')) {
       push('Number field missing input', 'change to include <input type="number" class="ew-number-field__control">');
     }
-    if (comp.id === 'file-drop' && !/type=["']file["']/i.test(html)) {
+    if (comp.id === 'file-drop' && !scope.some((node) => node.tag === 'input' && node.attrs.type?.toLowerCase() === 'file')) {
       push('File drop missing input', 'change to include <input type="file" class="ew-file-drop__control">');
     }
-    if (comp.id === 'progress' && !/<progress\b/i.test(html)) {
+    if (comp.id === 'progress' && !hasTag('progress')) {
       push('Progress missing progress', 'change the bar to <progress class="ew-progress__bar">');
     }
-    if (comp.id === 'stepper' && !/<ol\b/i.test(html)) {
+    if (comp.id === 'stepper' && !hasTag('ol')) {
       push('Stepper missing list', 'change the root to <ol class="ew-stepper">');
     }
-    if (comp.id === 'timeline' && !/<ol\b/i.test(html)) {
+    if (comp.id === 'timeline' && !hasTag('ol')) {
       push('Timeline missing list', 'change the root to <ol class="ew-timeline">');
     }
-    if (comp.id === 'link' && !/<a\b/i.test(html)) {
+    if (comp.id === 'link' && root.tag !== 'a') {
       push('Link not on <a>', 'change to <a class="ew-link" href="…">');
     }
-    if (comp.id === 'breadcrumb' && !/<nav\b/i.test(html) && !/aria-label/.test(html)) {
+    if (comp.id === 'breadcrumb' && !hasTag('nav') && !hasAttr('aria-label')) {
       push('Breadcrumb should be in nav', 'change wrapper to <nav class="ew-breadcrumb" aria-label="Breadcrumb">');
     }
-    if (comp.aria?.role && comp.behavior === 'web-component') {
-      // soft check: custom element tag present for hard widgets
-      const tag = comp.id === 'toast' ? 'ew-toast-region' : `ew-${comp.id}`;
-      if (!new RegExp(`<${tag}\\b`, 'i').test(html) && countClass(html, comp.className) > 0) {
-        // progressive enhancement allows class-only; no hard fail
-      }
     }
   }
 }
 
 export function validateMarkup(markup, eraName, opts = {}) {
   const html = markup || '';
+  const nodes = scanMarkup(html);
   const detail = opts.detail === 'full';
   const era = eraName ? getEra(eraName) : null;
   const issues = [];
@@ -228,8 +226,7 @@ export function validateMarkup(markup, eraName, opts = {}) {
   }
 
   if (era) {
-    const eraRe = new RegExp(`data-era=["']${era.id}["']`);
-    if (!eraRe.test(html)) {
+    if (!nodes.some((node) => node.attrs['data-era'] === era.id)) {
       push(
         `Missing data-era="${era.id}"`,
         `change wrapping element to include data-era="${era.id}" (keep ew-* classes unchanged)`
@@ -259,11 +256,11 @@ export function validateMarkup(markup, eraName, opts = {}) {
     }
   }
 
-  if (/role=["']button["']/i.test(html) && !/<button\b/i.test(html)) {
+  if (nodes.some((node) => node.attrs.role === 'button' && node.tag !== 'button')) {
     push('div/span used as button', 'change element to <button type="button" class="ew-button">');
   }
 
-  componentRules(html, push);
+  componentRules(nodes, push);
 
   const known = new Set(['ew-root', 'ew-toast-region', 'ew-hero', 'ew-script', 'ew-orbit']);
   for (const comp of loadComponents()) {
@@ -274,8 +271,8 @@ export function validateMarkup(markup, eraName, opts = {}) {
       }
     }
   }
-  for (const m of html.matchAll(/class=["']([^"']+)["']/g)) {
-    for (const cls of m[1].split(/\s+/)) {
+  for (const node of nodes) {
+    for (const cls of node.classes) {
       if (cls.startsWith('ew-') && !cls.includes('__') && !known.has(cls)) {
         const near = nearest(cls, [...known], 3);
         push(`Unknown class ${cls}`, `change ${cls} to ${near.join(' or ')}`);
@@ -298,11 +295,11 @@ export function validateMarkup(markup, eraName, opts = {}) {
     } else {
       for (const id of recipe.components.required) {
         const comp = getComponent(id);
-        if (comp && countClass(html, comp.className) < 1) {
+        if (comp && countClass(nodes, comp.className) < 1) {
           push(`Missing ${comp.className}`, `add ${id}: call get_component name=${id}`);
         }
       }
-      const headings = html.match(/<h1\b/gi) || [];
+      const headings = nodes.filter((node) => node.tag === 'h1');
       if (headings.length !== 1) {
         push(`Found ${headings.length} h1 elements`, 'change headings so the page has exactly one h1');
       }
@@ -311,7 +308,7 @@ export function validateMarkup(markup, eraName, opts = {}) {
 
   if (opts.expectComponent) {
     const comp = getComponent(opts.expectComponent);
-    if (comp && countClass(html, comp.className) < 1) {
+    if (comp && countClass(nodes, comp.className) < 1) {
       push(`Missing ${comp.className}`, `change markup to include canonical: ${comp.canonicalHtml.split('\n')[0]}`);
     }
   }
