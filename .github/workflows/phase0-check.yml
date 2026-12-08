@@ -134,12 +134,7 @@ jobs:
         timeout-minutes: 15
         run: node scripts/playground-browser.mjs
 
-      - name: Package size check
-        if: matrix.suite == 'core'
-        timeout-minutes: 5
-        run: pnpm sizes:check
-
-      - name: Performance budget
+      - name: Package size and performance budgets
         if: matrix.suite == 'core'
         timeout-minutes: 5
         run: pnpm perf:check
