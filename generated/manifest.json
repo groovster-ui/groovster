@@ -942,11 +942,11 @@
         "budget": "mcp.defaultReply"
       },
       "llms.section:product-card": {
-        "chars": 430,
+        "chars": 619,
         "budget": "llms.section"
       },
       "mcp.defaultReply:product-card": {
-        "chars": 233,
+        "chars": 430,
         "budget": "mcp.defaultReply"
       },
       "llms.section:radio": {
@@ -958,11 +958,11 @@
         "budget": "mcp.defaultReply"
       },
       "llms.section:rating": {
-        "chars": 385,
+        "chars": 486,
         "budget": "llms.section"
       },
       "mcp.defaultReply:rating": {
-        "chars": 209,
+        "chars": 316,
         "budget": "mcp.defaultReply"
       },
       "llms.section:search": {
@@ -990,19 +990,19 @@
         "budget": "mcp.defaultReply"
       },
       "llms.section:sheet": {
-        "chars": 464,
+        "chars": 518,
         "budget": "llms.section"
       },
       "mcp.defaultReply:sheet": {
-        "chars": 300,
+        "chars": 354,
         "budget": "mcp.defaultReply"
       },
       "llms.section:shelf": {
-        "chars": 541,
+        "chars": 753,
         "budget": "llms.section"
       },
       "mcp.defaultReply:shelf": {
-        "chars": 389,
+        "chars": 617,
         "budget": "mcp.defaultReply"
       },
       "llms.section:skeleton": {
@@ -1086,11 +1086,11 @@
         "budget": "mcp.defaultReply"
       },
       "llms.section:toolbar": {
-        "chars": 611,
+        "chars": 867,
         "budget": "llms.section"
       },
       "mcp.defaultReply:toolbar": {
-        "chars": 430,
+        "chars": 704,
         "budget": "mcp.defaultReply"
       },
       "llms.section:tooltip": {

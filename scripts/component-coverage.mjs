@@ -238,9 +238,9 @@ export async function runCoverage(outDir = path.join(root, 'docs/quality-audit/c
     notes: [
       'Countdown, price, filter group, toast, and split canonical examples were empty and rendered as blank era surfaces. They now include the text and parts their CSS styles.',
       'A toast authored in HTML is not started on a dismiss timer. Only region.show() sets the timer.',
-      'Slider tracks set min-width: 0 so the range input can shrink in a grid. Native range controls still report scrollWidth above the cell on desktop samples.',
-      'Split uses a 280px minimum column, so a 240px sample overlaps. At the 390px viewport the columns stack.',
-      'Groovy costume cards draw a frame 5px outside the border. Deco whisper sets the ornament divider to display:none.',
+      'Slider tracks use appearance:none so the native range no longer reports a scroll width wider than its cell.',
+      'Split columns use auto-fit and stack under 800px, so a narrow container does not overlap the two panes.',
+      'Groovy costume frames sit inside the card. Deco whisper keeps a single brass hairline instead of the costume rules.',
       'Menu items and select options report no outline under programmatic focus. Their :focus-visible rules remain in the component CSS.',
     ],
   };

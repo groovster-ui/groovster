@@ -189,7 +189,7 @@ Hard widgets need @groovster/elements/era-elements.js: ew-tabs, ew-select, ew-me
 ## product-card
 
 ```html
-<div class="ew-product-card"></div>
+<div class="ew-product-card"><div class="ew-product-card__media"></div><h3 class="ew-product-card__title">Ceramic lamp</h3><p class="ew-price ew-product-card__price">$36</p><p class="ew-product-card__meta">In stock</p></div>
 ```
 ## radio
 
@@ -203,7 +203,7 @@ Hard widgets need @groovster/elements/era-elements.js: ew-tabs, ew-select, ew-me
 ## rating
 
 ```html
-<div class="ew-rating"></div>
+<div class="ew-rating"><span class="ew-rating__stars" aria-label="4 out of 5"></span><span class="ew-rating__count">4</span></div>
 ```
 ## search
 
@@ -229,12 +229,12 @@ Hard widgets need @groovster/elements/era-elements.js: ew-tabs, ew-select, ew-me
 ## sheet
 
 ```html
-<div class="ew-sheet"><div class="ew-sheet__head"></div><div class="ew-sheet__body"></div></div>
+<div class="ew-sheet"><div class="ew-sheet__head"><strong>Details</strong></div><div class="ew-sheet__body"><p>The piece on the table.</p></div></div>
 ```
 ## shelf
 
 ```html
-<section class="ew-shelf" aria-label="Continue"><h2 class="ew-shelf__title ew-title--section">Continue</h2><div class="ew-shelf__row" tabindex="0"></div></section>
+<section class="ew-shelf" aria-label="Continue"><h2 class="ew-shelf__title ew-title--section">Continue</h2><div class="ew-shelf__row" tabindex="0"><a class="ew-media-card" data-ratio="wide" href="#night"><span class="ew-media-card__title">Night</span></a><a class="ew-media-card" data-ratio="wide" href="#day"><span class="ew-media-card__title">Day</span></a></div></section>
 ```
 ## skeleton
 
@@ -310,7 +310,7 @@ Hard widgets need @groovster/elements/era-elements.js: ew-tabs, ew-select, ew-me
 ## toolbar
 
 ```html
-<header><div class="ew-toolbar" role="toolbar" aria-label="Mailbox" data-sticky="true"><div class="ew-toolbar__start"></div><div class="ew-toolbar__center"></div><div class="ew-toolbar__end"></div></div></header>
+<header><div class="ew-toolbar" role="toolbar" aria-label="Mailbox" data-sticky="true"><div class="ew-toolbar__start"><button type="button" class="ew-button" data-variant="ghost">Inbox</button></div><div class="ew-toolbar__center"><span class="ew-title--panel">Mailbox</span></div><div class="ew-toolbar__end"><button type="button" class="ew-icon-button" aria-label="Compose"><span class="ew-icon-button__icon" aria-hidden="true">+</span></button></div></div></header>
 ```
 ## tooltip
 

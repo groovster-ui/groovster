@@ -435,7 +435,8 @@ function genEraCss(era) {
     border-radius: var(--ew-structure-tooltip-radius, 6px);
     box-shadow: var(--ew-structure-tooltip-shadow, none);
   }
-  [data-era="neutral"] .ew-slider__control {
+  [data-era="neutral"] .ew-slider__control::-webkit-slider-runnable-track,
+  [data-era="neutral"] .ew-slider__control::-moz-range-track {
     height: var(--ew-structure-slider-track-height, 6px);
   }
   /* Off-state switch: knob + track edge ≥3:1 against the card surface */
