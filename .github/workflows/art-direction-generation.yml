@@ -22,6 +22,8 @@ jobs:
       - run: pnpm exec playwright install --with-deps chromium
       - name: Check dialect illustration layering and heading composition
         run: node --test --test-name-pattern='MCM and Organic artwork|De Stijl editorial|Selection controls' tests/unit/visual-geometry.test.mjs
+      - name: Check dense page visual contracts
+        run: node --test tests/unit/phase3-browser.test.mjs
       - name: Commit deterministic generated outputs
         run: |
           git add -u
