@@ -1,18 +1,18 @@
 /* GENERATED FILE — do not edit. Source: spec/. Run: pnpm gen */
 
 @font-face {
-  font-family: "League Spartan";
+  font-family: "Josefin Sans";
   font-style: normal;
   font-weight: 400;
   font-display: swap;
-  src: url("../fonts/LeagueSpartan-Regular.woff2") format("woff2"), local("League Spartan");
+  src: url("../fonts/JosefinSans-Regular.woff2") format("woff2"), local("Josefin Sans");
 }
 @font-face {
-  font-family: "League Spartan";
+  font-family: "Josefin Sans";
   font-style: normal;
   font-weight: 700;
   font-display: swap;
-  src: url("../fonts/LeagueSpartan-Bold.woff2") format("woff2"), local("League Spartan");
+  src: url("../fonts/JosefinSans-Bold.woff2") format("woff2"), local("Josefin Sans");
 }
 @font-face {
   font-family: "Work Sans";
@@ -69,7 +69,7 @@
     --ew-radius-lg: 20px;
     --ew-radius-pill: 999px;
     --ew-radius-organic: 26px;
-    --ew-font-display: "League Spartan", sans-serif;
+    --ew-font-display: "Josefin Sans", sans-serif;
     --ew-font-body: "Work Sans", system-ui, sans-serif;
     --ew-font-mono: "Courier Prime", monospace;
     --ew-color-fg-default: var(--ew-color-ink);
@@ -126,7 +126,7 @@
     --ew-radius-lg: 20px;
     --ew-radius-pill: 999px;
     --ew-radius-organic: 26px;
-    --ew-font-display: "League Spartan", sans-serif;
+    --ew-font-display: "Josefin Sans", sans-serif;
     --ew-font-body: "Work Sans", system-ui, sans-serif;
     --ew-font-mono: "Courier Prime", monospace;
     --ew-color-fg-default: var(--ew-color-ink);
@@ -293,5 +293,7 @@
   [data-era="nordic"] .ew-stat { border: 1px solid var(--ew-color-border-subtle); }
   [data-era="nordic"] .ew-stat__label { font-weight: 700; letter-spacing: .035em; }
   [data-era="nordic"][data-dialect="botanical-pop"] .ew-button:not([data-variant]) { border-radius: 999px; }
+  [data-era="nordic"] .ew-hero { background: var(--ew-color-bg-page); }
+  [data-era="nordic"] .ew-hero__stage { width: min(48%, 460px); background-color: transparent; background-image: var(--ew-expansion-art); background-repeat: no-repeat; background-position: right center; background-size: contain; }
 
 }

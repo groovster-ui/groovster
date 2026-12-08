@@ -18,7 +18,7 @@ test('selective era and component files stay usable without the full bundle', ()
   const button = fs.readFileSync(path.join(root, 'packages/css/dist/button.css'), 'utf8');
 
   assert.equal(bundle.includes('@import'), false);
-  assert.equal((bundle.match(/@font-face/g) || []).length, 42);
+  assert.equal((bundle.match(/@font-face/g) || []).length, 45);
   assert.equal(bundle.includes('--ew-spec-'), false);
   assert.match(memphis, /@font-face/);
   assert.match(memphis, /\[data-era="memphis"\]/);

@@ -11,6 +11,7 @@ MCP server for Era Widgets. Compact replies by default (`detail: "full"` for mor
 | `get_component` | HTML snippet + CSS import + one a11y note |
 | `install` | npm / registry / copy steps |
 | `recommend` | era + fidelityBand (`whisper` \| `standard` \| `costume`) + dialect, plus a recipe id and card path when the description matches a website |
+| `find_recipe` | ranked recipe ids, each with era, fidelity, and a card path inside this package |
 | `validate` | `pass` + exact `change X to Y` fixes |
 
 ## Run

@@ -3,7 +3,7 @@ voice: Scandinavian Modern: bold botanical silhouettes, tactile matte color and 
 shape: Rounded rectangles with selective asymmetric organic corners
 edge: Fine dark outlines, no heavy outlines everywhere
 ornament: Oversized cut-paper leaves and petals, sparse on surfaces
-type: League Spartan + Work Sans + Courier Prime
+type: Josefin Sans + Work Sans + Courier Prime
 fidelity: whisper | standard | costume (default)
 modes: light, dark
 dialects: botanical-pop | minimal | folk

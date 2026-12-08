@@ -13,9 +13,10 @@
     "runtime": { "kind": "noisy", "generatorMs": 1049, "mcpStartupMs": 625 }
   },
   "after": {
-    "bundle": { "bytes": 446620, "gzip": 70726, "brotli": 49299 },
-    "selectors": { "rules": 1462, "selectors": 3283, "maxLen": 5045 },
-    "fontFaces": { "unique": 42, "duplicateRules": 0 },
+    "bundle": { "bytes": 449376, "gzip": 71076, "brotli": 49530 },
+    "note": "Includes main's Nordic and Folklore font and hero follow-ups. The same optimizations on the earlier main measured 446620 bytes, gzip 70726, brotli 49299.",
+    "selectors": { "rules": 1473, "selectors": 3316, "maxLen": 5045 },
+    "fontFaces": { "unique": 45, "duplicateRules": 0 },
     "specHookDeclarationsInBundle": 0,
     "specHookDeclarationsInComponents": 0,
     "memphisMaxCircles": 1,

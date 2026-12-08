@@ -28,7 +28,9 @@
       "mcm-atomic",
       "neon",
       "bauhaus",
-      "swiss"
+      "swiss",
+      "nordic",
+      "folklore"
     ],
     "avoid": []
   },
