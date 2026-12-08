@@ -421,3 +421,34 @@ test('Neon floor starts at the horizon and meets the hero bottom', async () => {
     }
   });
 });
+
+test('MCM and Organic artwork is not covered by Atomic hero layers', async () => {
+  await withServer(async (port, browser) => {
+    const page = await browser.newPage({ viewport: { width: 1280, height: 900 } });
+    try {
+      const art = new Set();
+      for (const dialect of ['mcm', 'organic']) {
+        for (const mode of ['light', 'dark']) {
+          await page.goto(`http://127.0.0.1:${port}/demos/recipes/editorial/index.html?embed=1&era=mcm-atomic&dialect=${dialect}&mode=${mode}&band=costume`, { waitUntil: 'load' });
+          const info = await page.evaluate(() => {
+            const root = document.querySelector('[data-groovster-root]');
+            const stage = root.querySelector('.ew-hero__stage');
+            return {
+              dialect: root.dataset.dialect,
+              art: getComputedStyle(stage).backgroundImage,
+              overlays: [...stage.querySelectorAll('.ew-hero__twotone,.ew-hero__starbursts,.ew-hero__arch,.ew-orbit')].map(el => getComputedStyle(el).display),
+            };
+          });
+          assert.equal(info.dialect, dialect);
+          assert.notEqual(info.art, 'none');
+          assert.ok(info.overlays.length > 0);
+          assert.ok(info.overlays.every(display => display === 'none'), `${dialect} ${mode}: Atomic layers obscure the art`);
+          if (mode === 'light') art.add(info.art);
+        }
+      }
+      assert.equal(art.size, 2, 'MCM and Organic use distinct artwork');
+    } finally {
+      await page.close();
+    }
+  });
+});
