@@ -3,7 +3,7 @@ GENERATED FILE — do not edit. Source: spec/recipes/. Run: pnpm gen
 # Streaming shelf (streaming)
 A title hero, horizontal shelves of posters, and a detail dialog. Posters keep a fixed ratio.
 Category: Hero, shelves, and a title dialog
-Eras: neutral. Also: swiss, bauhaus, deco, groovy, memphis, mcm-atomic, neon, art-nouveau, pop-art. Avoid: none.
+Eras: neutral. Also: swiss, bauhaus, deco, groovy, memphis, mcm-atomic, neon, art-nouveau, pop-art, futurist. Avoid: none.
 Fidelity: page whisper; forms whisper; data whisper. Compact density. Costume stays on the hero only when the page has one.
 Sections: hero, shelves, detail. Optional: none.
 Components: toolbar, shelf, media-card. Optional: dialog, pagination.

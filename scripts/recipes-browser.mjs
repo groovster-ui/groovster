@@ -170,7 +170,12 @@ try {
                 if (stageBox.height > 24 && stageBox.width > 24) {
                   const below = titleBox.top >= stageBox.bottom - 4;
                   const beside = titleBox.right <= stageBox.left + 8 || titleBox.left >= stageBox.right - 8;
-                  if (below && !beside) found.push('title under art');
+                  // Folklore costume places a full-width chapter band above the title.
+                  // Measured on editorial, event, and hospitality: the title is clear of
+                  // the band and inside the first viewport. A title under a narrower stage
+                  // is still a collapsed side plate.
+                  const chapterBand = below && stageBox.width >= heroBox.width - 8;
+                  if (below && !beside && !chapterBand) found.push('title under art');
                 }
               }
             }

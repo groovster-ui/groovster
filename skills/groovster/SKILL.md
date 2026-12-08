@@ -4,7 +4,8 @@ description: >-
   Builds distinctive, responsive, accessible websites with Groovster era skins
   and website recipes. Use when the user asks for a website, landing page,
   magazine, festival, shop, hotel, booking flow, dashboard, or a visual era
-  such as art deco, synthwave, Memphis, mid-century, or groovy. Works without
+  such as art deco, synthwave, Memphis, mid-century, groovy, Nordic,
+  Futurist, Folklore, Bauhaus, Swiss, or Art Nouveau. Works without
   an account, API key, or frontend framework.
 ---
 
@@ -14,7 +15,7 @@ Groovster skins HTML. Do not add React, Tailwind, or a component library. One HT
 
 ## Steps
 
-1. Name the product in one sentence. Pick one recipe: `editorial`, `event`, `commerce`, `hospitality`, `dashboard`.
+1. Name the product in one sentence. Pick one recipe: `editorial`, `event`, `commerce`, `hospitality`, `dashboard`, `chat`, `mail`, `marketplace`, `personal`, `streaming`.
 2. Read only `references/<recipe>.md`.
 3. Choose an era from that card.
 4. Set fidelity from the card. Dashboards and tables default to `whisper`.
@@ -27,9 +28,9 @@ Groovster skins HTML. Do not add React, Tailwind, or a component library. One HT
 
 ## Era and fidelity
 
-Eras: `neutral`, `deco`, `groovy`, `mcm-atomic`, `memphis`, `neon`, `swiss`, `bauhaus`, `art-nouveau`, `pop-art`.
+Eras: `art-nouveau`, `bauhaus`, `deco`, `folklore`, `futurist`, `groovy`, `mcm-atomic`, `memphis`, `neon`, `neutral`, `nordic`, `pop-art`, `swiss`.
 
-Bands: `whisper`, `standard`, `costume`. Costume is the default when the attribute is absent.
+Bands: `whisper`, `standard`, `costume`. Costume is the default when the attribute is absent. Optional `data-dialect` selects a substyle named on that era's card. Omit it for the default.
 
 Costume heroes keep one structure: backdrop, stage, and panel, as in `references/anatomy.md`. Each era's CSS places that tree. Dashboards omit `.ew-hero`.
 

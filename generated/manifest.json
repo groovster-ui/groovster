@@ -1135,7 +1135,7 @@
         "budget": "mcp.eraCard"
       },
       "mcp.eraCard:folklore": {
-        "chars": 586,
+        "chars": 583,
         "budget": "mcp.eraCard"
       },
       "mcp.eraCard:futurist": {
@@ -1163,7 +1163,7 @@
         "budget": "mcp.eraCard"
       },
       "mcp.eraCard:nordic": {
-        "chars": 597,
+        "chars": 595,
         "budget": "mcp.eraCard"
       },
       "mcp.eraCard:pop-art": {
@@ -1175,7 +1175,7 @@
         "budget": "mcp.eraCard"
       },
       "llms.index": {
-        "chars": 3845,
+        "chars": 3884,
         "budget": "llms.index"
       },
       "llms.recipeCard:chat": {
@@ -1183,23 +1183,23 @@
         "budget": "llms.recipeCard"
       },
       "llms.recipeCard:commerce": {
-        "chars": 2027,
+        "chars": 2045,
         "budget": "llms.recipeCard"
       },
       "llms.recipeCard:dashboard": {
-        "chars": 2101,
+        "chars": 2119,
         "budget": "llms.recipeCard"
       },
       "llms.recipeCard:editorial": {
-        "chars": 2151,
+        "chars": 2169,
         "budget": "llms.recipeCard"
       },
       "llms.recipeCard:event": {
-        "chars": 2112,
+        "chars": 2122,
         "budget": "llms.recipeCard"
       },
       "llms.recipeCard:hospitality": {
-        "chars": 2093,
+        "chars": 2111,
         "budget": "llms.recipeCard"
       },
       "llms.recipeCard:mail": {
@@ -1207,15 +1207,15 @@
         "budget": "llms.recipeCard"
       },
       "llms.recipeCard:marketplace": {
-        "chars": 1595,
+        "chars": 1603,
         "budget": "llms.recipeCard"
       },
       "llms.recipeCard:personal": {
-        "chars": 1532,
+        "chars": 1550,
         "budget": "llms.recipeCard"
       },
       "llms.recipeCard:streaming": {
-        "chars": 1535,
+        "chars": 1545,
         "budget": "llms.recipeCard"
       }
     }

@@ -17,11 +17,11 @@ These are qualitative checks of the captured screenshots, not a measured art sco
 | Generation check | Pass: schema validation, budgets, drift, and no runtime imports. |
 | Contrast | Pass for every era, including pop-art, in light and dark. |
 | Lint | Pass. |
-| Unit tests | 241/241 pass, including the three Pop Art tests. |
+| Unit tests | 243/243 pass, including the three Pop Art tests. |
 | Chromium layout | 176/176 pass. Four pages, six widths (320–1440), both modes, costume/standard/whisper, plus compact at 390 and 1280. |
 | Chromium axe WCAG A/AA | 48/48 pass (every page, 390 and 1280, both modes, three bands). Automated audits do not establish complete accessibility conformance. |
 | Keyboard and page behavior | Gallery tabs, slider, menu, dialog, popover, checkbox, and switch. Shop filter and fictional cart. Desk search and status filter. |
-| Package size | `era-widgets.css` gzip 83,983 bytes. Limit 96,424 (baseline 80,353). Pop Art era file 32,659 bytes, gzip 5,298. |
+| Package size | `era-widgets.css` gzip 84,282 bytes after merging main. Limit 96,424 (baseline 80,353). Pop Art era file 32,659 bytes, gzip 5,298. |
 | MCP smoke | Pass, including `pop-art` in `list_eras`. |
 
 Chromium was 159.0.8154.6. The runner is `node scripts/pop-art-browser.mjs` and is a CI step. Forced colors and reduced motion are in the era CSS. Firefox, Safari, and assistive-technology review were not run.
