@@ -268,6 +268,7 @@ export function recommendTool({ description } = {}) {
     { test: /(riviera|vintage travel poster)/, era: 'deco', fidelityBand: 'standard', dialect: 'riviera' },
     { test: /(liquid psychedelic|groovy liquid|psychedelic marbling)/, era: 'groovy', fidelityBand: 'standard', dialect: 'liquid' },
     { test: /(new wave typography|postmodern new wave)/, era: 'memphis', fidelityBand: 'standard', dialect: 'new-wave' },
+    { test: /(de[\s-]?stijl|destijl|mondrian|van doesburg|doesburg|rietveld|neoplastic)/, era: 'de-stijl', fidelityBand: 'costume', dialect: null },
     { test: /(swiss|international|architecture|museum|editorial[- ]grid)/, era: 'swiss', fidelityBand: 'standard', dialect: null },
     { test: /(bauhaus|design school|furniture|exhibition)/, era: 'bauhaus', fidelityBand: 'standard', dialect: null },
     { test: /(law|legal|luxury|hotel|editorial|finance|brass|jazz)/, era: 'deco', fidelityBand: 'whisper', dialect: null },

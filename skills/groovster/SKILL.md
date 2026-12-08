@@ -4,7 +4,7 @@ description: >-
   Builds distinctive, responsive, accessible websites with Groovster era skins
   and website recipes. Use when the user asks for a website, landing page,
   magazine, festival, shop, hotel, booking flow, dashboard, or a visual era
-  such as art deco, synthwave, Memphis, mid-century, or groovy. Works without
+  such as art deco, De Stijl, synthwave, Memphis, mid-century, or groovy. Works without
   an account, API key, or frontend framework.
 ---
 
@@ -27,7 +27,7 @@ Groovster skins HTML. Do not add React, Tailwind, or a component library. One HT
 
 ## Era and fidelity
 
-Eras: `neutral`, `deco`, `groovy`, `mcm-atomic`, `memphis`, `neon`, `swiss`, `bauhaus`, `art-nouveau`.
+Eras: `neutral`, `deco`, `groovy`, `mcm-atomic`, `memphis`, `neon`, `swiss`, `bauhaus`, `de-stijl`, `art-nouveau`.
 
 Bands: `whisper`, `standard`, `costume`. Costume is the default when the attribute is absent.
 

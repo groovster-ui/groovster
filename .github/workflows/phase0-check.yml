@@ -133,6 +133,10 @@ jobs:
         timeout-minutes: 5
         run: pnpm test:modernist
 
+      - name: Verify De Stijl browser demos
+        timeout-minutes: 10
+        run: pnpm test:destijl
+
       - name: Verify Art Nouveau browser demos
         timeout-minutes: 10
         run: node scripts/nouveau-browser.mjs
