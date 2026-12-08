@@ -2,7 +2,7 @@ name: Art direction generation (isolated review branch)
 on:
   push:
     branches: [design/art-direction-generation-2026-12]
-    paths: ['.github/workflows/art-direction-generation.yml', 'tools/gen/src/**', 'tests/unit/visual-geometry.test.mjs']
+    paths: ['.github/workflows/art-direction-generation.yml', 'tools/gen/src/**', 'tests/unit/visual-geometry.test.mjs', 'demos/recipes/shared/shell.css']
 permissions:
   contents: write
 jobs:
