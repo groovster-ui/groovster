@@ -81,6 +81,7 @@ try {
   assert.ok(redirect.status === 302 || redirect.status === 301);
 
   const context = await browser.newContext({ viewport: { width: 1280, height: 800 }, reducedMotion: 'reduce' });
+  await context.grantPermissions(['clipboard-read', 'clipboard-write'], { origin: new URL(base).origin });
   const page = await context.newPage();
   page.setDefaultTimeout(20000);
   await page.goto(`${base}/playground/`);
@@ -161,6 +162,126 @@ try {
   assert.match(await page.locator('#pg-frame').getAttribute('src'), /mode=dark/);
   assert.match(await page.locator('#pg-exit').getAttribute('href'), /compare\.html/);
   await page.screenshot({ path: path.join(shots, 'frame-groovy-home.png') });
+  assert.ok(catalog.components?.length >= 40);
+  const bands = [...new Set(catalog.eras.flatMap((era) => (era.bands || []).map((band) => band.id)))];
+  const dialectEra = catalog.eras.find((era) => era.dialects.length >= 2);
+  await page.goto(`${base}/playground/workbench.html`);
+  await page.frameLocator('#pg-strip iframe').first().locator('#pg-specimen').waitFor();
+  const opening = await page.locator('#pg-strip iframe').count();
+  assert.equal(opening, Math.min(3, catalog.eras.length));
+  assert.ok(opening < catalog.eras.length);
+  assert.match(await page.locator('#pg-count').textContent(), /Comparing 3 of/);
+  const openingEras = await page.locator('#pg-strip iframe').evaluateAll((frames) => frames.map((frame) => frame.contentDocument?.querySelector('#pg-specimen')?.dataset.era));
+  assert.deepEqual(openingEras, catalog.eras.slice(0, 3).map((era) => era.id));
+  await page.screenshot({ path: path.join(shots, 'workbench-eras.png') });
+
+  await page.locator('#pg-component').selectOption('button');
+  await page.locator('#pg-state').selectOption('disabled');
+  await page.frameLocator('#pg-strip iframe').first().locator('button:disabled').waitFor();
+  assert.match(await page.locator('#pg-source').textContent(), /class="ew-button"/);
+  assert.match(await page.locator('#pg-spec').textContent(), /Button/);
+  await page.locator('#pg-variant').selectOption('ghost');
+  await page.frameLocator('#pg-strip iframe').first().locator('.ew-button[data-variant="ghost"]:disabled').waitFor();
+  await page.locator('#pg-copy').click();
+  await page.waitForFunction(() => document.querySelector('#pg-copy-status').textContent.includes('Copied'));
+  assert.match(await page.evaluate(() => navigator.clipboard.readText()), /class="ew-button"/);
+  const shared = page.url();
+  await page.reload();
+  assert.equal(page.url(), shared);
+  await page.frameLocator('#pg-strip iframe').first().locator('.ew-button[data-variant="ghost"]:disabled').waitFor();
+
+  await page.locator('#pg-axis-mode').check();
+  await page.waitForFunction(() => document.querySelectorAll('#pg-strip iframe').length === 2);
+  const modes = await page.locator('#pg-strip iframe').evaluateAll((frames) => frames.map((frame) => new URL(frame.src, location.href).searchParams.get('mode')));
+  assert.deepEqual(modes, ['light', 'dark']);
+  await page.locator('#pg-axis-density').check();
+  await page.waitForFunction(() => document.querySelectorAll('#pg-strip iframe').length === 2);
+  const densities = await page.locator('#pg-strip iframe').evaluateAll((frames) => frames.map((frame) => new URL(frame.src, location.href).searchParams.get('density')));
+  assert.deepEqual(densities, ['comfortable', 'compact']);
+  await page.locator('#pg-axis-band').check();
+  await page.waitForFunction((count) => document.querySelectorAll('#pg-strip iframe').length === count, bands.length);
+
+  await page.goto(`${base}/playground/workbench.html?subject=component&component=button&axis=dialect&era=${encodeURIComponent(dialectEra.id)}`);
+  await page.waitForFunction((count) => document.querySelectorAll('#pg-strip iframe').length === count, dialectEra.dialects.length + 1);
+  await page.reload();
+  await page.waitForFunction((count) => document.querySelectorAll('#pg-strip iframe').length === count, dialectEra.dialects.length + 1);
+  assert.match(page.url(), /axis=dialect/);
+
+  await page.goto(`${base}/playground/workbench.html?subject=component&component=button&axis=era&mode=dark`);
+  await page.locator('[data-lock="mode"]').click();
+  assert.equal(await page.locator('#pg-mode-look').isDisabled(), true);
+  assert.match(page.url(), /lock=mode/);
+  await page.locator('#pg-axis-band').check();
+  await page.waitForFunction((count) => document.querySelectorAll('#pg-strip iframe').length === count, bands.length);
+  const lockedModes = await page.locator('#pg-strip iframe').evaluateAll((frames) => frames.map((frame) => new URL(frame.src, location.href).searchParams.get('mode')));
+  assert.ok(lockedModes.every((mode) => mode === 'dark'));
+  await page.reload();
+  await page.waitForFunction(() => document.querySelector('#pg-mode-look')?.disabled === true);
+  assert.equal(await page.locator('#pg-mode-look').isDisabled(), true);
+  await page.locator('#pg-mode-look').evaluate((el) => {
+    el.disabled = false;
+    el.value = 'light';
+    el.dispatchEvent(new Event('change', { bubbles: true }));
+  });
+  const stillLocked = await page.locator('#pg-strip iframe').evaluateAll((frames) => frames.map((frame) => new URL(frame.src, location.href).searchParams.get('mode')));
+  assert.ok(stillLocked.every((mode) => mode === 'dark'));
+
+  await page.locator('#pg-axis-viewport').check();
+  await page.frameLocator('#pg-strip iframe').nth(0).locator('#pg-specimen').waitFor();
+  await page.frameLocator('#pg-strip iframe').nth(1).locator('#pg-specimen').waitFor();
+  await page.frameLocator('#pg-strip iframe').nth(2).locator('#pg-specimen').waitFor();
+  await assertFrameSize(page, '#pg-strip .pg-pane:nth-child(1) iframe', 390, 844);
+  await assertFrameSize(page, '#pg-strip .pg-pane:nth-child(2) iframe', 768, 1024);
+  await assertFrameSize(page, '#pg-strip .pg-pane:nth-child(3) iframe', 1280, 800);
+
+  await page.locator('#pg-axis-era').check();
+  await page.locator('#pg-pick-all').click();
+  await page.waitForFunction((count) => document.querySelectorAll('#pg-strip iframe').length === count, catalog.eras.length);
+  const every = await page.evaluate(() => ({
+    page: document.documentElement.scrollWidth - document.documentElement.clientWidth,
+    strip: document.querySelector('#pg-strip').scrollWidth - document.querySelector('#pg-strip').clientWidth,
+  }));
+  assert.ok(every.page <= 1, `workbench every-era overflow ${every.page}`);
+  assert.ok(every.strip > 1, 'every era stays in a sideways row');
+
+  const siteEras = catalog.eras.slice(0, 3).map((era) => era.id);
+  await page.goto(`${base}/playground/workbench.html?subject=site&demo=${encodeURIComponent('demos/apps/mail/index.html')}&axis=era&pick=${siteEras.join(',')}`);
+  for (const [index, era] of siteEras.entries()) {
+    await page.frameLocator('#pg-strip iframe').nth(index).locator(`[data-era="${era}"]`).waitFor();
+  }
+  const siteUrl = page.url();
+  await page.reload();
+  assert.equal(page.url(), siteUrl);
+
+  await page.goto(`${base}/playground/workbench.html?subject=site&demo=${encodeURIComponent('demos/apps-dense/mail/index.html')}&axis=mode&review=diff`);
+  await page.locator('#pg-review canvas').waitFor();
+  assert.match(await page.locator('#pg-review-note').textContent(), /% of pixels differ/);
+  await page.locator('input[name="review"][value="overlay"]').check();
+  await page.locator('.pg-overlay-top').waitFor();
+  await page.locator('#pg-reveal').evaluate((el) => {
+    el.value = '80';
+    el.dispatchEvent(new Event('input', { bubbles: true }));
+  });
+  assert.equal(await page.locator('.pg-overlay').evaluate((el) => getComputedStyle(el).getPropertyValue('--pg-reveal').trim()), '20%');
+  await page.locator('input[name="review"][value="pair"]').check();
+  await page.locator('.pg-review-pair img').nth(1).waitFor();
+  await page.screenshot({ path: path.join(shots, 'workbench-review.png') });
+  await page.locator('input[name="review"][value="live"]').check();
+  await page.locator('#pg-live iframe').nth(1).waitFor();
+
+  const full = await page.locator('#pg-strip [data-fullscreen]').first().getAttribute('href');
+  await page.goto(new URL(full, page.url()).href);
+  await page.frameLocator('#pg-frame').locator('[data-groovster-root]').waitFor();
+  assert.match(await page.locator('#pg-exit').getAttribute('href'), /workbench\.html/);
+
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto(`${base}/playground/workbench.html?subject=component&component=button&axis=era`);
+  await page.frameLocator('#pg-strip iframe').first().locator('#pg-specimen').waitFor();
+  const workbenchOverflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
+  assert.ok(workbenchOverflow <= 1, `workbench mobile overflow ${workbenchOverflow}`);
+  await page.screenshot({ path: path.join(shots, 'workbench-mobile.png') });
+  await page.setViewportSize({ width: 1280, height: 800 });
+
   await page.goto(`${base}/demos/showcase/style-lab.html`);
   await page.locator('#stage[data-ready="true"]').waitFor();
   await page.screenshot({ path: path.join(shots, 'style-lab.png') });
