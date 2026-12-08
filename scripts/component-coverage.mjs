@@ -9,6 +9,8 @@ import { createServer } from 'node:http';
 import { fileURLToPath } from 'node:url';
 import { createRequire } from 'node:module';
 import { loadEraCatalog } from '../tools/gen/src/era-catalog.js';
+import { loadComponents } from '../tools/gen/src/component-catalog.js';
+export { loadComponents };
 import { safePath } from '../tests/helpers/safe-path.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -32,13 +34,6 @@ const SHEETS = [
 
 const FOCUSABLE = 'button, a, input, select, textarea, [role="tab"], [role="radio"], [role="switch"]';
 
-export function loadComponents(repoRoot = root) {
-  const dir = path.join(repoRoot, 'spec/components');
-  return fs.readdirSync(dir)
-    .filter((name) => name.endsWith('.json'))
-    .map((name) => JSON.parse(fs.readFileSync(path.join(dir, name), 'utf8')))
-    .sort((a, b) => a.id.localeCompare(b.id));
-}
 
 export function skinsFor(eras) {
   const skins = [];
@@ -172,7 +167,7 @@ async function focusCheck(page) {
   // Playwright round trip per control across the entire catalog.
   return page.evaluate((focusable) => {
     const missing = [];
-    for (const el of document.querySelectorAll(`[data-cell] ${focusable}`)) {
+    for (const el of document.querySelectorAll(`[data-cell] :is(${focusable})`)) {
       el.focus();
       const style = getComputedStyle(el);
       const host = el.closest('[data-cell]');
@@ -201,7 +196,8 @@ export async function runCoverage(outDir = path.join(root, 'docs/quality-audit/c
     for (const axis of axes()) {
       const sheet = SHEETS.find((item) => item.mode === axis.mode && item.band === axis.band && item.density === axis.density && item.width === axis.width);
       const page = await browser.newPage({ viewport: { width: axis.width, height: axis.width < 500 ? 844 : 900 }, deviceScaleFactor: 1, reducedMotion: 'reduce' });
-      await page.setContent(pageHtml(base, components, skins, axis), { waitUntil: 'networkidle' });
+      // The fixture serves local, static assets; wait for load and fonts explicitly.
+      await page.setContent(pageHtml(base, components, skins, axis), { waitUntil: 'load' });
       await page.evaluate(() => document.fonts.ready);
       await page.addStyleTag({ content: '*,*::before,*::after{animation:none!important;transition:none!important}' });
       await reveal(page);
