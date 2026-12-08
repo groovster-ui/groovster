@@ -73,6 +73,7 @@
     "event",
     "hospitality",
     "mail",
+    "marketing",
     "marketplace",
     "personal",
     "streaming"
@@ -153,6 +154,7 @@
     "generated/llms/era-swiss.card.txt",
     "generated/llms/era-victorian.card.txt",
     "generated/llms/filter-group.md",
+    "generated/llms/hero.txt",
     "generated/llms/icon-button.md",
     "generated/llms/link.md",
     "generated/llms/list.md",
@@ -221,6 +223,7 @@
     "generated/llms/recipe-event.card.txt",
     "generated/llms/recipe-hospitality.card.txt",
     "generated/llms/recipe-mail.card.txt",
+    "generated/llms/recipe-marketing.card.txt",
     "generated/llms/recipe-marketplace.card.txt",
     "generated/llms/recipe-personal.card.txt",
     "generated/llms/recipe-streaming.card.txt",
@@ -250,6 +253,7 @@
     "generated/recipes/event.md",
     "generated/recipes/hospitality.md",
     "generated/recipes/mail.md",
+    "generated/recipes/marketing.md",
     "generated/recipes/marketplace.md",
     "generated/recipes/personal.md",
     "generated/recipes/streaming.md",
@@ -449,6 +453,7 @@
     "packages/mcp/data/eras/nordic/era.spec.json",
     "packages/mcp/data/eras/swiss/era.spec.json",
     "packages/mcp/data/eras/victorian/era.spec.json",
+    "packages/mcp/data/llms/hero.txt",
     "packages/mcp/data/llms/recipe-chat.card.txt",
     "packages/mcp/data/llms/recipe-commerce.card.txt",
     "packages/mcp/data/llms/recipe-dashboard.card.txt",
@@ -456,6 +461,7 @@
     "packages/mcp/data/llms/recipe-event.card.txt",
     "packages/mcp/data/llms/recipe-hospitality.card.txt",
     "packages/mcp/data/llms/recipe-mail.card.txt",
+    "packages/mcp/data/llms/recipe-marketing.card.txt",
     "packages/mcp/data/llms/recipe-marketplace.card.txt",
     "packages/mcp/data/llms/recipe-personal.card.txt",
     "packages/mcp/data/llms/recipe-streaming.card.txt",
@@ -466,6 +472,7 @@
     "packages/mcp/data/recipes/event.json",
     "packages/mcp/data/recipes/hospitality.json",
     "packages/mcp/data/recipes/mail.json",
+    "packages/mcp/data/recipes/marketing.json",
     "packages/mcp/data/recipes/marketplace.json",
     "packages/mcp/data/recipes/personal.json",
     "packages/mcp/data/recipes/streaming.json",
@@ -693,9 +700,11 @@
     "skills/groovster/references/anatomy.md",
     "skills/groovster/references/chat.md",
     "skills/groovster/references/commerce.md",
+    "skills/groovster/references/components.txt",
     "skills/groovster/references/dashboard.md",
     "skills/groovster/references/editorial.md",
     "skills/groovster/references/event.md",
+    "skills/groovster/references/hero.md",
     "skills/groovster/references/hospitality.md",
     "skills/groovster/references/llms/alert.md",
     "skills/groovster/references/llms/avatar.md",
@@ -744,8 +753,10 @@
     "skills/groovster/references/llms/tooltip.md",
     "skills/groovster/references/llms/typing-indicator.md",
     "skills/groovster/references/mail.md",
+    "skills/groovster/references/marketing.md",
     "skills/groovster/references/marketplace.md",
     "skills/groovster/references/personal.md",
+    "skills/groovster/references/recipes.txt",
     "skills/groovster/references/streaming.md",
     "tests/a11y/fixtures/matrix.html"
   ],
@@ -850,11 +861,11 @@
         "budget": "mcp.defaultReply"
       },
       "llms.section:countdown": {
-        "chars": 421,
+        "chars": 426,
         "budget": "llms.section"
       },
       "mcp.defaultReply:countdown": {
-        "chars": 221,
+        "chars": 226,
         "budget": "mcp.defaultReply"
       },
       "llms.section:density": {
@@ -882,11 +893,11 @@
         "budget": "mcp.defaultReply"
       },
       "llms.section:filter-group": {
-        "chars": 431,
+        "chars": 537,
         "budget": "llms.section"
       },
       "mcp.defaultReply:filter-group": {
-        "chars": 233,
+        "chars": 394,
         "budget": "mcp.defaultReply"
       },
       "llms.section:icon-button": {
@@ -970,19 +981,19 @@
         "budget": "mcp.defaultReply"
       },
       "llms.section:price": {
-        "chars": 398,
+        "chars": 483,
         "budget": "llms.section"
       },
       "mcp.defaultReply:price": {
-        "chars": 205,
+        "chars": 294,
         "budget": "mcp.defaultReply"
       },
       "llms.section:product-card": {
-        "chars": 430,
+        "chars": 619,
         "budget": "llms.section"
       },
       "mcp.defaultReply:product-card": {
-        "chars": 233,
+        "chars": 430,
         "budget": "mcp.defaultReply"
       },
       "llms.section:radio": {
@@ -994,11 +1005,11 @@
         "budget": "mcp.defaultReply"
       },
       "llms.section:rating": {
-        "chars": 385,
+        "chars": 486,
         "budget": "llms.section"
       },
       "mcp.defaultReply:rating": {
-        "chars": 209,
+        "chars": 316,
         "budget": "mcp.defaultReply"
       },
       "llms.section:search": {
@@ -1026,19 +1037,19 @@
         "budget": "mcp.defaultReply"
       },
       "llms.section:sheet": {
-        "chars": 464,
+        "chars": 518,
         "budget": "llms.section"
       },
       "mcp.defaultReply:sheet": {
-        "chars": 300,
+        "chars": 354,
         "budget": "mcp.defaultReply"
       },
       "llms.section:shelf": {
-        "chars": 541,
+        "chars": 753,
         "budget": "llms.section"
       },
       "mcp.defaultReply:shelf": {
-        "chars": 389,
+        "chars": 617,
         "budget": "mcp.defaultReply"
       },
       "llms.section:skeleton": {
@@ -1058,11 +1069,11 @@
         "budget": "mcp.defaultReply"
       },
       "llms.section:split": {
-        "chars": 465,
+        "chars": 507,
         "budget": "llms.section"
       },
       "mcp.defaultReply:split": {
-        "chars": 290,
+        "chars": 332,
         "budget": "mcp.defaultReply"
       },
       "llms.section:stat": {
@@ -1114,19 +1125,19 @@
         "budget": "mcp.defaultReply"
       },
       "llms.section:toast": {
-        "chars": 489,
+        "chars": 608,
         "budget": "llms.section"
       },
       "mcp.defaultReply:toast": {
-        "chars": 294,
+        "chars": 422,
         "budget": "mcp.defaultReply"
       },
       "llms.section:toolbar": {
-        "chars": 611,
+        "chars": 867,
         "budget": "llms.section"
       },
       "mcp.defaultReply:toolbar": {
-        "chars": 430,
+        "chars": 704,
         "budget": "mcp.defaultReply"
       },
       "llms.section:tooltip": {
@@ -1206,47 +1217,51 @@
         "budget": "mcp.eraCard"
       },
       "llms.index": {
-        "chars": 4131,
+        "chars": 4150,
         "budget": "llms.index"
       },
       "llms.recipeCard:chat": {
-        "chars": 1511,
+        "chars": 1539,
         "budget": "llms.recipeCard"
       },
       "llms.recipeCard:commerce": {
-        "chars": 2036,
+        "chars": 2064,
         "budget": "llms.recipeCard"
       },
       "llms.recipeCard:dashboard": {
-        "chars": 2126,
+        "chars": 2154,
         "budget": "llms.recipeCard"
       },
       "llms.recipeCard:editorial": {
-        "chars": 2198,
+        "chars": 2186,
         "budget": "llms.recipeCard"
       },
       "llms.recipeCard:event": {
-        "chars": 2129,
+        "chars": 2157,
         "budget": "llms.recipeCard"
       },
       "llms.recipeCard:hospitality": {
-        "chars": 2139,
+        "chars": 2167,
         "budget": "llms.recipeCard"
       },
       "llms.recipeCard:mail": {
-        "chars": 1495,
+        "chars": 1523,
+        "budget": "llms.recipeCard"
+      },
+      "llms.recipeCard:marketing": {
+        "chars": 1617,
         "budget": "llms.recipeCard"
       },
       "llms.recipeCard:marketplace": {
-        "chars": 1603,
+        "chars": 1631,
         "budget": "llms.recipeCard"
       },
       "llms.recipeCard:personal": {
-        "chars": 1550,
+        "chars": 1578,
         "budget": "llms.recipeCard"
       },
       "llms.recipeCard:streaming": {
-        "chars": 1536,
+        "chars": 1564,
         "budget": "llms.recipeCard"
       }
     }

@@ -15,7 +15,7 @@ Density: immersive.
 Interactions: Department tabs switch story groups. Newsletter submit confirms locally and states that no list is contacted.
 A11y: One h1. Visible labels on the email field and consent checkbox. Tabs use the ew-tabs element. Skip link to the essay.
 Ornament: Masthead hero hooks for the active era. One ornament divider between the essay and departments. Avoid: Ornament behind body text. A costume divider between every paragraph.
-Deviations: neon|mcm-atomic: Keep .ew-hero__stage in the masthead so costume sun, grid, starbursts, and arch can render. Cap stage height in page CSS so the essay starts on the first screen. deco: Wrap masthead copy in .ew-hero__panel with rays and fan. Do not rebuild the rest of the page.
+Deviations: neon|mcm-atomic: Keep .ew-hero__stage in the masthead so costume art can render. Cap stage height so the essay starts on the first screen. deco: Wrap masthead copy in .ew-hero__panel with rays and fan. Do not rebuild the rest of the page.
 Demo: demos/recipes/editorial/index.html (swiss, light, costume).
 Same HTML for every era. Set data-era, data-mode, and data-fidelity-band on the root.
-Anatomy: references/anatomy.md. Component notes: references/llms/<component>.md.
+Read references/llms/<id>.md per component. Hero: references/hero.md unless whisper. Do not open anatomy.md.
