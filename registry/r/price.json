@@ -14,14 +14,14 @@
     },
     {
       "path": "era-widgets/price.example.html",
-      "content": "<!-- Era Widgets Price — set data-era on an ancestor -->\n<div class=\"ew-price\"></div>\n",
+      "content": "<!-- Era Widgets Price — set data-era on an ancestor -->\n<div class=\"ew-price\"><span class=\"ew-price__was\">$48</span> $36 <span class=\"ew-price__note\">Member</span></div>\n",
       "type": "registry:file",
       "target": "components/era-widgets/price.example.html"
     }
   ],
   "meta": {
     "className": "ew-price",
-    "canonicalHtml": "<div class=\"ew-price\"></div>",
+    "canonicalHtml": "<div class=\"ew-price\"><span class=\"ew-price__was\">$48</span> $36 <span class=\"ew-price__note\">Member</span></div>",
     "cssPackage": "@groovster/css/price.css"
   }
 }

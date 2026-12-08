@@ -16,6 +16,24 @@
       "title": "Every-era launch preview",
       "description": "One recipe page previewed across eras.",
       "featured": true
+    },
+    "demos/apps/waxroom/index.html": {
+      "title": "Waxroom",
+      "description": "A fictional listening room with albums, playlists, a queue, and simulated playback. No recording is played.",
+      "featured": true,
+      "category": "applications"
+    },
+    "demos/apps/quarto/index.html": {
+      "title": "Quarto",
+      "description": "A fictional quarterly with a cover essay, topics, search, and session bookmarks.",
+      "featured": true,
+      "category": "applications"
+    },
+    "demos/apps/vitrine/index.html": {
+      "title": "Vitrine",
+      "description": "A fictional object shop with filters, variants, a cart, and a checkout that charges nothing.",
+      "featured": true,
+      "category": "applications"
     }
   }
 }

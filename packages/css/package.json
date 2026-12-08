@@ -4,9 +4,9 @@
   "description": "Generated CSS packs for Era Widgets. Self-contained \u2014 no @import inside published CSS.",
   "type": "module",
   "license": "MIT",
+  "style": "./dist/era-widgets.css",
   "files": [
     "dist",
-    "fonts",
     "README.md"
   ],
   "exports": {

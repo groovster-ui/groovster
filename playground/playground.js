@@ -1,4 +1,5 @@
 import { previewQuery } from './preview-url.mjs';
+import { safeWorkbenchHref, specimenHref } from './workbench-state.mjs';
 
 const STORE = 'groovster-playground';
 const PRESETS = { desktop: [1280, 800], tablet: [768, 1024], mobile: [390, 844] };
@@ -220,7 +221,12 @@ function card(catalog, demo, labels) {
   }
   const actions = document.createElement('div');
   actions.className = 'pg-actions';
-  actions.append(link('Open', demo.path, false), link('Compare', `compare.html?demo=${encodeURIComponent(demo.id)}`, true), link('Full screen', `frame.html?demo=${encodeURIComponent(demo.id)}`, true));
+  actions.append(
+    link('Open', demo.path, false),
+    link('Compare', `compare.html?demo=${encodeURIComponent(demo.id)}`, true),
+    link('Workbench', `workbench.html?subject=site&demo=${encodeURIComponent(demo.id)}&axis=era`, true),
+    link('Full screen', `frame.html?demo=${encodeURIComponent(demo.id)}`, true),
+  );
   body.append(copy, tags, actions);
   article.append(header, body);
   return article;
@@ -391,8 +397,26 @@ function bootCompare(catalog) {
   paint();
 }
 function bootFrame(catalog) {
-  const demos = demoMap(catalog);
   const params = new URLSearchParams(location.search);
+  if (params.get('subject') === 'component' && catalog.components?.some((item) => item.id === params.get('component'))) {
+    const spec = catalog.components.find((item) => item.id === params.get('component'));
+    const look = {
+      era: params.get('era') || '',
+      mode: params.get('mode') || 'light',
+      band: params.get('band') || 'costume',
+      dialect: params.get('dialect') || '',
+      density: params.get('density') || 'comfortable',
+    };
+    const href = specimenHref(params.get('component'), look, { state: params.get('state') || 'rest', variant: params.get('variant') || '' });
+    byId('pg-frame-title').textContent = spec?.name || params.get('component');
+    byId('pg-exit').href = safeWorkbenchHref(params.get('back')) || 'workbench.html';
+    byId('pg-open').href = href;
+    const iframe = byId('pg-frame');
+    iframe.title = spec?.name || 'Component';
+    iframe.src = href;
+    return;
+  }
+  const demos = demoMap(catalog);
   const demo = demos.get(params.get('demo')) || defaultDemo(catalog);
   const look = {
     era: params.get('era') || demo?.authored.era || '',
@@ -404,7 +428,7 @@ function bootFrame(catalog) {
   byId('pg-frame-title').textContent = demo?.title || 'Demonstration';
   const back = new URLSearchParams({ demo: demo?.id || '', layout: 'single', era: look.era, mode: look.mode, band: look.band, density: look.density, viewport: 'desktop' });
   if (look.dialect) back.set('dialect', look.dialect);
-  byId('pg-exit').href = `compare.html?${back}`;
+  byId('pg-exit').href = safeWorkbenchHref(params.get('back')) || `compare.html?${back}`;
   byId('pg-open').href = demo?.path || './';
   const iframe = byId('pg-frame');
   if (demo) { iframe.title = demo.title; iframe.src = previewQuery(demo, look); }
@@ -426,5 +450,9 @@ async function main() {
   if (pageKind === 'catalog') bootCatalog(catalog);
   if (pageKind === 'compare') bootCompare(catalog);
   if (pageKind === 'frame') bootFrame(catalog);
+  if (pageKind === 'workbench') {
+    const { bootWorkbench } = await import('./workbench.js');
+    bootWorkbench(catalog);
+  }
 }
 main();

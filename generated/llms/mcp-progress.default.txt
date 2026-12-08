@@ -1,0 +1,1 @@
+{"version":"0.1.0-alpha.0","name":"progress","html":"<div class=\"ew-progress\"><label class=\"ew-progress__label\" for=\"job\">Import</label><progress id=\"job\" class=\"ew-progress__bar\" max=\"100\" value=\"40\">40%</progress></div>","css":"import \"@groovster/css/progress.css\";","a11y":"Use progress for a task. Use meter for a known quantity such as storage."}

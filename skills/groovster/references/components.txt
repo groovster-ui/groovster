@@ -1,0 +1,56 @@
+GENERATED FILE — do not edit. Source: spec/components/.
+
+accordion | ew-accordion | Stacked disclosures built from native details and summary.
+alert | ew-alert | Inline alert for page-level feedback.
+avatar | ew-avatar | User/image avatar with initials fallback.
+badge | ew-badge | Count or status dot for labels, nav, and reactions.
+breadcrumb | ew-breadcrumb | Navigation breadcrumb trail.
+button | ew-button | Pressable control for primary actions. Zero attributes = medium primary button.
+card | ew-card | Surface container for grouped content. Cards are interaction containers — eras rewrite edge, elevation, and ornament.
+checkbox | ew-checkbox | Labeled checkbox. Native input; eras skin the box.
+chip | ew-chip | Filter, label, or removable token. Selectable chips use aria-pressed.
+code | ew-code | Inline or block code in the era monospace, with a copy slot.
+combobox | ew-combobox | Text input that filters a listbox. Select remains the closed native list.
+countdown | ew-countdown | Time left, with an urgent state that is not colour alone.
+density | ew-density | App heading scale and compact or comfortable density. Quiet cards and body type on controls.
+dialog | ew-dialog | Modal dialog using native <dialog>. Open with showModal(); eras skin backdrop and frame.
+empty-state | ew-empty-state | Title, short explanation, and an optional action when a list or card is empty.
+file-drop | ew-file-drop | Native file input with a drop target. ew-file-drop lists chosen names.
+filter-group | ew-filter-group | Collapsible filter with counts and a show-more control.
+icon-button | ew-icon-button | Icon-only button with required accessible name.
+link | ew-link | Text link with era underline/voice.
+list | ew-list | Dense row with a lead, truncated text, and trailing meta. Selected and unread states.
+media-card | ew-media-card | Poster or widescreen card with an overlay title and a watched bar.
+menu | ew-menu | Action menu using Popover API + menu roles. Full APG WC may deepen later.
+meter | ew-meter | Labeled linear meter or progress, plus a small radial.
+nav-rail | ew-nav-rail | Sidebar items with an icon, label, and count. Collapses to icons.
+number-field | ew-number-field | Native number input with decrease and increase buttons.
+ornament-divider | ew-ornament-divider | Structural divider; eras supply ornament via decorators.
+pagination | ew-pagination | Previous, next, and page links. The current page uses aria-current.
+popover | ew-popover | Non-modal popover surface via Popover API.
+price | ew-price | Tabular price with an optional was-price and note.
+product-card | ew-product-card | Fixed-ratio listing with a two-line title and a price.
+progress | ew-progress | Task progress using the native progress element, including indeterminate.
+radio | ew-radio | Radio option in a named group. Native radios; eras skin the disc.
+rating | ew-rating | Star rating with a written count.
+search | ew-search | Search field with a leading icon, clear button, and optional scope.
+segmented | ew-segmented | A single-choice control with radiogroup semantics.
+select | ew-select | Native select with era chrome. Rich combobox WC deferred.
+sheet | ew-sheet | Surface for a document or a mobile filter sheet.
+shelf | ew-shelf | Horizontal title row with scroll-snap and keyboard access.
+skeleton | ew-skeleton | Placeholder while content loads. Still when motion is reduced.
+slider | ew-slider | Native range input with era track/thumb chrome.
+split | ew-split | Two-column app split that stacks under 800px. An optional separator resizes the panes.
+stat | ew-stat | A value, a label, and an up or down delta that is not color alone.
+stepper | ew-stepper | Ordered steps for a workflow. The current step uses aria-current.
+switch | ew-switch | Binary on/off control. Prefer checkbox with switch role styling, or input type=checkbox with appearance skinning.
+table | ew-table | Era table with a caption, rules, optional zebra, and sortable headers.
+tabs | ew-tabs | Tablist + tabpanels. Phase 0 specifies the contract; Phase 1 ships a light-DOM web component for keyboard behavior.
+text-field | ew-text-field | Labeled single-line text input. Native <input>; eras skin the chrome only.
+textarea | ew-textarea | Multi-line text field with label. Native textarea.
+timeline | ew-timeline | Chronological list of events with a time and a title.
+toast | ew-toast | Transient notification region. CSS chrome; live region polite by default.
+toolbar | ew-toolbar | App bar with start, center, and end slots. Optional sticky and overflow.
+tooltip | ew-tooltip | CSS tooltip for non-essential hints. Never the only accessible name.
+tree | ew-tree | Single-select tree for hierarchical navigation. ew-tree adds arrow keys.
+typing-indicator | ew-typing-indicator | Three dots while someone is typing. Static when motion is reduced.

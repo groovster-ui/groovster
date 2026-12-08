@@ -4,7 +4,7 @@ Surface for a document or a mobile filter sheet.
 
 HTML:
 ```html
-<div class="ew-sheet"><div class="ew-sheet__head"></div><div class="ew-sheet__body"></div></div>
+<div class="ew-sheet"><div class="ew-sheet__head"><strong>Details</strong></div><div class="ew-sheet__body"><p>The piece on the table.</p></div></div>
 ```
 
 CSS: @groovster/css/sheet.css + @groovster/css/eras/<era>.css

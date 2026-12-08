@@ -75,7 +75,8 @@
     "slack",
     "channel",
     "thread",
-    "composer"
+    "composer",
+    "messaging"
   ],
   "sections": {
     "required": [

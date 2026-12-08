@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { buildCatalog, buildDeploy, isExcluded, listDemoFiles } from '../../scripts/playground-catalog.mjs';
+import { buildCatalog, buildDeploy, chooseReviewPlates, isExcluded, listDemoFiles, writePlayground } from '../../scripts/playground-catalog.mjs';
 import { previewQuery } from '../../playground/preview-url.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
@@ -86,6 +86,50 @@ test('deployment metadata records the build identity', () => {
   assert.equal(deploy.demoCount, catalog.demos.length);
   assert.equal(deploy.eraCount, catalog.eras.length);
   assert.equal(buildDeploy(root, catalog, { GIT_SHA: 'local', GIT_BRANCH: 'dev', SOURCE_DATE: 'unknown' }).commitUrl, null);
+});
+
+test('components and era briefs come from the specs', () => {
+  const catalog = buildCatalog(root);
+  const files = fs.readdirSync(path.join(root, 'spec/components')).filter((name) => name.endsWith('.json'));
+  assert.equal(catalog.components.length, files.length);
+  const button = catalog.components.find((item) => item.id === 'button');
+  const spec = JSON.parse(fs.readFileSync(path.join(root, 'spec/components/button.json'), 'utf8'));
+  assert.equal(button.canonicalHtml, spec.canonicalHtml);
+  assert.ok(button.states.some((state) => state.name === 'disabled' && state.selector.includes(':disabled')));
+  assert.deepEqual(button.variant.values, spec.variants.variant.values);
+  const neon = catalog.eras.find((era) => era.id === 'neon');
+  const neonSpec = JSON.parse(fs.readFileSync(path.join(root, 'spec/eras/neon/era.spec.json'), 'utf8'));
+  assert.equal(neon.summary, neonSpec.identity.oneLiner);
+  assert.ok(neon.bands.some((band) => band.id === 'whisper'));
+  assert.ok(neon.modes.includes('dark'));
+});
+
+test('review plates keep one light/dark pair and drop filesystem paths', () => {
+  const pair = chooseReviewPlates([
+    'mail-art-nouveau-light.jpg',
+    'mail-art-nouveau-dark.jpg',
+    'mail-neutral-light.jpg',
+    'mail-neutral-dark.jpg',
+    'mail-neutral-light-390.jpg',
+    'market-neutral-light.jpg',
+  ], 'mail', ['art-nouveau', 'neutral'], 'neutral');
+  assert.deepEqual(pair.map((plate) => plate.mode), ['light', 'dark']);
+  assert.equal(pair[0].era, 'neutral');
+  const hyphen = chooseReviewPlates([
+    'mail-art-nouveau-dark.jpg',
+    'mail-art-nouveau-light.jpg',
+  ], 'mail', ['art-nouveau', 'neutral'], 'art-nouveau');
+  assert.equal(hyphen[0].era, 'art-nouveau');
+  const { catalog } = writePlayground(root, { GIT_SHA: 'abc1234def5678', GIT_BRANCH: 'test', SOURCE_DATE: '2026-01-02T03:04:05Z' });
+  const mail = catalog.demos.find((demo) => demo.id === 'demos/apps-dense/mail/index.html');
+  assert.equal(mail.plates.length, 2);
+  assert.deepEqual(mail.plates.map((plate) => plate.mode).sort(), ['dark', 'light']);
+  assert.equal(mail.plates.some((plate) => plate.source), false);
+  assert.equal('thumbnailSource' in mail, false);
+  assert.equal(catalog.demos.reduce((sum, demo) => sum + demo.plates.length, 0) <= 48, true);
+  for (const plate of mail.plates) {
+    assert.equal(fs.existsSync(path.join(root, 'playground/review', path.basename(plate.url))), true);
+  }
 });
 
 test('the portal does not hardcode the era list', () => {

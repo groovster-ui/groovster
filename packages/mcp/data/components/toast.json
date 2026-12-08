@@ -106,7 +106,7 @@
       "Zag.js not used."
     ]
   },
-  "canonicalHtml": "<ew-toast-region class=\"ew-toast-region\" aria-live=\"polite\"></ew-toast-region>\n<!-- region.show({ title, body, variant }) -->",
+  "canonicalHtml": "<ew-toast-region class=\"ew-toast-region\" aria-live=\"polite\"><div class=\"ew-toast\" role=\"status\" data-variant=\"info\"><strong class=\"ew-toast__title\">Saved</strong><p class=\"ew-toast__body\">Draft stored on this device.</p></div></ew-toast-region>",
   "do": [
     "Use a live region.",
     "Keep messages short."

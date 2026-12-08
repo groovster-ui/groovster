@@ -1,0 +1,47 @@
+{
+  "capturedFrom": "origin/main before the agent-efficiency edits",
+  "capturedOn": "2026-12-06",
+  "labels": {
+    "bytes": "measured UTF-8 bytes",
+    "heuristicTokens": "tools/eval/src/agents.js countTokens. Not a model tokenizer.",
+    "routes": "recommend() on that tree. Prompts were the phrases below, not a live model."
+  },
+  "skillBytes": 2430,
+  "skillHeuristicTokens": 832,
+  "anatomyBytes": 10349,
+  "anatomyHeuristicTokens": 4743,
+  "llmsTxtBytes": 3759,
+  "docsAgentsBytes": 1756,
+  "toolSchemaBytes": 2235,
+  "unknownClassFixChars": 582,
+  "unknownComponentChars": 523,
+  "installChars": 781,
+  "listErasChars": 2427,
+  "cssFullBundleBytes": 563015,
+  "cssFullBundleGzip": 80353,
+  "routes": {
+    "messaging interface": { "recipe": null, "era": "neutral", "fidelityBand": "whisper" },
+    "marketing landing page": { "recipe": null, "era": "neutral", "fidelityBand": "whisper" },
+    "booking application for a hotel": { "recipe": "hospitality", "era": "deco", "fidelityBand": "whisper" },
+    "enterprise dashboard": { "recipe": "dashboard", "era": "neutral", "fidelityBand": "whisper" },
+    "editorial publication": { "recipe": "editorial", "era": "deco", "fidelityBand": "whisper" },
+    "e-commerce store": { "recipe": "commerce", "era": "groovy", "fidelityBand": "standard" }
+  },
+  "skillDirectedBytes": {
+    "note": "SKILL.md + recipe card + anatomy.md + each required component note. That is the set the recipe card named.",
+    "personal": 16168,
+    "dashboard": 20063,
+    "commerce": 19638,
+    "hospitality": 20958,
+    "chat": 16779,
+    "editorial": 20898
+  },
+  "referenceDemoHtmlBytes": {
+    "dashboard": 5402,
+    "commerce": 7464,
+    "hospitality": 6277,
+    "editorial": 6184,
+    "chat": null,
+    "personal": null
+  }
+}

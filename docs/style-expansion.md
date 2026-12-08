@@ -11,14 +11,17 @@ Use existing `data-era` for a family and `data-dialect` for an optional variant.
 | deco | riviera |
 | groovy | liquid |
 | memphis | new-wave |
+| arts-and-crafts | willow, book |
 
 New Wave is provisionally a Memphis dialect for compatibility with the current flat catalog; it is historically a sibling postmodern movement, not a subset of Memphis. Revisit if a general Postmodern family is introduced. Heritage commercial branding and architectural editorial illustration remain experimental directions, not shipped eras. Reference photographs inspired the design grammar; no artwork is copied.
+
+Constructivist is its own family, with dialects `spatial`, `typographic`, and `montage`. It is not a Futurist, Bauhaus, or De Stijl recolor. The grammar is in [constructivist-grammar.md](constructivist-grammar.md): one diagonal beam crossed by an orthogonal bar, a circular aperture of original geometry, and a reserved void. Controls stay square and horizontal. Whisper keeps a single rule; standard keeps the beams; costume adds the aperture.
 
 Example: `<div class="ew-root" data-era="nordic" data-dialect="botanical-pop" data-fidelity-band="standard" data-mode="light">`.
 
 ## Design program
 
-Nordic is cut-paper botanical modernism: the flowers sit on the page color, not in a separate ink plate, with Josefin Sans so the display is not Bauhaus. Minimal deliberately suppresses artwork; Folk uses a smaller rhythmic border and warmer accents. Futurist is directional print geometry: the hero plate is a diagonal wedge, costume buttons take a hard offset, and the display is compressed uppercase. Typographic uses an editorial rule; Aero uses a horizontal speed motif. Folklore opens like a chapter: a full-width woodland band, then Fraunces on the parchment. Cottage and traditional swap that band. All art is local SVG and decorative, never a source of functional text. Whisper and standard still remove the illustration.
+Nordic is cut-paper botanical modernism: the flowers sit on the page color, not in a separate ink plate, with Josefin Sans so the display is not Bauhaus. Minimal deliberately suppresses artwork; Folk uses a smaller rhythmic border and warmer accents. Futurist is directional print geometry: the hero plate is a diagonal wedge, costume buttons take a hard offset, and the display is compressed uppercase. Typographic uses an editorial rule; Aero uses a horizontal speed motif. Folklore opens like a chapter: a full-width woodland band, then Fraunces on the parchment. Cottage and traditional swap that band. Arts and Crafts is a printed title page: a square cloth margin, horizontal friezes, and a centered botanical device, with a hanging-willow dialect and a quiet book dialect. All art is local SVG and decorative, never a source of functional text. Whisper and standard still remove the illustration. Constructivist dialects share one ink, paper, and red palette. Spatial draws the beam and one aperture; Typographic removes the picture and enlarges the type block; Montage hatches the field and uses a crop of geometric fragments.
 
 Each family styles hero, card, dialog, input/button geometry, checkbox, switch, chip, badge, navigation, statistics, table, divider, alert and toast. The four existing-family dialects have distinct palettes and component overrides. Costume uses full illustration; Standard removes hero illustration but keeps structural rules; Whisper also removes prominent header rules. Both modes use semantic color roles. The compact layout retains readable body typography.
 

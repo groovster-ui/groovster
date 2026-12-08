@@ -4,7 +4,7 @@
   "name": "Filter group",
   "summary": "Collapsible filter with counts and a show-more control.",
   "className": "ew-filter-group",
-  "nativeElement": "div",
+  "nativeElement": "details",
   "behavior": "css-only",
   "anatomy": [
     {
@@ -12,6 +12,12 @@
       "required": true,
       "selector": ".ew-filter-group",
       "description": "Root element."
+    },
+    {
+      "part": "summary",
+      "required": true,
+      "selector": ".ew-filter-group > summary",
+      "description": "Native disclosure label; the first child of the details element."
     }
   ],
   "variants": {
@@ -60,17 +66,21 @@
     }
   ],
   "aria": {
-    "role": "region",
+    "role": "group",
     "requiredAttributes": [],
     "optionalAttributes": [],
     "notes": [
-      "Filter group uses the shared app class. Pair a written label with any icon."
+      "Use native details and summary semantics. The summary supplies the disclosure label; do not add a separate aria-expanded state."
     ]
   },
   "keyboard": [
     {
       "keys": "Tab",
-      "action": "Move focus."
+      "action": "Move focus to the summary."
+    },
+    {
+      "keys": "Enter, Space",
+      "action": "Toggle the focused disclosure summary."
     }
   ],
   "slots": [
@@ -80,7 +90,7 @@
       "description": "Content."
     }
   ],
-  "canonicalHtml": "<div class=\"ew-filter-group\"></div>",
+  "canonicalHtml": "<details class=\"ew-filter-group\" open><summary>Color</summary><div class=\"ew-filter-group__row\"><span>Red</span><span>4</span></div></details>",
   "imports": [
     "@groovster/css/filter-group.css",
     "@groovster/css/eras/<era>.css"

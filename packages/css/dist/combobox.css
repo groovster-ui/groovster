@@ -1,0 +1,35 @@
+/* GENERATED FILE — do not edit. Source: spec/. Run: pnpm gen */
+
+@layer components {
+  .ew-combobox {
+    /* anatomy: root, label, control, list, option */
+  }
+  .ew-combobox { display: grid; gap: 6px; position: relative; min-width: 0; }
+  .ew-combobox__label { font-weight: 700; }
+  .ew-combobox__control {
+    width: 100%; min-width: 0; box-sizing: border-box; font: inherit; padding: 8px 10px;
+    border: 1px solid var(--ew-color-field-border, var(--ew-color-border-strong));
+    background: var(--ew-color-field-bg, var(--ew-color-bg-surface)); color: inherit;
+  }
+  .ew-combobox__control:focus-visible { outline: 2px solid var(--ew-color-field-focus, Highlight); outline-offset: 2px; }
+  .ew-combobox__list {
+    position: absolute; z-index: 5; inset-inline: 0; top: calc(100% - 2px); margin: 0; padding: 4px;
+    list-style: none; max-height: 12rem; overflow: auto; background: var(--ew-color-bg-surface);
+    color: var(--ew-color-fg-default); border: 1px solid var(--ew-color-border-strong);
+  }
+  .ew-combobox__option { padding: 6px 8px; }
+  .ew-combobox__option[aria-selected="true"] { font-weight: 700; box-shadow: inset 3px 0 0 var(--ew-color-action-bg); }
+  .ew-combobox[data-size="sm"] .ew-combobox__control { padding: 6px 8px; }
+  /* spec variant variant=default */
+  .ew-combobox[data-variant="default"] { --ew-spec-variant-variant: default; }
+  .ew-combobox:not([data-variant]) { --ew-spec-variant-variant: default; }
+  .ew-combobox[data-size="sm"] { --ew-spec-size: sm; }
+  .ew-combobox[data-size="md"] { --ew-spec-size: md; }
+  .ew-combobox:not([data-size]) { --ew-spec-size: md; }
+  @media (prefers-reduced-motion: reduce) {
+    .ew-combobox, .ew-combobox *, .ew-combobox *::before, .ew-combobox *::after {
+      transition: none !important;
+      animation: none !important;
+    }
+  }
+}

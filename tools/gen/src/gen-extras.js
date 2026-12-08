@@ -29,7 +29,7 @@ function publishMcpData(outputs) {
   fs.mkdirSync(cardDest, { recursive: true });
   if (fs.existsSync(cardDir)) {
     for (const name of fs.readdirSync(cardDir)) {
-      if (!/^recipe-[a-z0-9-]+\.card\.txt$/.test(name)) continue;
+      if (!/^recipe-[a-z0-9-]+\.card\.txt$/.test(name) && name !== 'hero.txt') continue;
       const dest = path.join(cardDest, name);
       fs.copyFileSync(path.join(cardDir, name), dest);
       outputs.push(rel(getOutRoot(), dest));
@@ -80,8 +80,8 @@ globs:
 - Set personality with \`data-era\` on a root (${eraIds}). Do not rewrite markup per era.
 - Fidelity bands only: \`data-fidelity-band="whisper|standard|costume"\` (costume default when absent; \`default\`/\`signature\` deprecated aliases of \`standard\`; ancestor bands inherit).
 - Zero attributes = defaults. Prefer native \`<button>\`, \`<dialog>\`, \`<input>\`.
-- Hard widgets (APG light-DOM WCs, Zag.js not used): \`ew-tabs\`, \`ew-select\`, \`ew-menu\`, \`ew-popover\`, \`ew-tooltip\`, \`ew-toast-region\`, \`ew-slider\` via \`@groovster/elements/era-elements.js\` (published JS imports nothing).
-- CSS: link \`@groovster/css/era-widgets.css\` (published CSS must not use at-import). Packaged OFL WOFF2 faces ship under \`@groovster/css/fonts/\`.
+- Hard widgets (APG light-DOM WCs, Zag.js not used): \`ew-tabs\`, \`ew-select\`, \`ew-menu\`, \`ew-popover\`, \`ew-tooltip\`, \`ew-toast-region\`, \`ew-slider\`, \`ew-tree\`, \`ew-combobox\`, \`ew-number-field\`, \`ew-file-drop\`, \`ew-split\` via \`dist/era-elements.js\` (package export \`@groovster/elements/era-elements.js\`; published JS imports nothing).
+- CSS: link \`@groovster/css/era-widgets.css\` (published CSS must not use at-import). On disk the bundle is \`dist/era-widgets.css\`. OFL WOFF2 faces ship in \`dist/fonts/\` (package export \`@groovster/css/fonts/\`).
 - Ornament classes live on the era packs (Neon: \`.ew-hero__stage\` **required** around sun/mountains/grid, plus \`.ew-chrome\` / \`.ew-script\`; Deco: \`.ew-hero__panel\`, stepped frames) — never demo-only \`<style>\`.
 - Glow never counts as contrast; no display faces on controls.
 - MCP \`validate\` returns exact "change X to Y" fixes.
@@ -103,7 +103,8 @@ Fidelity is **bands only**: \`data-fidelity-band="whisper|standard|costume"\` (\
 The band may be on the era element or an ancestor.
 
 \`\`\`html
-<link rel="stylesheet" href="node_modules/@groovster/css/era-widgets.css" />
+<link rel="stylesheet" href="node_modules/@groovster/css/dist/era-widgets.css" />
+<script src="node_modules/@groovster/elements/dist/era-elements.js"></script>
 <div data-era="deco" data-mode="light">
   <button type="button" class="ew-button">Save</button>
 </div>
@@ -111,8 +112,8 @@ The band may be on the era element or an ancestor.
 
 Ornament: Neon \`.ew-hero\` with required \`.ew-hero__stage\` (sun/mountains/grid) plus \`.ew-chrome\` / \`.ew-script\`; Deco \`.ew-hero__panel\` / stepped frames — documented in \`llms.txt\` and era cards.
 
-MCP tools: list_eras, get_era_spec, get_component, install, recommend, find_recipe, validate.
-\`recommend\` names a recipe when the description is a website. Load only that card.
+MCP tools: list_eras, list_components, get_era_spec, get_component, install, recommend, find_recipe, validate.
+\`recommend\` returns the era, fidelity, sections, components, layout, and accessibility rules. Do not open the card after that. Call \`get_component\` for the widget you are about to write.
 Load only the llms section you need from \`generated/llms/\`.
 Portable skill: \`skills/groovster/SKILL.md\`.
 `

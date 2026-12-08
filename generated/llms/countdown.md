@@ -4,7 +4,7 @@ Time left, with an urgent state that is not colour alone.
 
 HTML:
 ```html
-<div class="ew-countdown"></div>
+<div class="ew-countdown">02:14</div>
 ```
 
 CSS: @groovster/css/countdown.css + @groovster/css/eras/<era>.css

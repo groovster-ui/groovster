@@ -1,0 +1,179 @@
+{
+  "$schema": "../../schema/era.schema.json",
+  "id": "constructivist",
+  "name": "Constructivist",
+  "aliases": [
+    "constructivism",
+    "proun"
+  ],
+  "identity": {
+    "oneLiner": "Constructivist print construction: a diagonal beam, a crossing bar, a circular aperture, and a reserved void.",
+    "summary": "Early twentieth-century Constructivist graphic construction, read through Lissitzky's Prouns, Rodchenko's spatial constructions, and Popova's architectonic planes. One diagonal beam is crossed by an orthogonal bar. A circular aperture holds original geometry. A large field stays empty. Type is a heavy block and stays horizontal.",
+    "bestFit": [
+      "Print and typography journals",
+      "Design assemblies and exhibitions",
+      "Production and press desks"
+    ],
+    "authenticityNotes": "Studied from museum records, not copied. The diagonal is a structural beam, not a Futurist speed streak and not a rotated control. Planes overlap; they do not cast a drop shadow or lock a red square, blue circle, and yellow triangle to one spine. De Stijl equilibrium stays on right angles; this family does not. No political emblems, slogans, flags, or photographs of people."
+  },
+  "axes": {
+    "shape": "Square controls, a circular aperture, and one sheared beam in the field",
+    "edge": "Unequal ink rules: a thick bar against a hairline",
+    "surface": "Paper, solid ink, and one printer's red, overlapped rather than shaded",
+    "elevation": "A second opaque plane, never a blur or an offset shadow",
+    "ornament": "Original geometry in a circular crop; the empty field is part of the drawing",
+    "typeVoice": "Wide block titles, small tracked labels, readable body",
+    "motion": "No kinetic type; transitions stay short and can be removed",
+    "density": "A dense cluster beside a deliberate void",
+    "iconography": "Bars, circles, and apertures drawn for this family"
+  },
+  "fonts": {
+    "display": "Archivo Black",
+    "body": "Source Sans 3",
+    "mono": "Source Code Pro",
+    "license": "OFL-1.1 (already bundled locally)",
+    "sources": [
+      "https://fonts.google.com/specimen/Archivo+Black",
+      "https://fonts.google.com/specimen/Source+Sans+3",
+      "https://fonts.google.com/specimen/Source+Code+Pro"
+    ]
+  },
+  "fidelity": {
+    "recommended": {
+      "min": 67,
+      "max": 100,
+      "default": 75
+    },
+    "bands": [
+      {
+        "id": "whisper",
+        "min": 0,
+        "max": 25,
+        "description": "Block titles and one ink rule. No beam, aperture, or hatch."
+      },
+      {
+        "id": "standard",
+        "min": 26,
+        "max": 66,
+        "description": "The diagonal beam and the crossing bar stay. The aperture illustration does not."
+      },
+      {
+        "id": "costume",
+        "min": 67,
+        "max": 100,
+        "description": "Full construction: beam, crossing bar, circular aperture, and reserved void."
+      }
+    ]
+  },
+  "dialects": [
+    {
+      "id": "spatial",
+      "label": "Spatial",
+      "description": "One diagonal beam crossed by a bar, with a single circular aperture and a large empty field."
+    },
+    {
+      "id": "typographic",
+      "label": "Typographic",
+      "description": "The picture is removed. A spine, one short bar, and a heavier type block hold a wider void."
+    },
+    {
+      "id": "montage",
+      "label": "Montage",
+      "description": "A hatched field and a circular crop of original geometric fragments. No photographs and no slogans."
+    }
+  ],
+  "modes": [
+    "light",
+    "dark"
+  ],
+  "neverDo": [
+    "Do not rotate body text, labels, or interactive controls.",
+    "Do not clip focus indicators.",
+    "Do not use political emblems, flags, slogans, stars, fists, or photographs of people.",
+    "Do not draw Futurist speed lines, gears, or offset drop shadows.",
+    "Do not lock a red square, blue circle, and yellow triangle to one spine.",
+    "Do not reduce the composition to De Stijl right angles and primary rectangles."
+  ],
+  "tokenFiles": [
+    "spec/tokens/tier1/constructivist.light.tokens.json",
+    "spec/tokens/tier1/constructivist.dark.tokens.json",
+    "spec/tokens/tier2/constructivist.light.tokens.json",
+    "spec/tokens/tier2/constructivist.dark.tokens.json",
+    "spec/tokens/tier3/components.shared.tokens.json"
+  ],
+  "card": {
+    "lines": [
+      "era: constructivist",
+      "voice: Type block, diagonal beam, reserved void",
+      "geometry: one diagonal crossed by a bar; a circular aperture",
+      "type: Archivo Black + Source Sans 3; labels stay horizontal",
+      "surface: ink, paper, one red; overlap, no drop shadow",
+      "distinct: not Futurist streaks, Bauhaus solids, or De Stijl right angles",
+      "fidelity: whisper one rule; standard keeps beams; costume adds the aperture",
+      "modes: light, dark",
+      "dialects: spatial | typographic | montage",
+      "use: journals, design assemblies, production desks",
+      "never: no rotated controls, political emblems, or clipped focus"
+    ]
+  },
+  "structure": {
+    "controlRadius": "0px",
+    "surfaceRadius": "0px",
+    "button": {
+      "borderWidth": "2px",
+      "borderStyle": "solid",
+      "letterSpacing": "-0.03em",
+      "textTransform": "uppercase",
+      "fontWeight": "700",
+      "shadow": "none",
+      "clipPath": "none",
+      "paddingX": "16px",
+      "paddingY": "10px"
+    },
+    "card": {
+      "borderWidth": "2px",
+      "borderStyle": "solid",
+      "shadow": "none",
+      "raisedShadow": "none",
+      "clipPath": "none",
+      "padding": "16px",
+      "headerRule": true,
+      "titleTracking": "-0.03em",
+      "ornament": "none"
+    },
+    "field": {
+      "borderWidth": "2px",
+      "borderStyle": "solid",
+      "radius": "0px",
+      "underline": false
+    },
+    "dialog": {
+      "borderWidth": "2px",
+      "borderStyle": "solid",
+      "radius": "0px",
+      "shadow": "none",
+      "clipPath": "none"
+    },
+    "tabs": {
+      "indicatorHeight": "6px",
+      "indicatorStyle": "solid",
+      "radius": "0px",
+      "enclosed": false
+    },
+    "switch": {
+      "trackRadius": "0px",
+      "thumbRadius": "999px",
+      "shadow": "none"
+    },
+    "tooltip": {
+      "radius": "0px",
+      "shadow": "none",
+      "padding": "6px 8px"
+    },
+    "slider": {
+      "trackHeight": "8px",
+      "thumbSize": "18px",
+      "trackRadius": "0px"
+    }
+  }
+}

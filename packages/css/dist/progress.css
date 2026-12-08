@@ -1,0 +1,36 @@
+/* GENERATED FILE — do not edit. Source: spec/. Run: pnpm gen */
+
+@layer components {
+  .ew-progress {
+    /* anatomy: root, label, bar */
+  }
+  .ew-progress { display: grid; gap: 4px; min-width: 0; }
+  .ew-progress__label { font: 600 0.85rem/1.3 var(--ew-font-body, system-ui, sans-serif); }
+  .ew-progress__bar {
+    appearance: none; width: 100%; height: 8px; border: 0; border-radius: 999px;
+    background: var(--ew-color-border-subtle); color: var(--ew-color-action-bg);
+  }
+  .ew-progress__bar::-webkit-progress-bar { background: var(--ew-color-border-subtle); border-radius: 999px; }
+  .ew-progress__bar::-webkit-progress-value { background: var(--ew-color-action-bg); border-radius: 999px; }
+  .ew-progress__bar::-moz-progress-bar { background: var(--ew-color-action-bg); }
+  .ew-progress[data-size="sm"] .ew-progress__bar { height: 6px; }
+  .ew-progress[data-variant="indeterminate"] .ew-progress__bar, .ew-progress__bar:indeterminate {
+    background: linear-gradient(90deg, var(--ew-color-border-subtle), var(--ew-color-action-bg), var(--ew-color-border-subtle));
+    background-size: 200% 100%; animation: ew-progress 1.2s linear infinite;
+  }
+  @keyframes ew-progress { from { background-position: 100% 0; } to { background-position: -100% 0; } }
+  /* spec variant variant=determinate */
+  .ew-progress[data-variant="determinate"] { --ew-spec-variant-variant: determinate; }
+  /* spec variant variant=indeterminate */
+  .ew-progress[data-variant="indeterminate"] { --ew-spec-variant-variant: indeterminate; }
+  .ew-progress:not([data-variant]) { --ew-spec-variant-variant: determinate; }
+  .ew-progress[data-size="sm"] { --ew-spec-size: sm; }
+  .ew-progress[data-size="md"] { --ew-spec-size: md; }
+  .ew-progress:not([data-size]) { --ew-spec-size: md; }
+  @media (prefers-reduced-motion: reduce) {
+    .ew-progress, .ew-progress *, .ew-progress *::before, .ew-progress *::after {
+      transition: none !important;
+      animation: none !important;
+    }
+  }
+}
