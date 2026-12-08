@@ -1,7 +1,7 @@
 import { listEras, getEraSpec, getComponentTool, listComponentsTool } from './tools/catalog.js';
 import { installTool } from './tools/install.js';
 import { findRecipeTool, recommendTool } from './tools/recommend.js';
-import { pin } from './tools/shared.js';
+import { pin, eraIds } from './tools/shared.js';
 import { validateMarkup } from './validate.js';
 
 export { listEras, getEraSpec, getComponentTool, listComponentsTool, installTool, findRecipeTool, recommendTool };
