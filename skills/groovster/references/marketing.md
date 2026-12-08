@@ -18,4 +18,4 @@ Ornament: Hero stage and panel so costume eras have a place to draw. Avoid: Disp
 Deviations: neon|deco|mcm-atomic: Keep .ew-hero__stage and .ew-hero__panel in the hero. Do not rebuild the claims as a poster.
 Demo: demos/recipes/marketing/index.html (swiss, light, costume).
 Same HTML for every era. Set data-era, data-mode, and data-fidelity-band on the root.
-Read references/llms/<id>.md per component. Hero: references/hero.md unless whisper. Do not open anatomy.md.
+Per component: references/llms/<id>.md. Hero unless whisper: references/hero.md. Skip anatomy.md.

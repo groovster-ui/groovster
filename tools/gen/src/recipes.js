@@ -36,7 +36,7 @@ export function recipeCard(recipe) {
     `Deviations: ${deviations}`,
     `Demo: ${recipe.demo.path} (${recipe.demo.era}, ${recipe.demo.mode}, ${recipe.demo.fidelity}).`,
     'Same HTML for every era. Set data-era, data-mode, and data-fidelity-band on the root.',
-    'Read references/llms/<id>.md per component. Hero: references/hero.md unless whisper. Do not open anatomy.md.',
+    'Per component: references/llms/<id>.md. Hero unless whisper: references/hero.md. Skip anatomy.md.',
     '',
   ].join('\n');
 }
