@@ -344,6 +344,9 @@
     border-radius: 0;
     box-shadow: none;
   }
+  [data-era="constructivist"] :is(.ew-product-card, .ew-media-card, .ew-list-item, tr).is-selected {
+    box-shadow: inset 8px 0 0 var(--ew-color-action-bg);
+  }
   [data-era="constructivist"] :is(.ew-button, .ew-icon-button, .ew-text-field__control, .ew-textarea__control, .ew-select__control, .ew-select__trigger) {
     font-family: var(--ew-font-body);
     border-radius: 0;
@@ -530,6 +533,8 @@
     [data-era="constructivist"] .ew-hero {
       min-height: 0;
       align-items: start;
+      grid-template-columns: minmax(0, 1fr) 108px;
+      column-gap: 12px;
       padding: 18px 16px 22px 28px;
       background-size: 8px 100%, 70% 10px, 100% 100%;
     }
@@ -537,12 +542,23 @@
       position: relative;
       top: auto;
       inset-inline-end: auto;
+      grid-column: 2;
+      grid-row: 1;
       justify-self: end;
-      width: 104px;
-      margin-bottom: 8px;
+      align-self: start;
+      width: 96px;
+      margin: 0;
     }
-    [data-era="constructivist"] :is(.ew-hero__panel, .ew-hero__content),
-    [data-era="constructivist"] .ew-hero:has(.ew-hero__stage) .ew-hero__content { width: 100%; max-width: 100%; }
+    [data-era="constructivist"] .ew-hero__stage::after { inset: auto auto 10% 10%; width: 42%; }
+    [data-era="constructivist"] .ew-hero__panel {
+      grid-column: 1;
+      grid-row: 1;
+      width: auto;
+      max-width: none;
+    }
+    [data-era="constructivist"] .ew-hero__content,
+    [data-era="constructivist"] .ew-hero:has(.ew-hero__stage) .ew-hero__content { width: 100%; max-width: none; }
+    [data-era="constructivist"][data-density="compact"] .ew-hero { grid-template-columns: minmax(0, 1fr) 84px; }
     [data-era="constructivist"][data-density="compact"] .ew-hero__stage { width: 72px; }
     [data-era="constructivist"][data-fidelity-band="whisper"] .ew-hero,
   [data-fidelity-band="whisper"] [data-era="constructivist"] .ew-hero,
@@ -551,7 +567,10 @@
   [data-era="constructivist"][data-fidelity-band="default"] .ew-hero,
   [data-fidelity-band="default"] [data-era="constructivist"] .ew-hero,
   [data-era="constructivist"][data-fidelity-band="signature"] .ew-hero,
-  [data-fidelity-band="signature"] [data-era="constructivist"] .ew-hero { padding-bottom: 18px; }
+  [data-fidelity-band="signature"] [data-era="constructivist"] .ew-hero {
+      grid-template-columns: minmax(0, 1fr);
+      padding-bottom: 18px;
+    }
   }
   @media (forced-colors: active) {
     [data-era="constructivist"] .ew-hero { background-image: none; border-bottom: 1px solid CanvasText; }
