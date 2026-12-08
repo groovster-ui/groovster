@@ -13,12 +13,6 @@
   .ew-stepper__step[data-state="complete"]::before { background: var(--ew-color-action-bg); color: var(--ew-color-action-fg, #fff); }
   .ew-stepper__step[aria-current="step"] { font-weight: 700; box-shadow: inset 0 -2px 0 var(--ew-color-action-bg); }
   .ew-stepper[data-size="sm"] .ew-stepper__step { min-height: 28px; }
-  /* spec variant variant=default */
-  .ew-stepper[data-variant="default"] { --ew-spec-variant-variant: default; }
-  .ew-stepper:not([data-variant]) { --ew-spec-variant-variant: default; }
-  .ew-stepper[data-size="sm"] { --ew-spec-size: sm; }
-  .ew-stepper[data-size="md"] { --ew-spec-size: md; }
-  .ew-stepper:not([data-size]) { --ew-spec-size: md; }
   @media (prefers-reduced-motion: reduce) {
     .ew-stepper, .ew-stepper *, .ew-stepper *::before, .ew-stepper *::after {
       transition: none !important;

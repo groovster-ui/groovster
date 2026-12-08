@@ -38,12 +38,6 @@
     border-radius: var(--ew-structure-surface-radius, 12px);
   }
   .ew-date-picker__panel .ew-calendar { border: 0; box-shadow: none; }
-  /* spec variant variant=default */
-  .ew-date-picker[data-variant="default"] { --ew-spec-variant-variant: default; }
-  .ew-date-picker:not([data-variant]) { --ew-spec-variant-variant: default; }
-  .ew-date-picker[data-size="sm"] { --ew-spec-size: sm; }
-  .ew-date-picker[data-size="md"] { --ew-spec-size: md; }
-  .ew-date-picker:not([data-size]) { --ew-spec-size: md; }
   @media (prefers-reduced-motion: reduce) {
     .ew-date-picker, .ew-date-picker *, .ew-date-picker *::before, .ew-date-picker *::after {
       transition: none !important;

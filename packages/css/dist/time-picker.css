@@ -36,12 +36,6 @@
   [data-era="groovy"] .ew-time-picker__slot { border-radius: 999px; }
   [data-era="deco"] .ew-time-picker__slot, [data-era="bauhaus"] .ew-time-picker__slot, [data-era="swiss"] .ew-time-picker__slot, [data-era="memphis"] .ew-time-picker__slot { border-radius: 0; }
   [data-fidelity-band="whisper"] .ew-time-picker__slot { border-radius: var(--ew-structure-control-radius, 8px); }
-  /* spec variant variant=default */
-  .ew-time-picker[data-variant="default"] { --ew-spec-variant-variant: default; }
-  .ew-time-picker:not([data-variant]) { --ew-spec-variant-variant: default; }
-  .ew-time-picker[data-size="sm"] { --ew-spec-size: sm; }
-  .ew-time-picker[data-size="md"] { --ew-spec-size: md; }
-  .ew-time-picker:not([data-size]) { --ew-spec-size: md; }
   @media (prefers-reduced-motion: reduce) {
     .ew-time-picker, .ew-time-picker *, .ew-time-picker *::before, .ew-time-picker *::after {
       transition: none !important;

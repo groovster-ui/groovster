@@ -14,12 +14,6 @@
   .ew-file-drop__files { margin: 0; padding-inline-start: 1.2rem; }
   .ew-file-drop[data-drag="true"] { outline: 2px solid var(--ew-color-action-bg); outline-offset: 2px; }
   .ew-file-drop[data-size="sm"] { padding: 8px; }
-  /* spec variant variant=default */
-  .ew-file-drop[data-variant="default"] { --ew-spec-variant-variant: default; }
-  .ew-file-drop:not([data-variant]) { --ew-spec-variant-variant: default; }
-  .ew-file-drop[data-size="sm"] { --ew-spec-size: sm; }
-  .ew-file-drop[data-size="md"] { --ew-spec-size: md; }
-  .ew-file-drop:not([data-size]) { --ew-spec-size: md; }
   @media (prefers-reduced-motion: reduce) {
     .ew-file-drop, .ew-file-drop *, .ew-file-drop *::before, .ew-file-drop *::after {
       transition: none !important;

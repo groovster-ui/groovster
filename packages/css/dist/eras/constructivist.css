@@ -35,6 +35,10 @@
   font-display: swap;
   src: url("../fonts/SourceCodePro-Bold.woff2") format("woff2"), local("Source Code Pro");
 }
+/* Repeated SVG ornaments, declared once and inherited. */
+[data-era="constructivist"] {
+  --ew-shared-svg-1: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20320%20320%22%3E%20%3Crect%20width%3D%22320%22%20height%3D%22320%22%20fill%3D%22%23F4F1EA%22%2F%3E%20%3Cpath%20fill%3D%22%231A1A1A%22%20d%3D%22M28%206%20L62%206%20L300%20314%20L266%20314%20Z%22%2F%3E%20%3Crect%20x%3D%2218%22%20y%3D%22146%22%20width%3D%22246%22%20height%3D%2230%22%20fill%3D%22%23A31B14%22%2F%3E%20%3Crect%20x%3D%22168%22%20y%3D%2218%22%20width%3D%2224%22%20height%3D%22236%22%20fill%3D%22%231A1A1A%22%2F%3E%20%3Ccircle%20cx%3D%22236%22%20cy%3D%2278%22%20r%3D%2252%22%20fill%3D%22none%22%20stroke%3D%22%231A1A1A%22%20stroke-width%3D%2214%22%2F%3E%20%3Ccircle%20cx%3D%22236%22%20cy%3D%2278%22%20r%3D%2216%22%20fill%3D%22%23A31B14%22%2F%3E%20%3Crect%20x%3D%22196%22%20y%3D%22262%22%20width%3D%2296%22%20height%3D%2216%22%20fill%3D%22%238C867C%22%2F%3E%20%3C%2Fsvg%3E");
+}
 @layer tokens {
   [data-era="constructivist"], [data-era="constructivist"][data-mode="light"] {
     --ew-era: constructivist;
@@ -199,14 +203,8 @@
     --ew-structure-slider-thumb-size: 18px;
     --ew-structure-slider-track-radius: 0px;
   }
-  [data-era="constructivist"][data-fidelity-band="whisper"],
-  [data-fidelity-band="whisper"] [data-era="constructivist"],
-  [data-era="constructivist"][data-fidelity-band="standard"],
-  [data-fidelity-band="standard"] [data-era="constructivist"],
-  [data-era="constructivist"][data-fidelity-band="default"],
-  [data-fidelity-band="default"] [data-era="constructivist"],
-  [data-era="constructivist"][data-fidelity-band="signature"],
-  [data-fidelity-band="signature"] [data-era="constructivist"] {
+  [data-era="constructivist"]:is([data-fidelity-band="whisper"], [data-fidelity-band="standard"], [data-fidelity-band="default"], [data-fidelity-band="signature"]),
+  :is([data-fidelity-band="whisper"], [data-fidelity-band="standard"], [data-fidelity-band="default"], [data-fidelity-band="signature"]) [data-era="constructivist"] {
     --ew-structure-card-ornament-opacity: 0;
     --ew-structure-button-clip: none;
     --ew-structure-card-clip: none;
@@ -233,12 +231,12 @@
 
 
   [data-era="constructivist"] {
-    --ew-expansion-art: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20320%20320%22%3E%20%3Crect%20width%3D%22320%22%20height%3D%22320%22%20fill%3D%22%23F4F1EA%22%2F%3E%20%3Cpath%20fill%3D%22%231A1A1A%22%20d%3D%22M28%206%20L62%206%20L300%20314%20L266%20314%20Z%22%2F%3E%20%3Crect%20x%3D%2218%22%20y%3D%22146%22%20width%3D%22246%22%20height%3D%2230%22%20fill%3D%22%23A31B14%22%2F%3E%20%3Crect%20x%3D%22168%22%20y%3D%2218%22%20width%3D%2224%22%20height%3D%22236%22%20fill%3D%22%231A1A1A%22%2F%3E%20%3Ccircle%20cx%3D%22236%22%20cy%3D%2278%22%20r%3D%2252%22%20fill%3D%22none%22%20stroke%3D%22%231A1A1A%22%20stroke-width%3D%2214%22%2F%3E%20%3Ccircle%20cx%3D%22236%22%20cy%3D%2278%22%20r%3D%2216%22%20fill%3D%22%23A31B14%22%2F%3E%20%3Crect%20x%3D%22196%22%20y%3D%22262%22%20width%3D%2296%22%20height%3D%2216%22%20fill%3D%22%238C867C%22%2F%3E%20%3C%2Fsvg%3E");
+    --ew-expansion-art: var(--ew-shared-svg-1);
     --ew-expansion-rule: 8px;
     --ew-print-ink: #1A1A1A;
   }
   [data-era="constructivist"][data-mode="dark"] { --ew-print-ink: #F6F1E6; }
-  [data-era="constructivist"][data-dialect="spatial"] { --ew-expansion-art: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20320%20320%22%3E%20%3Crect%20width%3D%22320%22%20height%3D%22320%22%20fill%3D%22%23F4F1EA%22%2F%3E%20%3Cpath%20fill%3D%22%231A1A1A%22%20d%3D%22M28%206%20L62%206%20L300%20314%20L266%20314%20Z%22%2F%3E%20%3Crect%20x%3D%2218%22%20y%3D%22146%22%20width%3D%22246%22%20height%3D%2230%22%20fill%3D%22%23A31B14%22%2F%3E%20%3Crect%20x%3D%22168%22%20y%3D%2218%22%20width%3D%2224%22%20height%3D%22236%22%20fill%3D%22%231A1A1A%22%2F%3E%20%3Ccircle%20cx%3D%22236%22%20cy%3D%2278%22%20r%3D%2252%22%20fill%3D%22none%22%20stroke%3D%22%231A1A1A%22%20stroke-width%3D%2214%22%2F%3E%20%3Ccircle%20cx%3D%22236%22%20cy%3D%2278%22%20r%3D%2216%22%20fill%3D%22%23A31B14%22%2F%3E%20%3Crect%20x%3D%22196%22%20y%3D%22262%22%20width%3D%2296%22%20height%3D%2216%22%20fill%3D%22%238C867C%22%2F%3E%20%3C%2Fsvg%3E"); }
+  [data-era="constructivist"][data-dialect="spatial"] { --ew-expansion-art: var(--ew-shared-svg-1); }
   [data-era="constructivist"][data-dialect="montage"] { --ew-expansion-art: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20320%20320%22%3E%20%3Crect%20width%3D%22320%22%20height%3D%22320%22%20fill%3D%22%23E6E1D6%22%2F%3E%20%3Ccircle%20cx%3D%22112%22%20cy%3D%22112%22%20r%3D%2288%22%20fill%3D%22%231A1A1A%22%2F%3E%20%3Cpath%20fill%3D%22%23F4F1EA%22%20d%3D%22M62%20148%20L176%2034%20L204%2062%20L90%20176%20Z%22%2F%3E%20%3Crect%20x%3D%2236%22%20y%3D%22102%22%20width%3D%22168%22%20height%3D%2218%22%20fill%3D%22%23A31B14%22%2F%3E%20%3Ccircle%20cx%3D%22214%22%20cy%3D%22210%22%20r%3D%2280%22%20fill%3D%22%23F4F1EA%22%2F%3E%20%3Cpath%20fill%3D%22%231A1A1A%22%20d%3D%22M156%20168%20H300%20V194%20H172%20Z%22%2F%3E%20%3Cpath%20fill%3D%22%23A31B14%22%20d%3D%22M178%20146%20L292%20260%20L270%20282%20L156%20168%20Z%22%2F%3E%20%3Crect%20x%3D%2218%22%20y%3D%22274%22%20width%3D%22148%22%20height%3D%2214%22%20fill%3D%22%231A1A1A%22%2F%3E%20%3Crect%20x%3D%22248%22%20y%3D%2228%22%20width%3D%2248%22%20height%3D%2248%22%20fill%3D%22none%22%20stroke%3D%22%231A1A1A%22%20stroke-width%3D%228%22%2F%3E%20%3C%2Fsvg%3E"); }
   [data-era="constructivist"][data-dialect="typographic"] { --ew-expansion-art: none; }
 
@@ -456,30 +454,12 @@
   [data-era="constructivist"] .ew-typing-indicator { border-radius: 0; }
   [data-era="constructivist"] .ew-rating { letter-spacing: 0.08em; }
 
-  [data-era="constructivist"][data-fidelity-band="whisper"] .ew-hero__stage,
-  [data-fidelity-band="whisper"] [data-era="constructivist"] .ew-hero__stage,
-  [data-era="constructivist"][data-fidelity-band="standard"] .ew-hero__stage,
-  [data-fidelity-band="standard"] [data-era="constructivist"] .ew-hero__stage,
-  [data-era="constructivist"][data-fidelity-band="default"] .ew-hero__stage,
-  [data-fidelity-band="default"] [data-era="constructivist"] .ew-hero__stage,
-  [data-era="constructivist"][data-fidelity-band="signature"] .ew-hero__stage,
-  [data-fidelity-band="signature"] [data-era="constructivist"] .ew-hero__stage { display: none; background: none; border: 0; }
-  [data-era="constructivist"][data-fidelity-band="whisper"] .ew-hero__stage::after,
-  [data-fidelity-band="whisper"] [data-era="constructivist"] .ew-hero__stage::after,
-  [data-era="constructivist"][data-fidelity-band="standard"] .ew-hero__stage::after,
-  [data-fidelity-band="standard"] [data-era="constructivist"] .ew-hero__stage::after,
-  [data-era="constructivist"][data-fidelity-band="default"] .ew-hero__stage::after,
-  [data-fidelity-band="default"] [data-era="constructivist"] .ew-hero__stage::after,
-  [data-era="constructivist"][data-fidelity-band="signature"] .ew-hero__stage::after,
-  [data-fidelity-band="signature"] [data-era="constructivist"] .ew-hero__stage::after { display: none; }
-  [data-era="constructivist"][data-fidelity-band="whisper"] .ew-ornament-divider[data-variant="ornament"],
-  [data-fidelity-band="whisper"] [data-era="constructivist"] .ew-ornament-divider[data-variant="ornament"],
-  [data-era="constructivist"][data-fidelity-band="standard"] .ew-ornament-divider[data-variant="ornament"],
-  [data-fidelity-band="standard"] [data-era="constructivist"] .ew-ornament-divider[data-variant="ornament"],
-  [data-era="constructivist"][data-fidelity-band="default"] .ew-ornament-divider[data-variant="ornament"],
-  [data-fidelity-band="default"] [data-era="constructivist"] .ew-ornament-divider[data-variant="ornament"],
-  [data-era="constructivist"][data-fidelity-band="signature"] .ew-ornament-divider[data-variant="ornament"],
-  [data-fidelity-band="signature"] [data-era="constructivist"] .ew-ornament-divider[data-variant="ornament"] {
+  [data-era="constructivist"]:is([data-fidelity-band="whisper"], [data-fidelity-band="standard"], [data-fidelity-band="default"], [data-fidelity-band="signature"]) .ew-hero__stage,
+  :is([data-fidelity-band="whisper"], [data-fidelity-band="standard"], [data-fidelity-band="default"], [data-fidelity-band="signature"]) [data-era="constructivist"] .ew-hero__stage { display: none; background: none; border: 0; }
+  [data-era="constructivist"]:is([data-fidelity-band="whisper"], [data-fidelity-band="standard"], [data-fidelity-band="default"], [data-fidelity-band="signature"]) .ew-hero__stage::after,
+  :is([data-fidelity-band="whisper"], [data-fidelity-band="standard"], [data-fidelity-band="default"], [data-fidelity-band="signature"]) [data-era="constructivist"] .ew-hero__stage::after { display: none; }
+  [data-era="constructivist"]:is([data-fidelity-band="whisper"], [data-fidelity-band="standard"], [data-fidelity-band="default"], [data-fidelity-band="signature"]) .ew-ornament-divider[data-variant="ornament"],
+  :is([data-fidelity-band="whisper"], [data-fidelity-band="standard"], [data-fidelity-band="default"], [data-fidelity-band="signature"]) [data-era="constructivist"] .ew-ornament-divider[data-variant="ornament"] {
     height: 1px;
     background: var(--ew-color-border-strong);
   }
@@ -561,14 +541,8 @@
     [data-era="constructivist"] .ew-hero:has(.ew-hero__stage) .ew-hero__content { width: 100%; max-width: none; }
     [data-era="constructivist"][data-density="compact"] .ew-hero { grid-template-columns: minmax(0, 1fr) 84px; }
     [data-era="constructivist"][data-density="compact"] .ew-hero__stage { width: 72px; }
-    [data-era="constructivist"][data-fidelity-band="whisper"] .ew-hero,
-  [data-fidelity-band="whisper"] [data-era="constructivist"] .ew-hero,
-  [data-era="constructivist"][data-fidelity-band="standard"] .ew-hero,
-  [data-fidelity-band="standard"] [data-era="constructivist"] .ew-hero,
-  [data-era="constructivist"][data-fidelity-band="default"] .ew-hero,
-  [data-fidelity-band="default"] [data-era="constructivist"] .ew-hero,
-  [data-era="constructivist"][data-fidelity-band="signature"] .ew-hero,
-  [data-fidelity-band="signature"] [data-era="constructivist"] .ew-hero {
+    [data-era="constructivist"]:is([data-fidelity-band="whisper"], [data-fidelity-band="standard"], [data-fidelity-band="default"], [data-fidelity-band="signature"]) .ew-hero,
+  :is([data-fidelity-band="whisper"], [data-fidelity-band="standard"], [data-fidelity-band="default"], [data-fidelity-band="signature"]) [data-era="constructivist"] .ew-hero {
       grid-template-columns: minmax(0, 1fr);
       padding-bottom: 18px;
     }

@@ -21,12 +21,6 @@
   .ew-date-range { gap: 10px; }
   .ew-date-range__fields { display: grid; grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr)); gap: 8px; min-width: 0; }
   .ew-date-range .ew-calendar { margin-top: 4px; }
-  /* spec variant variant=default */
-  .ew-date-range[data-variant="default"] { --ew-spec-variant-variant: default; }
-  .ew-date-range:not([data-variant]) { --ew-spec-variant-variant: default; }
-  .ew-date-range[data-size="sm"] { --ew-spec-size: sm; }
-  .ew-date-range[data-size="md"] { --ew-spec-size: md; }
-  .ew-date-range:not([data-size]) { --ew-spec-size: md; }
   @media (prefers-reduced-motion: reduce) {
     .ew-date-range, .ew-date-range *, .ew-date-range *::before, .ew-date-range *::after {
       transition: none !important;

@@ -19,14 +19,6 @@
     background-size: 200% 100%; animation: ew-progress 1.2s linear infinite;
   }
   @keyframes ew-progress { from { background-position: 100% 0; } to { background-position: -100% 0; } }
-  /* spec variant variant=determinate */
-  .ew-progress[data-variant="determinate"] { --ew-spec-variant-variant: determinate; }
-  /* spec variant variant=indeterminate */
-  .ew-progress[data-variant="indeterminate"] { --ew-spec-variant-variant: indeterminate; }
-  .ew-progress:not([data-variant]) { --ew-spec-variant-variant: determinate; }
-  .ew-progress[data-size="sm"] { --ew-spec-size: sm; }
-  .ew-progress[data-size="md"] { --ew-spec-size: md; }
-  .ew-progress:not([data-size]) { --ew-spec-size: md; }
   @media (prefers-reduced-motion: reduce) {
     .ew-progress, .ew-progress *, .ew-progress *::before, .ew-progress *::after {
       transition: none !important;

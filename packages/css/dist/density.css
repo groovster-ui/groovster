@@ -42,14 +42,6 @@
   :is(.ew-button, .ew-text-field__control, .ew-list-item, .ew-card)[aria-disabled="true"],
   :is(.ew-button, .ew-text-field__control):disabled { opacity: 0.55; cursor: not-allowed; }
   .is-empty { color: var(--ew-color-fg-muted); }
-  /* spec variant density=comfortable */
-  .ew-density[data-density="comfortable"] { --ew-spec-variant-density: comfortable; }
-  /* spec variant density=compact */
-  .ew-density[data-density="compact"] { --ew-spec-variant-density: compact; }
-  .ew-density:not([data-density]) { --ew-spec-variant-density: comfortable; }
-  .ew-density[data-size="sm"] { --ew-spec-size: sm; }
-  .ew-density[data-size="md"] { --ew-spec-size: md; }
-  .ew-density:not([data-size]) { --ew-spec-size: md; }
   @media (prefers-reduced-motion: reduce) {
     .ew-density, .ew-density *, .ew-density *::before, .ew-density *::after {
       transition: none !important;

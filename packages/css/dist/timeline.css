@@ -10,12 +10,6 @@
   .ew-timeline__title, .ew-timeline__body { margin: 0; }
   .ew-timeline__title { font-weight: 700; }
   .ew-timeline[data-size="sm"] { gap: 8px; }
-  /* spec variant variant=default */
-  .ew-timeline[data-variant="default"] { --ew-spec-variant-variant: default; }
-  .ew-timeline:not([data-variant]) { --ew-spec-variant-variant: default; }
-  .ew-timeline[data-size="sm"] { --ew-spec-size: sm; }
-  .ew-timeline[data-size="md"] { --ew-spec-size: md; }
-  .ew-timeline:not([data-size]) { --ew-spec-size: md; }
   @media (prefers-reduced-motion: reduce) {
     .ew-timeline, .ew-timeline *, .ew-timeline *::before, .ew-timeline *::after {
       transition: none !important;

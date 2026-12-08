@@ -18,12 +18,6 @@
   .ew-number-field__control:focus-visible, .ew-number-field__step:focus-visible { outline: 2px solid var(--ew-color-field-focus, Highlight); outline-offset: 2px; }
   .ew-number-field__step:disabled { opacity: 0.45; cursor: not-allowed; }
   .ew-number-field[data-size="sm"] .ew-number-field__step { min-width: 28px; min-height: 28px; }
-  /* spec variant variant=default */
-  .ew-number-field[data-variant="default"] { --ew-spec-variant-variant: default; }
-  .ew-number-field:not([data-variant]) { --ew-spec-variant-variant: default; }
-  .ew-number-field[data-size="sm"] { --ew-spec-size: sm; }
-  .ew-number-field[data-size="md"] { --ew-spec-size: md; }
-  .ew-number-field:not([data-size]) { --ew-spec-size: md; }
   @media (prefers-reduced-motion: reduce) {
     .ew-number-field, .ew-number-field *, .ew-number-field *::before, .ew-number-field *::after {
       transition: none !important;

@@ -17,14 +17,6 @@
   .ew-accordion__panel { padding: 0 0 12px; min-width: 0; }
   .ew-accordion[data-size="sm"] .ew-accordion__trigger { min-height: 32px; padding-block: 4px; }
   .ew-accordion[data-size="sm"] .ew-accordion__panel { padding-bottom: 8px; }
-  /* spec variant variant=multiple */
-  .ew-accordion[data-variant="multiple"] { --ew-spec-variant-variant: multiple; }
-  /* spec variant variant=single */
-  .ew-accordion[data-variant="single"] { --ew-spec-variant-variant: single; }
-  .ew-accordion:not([data-variant]) { --ew-spec-variant-variant: multiple; }
-  .ew-accordion[data-size="sm"] { --ew-spec-size: sm; }
-  .ew-accordion[data-size="md"] { --ew-spec-size: md; }
-  .ew-accordion:not([data-size]) { --ew-spec-size: md; }
   @media (prefers-reduced-motion: reduce) {
     .ew-accordion, .ew-accordion *, .ew-accordion *::before, .ew-accordion *::after {
       transition: none !important;

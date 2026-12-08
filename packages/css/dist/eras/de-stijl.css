@@ -204,14 +204,8 @@
     --ew-structure-slider-thumb-size: 16px;
     --ew-structure-slider-track-radius: 0px;
   }
-  [data-era="de-stijl"][data-fidelity-band="whisper"],
-  [data-fidelity-band="whisper"] [data-era="de-stijl"],
-  [data-era="de-stijl"][data-fidelity-band="standard"],
-  [data-fidelity-band="standard"] [data-era="de-stijl"],
-  [data-era="de-stijl"][data-fidelity-band="default"],
-  [data-fidelity-band="default"] [data-era="de-stijl"],
-  [data-era="de-stijl"][data-fidelity-band="signature"],
-  [data-fidelity-band="signature"] [data-era="de-stijl"] {
+  [data-era="de-stijl"]:is([data-fidelity-band="whisper"], [data-fidelity-band="standard"], [data-fidelity-band="default"], [data-fidelity-band="signature"]),
+  :is([data-fidelity-band="whisper"], [data-fidelity-band="standard"], [data-fidelity-band="default"], [data-fidelity-band="signature"]) [data-era="de-stijl"] {
     --ew-structure-card-ornament-opacity: 0;
     --ew-structure-button-clip: none;
     --ew-structure-card-clip: none;
@@ -221,7 +215,7 @@
 }
 @layer decorators {
 
-  [data-era="de-stijl"] :is(.ew-badge, .ew-chip, .ew-nav-rail__item, .ew-pagination__page, .ew-segmented__item, .ew-search, .ew-table, .ew-list-item, .ew-toolbar, .ew-stat, .ew-meter, .ew-empty-state, .ew-code, .ew-media-card, .ew-split, .ew-sheet, .ew-shelf) {
+  [data-era="de-stijl"] :is(.ew-badge, .ew-chip, .ew-nav-rail__item, .ew-pagination__page, .ew-segmented__item, .ew-search, .ew-table, .ew-list-item, .ew-toolbar, .ew-stat, .ew-meter, .ew-empty-state, .ew-code, .ew-media-card, .ew-split, .ew-sheet, .ew-shelf, .ew-accordion, .ew-tree, .ew-combobox, .ew-number-field, .ew-stepper, .ew-file-drop, .ew-timeline, .ew-progress) {
     font-family: var(--ew-font-body, system-ui, sans-serif);
   }
   [data-era="de-stijl"] .ew-table { border-collapse: collapse; }
@@ -233,7 +227,8 @@
   [data-era="de-stijl"] .ew-code, [data-era="de-stijl"] .ew-code code { font-family: var(--ew-font-mono, ui-monospace, monospace); }
   [data-era="de-stijl"] .ew-skeleton { background: color-mix(in oklch, var(--ew-color-fg-muted) 18%, var(--ew-color-bg-surface)); }
   [data-era="de-stijl"] .ew-empty-state { border: 1px dashed var(--ew-color-border-subtle); }
-  [data-era="de-stijl"] .ew-meter__bar { border-radius: 999px; }
+  [data-era="de-stijl"] .ew-meter__bar, [data-era="de-stijl"] .ew-progress__bar { border-radius: 999px; }
+  [data-era="de-stijl"] .ew-tree [aria-selected="true"], [data-era="de-stijl"] .ew-stepper__step[aria-current="step"] { font-weight: 700; }
 
 
 
@@ -598,18 +593,10 @@
   [data-era="de-stijl"] .ew-filter-group { border-bottom: var(--stijl-mid) solid var(--ew-color-fg-default); }
   [data-era="de-stijl"][data-density="compact"] { --stijl-thick: 4px; --stijl-mid: 2px; }
   [data-era="de-stijl"][data-density="compact"] .ew-hero { min-height: 0; }
-  [data-era="de-stijl"][data-fidelity-band="standard"],
-  [data-fidelity-band="standard"] [data-era="de-stijl"],
-  [data-era="de-stijl"][data-fidelity-band="default"],
-  [data-fidelity-band="default"] [data-era="de-stijl"],
-  [data-era="de-stijl"][data-fidelity-band="signature"],
-  [data-fidelity-band="signature"] [data-era="de-stijl"] { --stijl-thick: 4px; --stijl-mid: 2px; }
-  [data-era="de-stijl"][data-fidelity-band="standard"] .ew-hero__stage,
-  [data-fidelity-band="standard"] [data-era="de-stijl"] .ew-hero__stage,
-  [data-era="de-stijl"][data-fidelity-band="default"] .ew-hero__stage,
-  [data-fidelity-band="default"] [data-era="de-stijl"] .ew-hero__stage,
-  [data-era="de-stijl"][data-fidelity-band="signature"] .ew-hero__stage,
-  [data-fidelity-band="signature"] [data-era="de-stijl"] .ew-hero__stage {
+  [data-era="de-stijl"]:is([data-fidelity-band="standard"], [data-fidelity-band="default"], [data-fidelity-band="signature"]),
+  :is([data-fidelity-band="standard"], [data-fidelity-band="default"], [data-fidelity-band="signature"]) [data-era="de-stijl"] { --stijl-thick: 4px; --stijl-mid: 2px; }
+  [data-era="de-stijl"]:is([data-fidelity-band="standard"], [data-fidelity-band="default"], [data-fidelity-band="signature"]) .ew-hero__stage,
+  :is([data-fidelity-band="standard"], [data-fidelity-band="default"], [data-fidelity-band="signature"]) [data-era="de-stijl"] .ew-hero__stage {
     background-image:
       linear-gradient(var(--ew-color-fg-default), var(--ew-color-fg-default)),
       linear-gradient(var(--ew-color-fg-default), var(--ew-color-fg-default)),
@@ -617,42 +604,18 @@
     background-size: 6px 70%, 100% 4px, 30% 34%;
     background-position: 64% 6%, 0 62%, 68% 10%;
   }
-  [data-era="de-stijl"][data-fidelity-band="standard"] .ew-hero__content::before,
-  [data-fidelity-band="standard"] [data-era="de-stijl"] .ew-hero__content::before,
-  [data-era="de-stijl"][data-fidelity-band="default"] .ew-hero__content::before,
-  [data-fidelity-band="default"] [data-era="de-stijl"] .ew-hero__content::before,
-  [data-era="de-stijl"][data-fidelity-band="signature"] .ew-hero__content::before,
-  [data-fidelity-band="signature"] [data-era="de-stijl"] .ew-hero__content::before { width: 2rem; height: 3px; background: var(--ew-color-fg-default); box-shadow: none; }
-  [data-era="de-stijl"][data-fidelity-band="standard"] .ew-ornament-divider[data-variant="ornament"],
-  [data-fidelity-band="standard"] [data-era="de-stijl"] .ew-ornament-divider[data-variant="ornament"],
-  [data-era="de-stijl"][data-fidelity-band="default"] .ew-ornament-divider[data-variant="ornament"],
-  [data-fidelity-band="default"] [data-era="de-stijl"] .ew-ornament-divider[data-variant="ornament"],
-  [data-era="de-stijl"][data-fidelity-band="signature"] .ew-ornament-divider[data-variant="ornament"],
-  [data-fidelity-band="signature"] [data-era="de-stijl"] .ew-ornament-divider[data-variant="ornament"] { height: 3px; background: var(--ew-color-fg-default); }
-  [data-era="de-stijl"][data-fidelity-band="standard"] .ew-product-card__media,
-  [data-fidelity-band="standard"] [data-era="de-stijl"] .ew-product-card__media,
-  [data-era="de-stijl"][data-fidelity-band="default"] .ew-product-card__media,
-  [data-fidelity-band="default"] [data-era="de-stijl"] .ew-product-card__media,
-  [data-era="de-stijl"][data-fidelity-band="signature"] .ew-product-card__media,
-  [data-fidelity-band="signature"] [data-era="de-stijl"] .ew-product-card__media,
-  [data-era="de-stijl"][data-fidelity-band="standard"] .ew-product-card:nth-child(3n + 2) .ew-product-card__media,
-  [data-fidelity-band="standard"] [data-era="de-stijl"] .ew-product-card:nth-child(3n + 2) .ew-product-card__media,
-  [data-era="de-stijl"][data-fidelity-band="default"] .ew-product-card:nth-child(3n + 2) .ew-product-card__media,
-  [data-fidelity-band="default"] [data-era="de-stijl"] .ew-product-card:nth-child(3n + 2) .ew-product-card__media,
-  [data-era="de-stijl"][data-fidelity-band="signature"] .ew-product-card:nth-child(3n + 2) .ew-product-card__media,
-  [data-fidelity-band="signature"] [data-era="de-stijl"] .ew-product-card:nth-child(3n + 2) .ew-product-card__media,
-  [data-era="de-stijl"][data-fidelity-band="standard"] .ew-media-card,
-  [data-fidelity-band="standard"] [data-era="de-stijl"] .ew-media-card,
-  [data-era="de-stijl"][data-fidelity-band="default"] .ew-media-card,
-  [data-fidelity-band="default"] [data-era="de-stijl"] .ew-media-card,
-  [data-era="de-stijl"][data-fidelity-band="signature"] .ew-media-card,
-  [data-fidelity-band="signature"] [data-era="de-stijl"] .ew-media-card,
-  [data-era="de-stijl"][data-fidelity-band="standard"] .ew-media-card:nth-child(3n + 2),
-  [data-fidelity-band="standard"] [data-era="de-stijl"] .ew-media-card:nth-child(3n + 2),
-  [data-era="de-stijl"][data-fidelity-band="default"] .ew-media-card:nth-child(3n + 2),
-  [data-fidelity-band="default"] [data-era="de-stijl"] .ew-media-card:nth-child(3n + 2),
-  [data-era="de-stijl"][data-fidelity-band="signature"] .ew-media-card:nth-child(3n + 2),
-  [data-fidelity-band="signature"] [data-era="de-stijl"] .ew-media-card:nth-child(3n + 2) {
+  [data-era="de-stijl"]:is([data-fidelity-band="standard"], [data-fidelity-band="default"], [data-fidelity-band="signature"]) .ew-hero__content::before,
+  :is([data-fidelity-band="standard"], [data-fidelity-band="default"], [data-fidelity-band="signature"]) [data-era="de-stijl"] .ew-hero__content::before { width: 2rem; height: 3px; background: var(--ew-color-fg-default); box-shadow: none; }
+  [data-era="de-stijl"]:is([data-fidelity-band="standard"], [data-fidelity-band="default"], [data-fidelity-band="signature"]) .ew-ornament-divider[data-variant="ornament"],
+  :is([data-fidelity-band="standard"], [data-fidelity-band="default"], [data-fidelity-band="signature"]) [data-era="de-stijl"] .ew-ornament-divider[data-variant="ornament"] { height: 3px; background: var(--ew-color-fg-default); }
+  [data-era="de-stijl"]:is([data-fidelity-band="standard"], [data-fidelity-band="default"], [data-fidelity-band="signature"]) .ew-product-card__media,
+  :is([data-fidelity-band="standard"], [data-fidelity-band="default"], [data-fidelity-band="signature"]) [data-era="de-stijl"] .ew-product-card__media,
+  [data-era="de-stijl"]:is([data-fidelity-band="standard"], [data-fidelity-band="default"], [data-fidelity-band="signature"]) .ew-product-card:nth-child(3n + 2) .ew-product-card__media,
+  :is([data-fidelity-band="standard"], [data-fidelity-band="default"], [data-fidelity-band="signature"]) [data-era="de-stijl"] .ew-product-card:nth-child(3n + 2) .ew-product-card__media,
+  [data-era="de-stijl"]:is([data-fidelity-band="standard"], [data-fidelity-band="default"], [data-fidelity-band="signature"]) .ew-media-card,
+  :is([data-fidelity-band="standard"], [data-fidelity-band="default"], [data-fidelity-band="signature"]) [data-era="de-stijl"] .ew-media-card,
+  [data-era="de-stijl"]:is([data-fidelity-band="standard"], [data-fidelity-band="default"], [data-fidelity-band="signature"]) .ew-media-card:nth-child(3n + 2),
+  :is([data-fidelity-band="standard"], [data-fidelity-band="default"], [data-fidelity-band="signature"]) [data-era="de-stijl"] .ew-media-card:nth-child(3n + 2) {
     background-image:
       linear-gradient(var(--ew-color-fg-default), var(--ew-color-fg-default)),
       linear-gradient(var(--ew-color-fg-default), var(--ew-color-fg-default)),
@@ -661,12 +624,8 @@
     background-size: 5px 100%, 100% 4px, 34% 28%, 40% 36%;
     background-position: 32% 0, 0 58%, 60% 8%, 0 0;
   }
-  [data-era="de-stijl"][data-fidelity-band="standard"] .ew-card[data-variant="raised"],
-  [data-fidelity-band="standard"] [data-era="de-stijl"] .ew-card[data-variant="raised"],
-  [data-era="de-stijl"][data-fidelity-band="default"] .ew-card[data-variant="raised"],
-  [data-fidelity-band="default"] [data-era="de-stijl"] .ew-card[data-variant="raised"],
-  [data-era="de-stijl"][data-fidelity-band="signature"] .ew-card[data-variant="raised"],
-  [data-fidelity-band="signature"] [data-era="de-stijl"] .ew-card[data-variant="raised"] { border-top-color: var(--ew-color-fg-default); border-left-color: var(--ew-color-primary-red); }
+  [data-era="de-stijl"]:is([data-fidelity-band="standard"], [data-fidelity-band="default"], [data-fidelity-band="signature"]) .ew-card[data-variant="raised"],
+  :is([data-fidelity-band="standard"], [data-fidelity-band="default"], [data-fidelity-band="signature"]) [data-era="de-stijl"] .ew-card[data-variant="raised"] { border-top-color: var(--ew-color-fg-default); border-left-color: var(--ew-color-primary-red); }
   [data-era="de-stijl"][data-fidelity-band="whisper"],
   [data-fidelity-band="whisper"] [data-era="de-stijl"] { --stijl-thick: 2px; --stijl-mid: 1px; }
   [data-era="de-stijl"][data-fidelity-band="whisper"] .ew-hero,

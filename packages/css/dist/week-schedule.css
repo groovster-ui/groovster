@@ -66,12 +66,6 @@
   [data-era="neon"] .ew-week { box-shadow: 0 0 0 1px var(--ew-color-action-bg); }
   [data-era="art-nouveau"] .ew-week { border-radius: 28px 28px 10px 10px; }
   [data-fidelity-band="whisper"] .ew-week { border-radius: var(--ew-structure-surface-radius, 8px); box-shadow: none; }
-  /* spec variant variant=default */
-  .ew-week[data-variant="default"] { --ew-spec-variant-variant: default; }
-  .ew-week:not([data-variant]) { --ew-spec-variant-variant: default; }
-  .ew-week[data-size="sm"] { --ew-spec-size: sm; }
-  .ew-week[data-size="md"] { --ew-spec-size: md; }
-  .ew-week:not([data-size]) { --ew-spec-size: md; }
   @media (prefers-reduced-motion: reduce) {
     .ew-week, .ew-week *, .ew-week *::before, .ew-week *::after {
       transition: none !important;

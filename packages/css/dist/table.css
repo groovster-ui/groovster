@@ -20,12 +20,6 @@
     .ew-table[data-responsive="stack"] td { display: grid; grid-template-columns: minmax(0, 8rem) minmax(0, 1fr); border: 0; }
     .ew-table[data-responsive="stack"] td::before { content: attr(data-label); font-weight: 700; }
   }
-  /* spec variant variant=default */
-  .ew-table[data-variant="default"] { --ew-spec-variant-variant: default; }
-  .ew-table:not([data-variant]) { --ew-spec-variant-variant: default; }
-  .ew-table[data-size="sm"] { --ew-spec-size: sm; }
-  .ew-table[data-size="md"] { --ew-spec-size: md; }
-  .ew-table:not([data-size]) { --ew-spec-size: md; }
   @media (prefers-reduced-motion: reduce) {
     .ew-table, .ew-table *, .ew-table *::before, .ew-table *::after {
       transition: none !important;

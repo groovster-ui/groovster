@@ -219,14 +219,8 @@
     --ew-structure-slider-thumb-size: 14px;
     --ew-structure-slider-track-radius: 0px;
   }
-  [data-era="deco"][data-fidelity-band="whisper"],
-  [data-fidelity-band="whisper"] [data-era="deco"],
-  [data-era="deco"][data-fidelity-band="standard"],
-  [data-fidelity-band="standard"] [data-era="deco"],
-  [data-era="deco"][data-fidelity-band="default"],
-  [data-fidelity-band="default"] [data-era="deco"],
-  [data-era="deco"][data-fidelity-band="signature"],
-  [data-fidelity-band="signature"] [data-era="deco"] {
+  [data-era="deco"]:is([data-fidelity-band="whisper"], [data-fidelity-band="standard"], [data-fidelity-band="default"], [data-fidelity-band="signature"]),
+  :is([data-fidelity-band="whisper"], [data-fidelity-band="standard"], [data-fidelity-band="default"], [data-fidelity-band="signature"]) [data-era="deco"] {
     --ew-structure-card-ornament-opacity: 0;
     --ew-structure-button-clip: none;
     --ew-structure-card-clip: none;
@@ -1112,13 +1106,7 @@
   [data-era="deco"][data-dialect="riviera"] :is(.ew-card,.ew-dialog,.ew-media-card) { border-radius: 4px; }
   [data-era="deco"][data-dialect="riviera"] .ew-card__header { border-block-end: 3px double var(--ew-color-border-strong); }
   [data-era="deco"][data-dialect="riviera"] .ew-table th { letter-spacing: .08em; }
-  [data-era="deco"][data-fidelity-band="whisper"][data-dialect="riviera"] .ew-hero__backdrop,
-  [data-fidelity-band="whisper"] [data-era="deco"][data-dialect="riviera"] .ew-hero__backdrop,
-  [data-era="deco"][data-fidelity-band="standard"][data-dialect="riviera"] .ew-hero__backdrop,
-  [data-fidelity-band="standard"] [data-era="deco"][data-dialect="riviera"] .ew-hero__backdrop,
-  [data-era="deco"][data-fidelity-band="default"][data-dialect="riviera"] .ew-hero__backdrop,
-  [data-fidelity-band="default"] [data-era="deco"][data-dialect="riviera"] .ew-hero__backdrop,
-  [data-era="deco"][data-fidelity-band="signature"][data-dialect="riviera"] .ew-hero__backdrop,
-  [data-fidelity-band="signature"] [data-era="deco"][data-dialect="riviera"] .ew-hero__backdrop { background: none; }
+  [data-era="deco"]:is([data-fidelity-band="whisper"], [data-fidelity-band="standard"], [data-fidelity-band="default"], [data-fidelity-band="signature"])[data-dialect="riviera"] .ew-hero__backdrop,
+  :is([data-fidelity-band="whisper"], [data-fidelity-band="standard"], [data-fidelity-band="default"], [data-fidelity-band="signature"]) [data-era="deco"][data-dialect="riviera"] .ew-hero__backdrop { background: none; }
 
 }
