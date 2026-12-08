@@ -94,6 +94,10 @@ jobs:
         timeout-minutes: 10
         run: node scripts/charts-browser.mjs
 
+      - name: Verify Pop Art reference sites
+        timeout-minutes: 15
+        run: node scripts/pop-art-browser.mjs
+
       - name: Unit tests
         timeout-minutes: 10
         run: pnpm test:unit

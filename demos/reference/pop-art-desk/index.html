@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Press Desk · Pop Art</title>
+  <meta name="description" content="Fictional print-desk dashboard. Job figures are sample data, not a live press.">
+  <link rel="stylesheet" href="../../../packages/css/dist/era-widgets.css">
+  <link rel="stylesheet" href="../pop-art.css">
+  <script src="../../../packages/elements/dist/era-elements.js" defer></script>
+  <script src="../pop-art.js" defer></script>
+</head>
+<body>
+<div class="ew-root" data-era="pop-art" data-mode="light" data-fidelity-band="costume" data-density="comfortable">
+  <a class="ew-link review-skip" href="#content">Skip to content</a>
+  <div class="review-wrap">
+    <header class="review-top">
+      <strong>GROOVSTER / POP ART</strong>
+      <div class="review-settings">
+        <label>Appearance<select class="ew-select__control" data-mode-switch><option value="light">Light</option><option value="dark">Dark</option></select></label>
+        <label>Expression<select class="ew-select__control" data-band-switch><option value="costume">Costume</option><option value="standard">Standard</option><option value="whisper">Whisper</option></select></label>
+        <label>Density<select class="ew-select__control" data-density-switch><option value="comfortable">Comfortable</option><option value="compact">Compact</option></select></label>
+      </div>
+    </header>
+    <section class="ew-hero">
+      <div class="ew-hero__backdrop" aria-hidden="true"></div>
+      <div class="ew-hero__stage" aria-hidden="true"></div>
+      <div class="ew-hero__panel">
+        <div class="ew-hero__content">
+          <p class="ew-hero__eyebrow">Shift 2 · sample figures</p>
+          <h1 class="ew-hero__title">Press Desk</h1>
+          <p class="ew-hero__subtitle">Queue, coverage, and holds for a fictional print plant. Nothing here drives a real press.</p>
+        </div>
+      </div>
+    </section>
+    <div class="review-app" id="content">
+      <nav aria-label="Desk">
+        <ul class="ew-nav-rail">
+          <li><a class="ew-nav-rail__item" aria-current="page" href="#jobs"><span class="ew-nav-rail__label">Jobs</span></a></li>
+          <li><a class="ew-nav-rail__item" href="#coverage"><span class="ew-nav-rail__label">Coverage</span></a></li>
+          <li><a class="ew-nav-rail__item" href="../pop-art-marquee/index.html"><span class="ew-nav-rail__label">Tonight</span></a></li>
+          <li><a class="ew-nav-rail__item" href="../pop-art-counter/index.html"><span class="ew-nav-rail__label">Shop</span></a></li>
+        </ul>
+      </nav>
+      <main>
+        <div class="review-grid">
+          <article class="ew-card review-quarter"><header class="ew-card__header"><h2>Queue</h2></header><div class="ew-card__body"><p class="ew-stat__value">18</p><p class="ew-stat__label">Open jobs</p></div></article>
+          <article class="ew-card review-quarter"><header class="ew-card__header"><h2>On press</h2></header><div class="ew-card__body"><p class="ew-stat__value">4</p><p class="ew-stat__label">Running</p></div></article>
+          <article class="ew-card review-quarter"><header class="ew-card__header"><h2>Holds</h2></header><div class="ew-card__body"><p class="ew-stat__value">3</p><p class="ew-stat__label">Waiting on ink</p></div></article>
+          <article class="ew-card review-quarter" id="coverage"><header class="ew-card__header"><h2>Coverage</h2></header><div class="ew-card__body"><div class="ew-meter"><span class="ew-meter__label" id="cyan-label">Cyan plate</span><meter class="ew-meter__bar" min="0" max="100" value="64" aria-labelledby="cyan-label">64%</meter></div></div></article>
+          <article class="ew-card review-wide" id="jobs">
+            <header class="ew-card__header"><h2>Job list</h2></header>
+            <div class="ew-card__body">
+              <div class="review-row">
+                <div>
+                  <label class="review-note" for="job-query">Find a job</label>
+                  <search class="ew-search" role="search" aria-label="Find a job">
+                    <input id="job-query" class="ew-text-field__control ew-search__control" type="search" data-job-query>
+                  </search>
+                </div>
+                <label>Status
+                  <select class="ew-select__control" data-job-status>
+                    <option value="all">All</option>
+                    <option value="run">Running</option>
+                    <option value="hold">Hold</option>
+                    <option value="done">Done</option>
+                  </select>
+                </label>
+              </div>
+              <div class="review-scroll" tabindex="0" aria-label="Job list">
+                <table data-jobs>
+                  <caption>Sample jobs</caption>
+                  <thead><tr><th scope="col">Job</th><th scope="col">Ink</th><th scope="col">Status</th></tr></thead>
+                  <tbody>
+                    <tr data-status="run"><th scope="row">LE-204</th><td>Cyan</td><td>Running</td></tr>
+                    <tr data-status="hold"><th scope="row">KG-118</th><td>Magenta</td><td>Hold</td></tr>
+                    <tr data-status="done"><th scope="row">PD-077</th><td>Yellow</td><td>Done</td></tr>
+                    <tr data-status="run"><th scope="row">LE-205</th><td>Black</td><td>Running</td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <label class="ew-switch"><input class="ew-switch__control" type="checkbox" role="switch" aria-checked="true" checked><span class="ew-switch__track" aria-hidden="true"><span class="ew-switch__thumb"></span></span><span class="ew-switch__label">Show sample alerts</span></label>
+              <div class="ew-alert" data-variant="warning" role="status"><strong class="ew-alert__title">Ink hold</strong><p class="ew-alert__body">KG-118 is waiting on magenta. This alert is sample copy.</p></div>
+              <button class="ew-button" type="button" data-open-dialog="job-dialog">Open job note</button>
+            </div>
+          </article>
+        </div>
+      </main>
+    </div>
+    <footer class="review-footer"><p>Press Desk uses fictional figures. It is not connected to a press.</p></footer>
+    <dialog class="ew-dialog" id="job-dialog" aria-labelledby="job-title">
+      <header class="ew-dialog__header"><h2 id="job-title">Job note</h2></header>
+      <div class="ew-dialog__body"><p>Notes stay in this browser. Nothing is filed.</p></div>
+      <footer class="ew-dialog__footer"><button class="ew-button" type="button" data-close-dialog>Done</button></footer>
+    </dialog>
+  </div>
+</div>
+</body>
+</html>

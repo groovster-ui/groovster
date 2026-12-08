@@ -1,3 +1,4 @@
+import { popArtDecoratorCss } from './pop-art-decorators.js';
 import { muteBandSel, bandSel, costumeSel } from './band.js';
 import { constructivistCss } from './constructivist-decorators.js';
 
@@ -237,5 +238,6 @@ export function additionalEraCss(id) {
   }
   if (id === 'constructivist') return constructivistCss();
   if (id === 'victorian') return victorianCss(id);
+  if (id === 'pop-art') return popArtDecoratorCss();
   return '';
 }

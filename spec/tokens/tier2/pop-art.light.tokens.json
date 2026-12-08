@@ -1,0 +1,49 @@
+{
+  "$schema": "../../../schema/tokens.schema.json",
+  "meta": {
+    "tier": 2,
+    "era": "pop-art",
+    "mode": "light",
+    "description": "Tier 2 semantic roles for pop-art light. Bright process fills use stamp ink, never paper text."
+  },
+  "color": {
+    "fg": {
+      "default": { "$type": "color", "$value": "{color.ink}" },
+      "muted": { "$type": "color", "$value": "{color.muted}" },
+      "inverse": { "$type": "color", "$value": "{color.paper}" }
+    },
+    "bg": {
+      "page": { "$type": "color", "$value": "{color.newsprint}" },
+      "surface": { "$type": "color", "$value": "{color.paper}" },
+      "elevated": { "$type": "color", "$value": "{color.paper}" }
+    },
+    "border": {
+      "subtle": { "$type": "color", "$value": "{color.ink}" },
+      "strong": { "$type": "color", "$value": "{color.ink}" }
+    },
+    "action": {
+      "bg": { "$type": "color", "$value": "{color.accent.solid}" },
+      "fg": { "$type": "color", "$value": "{color.accent.fg}" },
+      "hover": { "$type": "color", "$value": "color-mix(in oklch, {color.accent.solid} 78%, {color.ink})" }
+    },
+    "field": {
+      "bg": { "$type": "color", "$value": "{color.paper}" },
+      "border": { "$type": "color", "$value": "{color.ink}" },
+      "focus": { "$type": "color", "$value": "{color.cyanDeep}" }
+    },
+    "overlay": { "$type": "color", "$value": "color-mix(in oklch, {color.ink} 48%, transparent)" },
+    "track": {
+      "off": { "$type": "color", "$value": "{color.screen}" },
+      "on": { "$type": "color", "$value": "{color.accent.solid}" }
+    },
+    "danger": {
+      "bg": { "$type": "color", "$value": "{color.danger.solid}" },
+      "fg": { "$type": "color", "$value": "#FFF8F2" }
+    }
+  },
+  "elevation": {
+    "1": { "$type": "shadow", "$value": [{ "offsetX": "0px", "offsetY": "0px", "blur": "0px", "spread": "0px", "color": "{color.ink}" }] },
+    "2": { "$type": "shadow", "$value": [{ "offsetX": "0px", "offsetY": "0px", "blur": "0px", "spread": "0px", "color": "{color.ink}" }] },
+    "dialog": { "$type": "shadow", "$value": [{ "offsetX": "0px", "offsetY": "0px", "blur": "0px", "spread": "0px", "color": "{color.ink}" }] }
+  }
+}

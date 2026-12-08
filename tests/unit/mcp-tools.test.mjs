@@ -45,6 +45,7 @@ test('recommendTool keyword routing', () => {
     ['woodland storybook journal', 'folklore'],
     ['constructivist photomontage journal', 'constructivist'],
     ['cafe lifestyle mid-century atomic', 'mcm-atomic'],
+    ['pop art halftone poster', 'pop-art'],
     ['admin settings saas dashboard', 'neutral'],
     ['something unrelated bland', 'neutral'],
   ];
@@ -145,6 +146,12 @@ test('get_era_spec mid-century alias', () => {
   const out = getEraSpec({ era: 'mid-century' });
   assert.equal(out.error, undefined);
   assert.equal(out.id, 'mcm-atomic');
+});
+
+test('get_era_spec pop art alias', () => {
+  const out = getEraSpec({ era: 'ben-day' });
+  assert.equal(out.error, undefined);
+  assert.equal(out.id, 'pop-art');
 });
 
 test('unknown era / component / tool errors', () => {

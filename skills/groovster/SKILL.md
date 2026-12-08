@@ -26,7 +26,7 @@ Groovster skins HTML. Do not add React, Tailwind, or a component library. One HT
 
 ## Era and fidelity
 
-Eras: `art-nouveau`, `arts-and-crafts`, `bauhaus`, `constructivist`, `de-stijl`, `deco`, `folklore`, `futurist`, `groovy`, `mcm-atomic`, `memphis`, `neon`, `neutral`, `nordic`, `swiss`, `victorian`.
+Eras: `art-nouveau`, `arts-and-crafts`, `bauhaus`, `constructivist`, `de-stijl`, `deco`, `folklore`, `futurist`, `groovy`, `mcm-atomic`, `memphis`, `neon`, `neutral`, `nordic`, `pop-art`, `swiss`, `victorian`.
 
 Pick one recipe: `chat`, `commerce`, `dashboard`, `editorial`, `event`, `hospitality`, `mail`, `marketing`, `marketplace`, `personal`, `streaming`.
 

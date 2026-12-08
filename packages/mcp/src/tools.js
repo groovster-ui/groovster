@@ -281,6 +281,7 @@ export function findRecipeTool({ query } = {}) {
 export function recommendTool({ description } = {}) {
   const text = String(description || '').toLowerCase();
   const rules = [
+    { test: /(pop[ -]?art|ben-?day|halftone|newsprint|comic print)/, era: 'pop-art', fidelityBand: 'standard', dialect: null },
     { test: /(de[\s-]?stijl|destijl|mondrian|van doesburg|doesburg|rietveld|neoplastic)/, era: 'de-stijl', fidelityBand: 'costume', dialect: null },
     { test: /(constructivist typographic|typographic construction)/, era: 'constructivist', fidelityBand: 'standard', dialect: 'typographic' },
     { test: /(constructivist montage|photomontage)/, era: 'constructivist', fidelityBand: 'standard', dialect: 'montage' },
