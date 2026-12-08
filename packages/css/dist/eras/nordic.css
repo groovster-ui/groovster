@@ -263,6 +263,8 @@
   :is([data-fidelity-band="whisper"], [data-fidelity-band="standard"], [data-fidelity-band="default"], [data-fidelity-band="signature"]) [data-era="nordic"] .ew-ornament-divider[data-variant="ornament"] { height: 1px; background: var(--ew-color-border-subtle); }
   [data-era="nordic"][data-fidelity-band="whisper"] .ew-hero,
   [data-fidelity-band="whisper"] [data-era="nordic"] .ew-hero { border-bottom-width: 1px; }
+  [data-era="nordic"]:is([data-fidelity-band="standard"], [data-fidelity-band="default"], [data-fidelity-band="signature"]) .ew-hero,
+  :is([data-fidelity-band="standard"], [data-fidelity-band="default"], [data-fidelity-band="signature"]) [data-era="nordic"] .ew-hero { border-bottom-color: var(--ew-color-action-bg); }
   [data-era="nordic"][data-fidelity-band="whisper"] .ew-card__header,
   [data-fidelity-band="whisper"] [data-era="nordic"] .ew-card__header, [data-era="nordic"][data-fidelity-band="whisper"] .ew-dialog__header,
   [data-fidelity-band="whisper"] [data-era="nordic"] .ew-dialog__header { box-shadow: none; }

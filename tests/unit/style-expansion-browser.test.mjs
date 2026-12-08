@@ -77,3 +77,36 @@ test('style lab renders every new dialect in both modes and all three fidelity b
     await new Promise(resolve=>server.close(resolve));
   }
 });
+
+test('default and specialized poster dialects retain distinct artwork and restrained bands', {timeout:90000}, async()=>{
+  const server=await serve();let browser;
+  try{
+    browser=await chromium.launch();
+    const page=await browser.newPage({viewport:{width:1100,height:850}});
+    await page.goto('http://127.0.0.1:'+server.address().port+'/demos/showcase/style-lab.html');
+    await page.waitForSelector('#stage[data-ready="true"]');
+    for(const [era,dialect] of [['folklore','woodland'],['futurist','mechanical']]){
+      await page.selectOption('#era',era);
+      await page.selectOption('#mode','light');
+      await page.selectOption('#fidelity','costume');
+      await page.selectOption('#dialect','');
+      const original=await page.locator('#stage .ew-hero__stage').evaluate(el=>getComputedStyle(el).backgroundImage);
+      await page.selectOption('#dialect',dialect);
+      const specialized=await page.locator('#stage .ew-hero__stage').evaluate(el=>getComputedStyle(el).backgroundImage);
+      assert.notEqual(original,specialized,era+' art should differ');
+      for(const fidelity of ['standard','whisper']){
+        await page.selectOption('#fidelity',fidelity);
+        assert.equal(await page.locator('#stage .ew-hero__stage').evaluate(el=>getComputedStyle(el).backgroundImage),'none');
+      }
+    }
+    await page.selectOption('#era','deco');
+    await page.selectOption('#dialect','riviera');
+    for(const fidelity of ['standard','whisper']){
+      await page.selectOption('#fidelity',fidelity);
+      assert.equal(await page.locator('#stage .ew-hero__backdrop').evaluate(el=>getComputedStyle(el).display),'none','no empty reserved poster in '+fidelity);
+    }
+  }finally{
+    if(browser)await browser.close();
+    await new Promise(resolve=>server.close(resolve));
+  }
+});

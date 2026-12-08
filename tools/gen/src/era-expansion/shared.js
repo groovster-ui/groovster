@@ -46,6 +46,7 @@ export function family(id, art, look) {
     '  '+muted(id,null,' .ew-hero:has(.ew-hero__stage) .ew-hero__content')+' { max-width: 38rem; }',
     '  '+muted(id,null,' .ew-ornament-divider[data-variant="ornament"]')+' { height: 1px; background: var(--ew-color-border-subtle); }',
     '  '+band(id,'whisper',' .ew-hero')+' { border-bottom-width: 1px; }',
+    '  '+band(id,['standard','default','signature'],' .ew-hero')+' { border-bottom-color: var(--ew-color-action-bg); }',
     '  '+band(id,'whisper',' .ew-card__header')+', '+band(id,'whisper',' .ew-dialog__header')+' { box-shadow: none; }',
     '  '+band(id,'whisper',' .ew-table th')+' { border-bottom-width: 1px; }',
     '  @media (max-width: 620px) { '+e+' .ew-hero:has(.ew-hero__stage) .ew-hero__content { max-width: 100%; } '+e+' .ew-hero__stage { inset: auto 0 0; width: 100%; height: 124px; } '+e+' .ew-hero:has(.ew-hero__stage) { padding-bottom: calc(clamp(24px, 5vw, 64px) + 124px); } '+muted(id,null,' .ew-hero:has(.ew-hero__stage)')+' { padding-bottom: 24px; } }',
