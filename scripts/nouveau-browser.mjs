@@ -34,6 +34,17 @@ try{
    if(data.era!=='art-nouveau'||data.dialect!==dialect||data.mode!==mode||data.band!==band)throw Error('skin switch failed '+site);
    const overflow=await page.evaluate(()=>document.documentElement.scrollWidth>window.innerWidth+1);
    if(overflow)throw Error('horizontal overflow '+site+' '+width+' '+mode+' '+dialect+' '+band);
+   if(site==='jardin-des-arts'&&dialect==='architectural'){
+    await page.evaluate(()=>document.fonts.ready);
+    const wordFits=await page.locator('.ew-hero__title').evaluate(el=>{
+     const node=el.firstChild,word='Architecture',start=node.textContent.indexOf(word);
+     if(start<0)return false;
+     const range=document.createRange();range.setStart(node,start);range.setEnd(node,start+word.length);
+     const rects=[...range.getClientRects()],box=el.getBoundingClientRect();
+     return rects.length===1&&rects[0].left>=box.left-1&&rects[0].right<=box.right+1;
+    });
+    if(!wordFits)throw Error('architectural headline splits or overflows '+[site,width,mode,band,dialect].join('-'));
+   }
    const key=[site,width,mode,band,dialect].join('-');
    if(capture&&shots.has(key)){await page.locator('[data-live]').evaluate(el=>{el.textContent=''});await page.screenshot({path:path.join(snap,key+'.png'),fullPage:true,animations:'disabled'});images++;}
    checks++;
