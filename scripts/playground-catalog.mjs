@@ -2,6 +2,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
+import { loadComponents as loadComponentSpecs } from '../tools/gen/src/component-catalog.js';
 
 const DEFAULT_EXCLUDE = ['**/baselines/**', '**/node_modules/**'];
 const CATEGORIES = [
@@ -107,10 +108,9 @@ function loadEras(root) {
     for (const id of manifest.eras || []) {
       if (!known.has(id)) eras.push({ id, name: id, summary: '', modes: [], bands: [], neverDo: [], dialects: [] });
     }
-    const specIds = new Set(eras.map((era) => era.id));
     const manifestIds = new Set(manifest.eras || []);
     const onlySpec = [...known].filter((id) => !manifestIds.has(id));
-    const onlyManifest = [...manifestIds].filter((id) => !specIds.has(id) && known.has(id));
+    const onlyManifest = [...manifestIds].filter((id) => !known.has(id));
     if (onlySpec.length) console.error(`playground catalog: eras in spec but not generated/manifest.json: ${onlySpec.join(', ')}`);
     if (onlyManifest.length) console.error(`playground catalog: eras in manifest without a name in spec: ${onlyManifest.join(', ')}`);
   }
@@ -293,9 +293,7 @@ function loadComponents(root) {
   const dir = path.join(root, 'spec', 'components');
   if (!fs.existsSync(dir)) return [];
   const components = [];
-  for (const file of fs.readdirSync(dir)) {
-    if (!file.endsWith('.json')) continue;
-    const spec = JSON.parse(fs.readFileSync(path.join(dir, file), 'utf8'));
+  for (const spec of loadComponentSpecs(root)) {
     if (!spec.id || typeof spec.canonicalHtml !== 'string') continue;
     const group = Object.values(spec.variants || {}).find((item) => Array.isArray(item?.values) && item.values.length);
     components.push({
