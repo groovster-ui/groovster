@@ -11,7 +11,7 @@ import {
   getGenManifest,
   getOutRoot,
 } from './paths.js';
-import { listFiles, readJson, writeText, rel } from './io.js';
+import { readJson, writeText, rel } from './io.js';
 import { flattenTokens } from './tokens-to-css.js';
 import { genComponentCss } from './component-css.js';
 import { generateExtras } from './gen-extras.js';
@@ -30,15 +30,10 @@ import { destijlDecoratorCss } from './destijl-decorators.js';
 import { additionalEraCss } from './additional-era-decorators.js';
 import { craftsDecoratorCss } from './crafts-decorators.js';
 import { loadEraCatalog } from './era-catalog.js';
+import { loadComponents } from './component-catalog.js';
 import { matrixDocument } from '../../../tests/a11y/matrix-html.mjs';
 
 const HEADER = '/* GENERATED FILE — do not edit. Source: spec/. Run: pnpm gen */\n';
-
-function loadComponents() {
-  return listFiles(path.join(SPEC_ROOT, 'components'), (f) => f.endsWith('.json'))
-    .map((f) => readJson(f))
-    .sort((a, b) => a.id.localeCompare(b.id));
-}
 
 function loadEras() {
   return loadEraCatalog(REPO_ROOT);
