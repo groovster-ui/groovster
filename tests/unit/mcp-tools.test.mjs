@@ -33,6 +33,7 @@ test('recommendTool keyword routing', () => {
     ['neon festival outrun', 'neon'],
     ['memphis confetti postmodern', 'memphis'],
     ['groovy 70s avocado disco', 'groovy'],
+    ['de stijl mondrian chair', 'de-stijl'],
     ['swiss international architecture museum', 'swiss'],
     ['editorial grid for a museum', 'swiss'],
     ['bauhaus design school furniture exhibition', 'bauhaus'],

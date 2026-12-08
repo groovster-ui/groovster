@@ -26,6 +26,7 @@ import { memphisDecoratorCss } from './memphis-decorators.js';
 import { groovyDecoratorCss } from './groovy-decorators.js';
 import { appEraCss } from './app-era.js';
 import { loadRecipes, recipeIndexLines, writeRecipeDocs } from './recipes.js';
+import { destijlDecoratorCss } from './destijl-decorators.js';
 import { additionalEraCss } from './additional-era-decorators.js';
 import { craftsDecoratorCss } from './crafts-decorators.js';
 import { loadEraCatalog } from './era-catalog.js';
@@ -459,6 +460,7 @@ function genEraCss(era) {
   }
   blocks.push(appEraCss(era.id));
   blocks.push(additionalEraCss(era.id));
+  if (era.id === 'de-stijl') blocks.push(destijlDecoratorCss());
   if (era.id === 'arts-and-crafts') blocks.push(craftsDecoratorCss());
   blocks.push(`}`);
   return blocks.join('\n') + '\n';

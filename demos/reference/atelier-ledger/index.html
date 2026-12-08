@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en" data-era="de-stijl" data-mode="light" data-fidelity-band="whisper" data-density="compact">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Atelier Ledger</title>
+<link rel="stylesheet" href="../../../packages/css/dist/era-widgets.css">
+<link rel="stylesheet" href="../destijl.css">
+<script type="module" src="../../../packages/elements/dist/era-elements.js"></script>
+<script src="../destijl.js" defer></script>
+</head>
+<body>
+<a class="ew-link ds-skip" href="#main">Skip to the board</a>
+<header class="ds-mast">
+  <p class="ds-mark"><i aria-hidden="true"></i>Atelier Ledger</p>
+  <nav class="ds-nav" aria-label="Board">
+    <a class="ew-link" href="#board">Board</a>
+    <a class="ew-link" href="#queue">Queue</a>
+  </nav>
+  <div class="ew-density ds-controls">
+    <label>Mode<select data-mode-switch><option value="light">Light</option><option value="dark">Dark</option></select></label>
+    <label>Fidelity<select data-band-switch><option value="costume">Costume</option><option value="standard">Standard</option><option value="whisper" selected>Whisper</option></select></label>
+    <label>Density<select data-density-switch><option value="comfortable">Comfortable</option><option value="compact" selected>Compact</option></select></label>
+  </div>
+</header>
+<p class="ds-live" data-live aria-live="polite"></p>
+<main id="main" class="ds-wrap ds-board">
+  <nav class="ew-nav-rail" aria-label="Studios">
+    <a class="ew-nav-rail__item" href="#board" aria-current="page">Board</a>
+    <a class="ew-nav-rail__item" href="#queue">Queue</a>
+    <a class="ew-nav-rail__item" href="#notes">Notes</a>
+  </nav>
+  <div class="ds-stack">
+    <section id="board" aria-labelledby="board-title">
+      <h1 id="board-title">Studio board</h1>
+      <p>A production ledger for a fictional atelier. Planes stay quiet until costume is selected.</p>
+      <div class="ds-stats">
+        <article class="ew-stat"><p class="ew-stat__label">Open joints</p><p class="ew-stat__value">18</p><p class="ew-stat__delta" data-dir="up">2</p></article>
+        <article class="ew-stat"><p class="ew-stat__label">Members cut</p><p class="ew-stat__value">46</p><p class="ew-stat__delta" data-dir="down">1</p></article>
+        <article class="ew-stat"><p class="ew-stat__label">Planes held</p><p class="ew-stat__value">9</p><p class="ew-stat__delta" data-dir="up">3</p></article>
+        <article class="ew-stat"><p class="ew-stat__label">Rooms clear</p><p class="ew-stat__value">4</p><p class="ew-stat__delta" data-dir="up">1</p></article>
+      </div>
+    </section>
+    <div class="ew-toolbar" role="toolbar" aria-label="Ledger tools">
+      <label class="ew-search">Find<ew-search><input class="ew-search__control" type="search" data-filter aria-label="Find an issue"></ew-search></label>
+      <label class="ew-switch"><input class="ew-switch__control" type="checkbox" role="switch"><span class="ew-switch__track"><span class="ew-switch__thumb"></span></span> Show resolved</label>
+      <ew-popover class="ew-popover">
+        <button class="ew-popover__trigger ew-button" type="button" data-variant="ghost">Range</button>
+        <div class="ew-popover__panel">This week, fictional.</div>
+      </ew-popover>
+    </div>
+    <section id="queue">
+      <h2>Queue</h2>
+      <table class="ew-table" data-responsive="stack">
+        <thead><tr><th>Joint</th><th>Room</th><th>State</th><th></th></tr></thead>
+        <tbody>
+          <tr data-filterable>
+            <td data-label="Joint">North vertical</td>
+            <td data-label="Room">Member</td>
+            <td data-label="State"><span data-status>Open</span></td>
+            <td data-label="Action"><button class="ew-button" type="button" data-resolve>Resolve</button></td>
+          </tr>
+          <tr data-filterable>
+            <td data-label="Joint">Yellow plane</td>
+            <td data-label="Room">Plane</td>
+            <td data-label="State"><span data-status>Open</span></td>
+            <td data-label="Action"><button class="ew-button" type="button" data-resolve>Resolve</button></td>
+          </tr>
+          <tr data-filterable>
+            <td data-label="Joint">Blue return</td>
+            <td data-label="Room">Ground</td>
+            <td data-label="State"><span data-status>Open</span></td>
+            <td data-label="Action"><button class="ew-button" type="button" data-resolve>Resolve</button></td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+    <section class="ds-pair" id="notes">
+      <div class="ds-stack">
+        <label class="ew-meter">Cut progress<meter class="ew-meter__bar" min="0" max="100" value="62">62%</meter></label>
+        <p class="ew-countdown" data-urgent="true">Review closes in 02:15</p>
+        <div class="ew-split">
+          <div><p class="ew-typing-indicator" aria-label="Someone is writing"><i></i><i></i><i></i></p></div>
+          <div><pre class="ew-code">member: 8px
+plane: red</pre></div>
+        </div>
+        <ew-shelf class="ew-shelf" aria-label="Recent joints">
+          <div class="ew-shelf__row">
+            <span class="ew-badge">A</span>
+            <span class="ew-badge" data-variant="neutral">B</span>
+            <span class="ew-chip">C</span>
+          </div>
+        </ew-shelf>
+        <nav class="ew-pagination" aria-label="Ledger pages">
+          <button class="ew-pagination__page" type="button" aria-current="page">1</button>
+          <button class="ew-pagination__page" type="button">2</button>
+        </nav>
+      </div>
+      <div class="ds-stack">
+        <div class="ew-empty-state"><h2>No late members</h2><p>The queue above is the whole board.</p></div>
+        <div class="ew-skeleton" aria-hidden="true">Loading a plane</div>
+        <div class="ew-alert" data-variant="danger" role="alert"><p>One joint is still open.</p></div>
+        <ul class="ew-list">
+          <li class="ew-list-item"><span class="ew-avatar" aria-hidden="true">A</span> Atelier north</li>
+        </ul>
+      </div>
+    </section>
+  </div>
+</main>
+</body>
+</html>

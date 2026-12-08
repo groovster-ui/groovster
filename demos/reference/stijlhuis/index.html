@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en" data-era="de-stijl" data-mode="light" data-fidelity-band="costume" data-density="comfortable">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stijlhuis — The open corner</title>
+<link rel="stylesheet" href="../../../packages/css/dist/era-widgets.css">
+<link rel="stylesheet" href="../destijl.css">
+<script type="module" src="../../../packages/elements/dist/era-elements.js"></script>
+<script src="../destijl.js" defer></script>
+</head>
+<body>
+<a class="ew-link ds-skip" href="#main">Skip to the rooms</a>
+<header class="ds-mast">
+  <p class="ds-mark"><i aria-hidden="true"></i>Stijlhuis</p>
+  <nav class="ds-nav" aria-label="Exhibition">
+    <a class="ew-link" href="#rooms">Rooms</a>
+    <a class="ew-link" href="#visit">Visit</a>
+    <a class="ew-link" href="#notes">Notes</a>
+  </nav>
+  <div class="ds-controls">
+    <label>Mode<select data-mode-switch><option value="light">Light</option><option value="dark">Dark</option></select></label>
+    <label>Fidelity<select data-band-switch><option value="costume" selected>Costume</option><option value="standard">Standard</option><option value="whisper">Whisper</option></select></label>
+    <label>Density<select data-density-switch><option value="comfortable" selected>Comfortable</option><option value="compact">Compact</option></select></label>
+  </div>
+</header>
+<p class="ds-live" data-live aria-live="polite"></p>
+<main id="main">
+  <section class="ew-hero" aria-labelledby="hero-title">
+    <div class="ew-hero__backdrop" aria-hidden="true"></div>
+    <div class="ew-hero__panel">
+      <div class="ew-hero__content">
+        <p class="ew-script">Architecture, 1917–1931</p>
+        <h1 id="hero-title" class="ew-hero__title">The open corner</h1>
+        <p class="ew-hero__subtitle">A fictional exhibition of intersecting planes. The corner stays open. Nothing here is a borrowed painting.</p>
+        <div class="ds-actions">
+          <a class="ew-button" href="#rooms">Enter the rooms</a>
+          <button class="ew-button" type="button" data-variant="secondary" data-open-dialog="visit-dialog">Plan a visit</button>
+          <button class="ew-icon-button" type="button" aria-label="Hold this room" data-sheet>＋</button>
+        </div>
+      </div>
+    </div>
+    <div class="ew-hero__stage" aria-hidden="true"></div>
+  </section>
+  <div class="ds-wrap ds-stack">
+    <nav class="ew-breadcrumb" aria-label="Breadcrumb">
+      <ol>
+        <li class="ew-breadcrumb__item"><a href="#main">Stijlhuis</a></li>
+        <li class="ew-breadcrumb__item"><a href="#rooms">Rooms</a></li>
+        <li class="ew-breadcrumb__item" aria-current="page">The open corner</li>
+      </ol>
+    </nav>
+    <section id="rooms">
+      <h2>Three rooms, one field</h2>
+      <div class="ds-rooms">
+        <article class="ew-card" data-variant="raised">
+          <header class="ew-card__header"><h3>Room 01 — Member</h3></header>
+          <p>A vertical stops short of the floor. A horizontal crosses it and continues past the joint.</p>
+          <span class="ew-badge">1918</span>
+        </article>
+        <article class="ew-card" data-variant="outline">
+          <header class="ew-card__header"><h3>Room 02 — Plane</h3></header>
+          <p>Red, yellow, and blue take area. Gray holds the rest.</p>
+        </article>
+        <article class="ew-card" data-variant="flat">
+          <header class="ew-card__header"><h3>Room 03 — Ground</h3></header>
+          <p>The largest rectangle is empty paper. It is part of the composition.</p>
+          <span class="ew-badge" data-variant="neutral">Open</span>
+        </article>
+      </div>
+    </section>
+    <div class="ew-ornament-divider" data-variant="ornament" role="separator" aria-hidden="true"></div>
+    <section aria-label="Studies">
+      <div class="ds-rooms">
+        <a class="ew-media-card" href="#notes"><span class="ew-media-card__title">Utrecht study</span></a>
+        <a class="ew-media-card" href="#notes"><span class="ew-media-card__title">Paris study</span></a>
+        <a class="ew-media-card" href="#notes"><span class="ew-media-card__title">Leiden study</span></a>
+      </div>
+    </section>
+    <section id="visit" class="ds-pair">
+      <div class="ds-stack">
+        <h2>Visit</h2>
+        <ew-tabs>
+          <div role="tablist" aria-label="Visit times">
+            <button role="tab" aria-selected="true" aria-controls="panel-day" id="tab-day">Day</button>
+            <button role="tab" aria-selected="false" aria-controls="panel-night" id="tab-night">Night</button>
+          </div>
+          <div role="tabpanel" id="panel-day" aria-labelledby="tab-day"><p>Day rooms open on the paper ground. Tickets are fictional.</p></div>
+          <div role="tabpanel" id="panel-night" aria-labelledby="tab-night" hidden><p>Night rooms invert the members. The planes stay primary.</p></div>
+        </ew-tabs>
+        <form class="ds-stack" data-subscribe>
+          <label class="ew-text-field">Address<input class="ew-text-field__control" type="email" required autocomplete="email"></label>
+          <label class="ew-select">Room<select class="ew-select__control"><option>Member</option><option>Plane</option><option>Ground</option></select></label>
+          <label class="ew-textarea">Note<textarea class="ew-textarea__control" rows="3"></textarea></label>
+          <label class="ew-checkbox"><input class="ew-checkbox__control" type="checkbox"><span class="ew-checkbox__box" aria-hidden="true"></span> Send the room note</label>
+          <fieldset>
+            <legend>Party</legend>
+            <label class="ew-radio"><input class="ew-radio__control" type="radio" name="party" checked><span class="ew-radio__disc" aria-hidden="true"></span> One</label>
+            <label class="ew-radio"><input class="ew-radio__control" type="radio" name="party"><span class="ew-radio__disc" aria-hidden="true"></span> Two</label>
+          </fieldset>
+          <label class="ew-slider">Distance<ew-slider><input class="ew-slider__control" type="range" min="0" max="12" value="4"><output class="ew-slider__value">4</output></ew-slider></label>
+          <button class="ew-button" type="submit">Hold a note</button>
+        </form>
+      </div>
+      <aside class="ds-stack">
+        <div class="ew-alert" role="status"><p>Fictional museum. No ticket is sold.</p></div>
+        <div class="ew-alert" data-variant="warning" role="note"><p>Yellow is a plane, not a warning stripe.</p></div>
+        <details class="ew-filter-group">
+          <summary>Filter rooms</summary>
+          <label class="ds-field">Name<input data-filter type="search" aria-label="Filter rooms"></label>
+        </details>
+        <ul class="ew-list">
+          <li class="ew-list-item" data-filterable><span class="ew-avatar" aria-hidden="true">R</span> Rietveld member study</li>
+          <li class="ew-list-item" data-filterable><span class="ew-avatar" aria-hidden="true">S</span> Schröder plane study</li>
+          <li class="ew-list-item is-unread" data-filterable><span class="ew-avatar" aria-hidden="true">V</span> Van Doesburg alphabet</li>
+        </ul>
+        <span class="ew-tooltip"><button class="ew-tooltip__trigger ew-button" type="button" data-variant="ghost">What is an open corner?</button><span class="ew-tooltip__tip" role="tooltip">Two members meet and stop. The other two edges stay clear.</span></span>
+      </aside>
+    </section>
+    <section id="notes">
+      <h2>Notes</h2>
+      <p>Elementarism, the 1925 diagonal, is recorded in the grammar and is not a setting on this site.</p>
+    </section>
+  </div>
+</main>
+<dialog class="ew-dialog" id="visit-dialog" aria-labelledby="visit-title">
+  <h2 id="visit-title">Plan a visit</h2>
+  <p>Choose a room. This dialog records nothing and charges nothing.</p>
+  <div class="ds-actions">
+    <button class="ew-button" type="button" data-close>Close</button>
+    <button class="ew-button" type="button" data-variant="secondary" data-close>Keep browsing</button>
+  </div>
+</dialog>
+</body>
+</html>

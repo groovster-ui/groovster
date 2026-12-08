@@ -4,7 +4,7 @@ description: >-
   Builds distinctive, responsive, accessible websites with Groovster era skins
   and website recipes. Use when the user asks for a website, landing page,
   magazine, festival, shop, hotel, booking flow, dashboard, chat, or a visual
-  era such as art deco, synthwave, Memphis, mid-century, groovy, Nordic,
+  era such as art deco, De Stijl, synthwave, Memphis, mid-century, groovy, Nordic,
   Futurist, Folklore, Bauhaus, Swiss, Art Nouveau, Arts and Crafts, or Victorian. Works without
   an account, API key, or frontend framework.
 ---
@@ -26,7 +26,7 @@ Groovster skins HTML. Do not add React, Tailwind, or a component library. One HT
 
 ## Era and fidelity
 
-Eras: `art-nouveau`, `arts-and-crafts`, `bauhaus`, `constructivist`, `deco`, `folklore`, `futurist`, `groovy`, `mcm-atomic`, `memphis`, `neon`, `neutral`, `nordic`, `swiss`, `victorian`.
+Eras: `art-nouveau`, `arts-and-crafts`, `bauhaus`, `constructivist`, `de-stijl`, `deco`, `folklore`, `futurist`, `groovy`, `mcm-atomic`, `memphis`, `neon`, `neutral`, `nordic`, `swiss`, `victorian`.
 
 Pick one recipe: `chat`, `commerce`, `dashboard`, `editorial`, `event`, `hospitality`, `mail`, `marketing`, `marketplace`, `personal`, `streaming`.
 
