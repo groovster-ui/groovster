@@ -471,8 +471,7 @@ export function neonDecoratorCss() {
     background: var(--ew-color-bg-surface);
     /* drop-shadow follows clip-path; box-shadow would draw a rectangular aura */
     box-shadow: none;
-    filter: drop-shadow(0 0 6px color-mix(in srgb, var(--ew-color-magenta) 70%, transparent))
-      drop-shadow(0 0 16px color-mix(in srgb, var(--ew-color-magenta) 40%, transparent));
+    filter: none;
     clip-path: ${WEDGE_FILL};
     overflow: visible;
     min-width: 0;
@@ -711,9 +710,12 @@ export function neonDecoratorCss() {
   [data-era="neon"] .ew-alert {
     border-radius: 0;
     border: 2px solid var(--ew-color-cyan);
-    box-shadow: var(--ew-glow-cyan);
+    box-shadow: none;
+    border-inline-start-width: 4px;
     background: var(--ew-color-bg-surface);
   }
+  [data-era="neon"] .ew-alert[data-variant="warning"] { border-inline-start-color: oklch(70% 0.15 85); }
+  [data-era="neon"] .ew-alert[data-variant="danger"] { border-inline-start-color: var(--ew-color-danger-bg); }
   [data-era="neon"] .ew-alert__title {
     text-transform: uppercase;
     letter-spacing: 0.12em;
@@ -737,7 +739,7 @@ export function neonDecoratorCss() {
     border: 1px solid var(--ew-color-cyan);
     background: var(--ew-color-bg-elevated);
     color: var(--ew-color-fg-default);
-    box-shadow: var(--ew-glow-cyan);
+    box-shadow: none;
     font-size: 13px;
     letter-spacing: 0.06em;
     text-transform: uppercase;
@@ -765,8 +767,10 @@ export function neonDecoratorCss() {
   [data-era="neon"] .ew-menu__panel {
     border-radius: 0;
     border: 2px solid var(--ew-color-cyan);
-    box-shadow: var(--ew-glow-cyan);
+    box-shadow: none;
   }
+  [data-era="neon"][data-dialect="miami"][data-mode="light"] { --ew-glow-cyan: none; --ew-glow-magenta: none; }
+  [data-era="neon"][data-dialect="miami"][data-mode="light"] .ew-card[data-variant="raised"] { filter: none; }
 
   /* Tier / pricing */
   [data-era="neon"] .ew-tier-card {
