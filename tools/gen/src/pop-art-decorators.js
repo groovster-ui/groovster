@@ -51,6 +51,11 @@ export function popArtDecoratorCss() {
     background-size: 9px 9px;
   }
   ${era}[data-mode="dark"] { --ew-pop-dot: #3a4650; }
+  /* Process-color fills suit buttons, but plotted marks need 3:1 against paper. */
+  ${era} .ew-chart {
+    --ew-chart-1: var(--ew-color-cyanDeep);
+    --ew-chart-3: var(--ew-color-magentaDeep);
+  }
   ${costume} {
     --ew-pop-plate: 7px 0 0 var(--ew-color-cyan), 0 7px 0 var(--ew-color-magenta);
     --ew-pop-dots: radial-gradient(circle, var(--ew-pop-dot) 1.05px, transparent 1.25px);
