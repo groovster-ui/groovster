@@ -1,17 +1,22 @@
 GENERATED FILE — do not edit. Source: spec/components/.
 
 accordion | ew-accordion | Stacked disclosures built from native details and summary.
+agenda | ew-agenda | One day's appointments, with a named empty state when the day is open.
 alert | ew-alert | Inline alert for page-level feedback.
 avatar | ew-avatar | User/image avatar with initials fallback.
 badge | ew-badge | Count or status dot for labels, nav, and reactions.
 breadcrumb | ew-breadcrumb | Navigation breadcrumb trail.
 button | ew-button | Pressable control for primary actions. Zero attributes = medium primary button.
+calendar | ew-calendar | Month grid with today, selection, disabled and unavailable days, event counts, and month or year navigation.
 card | ew-card | Surface container for grouped content. Cards are interaction containers — eras rewrite edge, elevation, and ornament.
+chart | ew-chart | Static SVG chart for a line, area, bars, sparkline, donut, or gauge. Series and threshold bands share one scale. The summary states the values.
 checkbox | ew-checkbox | Labeled checkbox. Native input; eras skin the box.
 chip | ew-chip | Filter, label, or removable token. Selectable chips use aria-pressed.
 code | ew-code | Inline or block code in the era monospace, with a copy slot.
 combobox | ew-combobox | Text input that filters a listbox. Select remains the closed native list.
 countdown | ew-countdown | Time left, with an urgent state that is not colour alone.
+date-picker | ew-date-picker | Native date input plus a calendar popover for events, disabled days, and keyboard month navigation.
+date-range | ew-date-range | Start and end native date inputs kept in sync with a range calendar.
 density | ew-density | App heading scale and compact or comfortable density. Quiet cards and body type on controls.
 dialog | ew-dialog | Modal dialog using native <dialog>. Open with showModal(); eras skin backdrop and frame.
 empty-state | ew-empty-state | Title, short explanation, and an optional action when a list or card is empty.
@@ -48,9 +53,11 @@ table | ew-table | Era table with a caption, rules, optional zebra, and sortable
 tabs | ew-tabs | Tablist + tabpanels. Phase 0 specifies the contract; Phase 1 ships a light-DOM web component for keyboard behavior.
 text-field | ew-text-field | Labeled single-line text input. Native <input>; eras skin the chrome only.
 textarea | ew-textarea | Multi-line text field with label. Native textarea.
+time-picker | ew-time-picker | Native time input with optional slots. Slot labels can be formatted with Intl.
 timeline | ew-timeline | Chronological list of events with a time and a title.
 toast | ew-toast | Transient notification region. CSS chrome; live region polite by default.
 toolbar | ew-toolbar | App bar with start, center, and end slots. Optional sticky and overflow.
 tooltip | ew-tooltip | CSS tooltip for non-essential hints. Never the only accessible name.
 tree | ew-tree | Single-select tree for hierarchical navigation. ew-tree adds arrow keys.
 typing-indicator | ew-typing-indicator | Three dots while someone is typing. Static when motion is reduced.
+week-schedule | ew-week | Seven-day schedule with event buttons, an empty day label, and previous or next week.

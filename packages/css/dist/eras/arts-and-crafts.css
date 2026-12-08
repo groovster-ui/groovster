@@ -208,14 +208,8 @@
     --ew-structure-slider-thumb-size: 16px;
     --ew-structure-slider-track-radius: 0px;
   }
-  [data-era="arts-and-crafts"][data-fidelity-band="whisper"],
-  [data-fidelity-band="whisper"] [data-era="arts-and-crafts"],
-  [data-era="arts-and-crafts"][data-fidelity-band="standard"],
-  [data-fidelity-band="standard"] [data-era="arts-and-crafts"],
-  [data-era="arts-and-crafts"][data-fidelity-band="default"],
-  [data-fidelity-band="default"] [data-era="arts-and-crafts"],
-  [data-era="arts-and-crafts"][data-fidelity-band="signature"],
-  [data-fidelity-band="signature"] [data-era="arts-and-crafts"] {
+  [data-era="arts-and-crafts"]:is([data-fidelity-band="whisper"], [data-fidelity-band="standard"], [data-fidelity-band="default"], [data-fidelity-band="signature"]),
+  :is([data-fidelity-band="whisper"], [data-fidelity-band="standard"], [data-fidelity-band="default"], [data-fidelity-band="signature"]) [data-era="arts-and-crafts"] {
     --ew-structure-card-ornament-opacity: 0;
     --ew-structure-button-clip: none;
     --ew-structure-card-clip: none;
@@ -285,46 +279,16 @@
 [data-era="arts-and-crafts"] :is(.ew-alert,.ew-toast){border-inline-start:8px solid var(--ew-color-action-bg);}
 [data-era="arts-and-crafts"] .ew-ornament-divider[data-variant="ornament"]{height:36px;border:0;background:var(--ew-ac-frieze) center / auto 36px repeat-x;}
 [data-era="arts-and-crafts"] :is(.ew-breadcrumb,.ew-list,.ew-list-item,.ew-filter-group,.ew-rating,.ew-shelf,.ew-split,.ew-sheet,.ew-toolbar,.ew-code,.ew-density,.ew-empty-state,.ew-menu__item,.ew-popover__panel){border-radius:0;}
-[data-era="arts-and-crafts"][data-fidelity-band="whisper"] .ew-hero,
-  [data-fidelity-band="whisper"] [data-era="arts-and-crafts"] .ew-hero,
-  [data-era="arts-and-crafts"][data-fidelity-band="standard"] .ew-hero,
-  [data-fidelity-band="standard"] [data-era="arts-and-crafts"] .ew-hero,
-  [data-era="arts-and-crafts"][data-fidelity-band="default"] .ew-hero,
-  [data-fidelity-band="default"] [data-era="arts-and-crafts"] .ew-hero,
-  [data-era="arts-and-crafts"][data-fidelity-band="signature"] .ew-hero,
-  [data-fidelity-band="signature"] [data-era="arts-and-crafts"] .ew-hero{background-image:none;background-color:var(--ew-color-bg-page);padding:clamp(24px,5vw,48px);}
-[data-era="arts-and-crafts"][data-fidelity-band="whisper"] .ew-hero__panel,
-  [data-fidelity-band="whisper"] [data-era="arts-and-crafts"] .ew-hero__panel,
-  [data-era="arts-and-crafts"][data-fidelity-band="standard"] .ew-hero__panel,
-  [data-fidelity-band="standard"] [data-era="arts-and-crafts"] .ew-hero__panel,
-  [data-era="arts-and-crafts"][data-fidelity-band="default"] .ew-hero__panel,
-  [data-fidelity-band="default"] [data-era="arts-and-crafts"] .ew-hero__panel,
-  [data-era="arts-and-crafts"][data-fidelity-band="signature"] .ew-hero__panel,
-  [data-fidelity-band="signature"] [data-era="arts-and-crafts"] .ew-hero__panel{background-image:none;border:3px double var(--ew-color-border-strong);padding:clamp(20px,4vw,40px);}
-[data-era="arts-and-crafts"][data-fidelity-band="whisper"] .ew-hero__title::before,
-  [data-fidelity-band="whisper"] [data-era="arts-and-crafts"] .ew-hero__title::before,
-  [data-era="arts-and-crafts"][data-fidelity-band="standard"] .ew-hero__title::before,
-  [data-fidelity-band="standard"] [data-era="arts-and-crafts"] .ew-hero__title::before,
-  [data-era="arts-and-crafts"][data-fidelity-band="default"] .ew-hero__title::before,
-  [data-fidelity-band="default"] [data-era="arts-and-crafts"] .ew-hero__title::before,
-  [data-era="arts-and-crafts"][data-fidelity-band="signature"] .ew-hero__title::before,
-  [data-fidelity-band="signature"] [data-era="arts-and-crafts"] .ew-hero__title::before{display:none;}
-[data-era="arts-and-crafts"][data-fidelity-band="whisper"] .ew-ornament-divider[data-variant="ornament"],
-  [data-fidelity-band="whisper"] [data-era="arts-and-crafts"] .ew-ornament-divider[data-variant="ornament"],
-  [data-era="arts-and-crafts"][data-fidelity-band="standard"] .ew-ornament-divider[data-variant="ornament"],
-  [data-fidelity-band="standard"] [data-era="arts-and-crafts"] .ew-ornament-divider[data-variant="ornament"],
-  [data-era="arts-and-crafts"][data-fidelity-band="default"] .ew-ornament-divider[data-variant="ornament"],
-  [data-fidelity-band="default"] [data-era="arts-and-crafts"] .ew-ornament-divider[data-variant="ornament"],
-  [data-era="arts-and-crafts"][data-fidelity-band="signature"] .ew-ornament-divider[data-variant="ornament"],
-  [data-fidelity-band="signature"] [data-era="arts-and-crafts"] .ew-ornament-divider[data-variant="ornament"]{height:1px;background:var(--ew-color-border-subtle);}
-[data-era="arts-and-crafts"][data-fidelity-band="whisper"] :is(.ew-card__title,.ew-card__header :is(h2,h3),.ew-section-heading,.ew-dialog__header :is(h2,h3))::before,
-  [data-fidelity-band="whisper"] [data-era="arts-and-crafts"] :is(.ew-card__title,.ew-card__header :is(h2,h3),.ew-section-heading,.ew-dialog__header :is(h2,h3))::before,
-  [data-era="arts-and-crafts"][data-fidelity-band="standard"] :is(.ew-card__title,.ew-card__header :is(h2,h3),.ew-section-heading,.ew-dialog__header :is(h2,h3))::before,
-  [data-fidelity-band="standard"] [data-era="arts-and-crafts"] :is(.ew-card__title,.ew-card__header :is(h2,h3),.ew-section-heading,.ew-dialog__header :is(h2,h3))::before,
-  [data-era="arts-and-crafts"][data-fidelity-band="default"] :is(.ew-card__title,.ew-card__header :is(h2,h3),.ew-section-heading,.ew-dialog__header :is(h2,h3))::before,
-  [data-fidelity-band="default"] [data-era="arts-and-crafts"] :is(.ew-card__title,.ew-card__header :is(h2,h3),.ew-section-heading,.ew-dialog__header :is(h2,h3))::before,
-  [data-era="arts-and-crafts"][data-fidelity-band="signature"] :is(.ew-card__title,.ew-card__header :is(h2,h3),.ew-section-heading,.ew-dialog__header :is(h2,h3))::before,
-  [data-fidelity-band="signature"] [data-era="arts-and-crafts"] :is(.ew-card__title,.ew-card__header :is(h2,h3),.ew-section-heading,.ew-dialog__header :is(h2,h3))::before{content:none;}
+[data-era="arts-and-crafts"]:is([data-fidelity-band="whisper"], [data-fidelity-band="standard"], [data-fidelity-band="default"], [data-fidelity-band="signature"]) .ew-hero,
+  :is([data-fidelity-band="whisper"], [data-fidelity-band="standard"], [data-fidelity-band="default"], [data-fidelity-band="signature"]) [data-era="arts-and-crafts"] .ew-hero{background-image:none;background-color:var(--ew-color-bg-page);padding:clamp(24px,5vw,48px);}
+[data-era="arts-and-crafts"]:is([data-fidelity-band="whisper"], [data-fidelity-band="standard"], [data-fidelity-band="default"], [data-fidelity-band="signature"]) .ew-hero__panel,
+  :is([data-fidelity-band="whisper"], [data-fidelity-band="standard"], [data-fidelity-band="default"], [data-fidelity-band="signature"]) [data-era="arts-and-crafts"] .ew-hero__panel{background-image:none;border:3px double var(--ew-color-border-strong);padding:clamp(20px,4vw,40px);}
+[data-era="arts-and-crafts"]:is([data-fidelity-band="whisper"], [data-fidelity-band="standard"], [data-fidelity-band="default"], [data-fidelity-band="signature"]) .ew-hero__title::before,
+  :is([data-fidelity-band="whisper"], [data-fidelity-band="standard"], [data-fidelity-band="default"], [data-fidelity-band="signature"]) [data-era="arts-and-crafts"] .ew-hero__title::before{display:none;}
+[data-era="arts-and-crafts"]:is([data-fidelity-band="whisper"], [data-fidelity-band="standard"], [data-fidelity-band="default"], [data-fidelity-band="signature"]) .ew-ornament-divider[data-variant="ornament"],
+  :is([data-fidelity-band="whisper"], [data-fidelity-band="standard"], [data-fidelity-band="default"], [data-fidelity-band="signature"]) [data-era="arts-and-crafts"] .ew-ornament-divider[data-variant="ornament"]{height:1px;background:var(--ew-color-border-subtle);}
+[data-era="arts-and-crafts"]:is([data-fidelity-band="whisper"], [data-fidelity-band="standard"], [data-fidelity-band="default"], [data-fidelity-band="signature"]) :is(.ew-card__title,.ew-card__header :is(h2,h3),.ew-section-heading,.ew-dialog__header :is(h2,h3))::before,
+  :is([data-fidelity-band="whisper"], [data-fidelity-band="standard"], [data-fidelity-band="default"], [data-fidelity-band="signature"]) [data-era="arts-and-crafts"] :is(.ew-card__title,.ew-card__header :is(h2,h3),.ew-section-heading,.ew-dialog__header :is(h2,h3))::before{content:none;}
 [data-era="arts-and-crafts"][data-fidelity-band="whisper"] :is(.ew-hero,.ew-hero__panel,.ew-hero__content,.ew-hero__title,.ew-hero__subtitle),
   [data-fidelity-band="whisper"] [data-era="arts-and-crafts"] :is(.ew-hero,.ew-hero__panel,.ew-hero__content,.ew-hero__title,.ew-hero__subtitle){text-align:start;}
 [data-era="arts-and-crafts"][data-fidelity-band="whisper"] .ew-hero__panel,

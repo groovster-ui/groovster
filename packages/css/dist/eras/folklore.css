@@ -35,6 +35,10 @@
   font-display: swap;
   src: url("../fonts/CourierPrime-Regular.woff2") format("woff2"), local("Courier Prime");
 }
+/* Repeated SVG ornaments, declared once and inherited. */
+[data-era="folklore"] {
+  --ew-shared-svg-1: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20320%20160%22%3E%3Ccircle%20cx%3D%22195%22%20cy%3D%2243%22%20r%3D%2227%22%20fill%3D%22%23f0d5a1%22%2F%3E%3Cpath%20fill%3D%22%2340515a%22%20d%3D%22M0%20116L38%2060L60%20105L104%2036L138%20102L167%2064L202%20111L249%2043L282%2097L320%2068V160H0Z%22%2F%3E%3Cpath%20fill%3D%22%23718149%22%20d%3D%22M0%20160Q59%20104%20134%20135Q188%20151%20244%20121Q291%20111%20320%20131V160Z%22%2F%3E%3Cpath%20d%3D%22M24%20160L28%2025M28%2086L2%2056M28%2067L78%2026M289%20160L281%203M281%2067L319%2033M281%2094L238%2054%22%20stroke%3D%22%23a46542%22%20stroke-width%3D%228%22%20fill%3D%22none%22%2F%3E%3Cg%20fill%3D%22%23c38a42%22%3E%3Cpath%20d%3D%22M30%2045Q9%2017%2012%203Q34%209%2030%2045ZM45%2057Q52%2022%2078%2025Q75%2050%2045%2057ZM270%2060Q239%2045%20247%2027Q270%2032%20270%2060ZM284%2034Q303%204%20320%2012Q312%2037%20284%2034Z%22%2F%3E%3C%2Fg%3E%3Cg%20fill%3D%22%23f0d5a1%22%3E%3Ccircle%20cx%3D%2298%22%20cy%3D%2214%22%20r%3D%222%22%2F%3E%3Ccircle%20cx%3D%22135%22%20cy%3D%2235%22%20r%3D%222%22%2F%3E%3Ccircle%20cx%3D%22229%22%20cy%3D%2215%22%20r%3D%222%22%2F%3E%3Cpath%20d%3D%22M153%2012l2%205%205%202-5%202-2%205-2-5-5-2%205-2Z%22%2F%3E%3C%2Fg%3E%3Cpath%20d%3D%22M82%20160Q83%20123%2063%20108M80%20144L102%20126M111%20160Q109%20143%20128%20127M242%20160Q249%20138%20233%20121M245%20146L269%20131%22%20fill%3D%22none%22%20stroke%3D%22%23c7ad63%22%20stroke-width%3D%222%22%2F%3E%3C%2Fsvg%3E");
+}
 @layer tokens {
   [data-era="folklore"], [data-era="folklore"][data-mode="light"] {
     --ew-era: folklore;
@@ -201,14 +205,8 @@
     --ew-structure-slider-thumb-size: 16px;
     --ew-structure-slider-track-radius: 999px;
   }
-  [data-era="folklore"][data-fidelity-band="whisper"],
-  [data-fidelity-band="whisper"] [data-era="folklore"],
-  [data-era="folklore"][data-fidelity-band="standard"],
-  [data-fidelity-band="standard"] [data-era="folklore"],
-  [data-era="folklore"][data-fidelity-band="default"],
-  [data-fidelity-band="default"] [data-era="folklore"],
-  [data-era="folklore"][data-fidelity-band="signature"],
-  [data-fidelity-band="signature"] [data-era="folklore"] {
+  [data-era="folklore"]:is([data-fidelity-band="whisper"], [data-fidelity-band="standard"], [data-fidelity-band="default"], [data-fidelity-band="signature"]),
+  :is([data-fidelity-band="whisper"], [data-fidelity-band="standard"], [data-fidelity-band="default"], [data-fidelity-band="signature"]) [data-era="folklore"] {
     --ew-structure-card-ornament-opacity: 0;
     --ew-structure-button-clip: none;
     --ew-structure-card-clip: none;
@@ -233,7 +231,7 @@
   [data-era="folklore"] .ew-meter__bar, [data-era="folklore"] .ew-progress__bar { border-radius: 999px; }
   [data-era="folklore"] .ew-tree [aria-selected="true"], [data-era="folklore"] .ew-stepper__step[aria-current="step"] { font-weight: 700; }
 
-  [data-era="folklore"] { --ew-expansion-art: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20320%20160%22%3E%3Ccircle%20cx%3D%22195%22%20cy%3D%2243%22%20r%3D%2227%22%20fill%3D%22%23f0d5a1%22%2F%3E%3Cpath%20fill%3D%22%2340515a%22%20d%3D%22M0%20116L38%2060L60%20105L104%2036L138%20102L167%2064L202%20111L249%2043L282%2097L320%2068V160H0Z%22%2F%3E%3Cpath%20fill%3D%22%23718149%22%20d%3D%22M0%20160Q59%20104%20134%20135Q188%20151%20244%20121Q291%20111%20320%20131V160Z%22%2F%3E%3Cpath%20d%3D%22M24%20160L28%2025M28%2086L2%2056M28%2067L78%2026M289%20160L281%203M281%2067L319%2033M281%2094L238%2054%22%20stroke%3D%22%23a46542%22%20stroke-width%3D%228%22%20fill%3D%22none%22%2F%3E%3Cg%20fill%3D%22%23c38a42%22%3E%3Cpath%20d%3D%22M30%2045Q9%2017%2012%203Q34%209%2030%2045ZM45%2057Q52%2022%2078%2025Q75%2050%2045%2057ZM270%2060Q239%2045%20247%2027Q270%2032%20270%2060ZM284%2034Q303%204%20320%2012Q312%2037%20284%2034Z%22%2F%3E%3C%2Fg%3E%3Cg%20fill%3D%22%23f0d5a1%22%3E%3Ccircle%20cx%3D%2298%22%20cy%3D%2214%22%20r%3D%222%22%2F%3E%3Ccircle%20cx%3D%22135%22%20cy%3D%2235%22%20r%3D%222%22%2F%3E%3Ccircle%20cx%3D%22229%22%20cy%3D%2215%22%20r%3D%222%22%2F%3E%3Cpath%20d%3D%22M153%2012l2%205%205%202-5%202-2%205-2-5-5-2%205-2Z%22%2F%3E%3C%2Fg%3E%3Cpath%20d%3D%22M82%20160Q83%20123%2063%20108M80%20144L102%20126M111%20160Q109%20143%20128%20127M242%20160Q249%20138%20233%20121M245%20146L269%20131%22%20fill%3D%22none%22%20stroke%3D%22%23c7ad63%22%20stroke-width%3D%222%22%2F%3E%3C%2Fsvg%3E"); --ew-expansion-radius: 20px 14px 24px 15px; --ew-expansion-rule: 2px; --ew-print-ink: #263746; }
+  [data-era="folklore"] { --ew-expansion-art: var(--ew-shared-svg-1); --ew-expansion-radius: 20px 14px 24px 15px; --ew-expansion-rule: 2px; --ew-print-ink: #263746; }
   [data-era="folklore"] .ew-hero { position: relative; isolation: isolate; display: grid; align-items: center; min-height: min(42vh, 350px); padding: clamp(24px, 5vw, 64px); background: var(--ew-color-bg-surface); border-bottom: var(--ew-expansion-rule) solid var(--ew-color-border-strong); }
   [data-era="folklore"] .ew-hero__stage { position: absolute; inset: 0 0 0 auto; width: 44%; z-index: -1; pointer-events: none; background: var(--ew-print-ink) var(--ew-expansion-art) center / cover no-repeat; }
   [data-era="folklore"] .ew-hero__content { max-width: 38rem; min-width: 0; }
@@ -260,38 +258,14 @@
   [data-era="folklore"] .ew-ornament-divider[data-variant="ornament"] { height: 18px; border: 0; background: var(--ew-expansion-art) center / 92px auto no-repeat, linear-gradient(var(--ew-color-border-subtle),var(--ew-color-border-subtle)) center / 100% 1px no-repeat; }
   [data-era="folklore"]:not([data-density="compact"]) .ew-empty-state { border-radius: var(--ew-expansion-radius); }
   [data-era="folklore"] :is(.ew-alert,.ew-toast) { border-inline-start: 4px solid var(--ew-color-border-strong); }
-  [data-era="folklore"][data-fidelity-band="whisper"] .ew-hero__stage,
-  [data-fidelity-band="whisper"] [data-era="folklore"] .ew-hero__stage,
-  [data-era="folklore"][data-fidelity-band="standard"] .ew-hero__stage,
-  [data-fidelity-band="standard"] [data-era="folklore"] .ew-hero__stage,
-  [data-era="folklore"][data-fidelity-band="default"] .ew-hero__stage,
-  [data-fidelity-band="default"] [data-era="folklore"] .ew-hero__stage,
-  [data-era="folklore"][data-fidelity-band="signature"] .ew-hero__stage,
-  [data-fidelity-band="signature"] [data-era="folklore"] .ew-hero__stage { background: none; }
-  [data-era="folklore"][data-fidelity-band="whisper"] .ew-hero,
-  [data-fidelity-band="whisper"] [data-era="folklore"] .ew-hero,
-  [data-era="folklore"][data-fidelity-band="standard"] .ew-hero,
-  [data-fidelity-band="standard"] [data-era="folklore"] .ew-hero,
-  [data-era="folklore"][data-fidelity-band="default"] .ew-hero,
-  [data-fidelity-band="default"] [data-era="folklore"] .ew-hero,
-  [data-era="folklore"][data-fidelity-band="signature"] .ew-hero,
-  [data-fidelity-band="signature"] [data-era="folklore"] .ew-hero { min-height: 0; }
-  [data-era="folklore"][data-fidelity-band="whisper"] .ew-hero:has(.ew-hero__stage) .ew-hero__content,
-  [data-fidelity-band="whisper"] [data-era="folklore"] .ew-hero:has(.ew-hero__stage) .ew-hero__content,
-  [data-era="folklore"][data-fidelity-band="standard"] .ew-hero:has(.ew-hero__stage) .ew-hero__content,
-  [data-fidelity-band="standard"] [data-era="folklore"] .ew-hero:has(.ew-hero__stage) .ew-hero__content,
-  [data-era="folklore"][data-fidelity-band="default"] .ew-hero:has(.ew-hero__stage) .ew-hero__content,
-  [data-fidelity-band="default"] [data-era="folklore"] .ew-hero:has(.ew-hero__stage) .ew-hero__content,
-  [data-era="folklore"][data-fidelity-band="signature"] .ew-hero:has(.ew-hero__stage) .ew-hero__content,
-  [data-fidelity-band="signature"] [data-era="folklore"] .ew-hero:has(.ew-hero__stage) .ew-hero__content { max-width: 38rem; }
-  [data-era="folklore"][data-fidelity-band="whisper"] .ew-ornament-divider[data-variant="ornament"],
-  [data-fidelity-band="whisper"] [data-era="folklore"] .ew-ornament-divider[data-variant="ornament"],
-  [data-era="folklore"][data-fidelity-band="standard"] .ew-ornament-divider[data-variant="ornament"],
-  [data-fidelity-band="standard"] [data-era="folklore"] .ew-ornament-divider[data-variant="ornament"],
-  [data-era="folklore"][data-fidelity-band="default"] .ew-ornament-divider[data-variant="ornament"],
-  [data-fidelity-band="default"] [data-era="folklore"] .ew-ornament-divider[data-variant="ornament"],
-  [data-era="folklore"][data-fidelity-band="signature"] .ew-ornament-divider[data-variant="ornament"],
-  [data-fidelity-band="signature"] [data-era="folklore"] .ew-ornament-divider[data-variant="ornament"] { height: 1px; background: var(--ew-color-border-subtle); }
+  [data-era="folklore"]:is([data-fidelity-band="whisper"], [data-fidelity-band="standard"], [data-fidelity-band="default"], [data-fidelity-band="signature"]) .ew-hero__stage,
+  :is([data-fidelity-band="whisper"], [data-fidelity-band="standard"], [data-fidelity-band="default"], [data-fidelity-band="signature"]) [data-era="folklore"] .ew-hero__stage { background: none; }
+  [data-era="folklore"]:is([data-fidelity-band="whisper"], [data-fidelity-band="standard"], [data-fidelity-band="default"], [data-fidelity-band="signature"]) .ew-hero,
+  :is([data-fidelity-band="whisper"], [data-fidelity-band="standard"], [data-fidelity-band="default"], [data-fidelity-band="signature"]) [data-era="folklore"] .ew-hero { min-height: 0; }
+  [data-era="folklore"]:is([data-fidelity-band="whisper"], [data-fidelity-band="standard"], [data-fidelity-band="default"], [data-fidelity-band="signature"]) .ew-hero:has(.ew-hero__stage) .ew-hero__content,
+  :is([data-fidelity-band="whisper"], [data-fidelity-band="standard"], [data-fidelity-band="default"], [data-fidelity-band="signature"]) [data-era="folklore"] .ew-hero:has(.ew-hero__stage) .ew-hero__content { max-width: 38rem; }
+  [data-era="folklore"]:is([data-fidelity-band="whisper"], [data-fidelity-band="standard"], [data-fidelity-band="default"], [data-fidelity-band="signature"]) .ew-ornament-divider[data-variant="ornament"],
+  :is([data-fidelity-band="whisper"], [data-fidelity-band="standard"], [data-fidelity-band="default"], [data-fidelity-band="signature"]) [data-era="folklore"] .ew-ornament-divider[data-variant="ornament"] { height: 1px; background: var(--ew-color-border-subtle); }
   [data-era="folklore"][data-fidelity-band="whisper"] .ew-hero,
   [data-fidelity-band="whisper"] [data-era="folklore"] .ew-hero { border-bottom-width: 1px; }
   [data-era="folklore"][data-fidelity-band="whisper"] .ew-card__header,
@@ -299,16 +273,10 @@
   [data-fidelity-band="whisper"] [data-era="folklore"] .ew-dialog__header { box-shadow: none; }
   [data-era="folklore"][data-fidelity-band="whisper"] .ew-table th,
   [data-fidelity-band="whisper"] [data-era="folklore"] .ew-table th { border-bottom-width: 1px; }
-  @media (max-width: 620px) { [data-era="folklore"] .ew-hero:has(.ew-hero__stage) .ew-hero__content { max-width: 100%; } [data-era="folklore"] .ew-hero__stage { inset: auto 0 0; width: 100%; height: 124px; } [data-era="folklore"] .ew-hero:has(.ew-hero__stage) { padding-bottom: calc(clamp(24px, 5vw, 64px) + 124px); } [data-era="folklore"][data-fidelity-band="whisper"] .ew-hero:has(.ew-hero__stage),
-  [data-fidelity-band="whisper"] [data-era="folklore"] .ew-hero:has(.ew-hero__stage),
-  [data-era="folklore"][data-fidelity-band="standard"] .ew-hero:has(.ew-hero__stage),
-  [data-fidelity-band="standard"] [data-era="folklore"] .ew-hero:has(.ew-hero__stage),
-  [data-era="folklore"][data-fidelity-band="default"] .ew-hero:has(.ew-hero__stage),
-  [data-fidelity-band="default"] [data-era="folklore"] .ew-hero:has(.ew-hero__stage),
-  [data-era="folklore"][data-fidelity-band="signature"] .ew-hero:has(.ew-hero__stage),
-  [data-fidelity-band="signature"] [data-era="folklore"] .ew-hero:has(.ew-hero__stage) { padding-bottom: 24px; } }
+  @media (max-width: 620px) { [data-era="folklore"] .ew-hero:has(.ew-hero__stage) .ew-hero__content { max-width: 100%; } [data-era="folklore"] .ew-hero__stage { inset: auto 0 0; width: 100%; height: 124px; } [data-era="folklore"] .ew-hero:has(.ew-hero__stage) { padding-bottom: calc(clamp(24px, 5vw, 64px) + 124px); } [data-era="folklore"]:is([data-fidelity-band="whisper"], [data-fidelity-band="standard"], [data-fidelity-band="default"], [data-fidelity-band="signature"]) .ew-hero:has(.ew-hero__stage),
+  :is([data-fidelity-band="whisper"], [data-fidelity-band="standard"], [data-fidelity-band="default"], [data-fidelity-band="signature"]) [data-era="folklore"] .ew-hero:has(.ew-hero__stage) { padding-bottom: 24px; } }
   @media (forced-colors: active) { [data-era="folklore"] .ew-hero__stage { display: none; } [data-era="folklore"] .ew-ornament-divider[data-variant="ornament"] { background-image: none; } }
-  [data-era="folklore"][data-dialect="woodland"] { --ew-expansion-art: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20320%20160%22%3E%3Ccircle%20cx%3D%22195%22%20cy%3D%2243%22%20r%3D%2227%22%20fill%3D%22%23f0d5a1%22%2F%3E%3Cpath%20fill%3D%22%2340515a%22%20d%3D%22M0%20116L38%2060L60%20105L104%2036L138%20102L167%2064L202%20111L249%2043L282%2097L320%2068V160H0Z%22%2F%3E%3Cpath%20fill%3D%22%23718149%22%20d%3D%22M0%20160Q59%20104%20134%20135Q188%20151%20244%20121Q291%20111%20320%20131V160Z%22%2F%3E%3Cpath%20d%3D%22M24%20160L28%2025M28%2086L2%2056M28%2067L78%2026M289%20160L281%203M281%2067L319%2033M281%2094L238%2054%22%20stroke%3D%22%23a46542%22%20stroke-width%3D%228%22%20fill%3D%22none%22%2F%3E%3Cg%20fill%3D%22%23c38a42%22%3E%3Cpath%20d%3D%22M30%2045Q9%2017%2012%203Q34%209%2030%2045ZM45%2057Q52%2022%2078%2025Q75%2050%2045%2057ZM270%2060Q239%2045%20247%2027Q270%2032%20270%2060ZM284%2034Q303%204%20320%2012Q312%2037%20284%2034Z%22%2F%3E%3C%2Fg%3E%3Cg%20fill%3D%22%23f0d5a1%22%3E%3Ccircle%20cx%3D%2298%22%20cy%3D%2214%22%20r%3D%222%22%2F%3E%3Ccircle%20cx%3D%22135%22%20cy%3D%2235%22%20r%3D%222%22%2F%3E%3Ccircle%20cx%3D%22229%22%20cy%3D%2215%22%20r%3D%222%22%2F%3E%3Cpath%20d%3D%22M153%2012l2%205%205%202-5%202-2%205-2-5-5-2%205-2Z%22%2F%3E%3C%2Fg%3E%3Cpath%20d%3D%22M82%20160Q83%20123%2063%20108M80%20144L102%20126M111%20160Q109%20143%20128%20127M242%20160Q249%20138%20233%20121M245%20146L269%20131%22%20fill%3D%22none%22%20stroke%3D%22%23c7ad63%22%20stroke-width%3D%222%22%2F%3E%3C%2Fsvg%3E"); --ew-expansion-radius: 20px 14px 24px 15px; --ew-expansion-rule: 2px; --ew-structure-button-letter-spacing: 0; }
+  [data-era="folklore"][data-dialect="woodland"] { --ew-expansion-art: var(--ew-shared-svg-1); --ew-expansion-radius: 20px 14px 24px 15px; --ew-expansion-rule: 2px; --ew-structure-button-letter-spacing: 0; }
   [data-era="folklore"][data-dialect="cottage"] { --ew-expansion-art: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20320%20160%22%3E%3Cpath%20fill%3D%22%23a05b3c%22%20d%3D%22M44%20160Q51%2069%20100%2047Q73%20118%2062%20160ZM180%20160Q157%2091%20208%2067Q197%20112%20197%20160Z%22%2F%3E%3Cg%20fill%3D%22%23687947%22%3E%3Cpath%20d%3D%22M80%20115Q30%20106%2041%2068Q75%2065%2080%20115ZM86%2094Q108%2050%20134%2067Q133%2095%2086%2094ZM187%20119Q144%20106%20148%2079Q177%2074%20187%20119ZM196%20101Q224%2067%20255%2086Q246%20111%20196%20101Z%22%2F%3E%3C%2Fg%3E%3Cpath%20fill%3D%22%23c57b55%22%20d%3D%22M109%2054Q91%2024%20111%2019Q130%2014%20137%2039Q159%2024%20173%2044Q183%2064%20155%2073Q155%2098%20132%2095Q112%2091%20109%2054Z%22%2F%3E%3Cpath%20fill%3D%22%23d6b35c%22%20d%3D%22M130%2053Q143%2043%20151%2056Q154%2068%20140%2072Q127%2070%20130%2053Z%22%2F%3E%3C%2Fsvg%3E"); --ew-expansion-radius: 10px 22px 10px 22px; --ew-expansion-rule: 2px; --ew-structure-button-letter-spacing: .01em; }
   [data-era="folklore"][data-dialect="cottage"] { --ew-color-action-bg: #8b432d; --ew-color-action-fg: #fff9ed; --ew-color-track-on: #8b432d; --ew-color-action-hover: color-mix(in oklch, #8b432d 90%, var(--ew-color-bg-page)); }
   [data-era="folklore"][data-dialect="cottage"][data-mode="dark"] { --ew-color-action-bg: #f0b18d; --ew-color-action-fg: #302a25; --ew-color-track-on: #f0b18d; --ew-color-action-hover: color-mix(in oklch, #f0b18d 90%, var(--ew-color-bg-page)); }
@@ -326,9 +294,9 @@
   [data-era="folklore"] .ew-hero { display: flex; flex-direction: column; align-items: stretch; justify-content: flex-start; min-height: 0; padding: 0; }
   [data-era="folklore"] .ew-hero__stage { position: relative; inset: auto; width: 100%; height: 0; }
   [data-era="folklore"] .ew-hero__content, [data-era="folklore"] .ew-hero:has(.ew-hero__stage) .ew-hero__content { max-width: 40rem; padding: clamp(20px, 4vw, 48px); }
-  [data-era="folklore"]:not([data-fidelity-band="whisper"]):not([data-fidelity-band="standard"]):not([data-fidelity-band="default"]):not([data-fidelity-band="signature"]):not([data-fidelity-band="whisper"] *):not([data-fidelity-band="standard"] *):not([data-fidelity-band="default"] *):not([data-fidelity-band="signature"] *) .ew-hero__stage,
+  [data-era="folklore"]:not(:is([data-fidelity-band="whisper"], [data-fidelity-band="standard"], [data-fidelity-band="default"], [data-fidelity-band="signature"])):not(:is([data-fidelity-band="whisper"], [data-fidelity-band="standard"], [data-fidelity-band="default"], [data-fidelity-band="signature"]) *) .ew-hero__stage,
   [data-fidelity-band="costume"] [data-era="folklore"] .ew-hero__stage { height: 220px; background-color: var(--ew-print-ink); background-position: center 18%; background-size: cover; }
-  @media (max-width: 620px) { [data-era="folklore"] .ew-hero__stage { position: relative; inset: auto; width: 100%; height: 0; } [data-era="folklore"] .ew-hero:has(.ew-hero__stage) { padding-bottom: 0; } [data-era="folklore"]:not([data-fidelity-band="whisper"]):not([data-fidelity-band="standard"]):not([data-fidelity-band="default"]):not([data-fidelity-band="signature"]):not([data-fidelity-band="whisper"] *):not([data-fidelity-band="standard"] *):not([data-fidelity-band="default"] *):not([data-fidelity-band="signature"] *) .ew-hero__stage,
+  @media (max-width: 620px) { [data-era="folklore"] .ew-hero__stage { position: relative; inset: auto; width: 100%; height: 0; } [data-era="folklore"] .ew-hero:has(.ew-hero__stage) { padding-bottom: 0; } [data-era="folklore"]:not(:is([data-fidelity-band="whisper"], [data-fidelity-band="standard"], [data-fidelity-band="default"], [data-fidelity-band="signature"])):not(:is([data-fidelity-band="whisper"], [data-fidelity-band="standard"], [data-fidelity-band="default"], [data-fidelity-band="signature"]) *) .ew-hero__stage,
   [data-fidelity-band="costume"] [data-era="folklore"] .ew-hero__stage { height: 148px; background-position: center 30%; } }
 
 }

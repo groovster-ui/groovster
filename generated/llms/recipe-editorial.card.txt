@@ -3,7 +3,7 @@ GENERATED FILE — do not edit. Source: spec/recipes/. Run: pnpm gen
 # Editorial publication (editorial)
 A reading-first publication. Display type carries the issue; body copy stays quiet and long enough to read.
 Category: Magazine, journal, or essay-led publication
-Eras: swiss, deco, neutral. Also: groovy, mcm-atomic, memphis, neon, bauhaus, art-nouveau, folklore, nordic, arts-and-crafts, victorian, constructivist. Avoid: none.
+Eras: swiss, deco, neutral. Also: groovy, mcm-atomic, memphis, neon, bauhaus, art-nouveau, folklore, nordic, arts-and-crafts, victorian, constructivist, de-stijl. Avoid: none.
 Fidelity: page costume; forms standard; data whisper. Costume masthead. Keep essay and newsletter controls off display faces.
 Sections: masthead, story, departments, newsletter. Optional: archive.
 Components: link, button, card, tabs, text-field, checkbox, alert, ornament-divider, avatar, breadcrumb. Optional: textarea.

@@ -16,12 +16,6 @@
     .ew-split, .ew-split:has(.ew-split__separator) { grid-template-columns: minmax(0, 1fr); }
     .ew-split__separator { display: none; }
   }
-  /* spec variant variant=default */
-  .ew-split[data-variant="default"] { --ew-spec-variant-variant: default; }
-  .ew-split:not([data-variant]) { --ew-spec-variant-variant: default; }
-  .ew-split[data-size="sm"] { --ew-spec-size: sm; }
-  .ew-split[data-size="md"] { --ew-spec-size: md; }
-  .ew-split:not([data-size]) { --ew-spec-size: md; }
   @media (prefers-reduced-motion: reduce) {
     .ew-split, .ew-split *, .ew-split *::before, .ew-split *::after {
       transition: none !important;

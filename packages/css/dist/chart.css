@@ -127,24 +127,6 @@
     .ew-chart__gauge-track, .ew-chart__grid, .ew-chart__axis { stroke: GrayText; }
     .ew-chart__tick, .ew-chart__label, .ew-chart__value, .ew-chart__title { color: CanvasText; fill: CanvasText; }
   }
-  /* spec variant variant=line */
-  .ew-chart[data-variant="line"] { --ew-spec-variant-variant: line; }
-  /* spec variant variant=area */
-  .ew-chart[data-variant="area"] { --ew-spec-variant-variant: area; }
-  /* spec variant variant=bar */
-  .ew-chart[data-variant="bar"] { --ew-spec-variant-variant: bar; }
-  /* spec variant variant=bar-horizontal */
-  .ew-chart[data-variant="bar-horizontal"] { --ew-spec-variant-variant: bar-horizontal; }
-  /* spec variant variant=sparkline */
-  .ew-chart[data-variant="sparkline"] { --ew-spec-variant-variant: sparkline; }
-  /* spec variant variant=donut */
-  .ew-chart[data-variant="donut"] { --ew-spec-variant-variant: donut; }
-  /* spec variant variant=gauge */
-  .ew-chart[data-variant="gauge"] { --ew-spec-variant-variant: gauge; }
-  .ew-chart:not([data-variant]) { --ew-spec-variant-variant: line; }
-  .ew-chart[data-size="sm"] { --ew-spec-size: sm; }
-  .ew-chart[data-size="md"] { --ew-spec-size: md; }
-  .ew-chart:not([data-size]) { --ew-spec-size: md; }
   @media (prefers-reduced-motion: reduce) {
     .ew-chart, .ew-chart *, .ew-chart *::before, .ew-chart *::after {
       transition: none !important;

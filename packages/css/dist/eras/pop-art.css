@@ -209,14 +209,8 @@
     --ew-structure-slider-thumb-size: 22px;
     --ew-structure-slider-track-radius: 0px;
   }
-  [data-era="pop-art"][data-fidelity-band="whisper"],
-  [data-fidelity-band="whisper"] [data-era="pop-art"],
-  [data-era="pop-art"][data-fidelity-band="standard"],
-  [data-fidelity-band="standard"] [data-era="pop-art"],
-  [data-era="pop-art"][data-fidelity-band="default"],
-  [data-fidelity-band="default"] [data-era="pop-art"],
-  [data-era="pop-art"][data-fidelity-band="signature"],
-  [data-fidelity-band="signature"] [data-era="pop-art"] {
+  [data-era="pop-art"]:is([data-fidelity-band="whisper"], [data-fidelity-band="standard"], [data-fidelity-band="default"], [data-fidelity-band="signature"]),
+  :is([data-fidelity-band="whisper"], [data-fidelity-band="standard"], [data-fidelity-band="default"], [data-fidelity-band="signature"]) [data-era="pop-art"] {
     --ew-structure-card-ornament-opacity: 0;
     --ew-structure-button-clip: none;
     --ew-structure-card-clip: none;
@@ -226,7 +220,7 @@
 }
 @layer decorators {
 
-  [data-era="pop-art"] :is(.ew-badge, .ew-chip, .ew-nav-rail__item, .ew-pagination__page, .ew-segmented__item, .ew-search, .ew-table, .ew-list-item, .ew-toolbar, .ew-stat, .ew-meter, .ew-empty-state, .ew-code, .ew-media-card, .ew-split, .ew-sheet, .ew-shelf) {
+  [data-era="pop-art"] :is(.ew-badge, .ew-chip, .ew-nav-rail__item, .ew-pagination__page, .ew-segmented__item, .ew-search, .ew-table, .ew-list-item, .ew-toolbar, .ew-stat, .ew-meter, .ew-empty-state, .ew-code, .ew-media-card, .ew-split, .ew-sheet, .ew-shelf, .ew-accordion, .ew-tree, .ew-combobox, .ew-number-field, .ew-stepper, .ew-file-drop, .ew-timeline, .ew-progress) {
     font-family: var(--ew-font-body, system-ui, sans-serif);
   }
   [data-era="pop-art"] .ew-table { border-collapse: collapse; }
@@ -238,7 +232,8 @@
   [data-era="pop-art"] .ew-code, [data-era="pop-art"] .ew-code code { font-family: var(--ew-font-mono, ui-monospace, monospace); }
   [data-era="pop-art"] .ew-skeleton { background: color-mix(in oklch, var(--ew-color-fg-muted) 18%, var(--ew-color-bg-surface)); }
   [data-era="pop-art"] .ew-empty-state { border: 1px dashed var(--ew-color-border-subtle); }
-  [data-era="pop-art"] .ew-meter__bar { border-radius: 0; }
+  [data-era="pop-art"] .ew-meter__bar, [data-era="pop-art"] .ew-progress__bar { border-radius: 0; }
+  [data-era="pop-art"] .ew-tree [aria-selected="true"], [data-era="pop-art"] .ew-stepper__step[aria-current="step"] { font-weight: 700; }
 
 
   [data-era="pop-art"] {
