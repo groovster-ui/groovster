@@ -66,6 +66,10 @@ for (const file of ORDER) {
     }
     code = code.replace('/* @ew-dates */', dates);
   }
+  if (code.includes('/* @ew-keyboard */')) {
+    const keyboard = fs.readFileSync(path.join(srcDir, 'keyboard.mjs'), 'utf8').replace(/^export /gm, '').trim();
+    code = code.replace('/* @ew-keyboard */', keyboard);
+  }
   if (IMPORT_RE.test(code)) {
     console.error(`Source ${file} contains module imports — forbidden for publish path`);
     process.exit(1);

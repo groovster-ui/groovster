@@ -1,3 +1,4 @@
+/* global moveIndex */
 /**
  * <ew-menu> — light-DOM Menu Button (WAI-ARIA APG).
  * Public classes: ew-menu*. No dependencies. No imports. Zag.js: not used.
@@ -5,6 +6,7 @@
  * Typeahead jumps to matching menuitems.
  */
 (() => {
+  /* @ew-keyboard */
   const TAG = 'ew-menu';
   if (customElements.get(TAG)) return;
   let uid = 0;
@@ -49,7 +51,7 @@
     }
     get #items() {
       return [...(this.#panel?.querySelectorAll('[role="menuitem"]') || [])].filter(
-        (i) => i.getAttribute('aria-disabled') !== 'true'
+        (i) => !i.disabled && i.getAttribute('aria-disabled') !== 'true'
       );
     }
 
@@ -107,18 +109,10 @@
       const item = e.target.closest('[role="menuitem"]');
       if (!item) return;
       const i = items.indexOf(item);
-      if (e.key === 'ArrowDown') {
+      const next = moveIndex(e.key, i, items.length, 'ArrowUp', 'ArrowDown');
+      if (next !== -1) {
         e.preventDefault();
-        items[(i + 1) % items.length]?.focus();
-      } else if (e.key === 'ArrowUp') {
-        e.preventDefault();
-        items[(i - 1 + items.length) % items.length]?.focus();
-      } else if (e.key === 'Home') {
-        e.preventDefault();
-        items[0]?.focus();
-      } else if (e.key === 'End') {
-        e.preventDefault();
-        items[items.length - 1]?.focus();
+        items[next]?.focus();
       } else if (e.key === 'Enter' || e.key === ' ') {
         e.preventDefault();
         this.#activate(item);
@@ -156,6 +150,7 @@
     }
 
     #activate(item) {
+      if (!this.#items.includes(item)) return;
       this.dispatchEvent(
         new CustomEvent('ew-menu-select', {
           bubbles: true,
