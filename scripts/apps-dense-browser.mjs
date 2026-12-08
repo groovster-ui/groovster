@@ -54,6 +54,7 @@ try {
             if (document.documentElement.scrollWidth > view + 1) {
               found.push(`scroll ${document.documentElement.scrollWidth}`);
             }
+            for (const image of document.images) if (image.complete && !image.naturalWidth) found.push(`broken image ${image.getAttribute('src')}`);
             const themeBar = document.querySelector('.dense-switch');
             if (themeBar && themeBar.getBoundingClientRect().height > 96) found.push('appearance controls too tall');
             const dash = document.querySelector('.dash');
