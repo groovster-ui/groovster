@@ -57,7 +57,7 @@
     "requiredAttributes": ["aria-label"],
     "optionalAttributes": ["aria-expanded", "aria-selected", "aria-labelledby"],
     "notes": [
-      "Parents use aria-expanded. Point aria-labelledby at the label so the name excludes child text."
+      "Parents use aria-expanded. Prefer aria-label on parents and aria-hidden on the visible label so child names stay out of the parent name."
     ]
   },
   "keyboard": [
@@ -70,9 +70,9 @@
   "slots": [
     { "name": "default", "kind": "content", "description": "Tree items." }
   ],
-  "canonicalHtml": "<div class=\"ew-tree\" role=\"tree\" aria-label=\"Organization\"><div class=\"ew-tree__item\" role=\"treeitem\" aria-expanded=\"true\" aria-selected=\"false\" aria-labelledby=\"org\"><span class=\"ew-tree__label\" id=\"org\">Acme</span><div class=\"ew-tree__group\" role=\"group\"><div class=\"ew-tree__item\" role=\"treeitem\" aria-selected=\"true\">Studio</div></div></div></div>",
+  "canonicalHtml": "<div class=\"ew-tree\" role=\"tree\" aria-label=\"Organization\"><div class=\"ew-tree__item\" role=\"treeitem\" aria-expanded=\"true\" aria-selected=\"false\" aria-label=\"Acme\"><span class=\"ew-tree__label\" aria-hidden=\"true\">Acme</span><div class=\"ew-tree__group\" role=\"group\"><div class=\"ew-tree__item\" role=\"treeitem\" aria-selected=\"true\">Studio</div></div></div></div>",
   "imports": ["@groovster/css/tree.css", "@groovster/css/eras/<era>.css"],
-  "do": ["Load era-elements.js and use ew-tree for keyboard navigation."],
+  "do": ["Load era-elements.js and use ew-tree for keyboard navigation.", "Name parents with aria-label and hide the visible label so child names stay out of the parent name."],
   "dont": ["Do not build a tree from nested buttons without treeitem roles."],
   "tokenDeps": ["color.fg.*", "color.bg.*", "color.action.*", "type.body"]
 }

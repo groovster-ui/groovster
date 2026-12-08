@@ -9,19 +9,43 @@
 
   class EwNumberField extends HTMLElement {
     #input = null;
+    #bound = false;
+    #mo = null;
 
     connectedCallback() {
       this.classList.add('ew-number-field');
-      this.#input = this.querySelector('input[type="number"]');
-      if (!this.#input) return;
-      this.addEventListener('click', this.#onClick);
-      this.#input.addEventListener('input', this.#sync);
-      this.#sync();
+      this.#upgrade();
+      this.#mo?.disconnect();
+      this.#mo = new MutationObserver(() => this.#upgrade());
+      this.#mo.observe(this, { childList: true, subtree: true });
     }
 
     disconnectedCallback() {
+      this.#mo?.disconnect();
+      this.#mo = null;
+      this.#teardown();
+    }
+
+    #teardown() {
       this.removeEventListener('click', this.#onClick);
       this.#input?.removeEventListener('input', this.#sync);
+      this.#bound = false;
+      this.#input = null;
+    }
+
+    #upgrade() {
+      const input = this.querySelector('input[type="number"]');
+      if (!input) return;
+      if (this.#bound && this.#input === input) {
+        this.#sync();
+        return;
+      }
+      this.#teardown();
+      this.#input = input;
+      this.addEventListener('click', this.#onClick);
+      this.#input.addEventListener('input', this.#sync);
+      this.#bound = true;
+      this.#sync();
     }
 
     #onClick = (event) => {

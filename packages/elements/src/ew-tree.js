@@ -8,15 +8,22 @@
   if (customElements.get(TAG)) return;
 
   class EwTree extends HTMLElement {
+    #mo = null;
+
     connectedCallback() {
       this.classList.add('ew-tree');
       if (!this.getAttribute('role')) this.setAttribute('role', 'tree');
       this.addEventListener('click', this.#onClick);
       this.addEventListener('keydown', this.#onKey);
       this.#sync();
+      this.#mo?.disconnect();
+      this.#mo = new MutationObserver(() => this.#sync());
+      this.#mo.observe(this, { childList: true, subtree: true });
     }
 
     disconnectedCallback() {
+      this.#mo?.disconnect();
+      this.#mo = null;
       this.removeEventListener('click', this.#onClick);
       this.removeEventListener('keydown', this.#onKey);
     }

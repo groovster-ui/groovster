@@ -1638,15 +1638,22 @@
   if (customElements.get(TAG)) return;
 
   class EwTree extends HTMLElement {
+    #mo = null;
+
     connectedCallback() {
       this.classList.add('ew-tree');
       if (!this.getAttribute('role')) this.setAttribute('role', 'tree');
       this.addEventListener('click', this.#onClick);
       this.addEventListener('keydown', this.#onKey);
       this.#sync();
+      this.#mo?.disconnect();
+      this.#mo = new MutationObserver(() => this.#sync());
+      this.#mo.observe(this, { childList: true, subtree: true });
     }
 
     disconnectedCallback() {
+      this.#mo?.disconnect();
+      this.#mo = null;
       this.removeEventListener('click', this.#onClick);
       this.removeEventListener('keydown', this.#onKey);
     }
@@ -1769,15 +1776,48 @@
     #input = null;
     #list = null;
     #active = -1;
+    #bound = false;
+    #committing = false;
+    #mo = null;
     #onDoc = (event) => {
       if (!this.contains(event.target)) this.#close(false);
     };
 
     connectedCallback() {
       this.classList.add('ew-combobox');
-      this.#input = this.querySelector('.ew-combobox__control, input');
-      this.#list = this.querySelector('.ew-combobox__list, [role="listbox"]');
-      if (!this.#input || !this.#list) return;
+      this.#upgrade();
+      this.#mo?.disconnect();
+      this.#mo = new MutationObserver(() => this.#upgrade());
+      this.#mo.observe(this, { childList: true, subtree: true });
+    }
+
+    disconnectedCallback() {
+      this.#mo?.disconnect();
+      this.#mo = null;
+      this.#teardown();
+    }
+
+    #teardown() {
+      this.#input?.removeEventListener('input', this.#onInput);
+      this.#input?.removeEventListener('keydown', this.#onKey);
+      this.#list?.removeEventListener('pointerdown', this.#onPick);
+      document.removeEventListener('pointerdown', this.#onDoc, true);
+      this.#bound = false;
+      this.#input = null;
+      this.#list = null;
+    }
+
+    #upgrade() {
+      const input = this.querySelector('.ew-combobox__control, input');
+      const list = this.querySelector('.ew-combobox__list, [role="listbox"]');
+      if (!input || !list) return;
+      if (this.#bound && this.#input === input && this.#list === list) {
+        this.#ensureOptions();
+        return;
+      }
+      this.#teardown();
+      this.#input = input;
+      this.#list = list;
       if (!this.#list.id) this.#list.id = `${TAG}-${++uid}`;
       this.#input.setAttribute('role', 'combobox');
       this.#input.setAttribute('aria-autocomplete', 'list');
@@ -1786,21 +1826,19 @@
       if (!this.#input.hasAttribute('autocomplete')) this.#input.setAttribute('autocomplete', 'off');
       this.#list.setAttribute('role', 'listbox');
       this.#list.hidden = true;
-      this.#options().forEach((option, index) => {
-        option.setAttribute('role', 'option');
-        if (!option.id) option.id = `${this.#list.id}-opt-${index}`;
-      });
+      this.#ensureOptions();
       this.#input.addEventListener('input', this.#onInput);
       this.#input.addEventListener('keydown', this.#onKey);
       this.#list.addEventListener('pointerdown', this.#onPick);
       document.addEventListener('pointerdown', this.#onDoc, true);
+      this.#bound = true;
     }
 
-    disconnectedCallback() {
-      this.#input?.removeEventListener('input', this.#onInput);
-      this.#input?.removeEventListener('keydown', this.#onKey);
-      this.#list?.removeEventListener('pointerdown', this.#onPick);
-      document.removeEventListener('pointerdown', this.#onDoc, true);
+    #ensureOptions() {
+      this.#options().forEach((option, index) => {
+        option.setAttribute('role', 'option');
+        if (!option.id) option.id = `${this.#list.id}-opt-${index}`;
+      });
     }
 
     #options() {
@@ -1850,15 +1888,19 @@
 
     #commit(option) {
       if (!option || !this.#input) return;
+      this.#committing = true;
       this.#input.value = option.textContent.trim();
       this.#close(true);
       this.#input.dispatchEvent(new Event('input', { bubbles: true }));
       this.#input.dispatchEvent(new Event('change', { bubbles: true }));
       this.dispatchEvent(new CustomEvent('ew-commit', { bubbles: true, detail: { value: this.#input.value } }));
+      this.#committing = false;
+      this.#close(true);
       this.#input.focus();
     }
 
     #onInput = () => {
+      if (this.#committing) return;
       const matches = this.#matches();
       this.#open(matches);
       if (matches.length) this.#setActive(0);
@@ -1908,19 +1950,43 @@
 
   class EwNumberField extends HTMLElement {
     #input = null;
+    #bound = false;
+    #mo = null;
 
     connectedCallback() {
       this.classList.add('ew-number-field');
-      this.#input = this.querySelector('input[type="number"]');
-      if (!this.#input) return;
-      this.addEventListener('click', this.#onClick);
-      this.#input.addEventListener('input', this.#sync);
-      this.#sync();
+      this.#upgrade();
+      this.#mo?.disconnect();
+      this.#mo = new MutationObserver(() => this.#upgrade());
+      this.#mo.observe(this, { childList: true, subtree: true });
     }
 
     disconnectedCallback() {
+      this.#mo?.disconnect();
+      this.#mo = null;
+      this.#teardown();
+    }
+
+    #teardown() {
       this.removeEventListener('click', this.#onClick);
       this.#input?.removeEventListener('input', this.#sync);
+      this.#bound = false;
+      this.#input = null;
+    }
+
+    #upgrade() {
+      const input = this.querySelector('input[type="number"]');
+      if (!input) return;
+      if (this.#bound && this.#input === input) {
+        this.#sync();
+        return;
+      }
+      this.#teardown();
+      this.#input = input;
+      this.addEventListener('click', this.#onClick);
+      this.#input.addEventListener('input', this.#sync);
+      this.#bound = true;
+      this.#sync();
     }
 
     #onClick = (event) => {
@@ -1965,25 +2031,51 @@
   class EwFileDrop extends HTMLElement {
     #input = null;
     #list = null;
+    #bound = false;
+    #mo = null;
 
     connectedCallback() {
       this.classList.add('ew-file-drop');
-      this.#input = this.querySelector('input[type="file"]');
-      this.#list = this.querySelector('.ew-file-drop__files');
-      if (!this.#input) return;
-      this.#input.addEventListener('change', this.#render);
-      this.addEventListener('dragenter', this.#over);
-      this.addEventListener('dragover', this.#over);
-      this.addEventListener('dragleave', this.#leave);
-      this.addEventListener('drop', this.#drop);
+      this.#upgrade();
+      this.#mo?.disconnect();
+      this.#mo = new MutationObserver(() => this.#upgrade());
+      this.#mo.observe(this, { childList: true, subtree: true });
     }
 
     disconnectedCallback() {
+      this.#mo?.disconnect();
+      this.#mo = null;
+      this.#teardown();
+    }
+
+    #teardown() {
       this.#input?.removeEventListener('change', this.#render);
       this.removeEventListener('dragenter', this.#over);
       this.removeEventListener('dragover', this.#over);
       this.removeEventListener('dragleave', this.#leave);
       this.removeEventListener('drop', this.#drop);
+      this.#bound = false;
+      this.#input = null;
+      this.#list = null;
+    }
+
+    #upgrade() {
+      const input = this.querySelector('input[type="file"]');
+      const list = this.querySelector('.ew-file-drop__files');
+      if (!input) return;
+      if (this.#bound && this.#input === input) {
+        this.#list = list;
+        return;
+      }
+      this.#teardown();
+      this.#input = input;
+      this.#list = list;
+      this.#input.addEventListener('change', this.#render);
+      this.addEventListener('dragenter', this.#over);
+      this.addEventListener('dragover', this.#over);
+      this.addEventListener('dragleave', this.#leave);
+      this.addEventListener('drop', this.#drop);
+      this.#bound = true;
     }
 
     #over = (event) => {
@@ -2034,11 +2126,37 @@
   class EwSplit extends HTMLElement {
     #separator = null;
     #dragging = false;
+    #bound = false;
+    #mo = null;
 
     connectedCallback() {
       this.classList.add('ew-split');
-      this.#separator = this.querySelector('.ew-split__separator');
-      if (!this.#separator) return;
+      this.#upgrade();
+      this.#mo?.disconnect();
+      this.#mo = new MutationObserver(() => this.#upgrade());
+      this.#mo.observe(this, { childList: true, subtree: true });
+    }
+
+    disconnectedCallback() {
+      this.#mo?.disconnect();
+      this.#mo = null;
+      this.#teardown();
+    }
+
+    #teardown() {
+      this.#separator?.removeEventListener('pointerdown', this.#down);
+      this.#separator?.removeEventListener('keydown', this.#key);
+      this.#release();
+      this.#bound = false;
+      this.#separator = null;
+    }
+
+    #upgrade() {
+      const separator = this.querySelector('.ew-split__separator');
+      if (!separator) return;
+      if (this.#bound && this.#separator === separator) return;
+      this.#teardown();
+      this.#separator = separator;
       if (!this.#separator.getAttribute('role')) this.#separator.setAttribute('role', 'separator');
       if (!this.#separator.hasAttribute('tabindex')) this.#separator.tabIndex = 0;
       if (!this.#separator.getAttribute('aria-orientation')) {
@@ -2050,12 +2168,7 @@
       this.#apply(Number(this.#separator.getAttribute('aria-valuenow')));
       this.#separator.addEventListener('pointerdown', this.#down);
       this.#separator.addEventListener('keydown', this.#key);
-    }
-
-    disconnectedCallback() {
-      this.#separator?.removeEventListener('pointerdown', this.#down);
-      this.#separator?.removeEventListener('keydown', this.#key);
-      this.#release();
+      this.#bound = true;
     }
 
     #min() {

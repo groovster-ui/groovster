@@ -9,25 +9,51 @@
   class EwFileDrop extends HTMLElement {
     #input = null;
     #list = null;
+    #bound = false;
+    #mo = null;
 
     connectedCallback() {
       this.classList.add('ew-file-drop');
-      this.#input = this.querySelector('input[type="file"]');
-      this.#list = this.querySelector('.ew-file-drop__files');
-      if (!this.#input) return;
-      this.#input.addEventListener('change', this.#render);
-      this.addEventListener('dragenter', this.#over);
-      this.addEventListener('dragover', this.#over);
-      this.addEventListener('dragleave', this.#leave);
-      this.addEventListener('drop', this.#drop);
+      this.#upgrade();
+      this.#mo?.disconnect();
+      this.#mo = new MutationObserver(() => this.#upgrade());
+      this.#mo.observe(this, { childList: true, subtree: true });
     }
 
     disconnectedCallback() {
+      this.#mo?.disconnect();
+      this.#mo = null;
+      this.#teardown();
+    }
+
+    #teardown() {
       this.#input?.removeEventListener('change', this.#render);
       this.removeEventListener('dragenter', this.#over);
       this.removeEventListener('dragover', this.#over);
       this.removeEventListener('dragleave', this.#leave);
       this.removeEventListener('drop', this.#drop);
+      this.#bound = false;
+      this.#input = null;
+      this.#list = null;
+    }
+
+    #upgrade() {
+      const input = this.querySelector('input[type="file"]');
+      const list = this.querySelector('.ew-file-drop__files');
+      if (!input) return;
+      if (this.#bound && this.#input === input) {
+        this.#list = list;
+        return;
+      }
+      this.#teardown();
+      this.#input = input;
+      this.#list = list;
+      this.#input.addEventListener('change', this.#render);
+      this.addEventListener('dragenter', this.#over);
+      this.addEventListener('dragover', this.#over);
+      this.addEventListener('dragleave', this.#leave);
+      this.addEventListener('drop', this.#drop);
+      this.#bound = true;
     }
 
     #over = (event) => {

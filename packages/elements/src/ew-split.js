@@ -9,11 +9,37 @@
   class EwSplit extends HTMLElement {
     #separator = null;
     #dragging = false;
+    #bound = false;
+    #mo = null;
 
     connectedCallback() {
       this.classList.add('ew-split');
-      this.#separator = this.querySelector('.ew-split__separator');
-      if (!this.#separator) return;
+      this.#upgrade();
+      this.#mo?.disconnect();
+      this.#mo = new MutationObserver(() => this.#upgrade());
+      this.#mo.observe(this, { childList: true, subtree: true });
+    }
+
+    disconnectedCallback() {
+      this.#mo?.disconnect();
+      this.#mo = null;
+      this.#teardown();
+    }
+
+    #teardown() {
+      this.#separator?.removeEventListener('pointerdown', this.#down);
+      this.#separator?.removeEventListener('keydown', this.#key);
+      this.#release();
+      this.#bound = false;
+      this.#separator = null;
+    }
+
+    #upgrade() {
+      const separator = this.querySelector('.ew-split__separator');
+      if (!separator) return;
+      if (this.#bound && this.#separator === separator) return;
+      this.#teardown();
+      this.#separator = separator;
       if (!this.#separator.getAttribute('role')) this.#separator.setAttribute('role', 'separator');
       if (!this.#separator.hasAttribute('tabindex')) this.#separator.tabIndex = 0;
       if (!this.#separator.getAttribute('aria-orientation')) {
@@ -25,12 +51,7 @@
       this.#apply(Number(this.#separator.getAttribute('aria-valuenow')));
       this.#separator.addEventListener('pointerdown', this.#down);
       this.#separator.addEventListener('keydown', this.#key);
-    }
-
-    disconnectedCallback() {
-      this.#separator?.removeEventListener('pointerdown', this.#down);
-      this.#separator?.removeEventListener('keydown', this.#key);
-      this.#release();
+      this.#bound = true;
     }
 
     #min() {

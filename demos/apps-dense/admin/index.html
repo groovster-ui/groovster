@@ -35,9 +35,15 @@
   </header>
   <div class="admin">
     <nav class="ew-nav-rail" aria-label="Directory sections">
-      <a class="ew-nav-rail__item" href="#people" aria-current="page"><span class="ew-nav-rail__label">People</span></a>
-      <a class="ew-nav-rail__item" href="#activity"><span class="ew-nav-rail__label">Activity</span></a>
-      <a class="ew-nav-rail__item" href="#settings"><span class="ew-nav-rail__label">Settings</span></a>
+      <details class="ew-nav-rail__group" open>
+        <summary>Workspace</summary>
+        <a class="ew-nav-rail__item" href="#people" aria-current="page"><span class="ew-nav-rail__label">People</span></a>
+        <a class="ew-nav-rail__item" href="#activity"><span class="ew-nav-rail__label">Activity</span></a>
+      </details>
+      <details class="ew-nav-rail__group" open>
+        <summary>Configure</summary>
+        <a class="ew-nav-rail__item" href="#settings"><span class="ew-nav-rail__label">Settings</span></a>
+      </details>
     </nav>
     <main id="content" class="admin-main">
       <section class="admin-panel" data-panel="people" aria-labelledby="people-title">
@@ -46,14 +52,9 @@
           <div class="ew-split__side">
             <ew-tree class="ew-tree" role="tree" aria-label="Departments" id="dept-tree">
               <div class="ew-tree__item" role="treeitem" data-dept="" aria-selected="true">All</div>
-              <div class="ew-tree__item" role="treeitem" aria-expanded="true" aria-selected="false" aria-labelledby="dept-org">
-                <span class="ew-tree__label" id="dept-org">Organization</span>
-                <div class="ew-tree__group" role="group">
-                  <div class="ew-tree__item" role="treeitem" data-dept="Studio" aria-selected="false">Studio</div>
-                  <div class="ew-tree__item" role="treeitem" data-dept="Field" aria-selected="false">Field</div>
-                  <div class="ew-tree__item" role="treeitem" data-dept="Ops" aria-selected="false">Ops</div>
-                </div>
-              </div>
+              <div class="ew-tree__item" role="treeitem" data-dept="Studio" aria-selected="false">Studio</div>
+              <div class="ew-tree__item" role="treeitem" data-dept="Field" aria-selected="false">Field</div>
+              <div class="ew-tree__item" role="treeitem" data-dept="Ops" aria-selected="false">Ops</div>
             </ew-tree>
           </div>
           <div class="ew-split__separator" role="separator" aria-orientation="vertical" aria-label="Resize departments" tabindex="0" aria-valuemin="20" aria-valuemax="70" aria-valuenow="28"></div>
