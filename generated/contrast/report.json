@@ -143,6 +143,19 @@
       },
       "pass": true
     },
+    "pop-art": {
+      "modes": {
+        "light": {
+          "pass": true,
+          "issues": []
+        },
+        "dark": {
+          "pass": true,
+          "issues": []
+        }
+      },
+      "pass": true
+    },
     "swiss": {
       "modes": {
         "light": {

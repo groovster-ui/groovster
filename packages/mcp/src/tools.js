@@ -264,6 +264,7 @@ export function recommendTool({ description } = {}) {
     { test: /(cottagecore|folklore cottage)/, era: 'folklore', fidelityBand: 'standard', dialect: 'cottage' },
     { test: /(traditional folk|folklore traditional)/, era: 'folklore', fidelityBand: 'standard', dialect: 'traditional' },
     { test: /(folklore)/, era: 'folklore', fidelityBand: 'standard', dialect: null },
+    { test: /(pop[ -]?art|ben-?day|halftone|newsprint|comic print)/, era: 'pop-art', fidelityBand: 'standard', dialect: null },
     { test: /(organic mid.century|atomic organic)/, era: 'mcm-atomic', fidelityBand: 'standard', dialect: 'organic' },
     { test: /(riviera|vintage travel poster)/, era: 'deco', fidelityBand: 'standard', dialect: 'riviera' },
     { test: /(liquid psychedelic|groovy liquid|psychedelic marbling)/, era: 'groovy', fidelityBand: 'standard', dialect: 'liquid' },

@@ -1,4 +1,5 @@
 import { muteBandSel, bandSel } from './band.js';
+import { popArtDecoratorCss } from './pop-art-decorators.js';
 
 /* Original, self-contained print motifs. Deliberately not copies of reference artwork. */
 const svg = (body) => 'url("data:image/svg+xml,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 160">'+body+'</svg>') + '")';
@@ -168,5 +169,6 @@ export function additionalEraCss(id) {
       + '  '+s+' .ew-table { box-shadow: none; }\n'
       + '  '+muted(id,'new-wave',' .ew-hero__stage')+' { background: none; }\n';
   }
+  if (id === 'pop-art') return popArtDecoratorCss();
   return '';
 }

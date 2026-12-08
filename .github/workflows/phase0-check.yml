@@ -90,6 +90,10 @@ jobs:
         timeout-minutes: 5
         run: node scripts/groovy-browser.mjs
 
+      - name: Verify Pop Art reference sites
+        timeout-minutes: 15
+        run: node scripts/pop-art-browser.mjs
+
       - name: Unit tests
         timeout-minutes: 10
         run: pnpm test:unit

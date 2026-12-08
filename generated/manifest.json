@@ -60,6 +60,7 @@
     "neon",
     "neutral",
     "nordic",
+    "pop-art",
     "swiss"
   ],
   "recipes": [
@@ -145,6 +146,7 @@
     "generated/llms/era-neon.card.txt",
     "generated/llms/era-neutral.card.txt",
     "generated/llms/era-nordic.card.txt",
+    "generated/llms/era-pop-art.card.txt",
     "generated/llms/era-swiss.card.txt",
     "generated/llms/filter-group.md",
     "generated/llms/icon-button.md",
@@ -277,6 +279,7 @@
     "packages/css/dist/eras/neon.css",
     "packages/css/dist/eras/neutral.css",
     "packages/css/dist/eras/nordic.css",
+    "packages/css/dist/eras/pop-art.css",
     "packages/css/dist/eras/swiss.css",
     "packages/css/dist/filter-group.css",
     "packages/css/dist/fonts/ArchivoBlack-Regular.woff2",
@@ -436,6 +439,8 @@
     "packages/mcp/data/eras/neon/era.spec.json",
     "packages/mcp/data/eras/neutral/era.spec.json",
     "packages/mcp/data/eras/nordic/era.spec.json",
+    "packages/mcp/data/eras/pop-art/era.spec.json",
+    "packages/mcp/data/eras/pop-art/print.spec.json",
     "packages/mcp/data/eras/swiss/era.spec.json",
     "packages/mcp/data/llms/recipe-chat.card.txt",
     "packages/mcp/data/llms/recipe-commerce.card.txt",
@@ -479,6 +484,8 @@
     "packages/mcp/data/tokens/tier1/neutral.light.tokens.json",
     "packages/mcp/data/tokens/tier1/nordic.dark.tokens.json",
     "packages/mcp/data/tokens/tier1/nordic.light.tokens.json",
+    "packages/mcp/data/tokens/tier1/pop-art.dark.tokens.json",
+    "packages/mcp/data/tokens/tier1/pop-art.light.tokens.json",
     "packages/mcp/data/tokens/tier1/swiss.dark.tokens.json",
     "packages/mcp/data/tokens/tier1/swiss.light.tokens.json",
     "packages/mcp/data/tokens/tier2/art-nouveau.dark.tokens.json",
@@ -503,6 +510,8 @@
     "packages/mcp/data/tokens/tier2/neutral.light.tokens.json",
     "packages/mcp/data/tokens/tier2/nordic.dark.tokens.json",
     "packages/mcp/data/tokens/tier2/nordic.light.tokens.json",
+    "packages/mcp/data/tokens/tier2/pop-art.dark.tokens.json",
+    "packages/mcp/data/tokens/tier2/pop-art.light.tokens.json",
     "packages/mcp/data/tokens/tier2/swiss.dark.tokens.json",
     "packages/mcp/data/tokens/tier2/swiss.light.tokens.json",
     "packages/mcp/data/tokens/tier3/components.shared.tokens.json",
@@ -579,6 +588,8 @@
     "packages/tokens/dist/tier1/neutral.light.tokens.json",
     "packages/tokens/dist/tier1/nordic.dark.tokens.json",
     "packages/tokens/dist/tier1/nordic.light.tokens.json",
+    "packages/tokens/dist/tier1/pop-art.dark.tokens.json",
+    "packages/tokens/dist/tier1/pop-art.light.tokens.json",
     "packages/tokens/dist/tier1/swiss.dark.tokens.json",
     "packages/tokens/dist/tier1/swiss.light.tokens.json",
     "packages/tokens/dist/tier2/art-nouveau.dark.tokens.json",
@@ -603,6 +614,8 @@
     "packages/tokens/dist/tier2/neutral.light.tokens.json",
     "packages/tokens/dist/tier2/nordic.dark.tokens.json",
     "packages/tokens/dist/tier2/nordic.light.tokens.json",
+    "packages/tokens/dist/tier2/pop-art.dark.tokens.json",
+    "packages/tokens/dist/tier2/pop-art.light.tokens.json",
     "packages/tokens/dist/tier2/swiss.dark.tokens.json",
     "packages/tokens/dist/tier2/swiss.light.tokens.json",
     "packages/tokens/dist/tier3/components.shared.tokens.json",
@@ -1153,12 +1166,16 @@
         "chars": 597,
         "budget": "mcp.eraCard"
       },
+      "mcp.eraCard:pop-art": {
+        "chars": 656,
+        "budget": "mcp.eraCard"
+      },
       "mcp.eraCard:swiss": {
         "chars": 439,
         "budget": "mcp.eraCard"
       },
       "llms.index": {
-        "chars": 3753,
+        "chars": 3845,
         "budget": "llms.index"
       },
       "llms.recipeCard:chat": {
@@ -1166,11 +1183,11 @@
         "budget": "llms.recipeCard"
       },
       "llms.recipeCard:commerce": {
-        "chars": 2018,
+        "chars": 2027,
         "budget": "llms.recipeCard"
       },
       "llms.recipeCard:dashboard": {
-        "chars": 2092,
+        "chars": 2101,
         "budget": "llms.recipeCard"
       },
       "llms.recipeCard:editorial": {
@@ -1178,7 +1195,7 @@
         "budget": "llms.recipeCard"
       },
       "llms.recipeCard:event": {
-        "chars": 2103,
+        "chars": 2112,
         "budget": "llms.recipeCard"
       },
       "llms.recipeCard:hospitality": {
@@ -1198,7 +1215,7 @@
         "budget": "llms.recipeCard"
       },
       "llms.recipeCard:streaming": {
-        "chars": 1526,
+        "chars": 1535,
         "budget": "llms.recipeCard"
       }
     }

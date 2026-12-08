@@ -12,7 +12,7 @@ Use existing `data-era` for a family and `data-dialect` for an optional variant.
 | groovy | liquid |
 | memphis | new-wave |
 
-New Wave is provisionally a Memphis dialect for compatibility with the current flat catalog; it is historically a sibling postmodern movement, not a subset of Memphis. Revisit if a general Postmodern family is introduced. Heritage commercial branding and architectural editorial illustration remain experimental directions, not shipped eras. Reference photographs inspired the design grammar; no artwork is copied.
+New Wave is provisionally a Memphis dialect for compatibility with the current flat catalog; it is historically a sibling postmodern movement, not a subset of Memphis. Revisit if a general Postmodern family is introduced. Architectural editorial illustration remains experimental. Pop Art ships as its own era; see docs/pop-art-grammar.md. Reference photographs inspired the design grammar; no artwork is copied.
 
 Example: `<div class="ew-root" data-era="nordic" data-dialect="botanical-pop" data-fidelity-band="standard" data-mode="light">`.
 

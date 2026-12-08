@@ -21,6 +21,7 @@ Load only needed sections; avoid full-library context.
 - neon: 80s synthwave: perspective grid, striped sunset sun, chrome type, neon tubes.
 - neutral: Quiet modern system skin — the default before personality.
 - nordic: Scandinavian Modern: bold botanical silhouettes, tactile matte color and functional simplicity.
+- pop-art: 1960s commercial pop print: process color, halftone screens, and heavy keylines.
 - swiss: Swiss: asymmetric typographic grids, objective clarity, measured red accents.
 
 ## Fidelity & ornament

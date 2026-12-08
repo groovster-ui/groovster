@@ -16,7 +16,7 @@ export function appEraCss(eraId) {
   ${e} .ew-code, ${e} .ew-code code { font-family: var(--ew-font-mono, ui-monospace, monospace); }
   ${e} .ew-skeleton { background: color-mix(in oklch, var(--ew-color-fg-muted) 18%, var(--ew-color-bg-surface)); }
   ${e} .ew-empty-state { border: 1px dashed var(--ew-color-border-subtle); }
-  ${e} .ew-meter__bar { border-radius: 999px; }`;
+  ${e} .ew-meter__bar { border-radius: ${eraId === 'pop-art' ? '0' : '999px'}; }`;
   const look = {
     deco: `
   ${e} :is(.ew-chip, .ew-badge, .ew-segmented, .ew-search, .ew-code) { border-radius: 0; }
