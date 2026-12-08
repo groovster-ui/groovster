@@ -93,7 +93,6 @@
     --ew-color-track-off: color-mix(in oklch, var(--ew-color-panel) 90%, var(--ew-color-brass) 10%);
     --ew-color-track-on: var(--ew-color-accent-solid);
     --ew-color-danger-bg: var(--ew-color-danger-solid);
-    --ew-color-danger-fg: var(--ew-color-danger-fg);
     --ew-elevation-1: 0px 2px 0px 0px color-mix(in oklch, var(--ew-color-brassDeep) 35%, transparent);
     --ew-elevation-2: 0px 4px 0px 0px color-mix(in oklch, var(--ew-color-ink) 25%, transparent), 0px 8px 0px 0px color-mix(in oklch, var(--ew-color-brassDeep) 20%, transparent);
     --ew-elevation-dialog: 0px 12px 0px 0px color-mix(in oklch, var(--ew-color-ink) 35%, transparent);
@@ -161,7 +160,6 @@
     --ew-color-track-off: color-mix(in oklch, var(--ew-color-panel) 90%, var(--ew-color-brass) 10%);
     --ew-color-track-on: var(--ew-color-accent-solid);
     --ew-color-danger-bg: var(--ew-color-danger-solid);
-    --ew-color-danger-fg: var(--ew-color-danger-fg);
     --ew-elevation-1: 0px 2px 0px 0px color-mix(in oklch, var(--ew-color-brass) 40%, transparent);
     --ew-elevation-2: 0px 4px 0px 0px color-mix(in oklch, var(--ew-color-paper) 55%, transparent), 0px 8px 0px 0px color-mix(in oklch, var(--ew-color-brassDeep) 30%, transparent);
     --ew-elevation-dialog: 0px 12px 0px 0px color-mix(in oklch, var(--ew-color-paper) 65%, transparent);
@@ -528,6 +526,8 @@
     position: relative;
     clip-path: none;
     overflow: visible;
+    min-width: 0;
+    max-width: 100%;
     border: 1px solid var(--ew-color-gold);
     background-color: var(--ew-color-bg-surface);
     background-image: var(--ew-deco-corners);
@@ -537,7 +537,7 @@
     box-shadow:
       inset 0 1px 0 color-mix(in srgb, var(--ew-color-champagne, #E6D4AE) 24%, transparent),
       0 4px 0 0 color-mix(in srgb, var(--ew-color-brassDeep) 46%, transparent);
-    padding: 22px;
+    padding: var(--ew-card-pad, 22px);
   }
   [data-era="deco"] .ew-card[data-variant="raised"] {
     background-color: var(--ew-color-bg-elevated);
@@ -629,7 +629,7 @@
     text-transform: uppercase;
     letter-spacing: 0.11em;
     font-weight: 600;
-    font-family: var(--ew-font-body);
+    font-family: var(--ew-font-display);
     clip-path: none;
     border-style: solid;
     box-shadow:
@@ -1024,6 +1024,15 @@
     box-shadow: none;
     background-image: none;
   }
+  [data-era="deco"][data-fidelity-band="whisper"] .ew-ornament-divider,
+  [data-fidelity-band="whisper"] [data-era="deco"] .ew-ornament-divider {
+    display: block;
+    height: 1px;
+    margin: 24px auto;
+    max-width: 680px;
+    background: var(--ew-color-gold, var(--ew-color-border-strong));
+    opacity: 1;
+  }
 
   @media (max-width: 640px) {
     [data-era="deco"] .ew-hero { min-height: 0; padding: 28px 14px 36px; }
@@ -1045,7 +1054,7 @@
     [data-era="deco"] .ew-section-heading::before,
     [data-era="deco"] .ew-section-heading::after { width: 26px; }
     [data-era="deco"] .ew-button { letter-spacing: 0.08em; }
-    [data-era="deco"] .ew-card { padding: 16px; }
+    [data-era="deco"] .ew-card { padding: var(--ew-card-pad, 16px); }
     [data-era="deco"] .ew-card__header h2,
     [data-era="deco"] .ew-card__header h3 { letter-spacing: 0.08em; }
     [data-era="deco"] .ew-tabs [role="tab"],
@@ -1074,5 +1083,42 @@
     [data-era="deco"] .ew-card__header::after,
     [data-era="deco"] .ew-tier-card::before { display: none; }
   }
+
+
+  [data-era="deco"] :is(.ew-badge, .ew-chip, .ew-nav-rail__item, .ew-pagination__page, .ew-segmented__item, .ew-search, .ew-table, .ew-list-item, .ew-toolbar, .ew-stat, .ew-meter, .ew-empty-state, .ew-code, .ew-media-card, .ew-split, .ew-sheet, .ew-shelf, .ew-accordion, .ew-tree, .ew-combobox, .ew-number-field, .ew-stepper, .ew-file-drop, .ew-timeline, .ew-progress) {
+    font-family: var(--ew-font-body, system-ui, sans-serif);
+  }
+  [data-era="deco"] .ew-table { border-collapse: collapse; }
+  [data-era="deco"] .ew-table tbody tr:nth-child(even) { background: color-mix(in oklch, var(--ew-color-fg-default) 5%, transparent); }
+  [data-era="deco"] .ew-list-item + .ew-list-item { border-top: 1px solid var(--ew-color-border-subtle); }
+  [data-era="deco"] .ew-nav-rail__item[aria-current="page"], [data-era="deco"] .ew-list-item[aria-current="true"] { font-weight: 700; box-shadow: inset 3px 0 0 var(--ew-color-action-bg); }
+  [data-era="deco"] .ew-pagination__page[aria-current="page"] { font-weight: 700; box-shadow: inset 0 -2px 0 var(--ew-color-action-bg); }
+  [data-era="deco"] .ew-stat { background: var(--ew-color-bg-surface); padding: var(--ew-card-pad, 12px); }
+  [data-era="deco"] .ew-code, [data-era="deco"] .ew-code code { font-family: var(--ew-font-mono, ui-monospace, monospace); }
+  [data-era="deco"] .ew-skeleton { background: color-mix(in oklch, var(--ew-color-fg-muted) 18%, var(--ew-color-bg-surface)); }
+  [data-era="deco"] .ew-empty-state { border: 1px dashed var(--ew-color-border-subtle); }
+  [data-era="deco"] .ew-meter__bar, [data-era="deco"] .ew-progress__bar { border-radius: 999px; }
+  [data-era="deco"] .ew-tree [aria-selected="true"], [data-era="deco"] .ew-stepper__step[aria-current="step"] { font-weight: 700; }
+
+  [data-era="deco"] :is(.ew-chip, .ew-badge, .ew-segmented, .ew-search, .ew-code) { border-radius: 0; }
+  [data-era="deco"]:not([data-density="compact"]) :is(.ew-toolbar, .ew-search, .ew-code) { box-shadow: inset 0 -1px 0 var(--ew-color-gold, currentColor), inset 0 -4px 0 color-mix(in srgb, var(--ew-color-gold, currentColor) 35%, transparent); }
+  [data-era="deco"] :is(.ew-stat__value, .ew-price) { color: var(--ew-color-brassDeep, #5C4510); font-variant-numeric: tabular-nums; }
+  [data-era="deco"][data-mode="dark"] :is(.ew-stat__value, .ew-price) { color: var(--ew-color-gold, #E6C56A); }
+  [data-era="deco"]:not([data-density="compact"]) .ew-table th { letter-spacing: 0.08em; text-transform: uppercase; font-size: 0.75rem; }
+  [data-era="deco"][data-dialect="riviera"] { --ew-color-action-bg: #245c85; --ew-color-action-fg: #fff5df; --ew-color-track-on: #245c85; --ew-color-action-hover: color-mix(in oklch, #245c85 90%, var(--ew-color-bg-page)); }
+  [data-era="deco"][data-dialect="riviera"][data-mode="dark"] { --ew-color-action-bg: #f2ca73; --ew-color-action-fg: #223a4b; --ew-color-track-on: #f2ca73; --ew-color-action-hover: color-mix(in oklch, #f2ca73 90%, var(--ew-color-bg-page)); }
+  [data-era="deco"][data-dialect="riviera"] .ew-hero__backdrop { background: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20320%20160%22%3E%3Cpath%20fill%3D%22%23326a95%22%20d%3D%22M0%200H320V160H0Z%22%2F%3E%3Cpath%20fill%3D%22%23285545%22%20d%3D%22M0%2091Q70%2010%20156%2062Q238%208%20320%2063V160H0Z%22%2F%3E%3Cpath%20fill%3D%22%23e5b54d%22%20d%3D%22M84%2044H162V115H84Z%22%2F%3E%3Cpath%20fill%3D%22%23c67954%22%20d%3D%22M162%2059H222V115H162Z%22%2F%3E%3Cg%20fill%3D%22%23385969%22%3E%3Cpath%20d%3D%22M95%2061h10v16H95zM119%2061h10v16h-10zM143%2061h10v16h-10zM95%2088h10v17H95zM119%2088h10v17h-10zM143%2088h10v17h-10zM175%2076h12v22h-12zM201%2076h12v22h-12z%22%2F%3E%3C%2Fg%3E%3Cpath%20fill%3D%22%23226c9a%22%20d%3D%22M0%20121H320V160H0Z%22%2F%3E%3Cpath%20fill%3D%22%23fff3d3%22%20d%3D%22M254%2056L254%20139L309%20139Z%22%2F%3E%3Cpath%20fill%3D%22%23b63e32%22%20d%3D%22M239%20141H316L303%20151H255Z%22%2F%3E%3C%2Fsvg%3E") right center / min(58%, 560px) auto no-repeat; }
+  [data-era="deco"][data-dialect="riviera"] .ew-hero__fan { display: none; }
+  [data-era="deco"][data-dialect="riviera"] :is(.ew-card,.ew-dialog,.ew-media-card) { border-radius: 4px; }
+  [data-era="deco"][data-dialect="riviera"] .ew-card__header { border-block-end: 3px double var(--ew-color-border-strong); }
+  [data-era="deco"][data-dialect="riviera"] .ew-table th { letter-spacing: .08em; }
+  [data-era="deco"][data-fidelity-band="whisper"][data-dialect="riviera"] .ew-hero__backdrop,
+  [data-fidelity-band="whisper"] [data-era="deco"][data-dialect="riviera"] .ew-hero__backdrop,
+  [data-era="deco"][data-fidelity-band="standard"][data-dialect="riviera"] .ew-hero__backdrop,
+  [data-fidelity-band="standard"] [data-era="deco"][data-dialect="riviera"] .ew-hero__backdrop,
+  [data-era="deco"][data-fidelity-band="default"][data-dialect="riviera"] .ew-hero__backdrop,
+  [data-fidelity-band="default"] [data-era="deco"][data-dialect="riviera"] .ew-hero__backdrop,
+  [data-era="deco"][data-fidelity-band="signature"][data-dialect="riviera"] .ew-hero__backdrop,
+  [data-fidelity-band="signature"] [data-era="deco"][data-dialect="riviera"] .ew-hero__backdrop { background: none; }
 
 }

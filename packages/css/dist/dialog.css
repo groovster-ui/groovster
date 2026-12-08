@@ -29,20 +29,22 @@
     top: 12px;
     inset-inline-end: 12px;
   }
-  .ew-dialog[data-size="sm"] { max-width: 320px; }
-  .ew-dialog[data-size="lg"] { max-width: 560px; }
+  .ew-dialog--sm, .ew-dialog[data-size="sm"] { max-width: min(320px, calc(100vw - 32px)); }
+  .ew-dialog--md, .ew-dialog[data-size="md"] { max-width: min(420px, calc(100vw - 32px)); }
+  .ew-dialog--lg, .ew-dialog[data-size="lg"] { max-width: min(720px, calc(100vw - 32px)); }
+  @media (max-width: 600px) {
+    .ew-dialog--fullscreen-mobile, .ew-dialog[data-size="fullscreen-mobile"] {
+      width: 100%;
+      max-width: 100%;
+      max-height: min(92vh, 100%);
+      margin: auto 0 0;
+      border-end-start-radius: 0;
+      border-end-end-radius: 0;
+    }
+  }
   @media (prefers-reduced-motion: reduce) {
     .ew-dialog, .ew-dialog::backdrop { transition: none; }
   }
-  /* spec variant variant=modal */
-  .ew-dialog[data-variant="modal"] { --ew-spec-variant-variant: modal; }
-  /* spec variant variant=sheet */
-  .ew-dialog[data-variant="sheet"] { --ew-spec-variant-variant: sheet; }
-  .ew-dialog:not([data-variant]) { --ew-spec-variant-variant: modal; }
-  .ew-dialog[data-size="sm"] { --ew-spec-size: sm; }
-  .ew-dialog[data-size="md"] { --ew-spec-size: md; }
-  .ew-dialog[data-size="lg"] { --ew-spec-size: lg; }
-  .ew-dialog:not([data-size]) { --ew-spec-size: md; }
   @media (prefers-reduced-motion: reduce) {
     .ew-dialog, .ew-dialog *, .ew-dialog *::before, .ew-dialog *::after {
       transition: none !important;

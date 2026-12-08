@@ -24,7 +24,11 @@ import { modernistDecoratorCss } from './modernist-decorators.js';
 import { nouveauDecoratorCss } from './nouveau-decorators.js';
 import { memphisDecoratorCss } from './memphis-decorators.js';
 import { groovyDecoratorCss } from './groovy-decorators.js';
+import { appEraCss } from './app-era.js';
 import { loadRecipes, recipeIndexLines, writeRecipeDocs } from './recipes.js';
+import { destijlDecoratorCss } from './destijl-decorators.js';
+import { additionalEraCss } from './additional-era-decorators.js';
+import { craftsDecoratorCss } from './crafts-decorators.js';
 import { loadEraCatalog } from './era-catalog.js';
 import { matrixDocument } from '../../../tests/a11y/matrix-html.mjs';
 
@@ -209,6 +213,41 @@ ${bandTokenCss()}
     }
   }
 
+  .ew-truncate,
+  .ew-card__title--truncate,
+  .ew-list-item__primary,
+  .ew-media-card__title.ew-truncate {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    overflow-wrap: normal;
+    min-width: 0;
+    max-width: 100%;
+  }
+  .ew-clamp-2, .ew-clamp-3, .ew-product-card__title {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    overflow-wrap: anywhere;
+    min-width: 0;
+    max-width: 100%;
+  }
+  .ew-clamp-2, .ew-product-card__title { -webkit-line-clamp: 2; line-clamp: 2; }
+  .ew-product-card__title {
+    font-family: var(--ew-font-body, system-ui, sans-serif);
+    text-transform: none;
+    letter-spacing: normal;
+    font-size: 0.95rem;
+    line-height: 1.3;
+    font-weight: 600;
+    max-height: 2.6em;
+  }
+  .ew-clamp-3 { -webkit-line-clamp: 3; line-clamp: 3; }
+
+  /* Component display values live in a later cascade layer than the user-agent
+     [hidden] rule, so display:grid kept filtered cards and empty states visible. */
+  .ew-root [hidden]:not([hidden="until-found"]) { display: none !important; }
+
   @media (prefers-reduced-motion: reduce) {
     .ew-root *, .ew-root *::before, .ew-root *::after {
       animation-duration: 0.01ms !important;
@@ -305,6 +344,14 @@ function structureVars(structure) {
   return lines;
 }
 
+/** Drop `--token: var(--token)` cycles. Tier-2 `color.danger.fg` aliases the tier-1 name and would erase the literal. */
+function withoutSelfReference(vars) {
+  return vars.filter((line) => {
+    const match = line.match(/--([a-z0-9-]+):\s*var\(--([a-z0-9-]+)\)\s*;/i);
+    return !(match && match[1] === match[2]);
+  });
+}
+
 function tokenFileFor(era, tierDir, mode) {
   const match = era.tokenFiles.find(
     (f) => f.includes(`/${tierDir}/`) && f.includes(`.${mode}.`)
@@ -315,6 +362,49 @@ function tokenFileFor(era, tierDir, mode) {
   return path.join(REPO_ROOT, ...match.split('/'));
 }
 
+/** Declare a repeated data-URI once on the era root. Selective era files keep the art. */
+function shareRepeatedSvg(css, eraId) {
+  const needle = 'url("data:image/svg+xml,';
+  const found = [];
+  let cursor = 0;
+  while (cursor < css.length) {
+    const at = css.indexOf(needle, cursor);
+    if (at < 0) break;
+    const end = css.indexOf('")', at + needle.length);
+    if (end < 0) break;
+    found.push(css.slice(at, end + 2));
+    cursor = end + 2;
+  }
+  const counts = new Map();
+  for (const url of found) counts.set(url, (counts.get(url) || 0) + 1);
+  const repeated = [...counts.entries()]
+    .filter(([url, count]) => count >= 2 && url.length > 180)
+    .sort((a, b) => b[0].length - a[0].length);
+  if (!repeated.length) return css;
+  let next = css;
+  const decls = [];
+  repeated.forEach(([url], index) => {
+    const name = `--ew-shared-svg-${index + 1}`;
+    next = next.replaceAll(url, `var(${name})`);
+    decls.push(`  ${name}: ${url};`);
+  });
+  const block = `/* Repeated SVG ornaments, declared once and inherited. */\n[data-era="${eraId}"] {\n${decls.join('\n')}\n}\n`;
+  const layerAt = next.indexOf('@layer');
+  if (layerAt < 0) return block + next;
+  return `${next.slice(0, layerAt)}${block}${next.slice(layerAt)}`;
+}
+
+/** Identical @font-face rules survive era concatenation. Keep the first of each. */
+function dedupeExactFontFaces(css) {
+  const seen = new Set();
+  return css.replace(/@font-face\s*\{[^}]*\}/g, (block) => {
+    const key = block.replace(/\s+/g, ' ').trim();
+    if (seen.has(key)) return '';
+    seen.add(key);
+    return block;
+  });
+}
+
 function genEraCss(era) {
   const faces = fontFaceBlock(era);
   const blocks = [HEADER];
@@ -323,7 +413,7 @@ function genEraCss(era) {
   for (const mode of era.modes) {
     const t1 = readJson(tokenFileFor(era, 'tier1', mode));
     const t2 = readJson(tokenFileFor(era, 'tier2', mode));
-    const vars = [...flattenTokens(t1), ...flattenTokens(t2)];
+    const vars = withoutSelfReference([...flattenTokens(t1), ...flattenTokens(t2)]);
     // Neon defaults to dark (synthwave night) when data-mode is absent; other eras default to light.
     const defaultMode = era.id === 'neon' ? 'dark' : 'light';
     const selector =
@@ -394,7 +484,8 @@ function genEraCss(era) {
     border-radius: var(--ew-structure-tooltip-radius, 6px);
     box-shadow: var(--ew-structure-tooltip-shadow, none);
   }
-  [data-era="neutral"] .ew-slider__control {
+  [data-era="neutral"] .ew-slider__control::-webkit-slider-runnable-track,
+  [data-era="neutral"] .ew-slider__control::-moz-range-track {
     height: var(--ew-structure-slider-track-height, 6px);
   }
   /* Off-state switch: knob + track edge ≥3:1 against the card surface */
@@ -410,8 +501,12 @@ function genEraCss(era) {
   } else if (era.id === 'groovy') {
     blocks.push(groovyDecoratorCss());
   }
+  blocks.push(appEraCss(era.id));
+  blocks.push(additionalEraCss(era.id));
+  if (era.id === 'de-stijl') blocks.push(destijlDecoratorCss());
+  if (era.id === 'arts-and-crafts') blocks.push(craftsDecoratorCss());
   blocks.push(`}`);
-  return blocks.join('\n') + '\n';
+  return shareRepeatedSvg(blocks.join('\n') + '\n', era.id);
 }
 
 function genDocsStub(comp) {
@@ -487,7 +582,7 @@ function genLlmsIndex(components, eras, recipes = []) {
     '',
     '## Quick start',
     '- CSS: @groovster/css/era-widgets.css',
-    '- MCP: list_eras | get_component | validate | recommend',
+    '- MCP: recommend | get_component | list_components | validate. list_eras and find_recipe are optional.',
     '- Rules: generated/rules/era-widgets.mdc',
     '',
     '## Eras (cards: generated/llms/era-<id>.card.txt)',
@@ -497,8 +592,8 @@ function genLlmsIndex(components, eras, recipes = []) {
     '- Bands: `whisper|standard|costume` (costume default; `default`/`signature` → standard).',
     '- Costume heroes use `.ew-hero__stage` and `.ew-hero__panel`; see era cards.',
     '',
-    '## Components (one file each)',
-    ...components.map((c) => `- ${c.id}: generated/llms/${c.id}.md`),
+    '## Components (files: generated/llms/<id>.md)',
+    `${components.map((c) => c.id).join(', ')}.`,
     '',
     ...recipeIndexLines(recipes),
     '## Rules',
@@ -597,7 +692,10 @@ export function generateAll() {
   }
   const bundlePath = path.join(GEN_CSS, 'era-widgets.css');
   // Era CSS uses ../fonts/ (from dist/eras/); rewrite for dist/era-widgets.css.
-  const bundleCss = bundleParts.join('\n').replaceAll('url("../fonts/', 'url("./fonts/');
+  // Standalone era files keep their own @font-face so a selective import still loads its faces.
+  const bundleCss = dedupeExactFontFaces(
+    bundleParts.join('\n').replaceAll('url("../fonts/', 'url("./fonts/'),
+  );
   // Existing build-time esbuild removes repetition in the all-era delivery bundle.
   // Standalone era/component CSS files stay readable and are not minified here.
   const compactBundle = transformSync(bundleCss, { loader: 'css', minify: true, charset: 'utf8' }).code;
@@ -635,11 +733,11 @@ export function generateAll() {
   writeText(matrixPath, matrixDocument(REPO_ROOT));
   outputs.push(rel(outRoot, matrixPath));
 
+  const eraIds = JSON.stringify(eras.map((era) => era.id));
+  const eraPairs = JSON.stringify(eras.map((era) => [era.id, era.name]));
   const shellPath = path.join(getOutRoot(), 'demos/recipes/shared/shell.js');
   if (fs.existsSync(shellPath)) {
     const shell = fs.readFileSync(shellPath, 'utf8');
-    const eraIds = JSON.stringify(eras.map((era) => era.id));
-    const eraPairs = JSON.stringify(eras.map((era) => [era.id, era.name]));
     const eraBlock = /^ {2}const ERA_IDS = .*\n {2}const ERAS = .*$/m;
     if (!eraBlock.test(shell)) throw new Error('demos/recipes/shared/shell.js is missing the era catalog block');
     const nextShell = shell.replace(
@@ -647,6 +745,15 @@ export function generateAll() {
       `  const ERA_IDS = ${eraIds};\n  const ERAS = ${eraPairs};`,
     );
     if (nextShell !== shell) writeText(shellPath, nextShell);
+  }
+
+  const switchPath = path.join(getOutRoot(), 'demos/apps-dense/shared/switch.js');
+  if (fs.existsSync(switchPath)) {
+    const src = fs.readFileSync(switchPath, 'utf8');
+    const pattern = /^const ERAS = .*;$/m;
+    if (!pattern.test(src)) throw new Error('demos/apps-dense/shared/switch.js is missing the era catalog block');
+    const next = src.replace(pattern, `const ERAS = ${eraPairs};`);
+    if (next !== src) writeText(switchPath, next);
   }
 
   const elementsDist = path.join(outRoot, 'packages/elements/dist');

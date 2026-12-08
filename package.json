@@ -14,15 +14,21 @@
     "gen:check": "pnpm --filter @groovster/gen check",
     "validate": "pnpm --filter @groovster/gen validate",
     "smoke": "pnpm gen && echo 'Open demos/smoke/index.html (or serve demos/smoke)'",
+    "playground:catalog": "node scripts/playground-catalog.mjs",
+    "test:playground": "node scripts/playground-browser.mjs",
     "check": "pnpm validate && pnpm gen:check && pnpm contrast && pnpm no-imports",
     "lint": "eslint .",
     "eval": "pnpm --filter @groovster/eval eval",
     "eval:baseline": "pnpm --filter @groovster/eval baseline",
     "eval:sites": "pnpm --filter @groovster/eval websites",
-    "test:sites": "node scripts/recipes-browser.mjs",
+    "test:sites": "node scripts/test-sites.mjs",
+    "test:market": "node scripts/test-market.mjs",
+    "test:reference": "node scripts/test-reference-apps.mjs",
     "fidelity:density": "node scripts/fidelity-density.mjs",
     "skill:install": "node scripts/install-skill.mjs",
     "skill:verify": "node scripts/verify-skill-install.mjs",
+    "adopt": "node scripts/install-app.mjs",
+    "test:consumers": "node scripts/verify-consumers.mjs",
     "no-imports": "pnpm --filter @groovster/gen exec node src/cli.js no-imports",
     "contrast": "pnpm --filter @groovster/contrast contrast",
     "a11y": "pnpm --filter @groovster/a11y test",
@@ -41,19 +47,30 @@
     "mcp:smoke": "pnpm --filter @groovster/mcp smoke",
     "registry:serve": "python3 -m http.server 4174 --directory registry",
     "test:unit": "node --import tsx --test tests/unit/*.test.mjs",
-    "registry:e2e": "node scripts/registry-e2e.mjs"
+    "coverage:components": "node scripts/component-coverage.mjs",
+    "agent:bench": "node benchmarks/agent-efficiency/measure.mjs",
+    "registry:e2e": "node scripts/registry-e2e.mjs",
+    "test:destijl": "node --test tests/demos/destijl.test.mjs",
+    "perf": "node scripts/performance-metrics.mjs",
+    "perf:check": "node scripts/performance-metrics.mjs --check",
+    "perf:visual": "node scripts/visual-compare.mjs"
   },
   "license": "MIT",
   "devDependencies": {
     "@eslint/js": "^10.0.1",
     "esbuild": "^0.28.2",
-    "eslint": "^10.15.0",
-    "globals": "^17.14.0",
-    "playwright": "^1.49.1",
+    "eslint": "^10.16.0",
+    "globals": "^17.15.0",
+    "playwright": "^1.65.2",
     "react": "^19.0.0",
     "react-dom": "^19.0.0",
     "tsx": "^4.19.2",
-    "typescript-eslint": "^8.73.0",
+    "typescript-eslint": "^8.74.0",
     "typescript": "npm:@typescript/typescript6@^6.0.2"
+  },
+  "pnpm": {
+    "overrides": {
+      "cross-spawn@>=7.0.0 <7.1.1": "7.1.1"
+    }
   }
 }

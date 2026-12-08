@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Full screen · Groovster Playground</title>
+  <link rel="stylesheet" href="../packages/css/dist/era-widgets.css">
+  <link rel="stylesheet" href="./playground.css">
+  <script type="module" src="./playground.js"></script>
+</head>
+<body>
+  <div class="ew-root pg-app" data-era="swiss" data-mode="light" data-fidelity-band="whisper" data-page="frame">
+    <header class="pg-framebar">
+      <a class="ew-button" data-variant="secondary" id="pg-exit" href="./compare.html">Exit full screen</a>
+      <h1 id="pg-frame-title">Demonstration</h1>
+      <a class="ew-button" data-variant="ghost" id="pg-open" href="./">Open directly</a>
+      <button type="button" class="ew-button" data-variant="ghost" id="pg-mode" aria-pressed="false">Dark portal</button>
+      <p class="pg-meta" id="pg-meta">Deployment details load with the catalog.</p>
+      <div id="pg-update" class="pg-update" hidden>
+        <p>A newer deployment is available.</p>
+        <button type="button" class="ew-button" id="pg-refresh">Refresh</button>
+      </div>
+    </header>
+    <iframe id="pg-frame" title="Demonstration"></iframe>
+  </div>
+</body>
+</html>

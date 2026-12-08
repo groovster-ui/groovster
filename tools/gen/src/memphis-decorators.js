@@ -1,4 +1,4 @@
-import { bandSel, costumeSel, muteBandSel } from './band.js';
+import { costumeSel, muteBandSel, scopedBandGroup } from './band.js';
 
 /**
  * Memphis forms: enamel fills, a heavy keyline, and elementary shapes
@@ -19,12 +19,6 @@ export function memphisDecoratorCss() {
     const yellow = 'oklch(88% 0.16 100)';
     const blue = 'oklch(62% 0.15 255)';
     const pink = 'oklch(70% 0.17 350)';
-    let dots = '';
-    for (let y = 18; y < 640; y += 36) {
-      for (let x = 18; x < 640; x += 36) {
-        dots += `<circle cx='${x}' cy='${y}' r='3.4' fill='${dot}'/>`;
-      }
-    }
     const shapes = `
       <polygon points='70,36 176,36 176,150' fill='${red}'/>
       <rect x='220' y='78' width='72' height='72' fill='${yellow}'/>
@@ -33,7 +27,9 @@ export function memphisDecoratorCss() {
       <rect x='470' y='360' width='130' height='90' fill='${pink}'/>
       <polygon points='40,470 150,470 40,610' fill='${pink}'/>
       <rect x='330' y='540' width='36' height='36' fill='${yellow}'/>`;
-    const svg = `<svg xmlns='http://www.w3.org/2000/svg' width='640' height='640' viewBox='0 0 640 640'><g opacity='${dotOpacity}'>${dots}</g><g opacity='${shapeOpacity}'>${shapes}</g></svg>`;
+    // The dot field is a 36px grid (circle centers at 18, 54, …). One patterned
+    // circle paints the same dots as 324 separate circle elements.
+    const svg = `<svg xmlns='http://www.w3.org/2000/svg' width='640' height='640' viewBox='0 0 640 640'><defs><pattern id='ew-dots' width='36' height='36' patternUnits='userSpaceOnUse'><circle cx='18' cy='18' r='3.4' fill='${dot}'/></pattern></defs><rect width='640' height='640' fill='url(#ew-dots)' opacity='${dotOpacity}'/><g opacity='${shapeOpacity}'>${shapes}</g></svg>`;
     return `url("data:image/svg+xml,${encodeURIComponent(svg)}")`;
   };
   const squiggle = (ink) => {
@@ -46,13 +42,13 @@ export function memphisDecoratorCss() {
   const squiggleLight = squiggle('oklch(55% 0.14 255)');
   const squiggleDark = squiggle('oklch(78% 0.1 250)');
   const costumeDark = costumeSel('memphis').replaceAll('[data-era="memphis"]', '[data-era="memphis"][data-mode="dark"]');
-  const whisperFields = [
+  const whisperFields = scopedBandGroup('memphis', 'whisper', [
     ' .ew-text-field__control',
     ' .ew-textarea__control',
     ' .ew-select__trigger',
     ' .ew-select__control',
-  ].map((rest) => bandSel('memphis', 'whisper', rest)).join(',\n  ');
-  const whisperShadow = [
+  ]);
+  const whisperShadow = scopedBandGroup('memphis', 'whisper', [
     ' .ew-button',
     ' .ew-icon-button',
     ' .ew-checkbox__box',
@@ -67,20 +63,130 @@ export function memphisDecoratorCss() {
     ' .ew-card',
     ' .ew-alert',
     ' .ew-dialog',
-  ].map((rest) => bandSel('memphis', 'whisper', rest)).join(',\n  ');
+  ]);
 
   return `  [data-era="memphis"] {
     --ew-memphis-ink: oklch(18% 0.04 280);
   }
   ${costumeSel('memphis')} {
     background-color: var(--ew-color-bg-page);
-    background-image: ${groundLight};
-    background-repeat: repeat;
-    background-size: 640px 640px;
+    background-image: none;
   }
   ${costumeDark} {
     background-color: var(--ew-color-bg-page);
+    background-image: none;
+  }
+  [data-era="memphis"] .ew-hero {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    /* Stay inside a 900px and an 844px first viewport, including the recipe skin above the hero. */
+    min-height: clamp(280px, 42vh, 460px);
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    align-items: end;
+    padding: clamp(28px, 5vw, 72px);
+    background-color: var(--ew-color-bg-page);
+    background-image: ${groundLight};
+    background-size: 640px 640px;
+    border-block: 10px solid var(--ew-color-ink, var(--ew-memphis-ink));
+  }
+  [data-era="memphis"][data-mode="dark"] .ew-hero {
     background-image: ${groundDark};
+  }
+  [data-era="memphis"] .ew-hero__backdrop,
+  [data-era="memphis"] .ew-hero__stage {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+  }
+  [data-era="memphis"] .ew-hero__stage::before,
+  [data-era="memphis"] .ew-hero__stage::after,
+  [data-era="memphis"] .ew-hero::before,
+  [data-era="memphis"] .ew-hero::after {
+    content: "";
+    position: absolute;
+    pointer-events: none;
+  }
+  [data-era="memphis"] .ew-hero::before {
+    width: min(34%, 280px);
+    height: 42%;
+    right: 8%;
+    top: 14%;
+    background: var(--ew-color-yellow);
+    box-shadow: 16px 0 0 0 var(--ew-color-ink, var(--ew-memphis-ink));
+  }
+  [data-era="memphis"] .ew-hero::after {
+    width: min(18%, 140px);
+    height: min(18%, 140px);
+    right: 28%;
+    top: 8%;
+    border-radius: 50%;
+    background: var(--ew-color-blue);
+  }
+  [data-era="memphis"] .ew-hero__stage::before {
+    width: min(34%, 280px);
+    height: 14%;
+    right: 8%;
+    top: 56%;
+    background: var(--ew-color-pink);
+    box-shadow: 16px 0 0 0 var(--ew-color-ink, var(--ew-memphis-ink));
+  }
+  [data-era="memphis"] .ew-hero__stage::after {
+    left: 8%;
+    right: 8%;
+    bottom: 12%;
+    height: 18px;
+    background: ${squiggleLight} left center / 104px 28px repeat-x;
+  }
+  [data-era="memphis"][data-mode="dark"] .ew-hero__stage::after {
+    background-image: ${squiggleDark};
+  }
+  [data-era="memphis"] .ew-hero__panel,
+  [data-era="memphis"] .ew-hero__content {
+    position: relative;
+    z-index: 2;
+    width: max-content;
+    max-width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+    background: var(--ew-color-bg-page);
+    box-shadow: 0 0 0 8px var(--ew-color-bg-page);
+    padding: 12px 16px;
+  }
+  [data-era="memphis"] .ew-section-heading::after {
+    content: "";
+    display: block;
+    height: 12px;
+    margin-top: 8px;
+    background-image: ${squiggleLight};
+    background-repeat: repeat-x;
+    background-position: left center;
+    background-size: 104px 28px;
+    pointer-events: none;
+  }
+  [data-era="memphis"][data-mode="dark"] .ew-section-heading::after {
+    background-image: ${squiggleDark};
+  }
+  [data-era="memphis"] .ew-hero__title {
+    font-family: var(--ew-font-display);
+    font-size: clamp(3rem, 8vw, 7rem);
+    line-height: 0.9;
+    margin: 0;
+    max-width: 100%;
+    min-width: 0;
+    overflow-wrap: break-word;
+  }
+  [data-era="memphis"] .ew-ornament-divider {
+    height: 28px;
+    background-color: transparent;
+    background-image: ${squiggleLight};
+    background-repeat: repeat-x;
+    background-position: center;
+    background-size: 104px 28px;
+  }
+  [data-era="memphis"][data-mode="dark"] .ew-ornament-divider {
+    background-image: ${squiggleDark};
   }
   [data-era="memphis"] .ew-button,
   [data-era="memphis"] .ew-icon-button {
@@ -209,12 +315,26 @@ export function memphisDecoratorCss() {
   [data-era="memphis"] .ew-slider__control {
     -webkit-appearance: none;
     appearance: none;
-    height: 14px;
+    height: 28px;
     margin: 8px 0;
+    background: transparent;
+    border: 0;
+    border-radius: 0;
+    accent-color: var(--ew-color-blue);
+  }
+  [data-era="memphis"] .ew-slider__control::-webkit-slider-runnable-track {
+    box-sizing: border-box;
+    height: 14px;
     background: var(--ew-color-yellow);
     border: 3px solid var(--ew-color-ink);
     border-radius: 0;
-    accent-color: var(--ew-color-blue);
+  }
+  [data-era="memphis"] .ew-slider__control::-moz-range-track {
+    box-sizing: border-box;
+    height: 14px;
+    background: var(--ew-color-yellow);
+    border: 3px solid var(--ew-color-ink);
+    border-radius: 0;
   }
   /* WebKit and Firefox thumbs stay in separate rules. A grouped selector is dropped by the engine that does not know the other pseudo. */
   [data-era="memphis"] .ew-slider__control::-webkit-slider-thumb {
@@ -222,7 +342,7 @@ export function memphisDecoratorCss() {
     appearance: none;
     width: 30px;
     height: 26px;
-    margin-top: 0;
+    margin-top: -6px;
     border: 0;
     border-radius: 0;
     background-color: transparent;

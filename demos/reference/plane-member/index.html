@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en" data-era="de-stijl" data-mode="light" data-fidelity-band="costume" data-density="comfortable">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Plane &amp; Member — furniture</title>
+<link rel="stylesheet" href="../../../packages/css/dist/era-widgets.css">
+<link rel="stylesheet" href="../destijl.css">
+<script type="module" src="../../../packages/elements/dist/era-elements.js"></script>
+<script src="../destijl.js" defer></script>
+</head>
+<body>
+<a class="ew-link ds-skip" href="#main">Skip to the workshop</a>
+<header class="ds-mast">
+  <p class="ds-mark"><i aria-hidden="true"></i>Plane &amp; Member</p>
+  <nav class="ds-nav" aria-label="Shop">
+    <a class="ew-link" href="#pieces">Pieces</a>
+    <a class="ew-link" href="#hold">Hold</a>
+  </nav>
+  <div class="ds-controls">
+    <label>Mode<select data-mode-switch><option value="light">Light</option><option value="dark">Dark</option></select></label>
+    <label>Fidelity<select data-band-switch><option value="costume" selected>Costume</option><option value="standard">Standard</option><option value="whisper">Whisper</option></select></label>
+    <label>Density<select data-density-switch><option value="comfortable" selected>Comfortable</option><option value="compact">Compact</option></select></label>
+  </div>
+</header>
+<p class="ds-live" data-live aria-live="polite"></p>
+<main id="main">
+  <section class="ew-hero" aria-labelledby="hero-title">
+    <div class="ew-hero__backdrop" aria-hidden="true"></div>
+    <div class="ew-hero__panel">
+      <div class="ew-hero__content">
+        <p class="ew-script">Workshop, fictional</p>
+        <h1 id="hero-title" class="ew-hero__title">Plane and member</h1>
+        <p class="ew-hero__subtitle">Chairs and cabinets built as intersecting rectangles. Checkout is a demonstration. Nothing is charged.</p>
+        <p>Held: <strong data-cart>$0.00</strong></p>
+      </div>
+    </div>
+    <div class="ew-hero__stage" aria-hidden="true"></div>
+  </section>
+  <div class="ds-wrap ds-stack">
+    <div class="ew-toolbar" role="toolbar" aria-label="Workshop tools">
+      <label class="ew-search">Find<ew-search><input class="ew-search__control" type="search" data-filter aria-label="Find a piece"></ew-search></label>
+      <ew-segmented role="radiogroup" aria-label="Finish">
+        <button class="ew-segmented__item" type="button" role="radio" aria-checked="true">Oak</button>
+        <button class="ew-segmented__item" type="button" role="radio" aria-checked="false">Lacquer</button>
+      </ew-segmented>
+      <ew-menu class="ew-menu">
+        <button class="ew-menu__trigger ew-button" type="button" data-variant="ghost">Sort</button>
+        <div class="ew-menu__panel" role="menu">
+          <button role="menuitem" type="button">Member weight</button>
+          <button role="menuitem" type="button">Plane area</button>
+        </div>
+      </ew-menu>
+      <button class="ew-chip" type="button" aria-pressed="true">In the room</button>
+      <button class="ew-chip" type="button" aria-pressed="false">To order</button>
+    </div>
+    <section id="pieces">
+      <h2>Pieces</h2>
+      <div class="ds-shop">
+        <article class="ew-product-card" data-filterable>
+          <div class="ew-product-card__media" aria-hidden="true"></div>
+          <h3>Open armchair</h3>
+          <p class="ew-price">$640.00</p>
+          <p class="ew-rating"><span class="ew-rating__stars" aria-hidden="true"></span><span class="ew-rating__value">4 of 5</span></p>
+          <button class="ew-button" type="button" data-buy="640">Hold</button>
+        </article>
+        <article class="ew-product-card" data-filterable>
+          <div class="ew-product-card__media" aria-hidden="true"></div>
+          <h3>Side cabinet</h3>
+          <p class="ew-price">$890.00</p>
+          <p class="ew-rating"><span class="ew-rating__stars" aria-hidden="true"></span><span class="ew-rating__value">4 of 5</span></p>
+          <button class="ew-button" type="button" data-buy="890">Hold</button>
+        </article>
+        <article class="ew-product-card" data-filterable>
+          <div class="ew-product-card__media" aria-hidden="true"></div>
+          <h3>Low table</h3>
+          <p class="ew-price">$420.00</p>
+          <p class="ew-rating"><span class="ew-rating__stars" aria-hidden="true"></span><span class="ew-rating__value">4 of 5</span></p>
+          <button class="ew-button" type="button" data-buy="420">Hold</button>
+        </article>
+      </div>
+    </section>
+    <nav class="ew-pagination" aria-label="Pages">
+      <button class="ew-pagination__page" type="button">1</button>
+      <button class="ew-pagination__page" type="button" aria-current="page">2</button>
+      <button class="ew-pagination__page" type="button">3</button>
+    </nav>
+    <section id="hold" class="ds-pair">
+      <form class="ds-stack" data-checkout id="checkout-form">
+        <h2>Fictional checkout</h2>
+        <p>This form does not take a card number and does not charge a payment.</p>
+        <label class="ew-textarea">Delivery note<textarea class="ew-textarea__control" rows="3"></textarea></label>
+        <label class="ew-switch"><input class="ew-switch__control" type="checkbox" role="switch"><span class="ew-switch__track"><span class="ew-switch__thumb"></span></span> Leave the corner open</label>
+        <button class="ew-button" type="button" data-open-dialog="pay-dialog">Review fictional order</button>
+      </form>
+      <div class="ds-stack">
+        <div class="ew-alert" data-variant="info" role="status"><p>Demonstration shop. No order is placed.</p></div>
+        <button class="ew-button" type="button" data-variant="secondary" data-sheet>Open the hold sheet</button>
+      </div>
+    </section>
+  </div>
+</main>
+<aside class="ew-sheet" hidden>
+  <div class="ew-sheet__head"><h2>Hold sheet</h2></div>
+  <p>Pieces stay on this page. Nothing leaves the browser.</p>
+  <button class="ew-button" type="button" data-sheet>Close</button>
+</aside>
+<dialog class="ew-dialog" id="pay-dialog" aria-labelledby="pay-title">
+  <form data-checkout>
+    <h2 id="pay-title">Fictional order</h2>
+    <p>Confirming records a sentence in the live region. No payment is taken.</p>
+    <div class="ds-actions">
+      <button class="ew-button" type="submit">Record fictional order</button>
+      <button class="ew-button" type="button" data-variant="secondary" data-close>Cancel</button>
+    </div>
+  </form>
+</dialog>
+<ew-toast-region class="ew-toast-region" aria-label="Notices">
+  <div class="ew-toast" hidden><p class="ew-toast__title">Held</p><p class="ew-toast__body">Fictional cart. Nothing is charged.</p></div>
+</ew-toast-region>
+</body>
+</html>

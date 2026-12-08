@@ -24,7 +24,11 @@
       "groovy",
       "neutral",
       "memphis",
-      "neon"
+      "neon",
+      "folklore",
+      "nordic",
+      "arts-and-crafts",
+      "victorian"
     ],
     "avoid": []
   },

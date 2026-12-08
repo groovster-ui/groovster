@@ -23,12 +23,24 @@ Do not hand-edit generator output. Change `spec/` or `tools/gen/`, then run `pnp
 
 ## Websites
 
-Five reference sites and an every-era preview:
+Reference sites and an every-era preview:
 
-- `demos/recipes/editorial/`, `event/`, `commerce/`, `hospitality/`, `dashboard/`
+- `demos/recipes/editorial/`, `event/`, `commerce/`, `hospitality/`, `dashboard/`, `marketing/`
 - `demos/launch/` — one page, every era
+- `demos/showcase/style-lab.html` — catalog-driven era/dialect, fidelity, mode and density preview (serve repo after generation)
+- `playground/` — catalog, comparison workspace, and visual workbench. See [docs/playground.md](docs/playground.md).
 - Agent skill: `skills/groovster/SKILL.md`
 - Install notes: `docs/agents.md`
+
+## Use it in another project
+
+Packages are not on the npm registry. From this checkout, one command packs the CSS and elements tarballs and installs them into an empty directory. It does not publish and does not install anything globally.
+
+```bash
+node scripts/install-app.mjs --into ../my-app
+```
+
+Serve `../my-app` over HTTP and open `index.html`. The command prints the era ids it found under `dist/eras/`. Details: [Getting started](docs/getting-started.md).
 
 ## Install and check
 
@@ -45,14 +57,18 @@ pnpm check
 Link one stylesheet. Full bundle, or a base file plus the components and eras you use:
 
 ```html
-<link rel="stylesheet" href="node_modules/@groovster/css/era-widgets.css" />
-<!-- or @groovster/css/base.css, button.css, eras/deco.css -->
+<link rel="stylesheet" href="node_modules/@groovster/css/dist/era-widgets.css" />
+<!-- or dist/base.css, dist/button.css, dist/eras/deco.css -->
 <div class="ew-root" data-era="deco" data-mode="light">
   <button type="button" class="ew-button">Save</button>
 </div>
 ```
 
-Published CSS is self-contained: no `@import`. Fonts are OFL WOFF2 files under `@groovster/css/fonts/*`.
+Published CSS is self-contained: no `@import`. The bundle loads OFL WOFF2 files from `dist/fonts/` next to `dist/era-widgets.css`. The package export `@groovster/css/fonts/*` maps to that directory.
+
+### Dialects
+
+Optional `data-dialect` selects a substyle of the current era; discover supported IDs in its spec or MCP `get_era_spec` (full detail). Omitting it keeps the default style. Fidelity and mode remain independent. See [Style expansion](docs/style-expansion.md).
 
 ### Fidelity
 
@@ -86,7 +102,7 @@ export function Demo() {
 
 `fidelityBand` is `whisper`, `standard`, or `costume`. React 18 and 19 are peer-compatible: wrappers use `forwardRef` and do not rely on React 19-only APIs. The package does not bundle React.
 
-Tabs, select, menu, popover, tooltip, toast, and slider render custom elements. Load `@groovster/elements` before those behaviors run:
+Tabs, select, menu, popover, tooltip, toast, slider, tree, combobox, number field, file drop, a resizable split, and scheduling controls render custom elements. Load `@groovster/elements` before those behaviors run:
 
 ```html
 <script src="node_modules/@groovster/elements/dist/era-elements.js"></script>
@@ -99,9 +115,9 @@ pnpm mcp
 pnpm mcp:smoke
 ```
 
-`pnpm mcp:smoke` calls the six tools in the repo and again from a packed install outside the repo. Cursor can launch `packages/mcp/src/server.js` over stdio. A published install uses `npx era-widgets-mcp` and the packaged `data/` directory.
+`pnpm mcp:smoke` calls every tool in the repo and again from a packed install outside the repo. Cursor can launch `packages/mcp/src/server.js` over stdio. A published install uses `npx era-widgets-mcp` and the packaged `data/` directory.
 
-Tools: `list_eras`, `get_era_spec`, `get_component`, `install`, `recommend`, `validate`.
+Tools: `recommend`, `get_component`, `list_components`, `validate`, `list_eras`, `get_era_spec`, `install`, `find_recipe`.
 
 ## Change a component
 
@@ -119,6 +135,7 @@ pnpm react:build && pnpm test:react   # build once, then markup plus browser int
 pnpm test:elements      # custom-element remount and updates
 pnpm test:a11y          # axe, keyboard, responsive metrics
 pnpm test:packages      # install packed React and CSS outside the workspace
+pnpm test:consumers     # packed HTML, vanilla JS, React 18 and 19, selective CSS, MCP, and agent skills
 pnpm mcp:smoke
 pnpm eval               # deterministic docs / MCP / hybrid harness
 pnpm eval -- --live     # optional real-model run; skipped without an API key
@@ -133,14 +150,14 @@ pnpm sizes              # uncompressed, gzip, and brotli sizes
 
 ## Known limits
 
-- Era skins are the ids in `spec/eras`. Component ids are the files in `spec/components`.
+- Era skins are the ids in `spec/eras`. Component specs are the JSON files in `spec/components`. Recipe ids are the files in `spec/recipes` (11). `generated/manifest.json` lists the same catalogs after `pnpm gen`.
 - Vue and Svelte wrappers are not implemented.
 - Real-model evaluation is optional and is not a release gate.
 - Era spec files still store legacy numeric fidelity ranges because the era schema requires them. Public HTML, React, MCP, and examples use bands.
 
 ## Tradeoffs
 
-Groovster stays a CSS-first skin system. React and MCP call the same specs; they are not second implementations of the visuals. JavaScript is limited to widgets whose behavior is not native (tabs, select, menu, popover, tooltip, toast, slider, and the scheduling family). Date and time values still use native inputs. That keeps the agent-facing markup stable and the published CSS free of a bundler. The cost is that rich widgets need a small element script, and fidelity is three named bands rather than a continuous scale.
+Groovster stays a CSS-first skin system. React and MCP call the same specs; they are not second implementations of the visuals. JavaScript is limited to widgets whose behavior is not native (tabs, select, menu, popover, tooltip, toast, slider, tree, combobox, number field, file drop, a resizable split, and scheduling). Date and time values still use native inputs. That keeps the agent-facing markup stable and the published CSS free of a bundler. The cost is that rich widgets need a small element script, and fidelity is three named bands rather than a continuous scale.
 
 Which agent setup is most efficient — docs, MCP, or hybrid — is an empirical question. The deterministic harness compares all three on the same tasks. A live leaderboard requires `pnpm eval -- --live` and is not claimed here.
 

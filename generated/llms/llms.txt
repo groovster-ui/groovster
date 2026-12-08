@@ -6,55 +6,34 @@ Load only needed sections; avoid full-library context.
 
 ## Quick start
 - CSS: @groovster/css/era-widgets.css
-- MCP: list_eras | get_component | validate | recommend
+- MCP: recommend | get_component | list_components | validate. list_eras and find_recipe are optional.
 - Rules: generated/rules/era-widgets.mdc
 
 ## Eras (cards: generated/llms/era-<id>.card.txt)
 - art-nouveau: Art Nouveau: a lithographic line, a halo, and flat inks of gold, olive, madder, and peacock.
+- arts-and-crafts: A printed title page: textile margin, mirrored friezes, and a square botanical device.
 - bauhaus: Bauhaus: one paper sheet, an ink spine, and three elementary forms sharing its edges.
 - deco: Jazz-age geometry: stepped edges, vertical emphasis, brass on lacquer.
+- folklore: Handcrafted storybook folk aesthetic: woodland silhouettes, ink contours and natural pigments.
+- futurist: Futurist poster geometry: directional diagonals, mechanical rhythm and bold compressed lettering.
 - groovy: Late-1960s psychedelic print: interlocking contours, liquid lettering, flower-power forms.
 - mcm-atomic: 1950s Atomic / Googie: starbursts, atom orbits, kidney Formica, script over caps.
 - memphis: Playful postmodern: squiggles, confetti shapes, loud primaries on cream.
 - neon: 80s synthwave: perspective grid, striped sunset sun, chrome type, neon tubes.
 - neutral: Quiet modern system skin — the default before personality.
+- nordic: Scandinavian Modern: bold botanical silhouettes, tactile matte color and functional simplicity.
 - swiss: Swiss: asymmetric typographic grids, objective clarity, measured red accents.
+- victorian: A centered title inside a gilt rectangular frame, with corner blocks and an oxblood action.
 
 ## Fidelity & ornament
 - Bands: `whisper|standard|costume` (costume default; `default`/`signature` → standard).
 - Costume heroes use `.ew-hero__stage` and `.ew-hero__panel`; see era cards.
 
-## Components (one file each)
-- agenda: generated/llms/agenda.md
-- alert: generated/llms/alert.md
-- avatar: generated/llms/avatar.md
-- breadcrumb: generated/llms/breadcrumb.md
-- button: generated/llms/button.md
-- calendar: generated/llms/calendar.md
-- card: generated/llms/card.md
-- checkbox: generated/llms/checkbox.md
-- date-picker: generated/llms/date-picker.md
-- date-range: generated/llms/date-range.md
-- dialog: generated/llms/dialog.md
-- icon-button: generated/llms/icon-button.md
-- link: generated/llms/link.md
-- menu: generated/llms/menu.md
-- ornament-divider: generated/llms/ornament-divider.md
-- popover: generated/llms/popover.md
-- radio: generated/llms/radio.md
-- select: generated/llms/select.md
-- slider: generated/llms/slider.md
-- switch: generated/llms/switch.md
-- tabs: generated/llms/tabs.md
-- text-field: generated/llms/text-field.md
-- textarea: generated/llms/textarea.md
-- time-picker: generated/llms/time-picker.md
-- toast: generated/llms/toast.md
-- tooltip: generated/llms/tooltip.md
-- week-schedule: generated/llms/week-schedule.md
+## Components (files: generated/llms/<id>.md)
+accordion, alert, avatar, badge, breadcrumb, button, card, checkbox, chip, code, combobox, countdown, density, dialog, empty-state, file-drop, filter-group, icon-button, link, list, media-card, menu, meter, nav-rail, number-field, ornament-divider, pagination, popover, price, product-card, progress, radio, rating, search, segmented, select, sheet, shelf, skeleton, slider, split, stat, stepper, switch, table, tabs, text-field, textarea, timeline, toast, toolbar, tooltip, tree, typing-indicator.
 
 ## Recipes (cards: generated/llms/recipe-<id>.card.txt)
-commerce, dashboard, editorial, event, hospitality. Composition, not a new era.
+chat, commerce, dashboard, editorial, event, hospitality, mail, marketing, marketplace, personal, streaming. Composition, not a new era.
 
 ## Rules
 - Prefer native elements. Zero attrs = defaults. Glow ≠ contrast.

@@ -1,0 +1,22 @@
+/* GENERATED FILE — do not edit. Source: spec/. Run: pnpm gen */
+
+@layer components {
+  .ew-skeleton {
+    /* anatomy: root */
+  }
+  .ew-skeleton {
+    display: block; min-width: 0; height: 1em; border-radius: 6px;
+    background: linear-gradient(90deg, var(--ew-color-border-subtle), var(--ew-color-bg-surface), var(--ew-color-border-subtle));
+    background-size: 200% 100%;
+    animation: ew-skeleton 1.2s ease-in-out infinite;
+  }
+  .ew-skeleton[data-variant="block"] { height: 96px; }
+  @keyframes ew-skeleton { from { background-position: 100% 0; } to { background-position: -100% 0; } }
+  @media (prefers-reduced-motion: reduce) { .ew-skeleton { animation: none; } }
+  @media (prefers-reduced-motion: reduce) {
+    .ew-skeleton, .ew-skeleton *, .ew-skeleton *::before, .ew-skeleton *::after {
+      transition: none !important;
+      animation: none !important;
+    }
+  }
+}

@@ -1,4 +1,4 @@
-import { muteBandSel } from './band.js';
+import { muteBandGroup, muteBandSel } from './band.js';
 
 /**
  * 8-point starburst SVG. Pass raw #hex — encodeURIComponent once; never pre-encode as %23.
@@ -199,6 +199,10 @@ export function atomicDecoratorCss() {
   [data-era="mcm-atomic"][data-mode="dark"] {
     background-image: var(--ew-ornament-boomerang-night);
   }
+  [data-era="mcm-atomic"] :is(.ew-shelf, .ew-media-card, .ew-card, .ew-list, .ew-toolbar, .ew-table, .ew-stat, .stream, .folio, .panes, .market) {
+    background-color: var(--ew-color-bg-page);
+    background-image: none;
+  }
   [data-era="mcm-atomic"] .ew-backdrop,
   [data-era="mcm-atomic"].ew-backdrop {
     position: absolute;
@@ -245,6 +249,34 @@ export function atomicDecoratorCss() {
     min-height: 100%;
     pointer-events: none;
     overflow: hidden;
+  }
+  /* Empty documented stage still draws a starburst and orbits. */
+  [data-era="mcm-atomic"] .ew-hero__stage:empty::before {
+    content: "";
+    position: absolute;
+    left: 50%;
+    top: 46%;
+    width: min(280px, 72%);
+    height: min(280px, 72%);
+    transform: translate(-50%, -50%);
+    z-index: 2;
+    background: url("data:image/svg+xml,${STAR_CORAL}") center / contain no-repeat;
+    pointer-events: none;
+  }
+  [data-era="mcm-atomic"] .ew-hero__stage:empty::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    top: 46%;
+    width: min(220px, 58%);
+    height: min(220px, 58%);
+    transform: translate(-50%, -50%);
+    border: 2px solid color-mix(in oklch, var(--ew-color-teal, var(--ew-color-action-bg)) 75%, transparent);
+    border-radius: 50%;
+    box-shadow:
+      0 0 0 22px color-mix(in oklch, var(--ew-color-mustard, var(--ew-color-accent-solid)) 35%, transparent),
+      inset 0 0 0 14px color-mix(in oklch, var(--ew-color-coral, var(--ew-color-action-bg)) 28%, transparent);
+    pointer-events: none;
   }
   /* Panel wraps the copy in the canonical tree. It occupies the text cell; direct .ew-hero__content still does when there is no panel. */
   [data-era="mcm-atomic"] .ew-hero__panel {
@@ -616,7 +648,7 @@ export function atomicDecoratorCss() {
     z-index: 2;
     background: var(--ew-color-teal);
     color: var(--ew-color-fg-inverse, #fff);
-    padding: 14px 20px;
+    padding: var(--ew-card-pad, 14px) var(--ew-card-pad, 20px);
     border-radius: 16px 16px 0 0;
   }
   [data-era="mcm-atomic"] .ew-card__header h2,
@@ -632,7 +664,7 @@ export function atomicDecoratorCss() {
   [data-era="mcm-atomic"] .ew-card__footer {
     position: relative;
     z-index: 2;
-    padding: 16px 20px 52px;
+    padding: var(--ew-card-pad, 16px) var(--ew-card-pad, 20px) 52px;
     background: transparent;
   }
   [data-era="mcm-atomic"] .ew-card > :not(.ew-card__header):not(.ew-card__body):not(.ew-card__footer) {
@@ -939,34 +971,36 @@ export function atomicDecoratorCss() {
   }
 
   /* Mute costume ornament under whisper/standard/default/signature */
-  ${mute(' .ew-hero__stage')},
-  ${mute(' .ew-hero__twotone')},
-  ${mute(' .ew-hero__starbursts')},
-  ${mute(' .ew-hero__arch')},
-  ${mute(' .ew-orbit')},
-  ${mute(' .ew-orbit--logo')},
-  ${mute(' .ew-orbit--empty')},
-  ${mute(' .ew-orbit--spin')},
-  ${mute(' .ew-script')},
-  ${mute(' .ew-section-heading::before')},
-  ${mute(' .ew-section::before')},
-  ${mute(' .ew-section--roofline::before')},
-  ${mute(' .ew-badge-new')},
-  ${mute(' .ew-hairpin')},
-  ${mute(' .ew-tabs [role="tablist"]::after')},
-  ${mute(' ew-tabs [role="tablist"]::after')},
-  ${mute(' .ew-dots')},
-  ${mute(' .ew-cutout')},
-  ${mute(' .ew-wordmark')},
-  ${mute(' .ew-card::before')},
-  ${mute(' .ew-card::after')},
-  ${mute(' .ew-button::before')},
-  ${mute(' .ew-dialog::before')},
-  ${mute(' .ew-toast::before')},
-  ${mute(' .ew-backdrop')},
-  ${mute(' .ew-backdrop::before')},
-  ${mute('.ew-backdrop')},
-  ${mute('.ew-backdrop::before')} {
+  ${muteBandGroup('mcm-atomic', [
+    ' .ew-hero__stage',
+    ' .ew-hero__twotone',
+    ' .ew-hero__starbursts',
+    ' .ew-hero__arch',
+    ' .ew-orbit',
+    ' .ew-orbit--logo',
+    ' .ew-orbit--empty',
+    ' .ew-orbit--spin',
+    ' .ew-script',
+    ' .ew-section-heading::before',
+    ' .ew-section::before',
+    ' .ew-section--roofline::before',
+    ' .ew-badge-new',
+    ' .ew-hairpin',
+    ' .ew-tabs [role="tablist"]::after',
+    ' ew-tabs [role="tablist"]::after',
+    ' .ew-dots',
+    ' .ew-cutout',
+    ' .ew-wordmark',
+    ' .ew-card::before',
+    ' .ew-card::after',
+    ' .ew-button::before',
+    ' .ew-dialog::before',
+    ' .ew-toast::before',
+    ' .ew-backdrop',
+    ' .ew-backdrop::before',
+    '.ew-backdrop',
+    '.ew-backdrop::before',
+  ])} {
     display: none !important;
   }
   ${mute(' .ew-card')} {

@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Workbench · Groovster Playground</title>
+  <link rel="stylesheet" href="../packages/css/dist/era-widgets.css">
+  <link rel="stylesheet" href="./playground.css">
+  <script type="module" src="./playground.js"></script>
+</head>
+<body>
+  <div class="ew-root pg-app" data-era="swiss" data-mode="light" data-fidelity-band="whisper" data-page="workbench">
+    <a class="ew-link pg-skip" href="#content">Skip to content</a>
+    <header class="pg-header">
+      <div>
+        <p class="pg-kicker">Groovster</p>
+        <h1>Workbench</h1>
+        <p class="pg-lead">Compare one component or one website along a single axis. Other settings stay fixed, and any of them can be locked. The full era list is a choice, not the opening view.</p>
+      </div>
+      <nav class="pg-nav" aria-label="Playground">
+        <a class="ew-button" data-variant="secondary" href="./index.html">Catalog</a>
+        <a class="ew-button" data-variant="secondary" href="./compare.html">Compare</a>
+        <a class="ew-button" href="./workbench.html" aria-current="page">Workbench</a>
+        <a class="ew-button" data-variant="secondary" href="../demos/showcase/style-lab.html">Style Lab</a>
+        <button type="button" class="ew-button" data-variant="ghost" id="pg-mode" aria-pressed="false">Dark portal</button>
+      </nav>
+    </header>
+    <div id="pg-update" class="pg-update" hidden>
+      <p>A newer deployment is available.</p>
+      <button type="button" class="ew-button" id="pg-refresh">Refresh</button>
+    </div>
+    <form id="pg-workspace">
+      <div class="pg-controls" id="content">
+        <fieldset class="pg-choice">
+          <legend>Subject</legend>
+          <label class="pg-check"><input type="radio" name="subject" id="pg-subject-component" value="component" checked> Component</label>
+          <label class="pg-check"><input type="radio" name="subject" id="pg-subject-site" value="site"> Website</label>
+        </fieldset>
+        <div class="pg-lockline" id="pg-component-fields">
+          <label class="pg-field">Component
+            <select class="ew-select__control" id="pg-component" data-field="component"></select>
+          </label>
+          <button type="button" class="ew-button" data-variant="ghost" data-lock="component">Lock</button>
+        </div>
+        <div class="pg-lockline" id="pg-state-fields">
+          <label class="pg-field">State
+            <select class="ew-select__control" id="pg-state" data-field="state"></select>
+          </label>
+          <button type="button" class="ew-button" data-variant="ghost" data-lock="state">Lock</button>
+        </div>
+        <div class="pg-lockline" id="pg-variant-fields">
+          <label class="pg-field">Variant
+            <select class="ew-select__control" id="pg-variant" data-field="variant"></select>
+          </label>
+          <button type="button" class="ew-button" data-variant="ghost" data-lock="variant">Lock</button>
+        </div>
+        <div class="pg-lockline" id="pg-demo-fields" hidden>
+          <label class="pg-field">Website
+            <select class="ew-select__control" id="pg-demo" data-field="demo"></select>
+          </label>
+          <button type="button" class="ew-button" data-variant="ghost" data-lock="demo">Lock</button>
+        </div>
+        <fieldset class="pg-choice">
+          <legend>Compare</legend>
+          <label class="pg-check"><input type="radio" name="axis" id="pg-axis-era" value="era" checked> Eras</label>
+          <label class="pg-check"><input type="radio" name="axis" id="pg-axis-dialect" value="dialect"> Dialects</label>
+          <label class="pg-check"><input type="radio" name="axis" id="pg-axis-band" value="band"> Fidelity</label>
+          <label class="pg-check"><input type="radio" name="axis" id="pg-axis-mode" value="mode"> Mode</label>
+          <label class="pg-check"><input type="radio" name="axis" id="pg-axis-density" value="density"> Density</label>
+          <label class="pg-check"><input type="radio" name="axis" id="pg-axis-viewport" value="viewport"> Viewport</label>
+        </fieldset>
+      </div>
+      <fieldset class="pg-pick" id="pg-pick">
+        <legend id="pg-pick-legend">Compared values</legend>
+        <div id="pg-pick-options" class="pg-choice"></div>
+        <div class="pg-actions">
+          <button type="button" class="ew-button" data-variant="secondary" id="pg-pick-short">Short list</button>
+          <button type="button" class="ew-button" data-variant="secondary" id="pg-pick-all">Every value</button>
+        </div>
+      </fieldset>
+      <div class="pg-controls">
+        <div class="pg-lockline">
+          <label class="pg-field">Era <select class="ew-select__control" id="pg-era" data-field="era"></select></label>
+          <button type="button" class="ew-button" data-variant="ghost" data-lock="era">Lock</button>
+        </div>
+        <div class="pg-lockline">
+          <label class="pg-field">Dialect <select class="ew-select__control" id="pg-dialect" data-field="dialect"></select></label>
+          <button type="button" class="ew-button" data-variant="ghost" data-lock="dialect">Lock</button>
+        </div>
+        <div class="pg-lockline">
+          <label class="pg-field">Fidelity <select class="ew-select__control" id="pg-band" data-field="band"></select></label>
+          <button type="button" class="ew-button" data-variant="ghost" data-lock="band">Lock</button>
+        </div>
+        <div class="pg-lockline">
+          <label class="pg-field">Mode <select class="ew-select__control" id="pg-mode-look" data-field="mode"></select></label>
+          <button type="button" class="ew-button" data-variant="ghost" data-lock="mode">Lock</button>
+        </div>
+        <div class="pg-lockline">
+          <label class="pg-field">Density <select class="ew-select__control" id="pg-density" data-field="density"></select></label>
+          <button type="button" class="ew-button" data-variant="ghost" data-lock="density">Lock</button>
+        </div>
+        <div class="pg-lockline">
+          <label class="pg-field">Viewport <select class="ew-select__control" id="pg-viewport" data-field="viewport"></select></label>
+          <button type="button" class="ew-button" data-variant="ghost" data-lock="viewport">Lock</button>
+        </div>
+      </div>
+    </form>
+    <p id="pg-count" role="status"></p>
+    <p id="pg-note" class="pg-note" role="status"></p>
+    <div class="pg-strip" id="pg-strip"></div>
+    <section class="pg-spec" id="pg-spec" aria-labelledby="pg-spec-title">
+      <h2 id="pg-spec-title">Specification</h2>
+      <dl id="pg-spec-list"></dl>
+      <h3 id="pg-source-title">Canonical HTML</h3>
+      <pre id="pg-source" class="pg-source"></pre>
+      <div class="pg-actions">
+        <button type="button" class="ew-button" id="pg-copy">Copy canonical HTML</button>
+        <p id="pg-copy-status" role="status"></p>
+      </div>
+    </section>
+    <details id="pg-review">
+      <summary>Visual review</summary>
+      <fieldset class="pg-choice">
+        <legend>Review view</legend>
+        <label class="pg-check"><input type="radio" name="review" value="pair" checked> Side by side</label>
+        <label class="pg-check"><input type="radio" name="review" value="overlay"> Overlay</label>
+        <label class="pg-check"><input type="radio" name="review" value="diff"> Difference</label>
+        <label class="pg-check"><input type="radio" name="review" value="live"> Live overlay</label>
+      </fieldset>
+      <div id="pg-review-stage"></div>
+      <p id="pg-review-note" class="pg-note" role="status"></p>
+    </details>
+    <form class="pg-shareline" id="pg-share-form">
+      <label class="ew-text-field pg-share">
+        <span class="ew-text-field__label">Share this comparison</span>
+        <input class="ew-text-field__control" id="pg-share" type="text" readonly>
+      </label>
+      <button type="button" class="ew-button" data-variant="secondary" id="pg-copy-link">Copy link</button>
+      <p id="pg-link-status" role="status"></p>
+    </form>
+    <footer class="pg-meta"><p id="pg-meta">Deployment details load with the catalog.</p></footer>
+  </div>
+</body>
+</html>

@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Groovster Playground</title>
+  <link rel="stylesheet" href="../packages/css/dist/era-widgets.css">
+  <link rel="stylesheet" href="./playground.css">
+  <script type="module" src="./playground.js"></script>
+</head>
+<body>
+  <div class="ew-root pg-app" data-era="swiss" data-mode="light" data-fidelity-band="whisper" data-page="catalog">
+    <a class="ew-link pg-skip" href="#content">Skip to content</a>
+    <header class="pg-header">
+      <div>
+        <p class="pg-kicker">Groovster</p>
+        <h1>Playground</h1>
+        <p class="pg-lead">Demonstrations, reference sites, and the component gallery. The catalog is generated from the repository.</p>
+      </div>
+      <nav class="pg-nav" aria-label="Playground">
+        <a class="ew-button" href="./index.html" aria-current="page">Catalog</a>
+        <a class="ew-button" data-variant="secondary" href="./compare.html">Compare</a>
+        <a class="ew-button" data-variant="secondary" href="./workbench.html">Workbench</a>
+        <a class="ew-button" data-variant="secondary" href="../demos/showcase/style-lab.html">Style Lab</a>
+        <a class="ew-button" data-variant="ghost" href="https://github.com/groovster-ui/groovster">Repository</a>
+        <button type="button" class="ew-button" data-variant="ghost" id="pg-mode" aria-pressed="false">Dark portal</button>
+      </nav>
+    </header>
+    <div id="pg-update" class="pg-update" hidden>
+      <p>A newer deployment is available.</p>
+      <button type="button" class="ew-button" id="pg-refresh">Refresh</button>
+    </div>
+    <section class="pg-featured" id="content" aria-label="Destinations">
+      <article class="ew-card">
+        <header class="ew-card__header"><h2>Style Lab</h2></header>
+        <div class="ew-card__body">
+          <p>Switch era, dialect, fidelity, mode, and density on the canonical component gallery.</p>
+          <a class="ew-button" href="../demos/showcase/style-lab.html">Open Style Lab</a>
+        </div>
+      </article>
+      <article class="ew-card">
+        <header class="ew-card__header"><h2>Workbench</h2></header>
+        <div class="ew-card__body">
+          <p>Compare one component or website across eras, dialects, fidelity, mode, density, or viewport.</p>
+          <a class="ew-button" href="./workbench.html">Open the workbench</a>
+        </div>
+      </article>
+      <article class="ew-card">
+        <header class="ew-card__header"><h2>Compare</h2></header>
+        <div class="ew-card__body">
+          <p>Preview one demonstration, or two side by side, at an exact viewport.</p>
+          <a class="ew-button" href="./compare.html">Open the workspace</a>
+        </div>
+      </article>
+      <article class="ew-card">
+        <header class="ew-card__header"><h2>Component showcases</h2></header>
+        <div class="ew-card__body">
+          <p>Era galleries for the component set, including pages authored for a single style.</p>
+          <a class="ew-button" href="./index.html?category=showcases">Browse showcases</a>
+        </div>
+      </article>
+    </section>
+    <div>
+      <form class="pg-controls" id="pg-filters" role="search">
+        <label class="ew-text-field pg-search">
+          <span class="ew-text-field__label">Search demonstrations</span>
+          <input class="ew-text-field__control" id="pg-q" type="search" name="q">
+        </label>
+        <label class="pg-field">Category
+          <select class="ew-select__control" id="pg-category" name="category"></select>
+        </label>
+        <label class="pg-field">Era
+          <select class="ew-select__control" id="pg-era" name="era"></select>
+        </label>
+      </form>
+      <p id="pg-count" role="status"></p>
+      <div id="pg-grid" class="pg-grid"></div>
+      <p id="pg-empty" hidden>No demonstrations match this search.</p>
+    </div>
+    <footer class="pg-meta"><p id="pg-meta">Deployment details load with the catalog.</p></footer>
+  </div>
+</body>
+</html>

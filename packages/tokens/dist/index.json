@@ -2,14 +2,20 @@
   "version": "0.1.0-alpha.0",
   "eras": [
     "art-nouveau",
+    "arts-and-crafts",
     "bauhaus",
+    "constructivist",
     "deco",
+    "folklore",
+    "futurist",
     "groovy",
     "mcm-atomic",
     "memphis",
     "neon",
     "neutral",
-    "swiss"
+    "nordic",
+    "swiss",
+    "victorian"
   ],
   "tiers": [
     1,

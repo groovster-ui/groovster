@@ -137,11 +137,18 @@ export function groovyDecoratorCss() {
   [data-era="groovy"] .ew-switch__control:checked + .ew-switch__track { background: var(--ew-groovy-teal); }
   [data-era="groovy"] .ew-switch__control:checked + .ew-switch__track .ew-switch__thumb { transform: translateX(24px); background: var(--ew-groovy-gold); }
   [data-era="groovy"] .ew-slider__control {
-    appearance: none; height: 12px; margin: 16px 0; border: 2px solid var(--ew-color-border-strong);
-    border-radius: var(--ew-groovy-control); background: var(--ew-color-bg-surface); accent-color: var(--ew-color-action-bg);
+    appearance: none; height: 28px; margin: 8px 0; border: 0; background: transparent; accent-color: var(--ew-color-action-bg);
+  }
+  [data-era="groovy"] .ew-slider__control::-webkit-slider-runnable-track {
+    height: 12px; border: 2px solid var(--ew-color-border-strong); border-radius: var(--ew-groovy-control);
+    background: var(--ew-color-bg-surface);
+  }
+  [data-era="groovy"] .ew-slider__control::-moz-range-track {
+    height: 12px; border: 2px solid var(--ew-color-border-strong); border-radius: var(--ew-groovy-control);
+    background: var(--ew-color-bg-surface);
   }
   [data-era="groovy"] .ew-slider__control::-webkit-slider-thumb {
-    appearance: none; width: 28px; height: 28px; border: 2px solid var(--ew-groovy-ink);
+    appearance: none; width: 28px; height: 28px; margin-top: -10px; border: 2px solid var(--ew-groovy-ink);
     border-radius: 42% 58% 46% 54%; background: var(--ew-groovy-gold); box-shadow: inset 0 0 0 3px var(--ew-groovy-paper);
   }
   [data-era="groovy"] .ew-slider__control::-moz-range-thumb {
@@ -170,7 +177,8 @@ export function groovyDecoratorCss() {
     border-radius: var(--ew-groovy-panel); background: var(--ew-color-bg-surface);
     color: var(--ew-color-fg-default); box-shadow: var(--ew-groovy-rim);
   }
-  [data-era="groovy"] .ew-card { overflow: visible; gap: 12px; min-width: 0; }
+  [data-era="groovy"] .ew-card { overflow: visible; gap: 12px; min-width: 0; max-width: 100%; }
+  [data-era="groovy"] .ew-card > * { min-width: 0; max-width: 100%; }
   ${costumeSel('groovy',' .ew-card:nth-child(3n+2)')} {
     --ew-groovy-heading-bg: var(--ew-groovy-raspberry);
     border-radius: 42px 28px 40px 26px / 28px 40px 26px 38px;
@@ -180,7 +188,7 @@ export function groovyDecoratorCss() {
     border-radius: 26px 38px 30px 44px / 40px 26px 38px 28px;
   }
   [data-era="groovy"] .ew-card::after {
-    content: ""; position: absolute; inset: -5px; pointer-events: none;
+    content: ""; position: absolute; inset: 0; pointer-events: none;
     background: var(--ew-groovy-frame) center / 100% 100% no-repeat; z-index: 0;
   }
   [data-era="groovy"] .ew-card::before {

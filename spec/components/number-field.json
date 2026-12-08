@@ -1,0 +1,76 @@
+{
+  "$schema": "../schema/component.schema.json",
+  "id": "number-field",
+  "name": "Number field",
+  "summary": "Native number input with decrease and increase buttons.",
+  "className": "ew-number-field",
+  "nativeElement": "div (custom element later: ew-number-field)",
+  "behavior": "web-component",
+  "anatomy": [
+    {
+      "part": "root",
+      "required": true,
+      "selector": ".ew-number-field",
+      "description": "Labeled number field."
+    },
+    {
+      "part": "label",
+      "required": true,
+      "selector": ".ew-number-field__label",
+      "description": "Visible label."
+    },
+    {
+      "part": "control",
+      "required": true,
+      "selector": ".ew-number-field__control",
+      "description": "Native number input."
+    },
+    {
+      "part": "step",
+      "required": true,
+      "selector": ".ew-number-field__step",
+      "description": "Decrease or increase button."
+    }
+  ],
+  "variants": {
+    "variant": {
+      "attribute": "data-variant",
+      "values": ["default"],
+      "default": "default",
+      "description": "Visual."
+    }
+  },
+  "sizes": {
+    "attribute": "data-size",
+    "values": ["sm", "md"],
+    "default": "md"
+  },
+  "states": [
+    { "name": "hover", "selector": ":hover", "description": "Pointer hover." },
+    { "name": "focus-visible", "selector": ":focus-visible", "description": "Keyboard focus." },
+    { "name": "disabled", "selector": ":disabled, [aria-disabled=true]", "description": "At a bound or non-interactive." },
+    { "name": "busy", "selector": "[aria-busy=true]", "description": "Loading." },
+    { "name": "empty", "selector": ".is-empty", "description": "No value yet." }
+  ],
+  "aria": {
+    "role": "spinbutton",
+    "requiredAttributes": ["min", "max"],
+    "optionalAttributes": ["step"],
+    "notes": [
+      "The input is type=number. Arrow keys step it. Buttons call stepDown and stepUp."
+    ]
+  },
+  "keyboard": [
+    { "keys": "ArrowUp / ArrowDown", "action": "Step the native input." },
+    { "keys": "Tab", "action": "Move from the buttons to the input." }
+  ],
+  "slots": [
+    { "name": "label", "kind": "content", "description": "Field label." },
+    { "name": "default", "kind": "content", "description": "Input and step buttons." }
+  ],
+  "canonicalHtml": "<div class=\"ew-number-field\"><label class=\"ew-number-field__label\" for=\"seats\">Seats</label><button type=\"button\" class=\"ew-number-field__step\" data-step=\"down\" aria-label=\"Decrease seats\">-</button><input id=\"seats\" class=\"ew-number-field__control\" type=\"number\" min=\"1\" max=\"20\" value=\"4\"><button type=\"button\" class=\"ew-number-field__step\" data-step=\"up\" aria-label=\"Increase seats\">+</button></div>",
+  "imports": ["@groovster/css/number-field.css", "@groovster/css/eras/<era>.css"],
+  "do": ["Keep type=number so the value still steps without the buttons."],
+  "dont": ["Do not use a range slider when the user must type an exact integer."],
+  "tokenDeps": ["color.fg.*", "color.field.*", "color.action.*", "type.body"]
+}

@@ -28,7 +28,13 @@
       "memphis",
       "neon",
       "bauhaus",
-      "art-nouveau"
+      "art-nouveau",
+      "folklore",
+      "nordic",
+      "arts-and-crafts",
+      "victorian",
+      "constructivist",
+      "de-stijl"
     ],
     "avoid": []
   },
@@ -36,7 +42,7 @@
     "page": "costume",
     "forms": "standard",
     "data": "whisper",
-    "notes": "Costume on the masthead. Keep the essay and newsletter controls free of display faces."
+    "notes": "Costume masthead. Keep essay and newsletter controls off display faces."
   },
   "sections": {
     "required": [
@@ -131,7 +137,7 @@
         "neon",
         "mcm-atomic"
       ],
-      "note": "Keep .ew-hero__stage in the masthead so costume sun, grid, starbursts, and arch can render. Cap stage height in page CSS so the essay starts on the first screen."
+      "note": "Keep .ew-hero__stage in the masthead so costume art can render. Cap stage height so the essay starts on the first screen."
     },
     {
       "eras": [

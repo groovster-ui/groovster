@@ -1,4 +1,4 @@
-import { muteBandSel } from './band.js';
+import { muteBandGroup, muteBandSel } from './band.js';
 
 /** Wedge frame: 45° corner cuts — stroke follows the cut (mask, not clip-path). */
 const WEDGE_FRAME_SVG = encodeURIComponent(
@@ -134,6 +134,40 @@ export function neonDecoratorCss() {
     z-index: 1;
     pointer-events: none;
     overflow: hidden;
+  }
+  /* Documented markup often leaves the stage empty. Paint sun, mountains, and floor anyway. */
+  [data-era="neon"] .ew-hero__stage:empty {
+    background-image:
+      linear-gradient(to bottom, transparent 0 calc(100% - 2px), color-mix(in srgb, var(--ew-color-cyan) 90%, white) calc(100% - 2px)),
+      linear-gradient(to right, transparent 0 calc(100% - 2px), color-mix(in srgb, var(--ew-color-magenta) 88%, white) calc(100% - 2px));
+    background-size: 100% 28px, 72px 100%;
+    background-position: center bottom;
+    background-repeat: repeat;
+  }
+  [data-era="neon"] .ew-hero__stage:empty::before {
+    content: "";
+    position: absolute;
+    left: 50%;
+    top: 0;
+    width: min(280px, 42vw);
+    height: var(--ew-hero-sun-h);
+    transform: translateX(-50%);
+    border-radius: 999px 999px 0 0;
+    background: var(--ew-gradient-sunset);
+    pointer-events: none;
+  }
+  [data-era="neon"] .ew-hero__stage:empty::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    top: calc(var(--ew-hero-sun-h) - 64px);
+    width: min(1100px, 120%);
+    height: 88px;
+    transform: translateX(-50%);
+    background-color: var(--ew-color-cyan);
+    -webkit-mask: var(--ew-ornament-mountains) center / 100% 100% no-repeat;
+    mask: var(--ew-ornament-mountains) center / 100% 100% no-repeat;
+    pointer-events: none;
   }
   /* Shared hero tree puts a backdrop and a panel around the copy. The backdrop must not take row 1, and the panel must, or the title falls below the floor. */
   [data-era="neon"] .ew-hero__backdrop {
@@ -441,8 +475,10 @@ export function neonDecoratorCss() {
       drop-shadow(0 0 16px color-mix(in srgb, var(--ew-color-magenta) 40%, transparent));
     clip-path: ${WEDGE_FILL};
     overflow: visible;
+    min-width: 0;
+    max-width: 100%;
     /* Clear the 45° cut so titles are never clipped */
-    padding: 32px 32px 28px;
+    padding: var(--ew-card-pad, 32px);
     min-width: 0;
     max-width: 100%;
   }
@@ -486,7 +522,7 @@ export function neonDecoratorCss() {
   }
   @media (max-width: 640px) {
     [data-era="neon"] .ew-card {
-      padding: 20px 14px 16px;
+      padding: var(--ew-card-pad, 16px);
     }
     [data-era="neon"] .ew-card__header h2,
     [data-era="neon"] .ew-card__header h3 {
@@ -509,7 +545,7 @@ export function neonDecoratorCss() {
     text-transform: uppercase;
     letter-spacing: 0.12em;
     font-weight: 700;
-    font-family: var(--ew-font-body);
+    font-family: var(--ew-font-display);
     border-radius: 0;
     border: none;
     box-shadow: var(--ew-glow-magenta);
@@ -793,36 +829,42 @@ export function neonDecoratorCss() {
   }
 
   /* Mute costume ornament under whisper/standard/default */
-  ${mute(' .ew-hero__stage')},
-  ${mute(' .ew-hero__grid')},
-  ${mute(' .ew-hero__sun')},
-  ${mute(' .ew-hero__mountains')},
-  ${mute(' .ew-hero__scanlines')},
-  ${mute(' .ew-card::after')},
-  ${mute(' .ew-card__header::after')},
-  ${mute(' .ew-button::after')},
-  ${mute(' .ew-dialog::after')},
-  ${mute(' .ew-tier-card::after')},
-  ${mute(' .ew-toast::before')},
-  ${mute(' .ew-scanlines::before')},
-  ${mute(' .ew-script')} {
+  ${muteBandGroup('neon', [
+    ' .ew-hero__stage',
+    ' .ew-hero__grid',
+    ' .ew-hero__sun',
+    ' .ew-hero__mountains',
+    ' .ew-hero__scanlines',
+    ' .ew-card::after',
+    ' .ew-card__header::after',
+    ' .ew-button::after',
+    ' .ew-dialog::after',
+    ' .ew-tier-card::after',
+    ' .ew-toast::before',
+    ' .ew-scanlines::before',
+    ' .ew-script',
+  ])} {
     display: none !important;
   }
-  ${mute(' .ew-card')},
-  ${mute(' .ew-button')},
-  ${mute(' .ew-dialog')},
-  ${mute(' .ew-tier-card')},
-  ${mute(' .ew-alert')},
-  ${mute(' .ew-toast')} {
+  ${muteBandGroup('neon', [
+    ' .ew-card',
+    ' .ew-button',
+    ' .ew-dialog',
+    ' .ew-tier-card',
+    ' .ew-alert',
+    ' .ew-toast',
+  ])} {
     box-shadow: none;
     filter: none;
   }
   ${mute(' .ew-hero')} {
     background: var(--ew-color-bg-page);
   }
-  ${mute(' .ew-hero__title')},
-  ${mute(' .ew-chrome')},
-  ${mute(' .ew-tier-card__price')} {
+  ${muteBandGroup('neon', [
+    ' .ew-hero__title',
+    ' .ew-chrome',
+    ' .ew-tier-card__price',
+  ])} {
     background: none;
     -webkit-text-fill-color: unset;
     -webkit-text-stroke: 0;

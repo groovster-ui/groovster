@@ -23,7 +23,10 @@
       "neutral",
       "bauhaus",
       "swiss",
-      "art-nouveau"
+      "art-nouveau",
+      "futurist",
+      "constructivist",
+      "pop-art"
     ],
     "avoid": []
   },

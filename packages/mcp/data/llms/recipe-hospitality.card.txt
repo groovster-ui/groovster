@@ -3,7 +3,7 @@ GENERATED FILE — do not edit. Source: spec/recipes/. Run: pnpm gen
 # Premium hospitality (hospitality)
 A polished stay page: rooms, a short visit story, and a reservation request. The request does not hold a room.
 Category: Hotel, inn, or reservation-led stay
-Eras: deco, mcm-atomic, art-nouveau. Also: groovy, neutral, memphis, neon. Avoid: none.
+Eras: deco, mcm-atomic, art-nouveau. Also: groovy, neutral, memphis, neon, folklore, nordic, arts-and-crafts, victorian. Avoid: none.
 Fidelity: page costume; forms standard; data whisper. Costume for the arrival story and room cards. The request form uses ordinary labels and native fields.
 Sections: masthead, rooms, reserve, visit. Optional: policies.
 Components: button, card, dialog, text-field, select, radio, textarea, alert, ornament-divider, link. Optional: popover.
@@ -18,4 +18,4 @@ Ornament: Costume hero appropriate to the era. A divider between rooms and the r
 Deviations: deco: Arrival copy uses .ew-hero__panel, rays, and fan. neon|mcm-atomic: The same hero includes .ew-hero__stage. Do not restyle the form with a second HTML tree. art-nouveau: Organic hero uses the canonical .ew-hero__stage; keep forms unornamented.
 Demo: demos/recipes/hospitality/index.html (deco, light, costume).
 Same HTML for every era. Set data-era, data-mode, and data-fidelity-band on the root.
-Anatomy: references/anatomy.md. Component notes: references/llms/<component>.md.
+Read references/llms/<id>.md per component. Hero: references/hero.md unless whisper. Do not open anatomy.md.

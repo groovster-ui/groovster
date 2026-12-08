@@ -28,6 +28,11 @@ function itemFor(comp) {
     'time-picker': 'ew-calendar.js',
     'week-schedule': 'ew-calendar.js',
     agenda: 'ew-calendar.js',
+    tree: 'ew-tree.js',
+    combobox: 'ew-combobox.js',
+    'number-field': 'ew-number-field.js',
+    'file-drop': 'ew-file-drop.js',
+    split: 'ew-split.js',
   };
   const wcFile = wcByComp[comp.id];
   if (wcFile) {
@@ -100,7 +105,7 @@ export function generateRegistry(components) {
     path.join(regRoot, 'README.md'),
     `# Era Widgets registry
 
-shadcn-compatible registry items for the six hero widgets.
+shadcn-compatible registry items, one per component spec.
 
 \`\`\`bash
 # After hosting registry/ (or using a local static server):

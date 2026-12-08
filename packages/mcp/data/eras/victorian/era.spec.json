@@ -1,0 +1,166 @@
+{
+  "$schema": "../../schema/era.schema.json",
+  "id": "victorian",
+  "name": "Victorian",
+  "aliases": [
+    "victorian",
+    "gothic-revival"
+  ],
+  "identity": {
+    "oneLiner": "A centered title inside a gilt rectangular frame, with corner blocks and an oxblood action.",
+    "summary": "Victorian is a printed parlor page: type is centered, the frame is a double gilt rule with four corner blocks, and the button is oxblood. It is not a textile repeat and not an Art Nouveau medallion.",
+    "bestFit": [
+      "House museums and parlors",
+      "Literary presses",
+      "Formal invitations"
+    ],
+    "authenticityNotes": "Cormorant Garamond is also Art Nouveau's display. The frame, centering, and oxblood carry this era. No wallpaper trace and no whiplash."
+  },
+  "axes": {
+    "shape": "Rectangles. Controls and cards are square.",
+    "edge": "Double gilt rule and four corner blocks on costume heroes",
+    "surface": "Ivory page, flat ink, no gloss",
+    "elevation": "None. The frame is the structure.",
+    "ornament": "Corner blocks and a gilt rule, not a repeat and not a medallion",
+    "typeVoice": "Cormorant Garamond, centered in costume",
+    "motion": "None required. Reduced motion changes nothing visible.",
+    "density": "Formal margins in costume, compact still readable",
+    "iconography": "Square blocks and rules, not stems or tiles"
+  },
+  "fonts": {
+    "display": "Cormorant Garamond",
+    "body": "Source Sans 3",
+    "mono": "Source Code Pro",
+    "license": "OFL-1.1",
+    "sources": [
+      "https://fonts.google.com/specimen/Cormorant+Garamond",
+      "https://fonts.google.com/specimen/Source+Sans+3",
+      "https://fonts.google.com/specimen/Source+Code+Pro"
+    ]
+  },
+  "fidelity": {
+    "recommended": {
+      "min": 67,
+      "max": 100,
+      "default": 75
+    },
+    "bands": [
+      {
+        "id": "whisper",
+        "min": 0,
+        "max": 25,
+        "description": "Left-aligned serif and a single rule. No corner blocks."
+      },
+      {
+        "id": "standard",
+        "min": 26,
+        "max": 66,
+        "description": "Left-aligned. The gilt frame stays off."
+      },
+      {
+        "id": "costume",
+        "min": 67,
+        "max": 100,
+        "description": "Centered title, double gilt frame, corner blocks. Default when absent."
+      }
+    ]
+  },
+  "dialects": [
+    {
+      "id": "parlor",
+      "label": "Parlor",
+      "description": "Quiet reading page: left aligned, forest action, no corner blocks."
+    }
+  ],
+  "modes": [
+    "light",
+    "dark"
+  ],
+  "neverDo": [
+    "Do not draw a repeating textile or a whiplash medallion.",
+    "Do not put ornament behind body text or form controls.",
+    "Do not copy wallpaper, engravings, or period illustrations."
+  ],
+  "tokenFiles": [
+    "spec/tokens/tier1/victorian.light.tokens.json",
+    "spec/tokens/tier1/victorian.dark.tokens.json",
+    "spec/tokens/tier2/victorian.light.tokens.json",
+    "spec/tokens/tier2/victorian.dark.tokens.json",
+    "spec/tokens/tier3/components.shared.tokens.json"
+  ],
+  "card": {
+    "lines": [
+      "era: victorian",
+      "voice: A centered title inside a gilt rectangular frame, with corner blocks and an oxblood action.",
+      "shape: Rectangles. Controls and cards are square.",
+      "edge: Double gilt rule and four corner blocks on costume heroes",
+      "ornament: Corner blocks and a gilt rule, not a repeat and not a medallion",
+      "type: Cormorant Garamond + Source Sans 3 + Source Code Pro",
+      "fidelity: whisper | standard | costume (default)",
+      "modes: light, dark",
+      "dialects: parlor",
+      "use: House museums and parlors, Literary presses, Formal invitations",
+      "never: Do not draw a repeating textile or a whiplash medallion."
+    ]
+  },
+  "structure": {
+    "controlRadius": "0px",
+    "surfaceRadius": "0px",
+    "button": {
+      "borderWidth": "1px",
+      "borderStyle": "solid",
+      "letterSpacing": "0.08em",
+      "textTransform": "uppercase",
+      "fontWeight": "600",
+      "shadow": "none",
+      "clipPath": "none",
+      "paddingX": "18px",
+      "paddingY": "10px"
+    },
+    "card": {
+      "borderWidth": "1px",
+      "borderStyle": "solid",
+      "shadow": "none",
+      "raisedShadow": "none",
+      "clipPath": "none",
+      "padding": "0",
+      "headerRule": true,
+      "titleTracking": "0",
+      "ornament": "none"
+    },
+    "field": {
+      "borderWidth": "1px",
+      "borderStyle": "solid",
+      "radius": "0px",
+      "underline": false
+    },
+    "dialog": {
+      "borderWidth": "1px",
+      "borderStyle": "solid",
+      "radius": "0px",
+      "shadow": "none",
+      "clipPath": "none"
+    },
+    "tabs": {
+      "indicatorHeight": "2px",
+      "indicatorStyle": "solid",
+      "radius": "0px",
+      "enclosed": false
+    },
+    "switch": {
+      "trackRadius": "999px",
+      "thumbRadius": "999px",
+      "shadow": "none"
+    },
+    "tooltip": {
+      "radius": "0px",
+      "shadow": "none",
+      "padding": "6px 8px"
+    },
+    "slider": {
+      "trackHeight": "4px",
+      "thumbSize": "14px",
+      "trackRadius": "0px"
+    }
+  }
+}

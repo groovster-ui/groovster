@@ -13,7 +13,11 @@
     --_btn-bevel: var(--ew-structure-button-bevel, none);
     display: inline-flex;
     align-items: center;
+    align-self: center;
     justify-content: center;
+    flex: 0 0 auto;
+    height: auto;
+    max-height: none;
     gap: var(--ew-button-gap, 8px);
     padding: var(--ew-structure-button-padding-y, var(--ew-button-padding-y, 8px)) var(--ew-structure-button-padding-x, var(--ew-button-padding-x, 16px));
     border: var(--_btn-border-w) var(--_btn-border-style) var(--ew-color-border-strong, currentColor);
@@ -54,19 +58,6 @@
   .ew-button[data-size="sm"] { padding: 6px 12px; font-size: 14px; min-height: 24px; }
   .ew-button[data-size="lg"] { padding: 12px 22px; font-size: 16px; }
   @media (prefers-reduced-motion: reduce) { .ew-button { transition: none; } }
-  /* spec variant variant=primary */
-  .ew-button[data-variant="primary"] { --ew-spec-variant-variant: primary; }
-  /* spec variant variant=secondary */
-  .ew-button[data-variant="secondary"] { --ew-spec-variant-variant: secondary; }
-  /* spec variant variant=ghost */
-  .ew-button[data-variant="ghost"] { --ew-spec-variant-variant: ghost; }
-  /* spec variant variant=danger */
-  .ew-button[data-variant="danger"] { --ew-spec-variant-variant: danger; }
-  .ew-button:not([data-variant]) { --ew-spec-variant-variant: primary; }
-  .ew-button[data-size="sm"] { --ew-spec-size: sm; }
-  .ew-button[data-size="md"] { --ew-spec-size: md; }
-  .ew-button[data-size="lg"] { --ew-spec-size: lg; }
-  .ew-button:not([data-size]) { --ew-spec-size: md; }
   @media (prefers-reduced-motion: reduce) {
     .ew-button, .ew-button *, .ew-button *::before, .ew-button *::after {
       transition: none !important;

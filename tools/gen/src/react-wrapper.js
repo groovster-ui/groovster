@@ -13,6 +13,7 @@ const TAG_RE = /^[a-z][a-z0-9-]*$/;
 const ELEMENT_TYPES = {
   a: 'HTMLAnchorElement',
   button: 'HTMLButtonElement',
+  details: 'HTMLDetailsElement',
   dialog: 'HTMLDialogElement',
   div: 'HTMLDivElement',
   hr: 'HTMLHRElement',
@@ -485,12 +486,12 @@ function emitAvatar(comp) {
   return `import * as React from 'react';
 
 export type ${name}Props = Omit<React.ComponentPropsWithoutRef<'span'>, 'size'> & {
-${propTypeBlock(comp, [`  fallback?: React.ReactNode;`])}
+${propTypeBlock(comp, [`  fallback?: React.ReactNode;`, `  presence?: "online" | "away" | "busy" | "offline";`])}
 };
 
 /** ${comp.summary} */
 export const ${name} = React.forwardRef<HTMLSpanElement, ${name}Props>(function ${name}(
-  { ${destructureNames(comp, ['fallback', 'children'])} },
+  { ${destructureNames(comp, ['fallback', 'presence', 'children'])} },
   ref
 ) {
 ${dataBindSource(comp)}
@@ -499,6 +500,7 @@ ${dataBindSource(comp)}
     'span',
     { ref, className: cls, ...dataProps, ...rest },
     fallback != null ? React.createElement('span', { className: ${jsString(requiredPartClass(comp, 'fallback'))} }, fallback) : null,
+    presence != null ? React.createElement('span', { className: 'ew-avatar__presence', 'data-presence': presence }) : null,
     children
   );
 });
@@ -638,7 +640,7 @@ function packageJsonSource() {
           react: '>=18',
         },
         devDependencies: {
-          '@types/react': '^19.0.2',
+          '@types/react': '^19.3.3',
           react: '^19.0.0',
           typescript: '^7.0.2',
         },

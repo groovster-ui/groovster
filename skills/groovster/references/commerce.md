@@ -3,7 +3,7 @@ GENERATED FILE — do not edit. Source: spec/recipes/. Run: pnpm gen
 # Boutique ecommerce (commerce)
 A scannable product grid with filters and a cart. Checkout collects a fictional order and charges nothing.
 Category: Small catalog, filters, and a fictional cart
-Eras: groovy, deco, memphis, art-nouveau. Also: neutral, mcm-atomic, neon, bauhaus, swiss. Avoid: none.
+Eras: groovy, deco, memphis, art-nouveau. Also: neutral, mcm-atomic, neon, bauhaus, swiss, nordic, folklore. Avoid: none.
 Fidelity: page standard; forms standard; data whisper. Standard keeps product prices and filters clearer than full costume. Costume remains available from the switcher.
 Sections: masthead, filters, catalog, cart. Optional: note.
 Components: button, card, select, checkbox, dialog, text-field, alert, link. Optional: toast.
@@ -18,4 +18,4 @@ Ornament: Era chrome on cards and buttons. Hero hooks so a costume switch still 
 Deviations: neon|mcm-atomic|deco: Masthead includes stage and panel hooks. Page CSS may shorten the hero so the first products stay visible. art-nouveau: Organic hero uses the canonical .ew-hero__stage; keep forms unornamented.
 Demo: demos/recipes/commerce/index.html (groovy, light, standard).
 Same HTML for every era. Set data-era, data-mode, and data-fidelity-band on the root.
-Anatomy: references/anatomy.md. Component notes: references/llms/<component>.md.
+Read references/llms/<id>.md per component. Hero: references/hero.md unless whisper. Do not open anatomy.md.

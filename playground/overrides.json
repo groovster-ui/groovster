@@ -1,0 +1,39 @@
+{
+  "exclude": [],
+  "overrides": {
+    "demos/showcase/style-lab.html": {
+      "title": "Style Lab",
+      "description": "Catalog-driven preview of the component gallery. Era, dialect, fidelity, mode, and density switch inside the lab.",
+      "featured": true,
+      "category": "showcases"
+    },
+    "demos/apps/index.html": {
+      "title": "Application gallery",
+      "description": "Six fictional products in one preview. Era, mode, and fidelity change the skin around the same pages.",
+      "featured": true
+    },
+    "demos/launch/index.html": {
+      "title": "Every-era launch preview",
+      "description": "One recipe page previewed across eras.",
+      "featured": true
+    },
+    "demos/apps/waxroom/index.html": {
+      "title": "Waxroom",
+      "description": "A fictional listening room with albums, playlists, a queue, and simulated playback. No recording is played.",
+      "featured": true,
+      "category": "applications"
+    },
+    "demos/apps/quarto/index.html": {
+      "title": "Quarto",
+      "description": "A fictional quarterly with a cover essay, topics, search, and session bookmarks.",
+      "featured": true,
+      "category": "applications"
+    },
+    "demos/apps/vitrine/index.html": {
+      "title": "Vitrine",
+      "description": "A fictional object shop with filters, variants, a cart, and a checkout that charges nothing.",
+      "featured": true,
+      "category": "applications"
+    }
+  }
+}
