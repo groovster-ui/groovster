@@ -21,7 +21,7 @@ jobs:
       - run: pnpm check && pnpm perf:check
       - run: pnpm exec playwright install --with-deps chromium
       - name: Check dialect illustration layering and heading composition
-        run: node --test --test-name-pattern='MCM and Organic artwork|De Stijl editorial' tests/unit/visual-geometry.test.mjs
+        run: node --test --test-name-pattern='MCM and Organic artwork|De Stijl editorial|Selection controls' tests/unit/visual-geometry.test.mjs
       - name: Commit deterministic generated outputs
         run: |
           git add -u
@@ -41,7 +41,7 @@ jobs:
           const page=await browser.newPage({viewport:{width:1280,height:900},deviceScaleFactor:1,reducedMotion:'reduce'});
           fs.mkdirSync('art-direction-review',{recursive:true});
           try {
-            for (const [era,dialect] of [['mcm-atomic',''],['mcm-atomic','mcm'],['mcm-atomic','organic'],['memphis',''],['memphis','new-wave'],['neon','miami'],['neon','synthwave'],['de-stijl',''],['deco','riviera'],['folklore',''],['victorian','parlor'],['neutral',''],['futurist','aero']]) {
+            for (const [era,dialect] of [['mcm-atomic',''],['mcm-atomic','mcm'],['mcm-atomic','organic'],['memphis',''],['memphis','new-wave'],['neon','miami'],['neon','synthwave'],['de-stijl',''],['deco','riviera'],['folklore',''],['victorian','parlor'],['neutral',''],['futurist','aero'],['constructivist',''],['constructivist','montage']]) {
               for (const mode of ['light','dark']) for (const width of [1280,390]) {
                 await page.setViewportSize({width,height:width===390?844:900});
                 await page.goto(base+'/demos/recipes/editorial/index.html?embed=1&era='+era+'&dialect='+dialect+'&mode='+mode+'&band=costume',{waitUntil:'load'});

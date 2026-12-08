@@ -15,7 +15,10 @@ export function atomicDialectCss(id) {
     + '  '+d+' .ew-script { font: 600 .85rem var(--ew-font-body); letter-spacing: .12em; text-transform: uppercase; transform: none; color: var(--ew-color-fg-muted); }\n'
     + '  '+d+' .ew-card__header { background: transparent; color: var(--ew-color-fg-default); border-block-end: 1px solid var(--ew-color-border-subtle); }\n'
     + '  '+d+' .ew-card__header :is(h2,h3) { text-transform: none; letter-spacing: -.015em; }\n'
-    + '  '+d+' .ew-card::before, '+d+' .ew-card::after { display: none; }\n'
+    + '  '+d+' .ew-card::before, '+d+' .ew-card::after, '+d+' .ew-button::before { display: none; }\n'
+    + '  '+d+' .ew-button { font-family: var(--ew-font-body); text-transform: none; letter-spacing: 0; box-shadow: none; }\n'
+    + '  '+d+' .ew-button:not([data-variant="secondary"]):not([data-variant="ghost"]) { background: var(--ew-color-action-bg); }\n'
+    + '  '+mid+' .ew-button { border-radius: 6px; }\n'
     + '  '+d+' :is(.ew-card__body,.ew-card__footer) { padding-block-end: var(--ew-card-pad, 16px); }\n';
   return rules
     + '  '+s+' { --ew-structure-surface-radius: 26px; --ew-structure-button-shadow: none; --ew-structure-card-shadow: none; --ew-structure-field-radius: 14px; }\n'

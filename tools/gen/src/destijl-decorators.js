@@ -342,7 +342,7 @@ export function destijlDecoratorCss() {
   ${e} .ew-media-card__progress { height: 6px; background: var(--ew-color-primary-red); }
   ${e} .ew-nav-rail__item[aria-current="page"] {
     background: transparent;
-    box-shadow: inset var(--stijl-thick) 0 0 var(--ew-color-fg-default);
+    box-shadow: inset var(--stijl-mid) 0 0 var(--ew-color-fg-default);
   }
   ${e} .ew-pagination__page[aria-current="page"] { background: var(--ew-color-primary-yellow); color: #141413; box-shadow: none; }
   ${e} .ew-ornament-divider { height: var(--stijl-hair); background: var(--ew-color-fg-default); }
