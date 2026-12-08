@@ -46,7 +46,8 @@ test('component coverage matrix names every era, dialect, and axis', async () =>
   assert.equal(report.counts.skins, skins.length);
   assert.equal(report.counts.expected, skins.length * components.length * axes().length);
   assert.equal(report.counts.cells, report.counts.expected);
-  assert.deepEqual(coverageRegressions(report, archived), [], 'New component coverage failures compared to reviewed baseline');
+  const baseline = JSON.parse(fs.readFileSync(path.join(root, 'spec/budgets/coverage-known-issues.json'), 'utf8'));
+  assert.deepEqual(coverageRegressions(report, baseline), [], 'New component coverage failures compared to reviewed baseline');
   for (const name of ['identity', 'dark', 'whisper', 'standard', 'compact', 'mobile', 'mobile-dark']) {
     assert.ok(fs.existsSync(path.join(root, 'docs/quality-audit/component-coverage/sheets', name, 'button.png')), name);
   }

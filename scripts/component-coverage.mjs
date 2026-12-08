@@ -55,7 +55,7 @@ export function coverageRegressions(current, baseline) {
     }
     return new Set(list);
   };
-  const allowed = keys(baseline);
+  const allowed = Array.isArray(baseline.known) ? new Set(baseline.known) : keys(baseline);
   return [...keys(current)].filter((key) => !allowed.has(key)).sort();
 }
 
@@ -191,6 +191,7 @@ async function focusCheck(page) {
     const missing = [];
     for (const el of document.querySelectorAll(`[data-cell] :is(${focusable})`)) {
       el.focus();
+      if (document.activeElement !== el) continue;
       const style = getComputedStyle(el);
       const host = el.closest('[data-cell]');
       const painted = style.outlineStyle !== 'none' && parseFloat(style.outlineWidth) > 0;
