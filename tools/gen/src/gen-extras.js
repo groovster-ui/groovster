@@ -39,6 +39,19 @@ function publishMcpData(outputs) {
 }
 
 export function generateExtras({ components, eras, outputs }) {
+  const behavior = JSON.parse(fs.readFileSync(path.join(SPEC_ROOT, 'behavior.json'), 'utf8'));
+  const scripts = new Map(behavior.modules.flatMap(({ file, components: ids }) => ids.map((id) => [id, file])));
+  const capabilityPath = outPath('generated/llms/capabilities.json');
+  writeText(capabilityPath, JSON.stringify({
+    version: 1,
+    eras: eras.map((era) => era.id),
+    components: components.map((comp) => ({
+      id: comp.id,
+      css: comp.imports || [],
+      ...(scripts.has(comp.id) ? { script: '@groovster/elements/' + scripts.get(comp.id) } : {}),
+    })),
+  }));
+  outputs.push(rel(getOutRoot(), capabilityPath));
   generateReactPackage(components, outputs);
   publishMcpData(outputs);
   // Tokens package dist

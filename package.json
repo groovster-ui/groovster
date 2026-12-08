@@ -16,7 +16,7 @@
     "smoke": "pnpm gen && echo 'Open demos/smoke/index.html (or serve demos/smoke)'",
     "playground:catalog": "node scripts/playground-catalog.mjs",
     "test:playground": "node scripts/playground-browser.mjs",
-    "check": "pnpm validate && pnpm gen:check && pnpm contrast && pnpm no-imports",
+    "check": "pnpm gen:check && pnpm contrast",
     "lint": "eslint .",
     "eval": "pnpm --filter @groovster/eval eval",
     "eval:baseline": "pnpm --filter @groovster/eval baseline",

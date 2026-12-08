@@ -54,7 +54,8 @@ export function genComponentCss(comp) {
   else if (isAppComponent(comp.id)) lines.push(appComponentCss(comp.id, cls));
   else {
     const scheduled = scheduleBody(comp.id, cls);
-    lines.push(scheduled || `  /* stub styles for ${comp.id} */`);
+    if (!scheduled) throw new Error(`Missing CSS generator for component ${comp.id}`);
+    lines.push(scheduled);
   }
 
   lines.push(reducedMotionBlock(cls));

@@ -52,6 +52,8 @@ pnpm check
 
 `pnpm check` validates specs, regenerates, and fails on drift, budget overflows, `@import` in published CSS, or module imports in published element scripts.
 
+Machine-readable component capabilities, CSS composition and optional scripts are indexed in `generated/llms/capabilities.json`. Agents can read the index instead of the full component catalog.
+
 ## Selective delivery packs
 
 Use the existing build tools to assemble only the eras and components an application needs:

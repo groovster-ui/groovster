@@ -90,6 +90,7 @@ export function getComponentTool({ name, era, framework, detail } = {}) {
       summary: comp.summary,
       html,
       css: [cssImport, eraImport],
+      imports: (comp.imports || []).map((item) => eraId ? item.replace('<era>', eraId) : item),
       variants: comp.variants,
       aria: comp.aria,
       do: comp.do,
