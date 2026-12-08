@@ -23,6 +23,7 @@ Load only needed sections; avoid full-library context.
 - neutral: Quiet modern system skin — the default before personality.
 - nordic: Scandinavian Modern: bold botanical silhouettes, tactile matte color and functional simplicity.
 - swiss: Swiss: asymmetric typographic grids, objective clarity, measured red accents.
+- victorian: A centered title inside a gilt rectangular frame, with corner blocks and an oxblood action.
 
 ## Fidelity & ornament
 - Bands: `whisper|standard|costume` (costume default; `default`/`signature` → standard).

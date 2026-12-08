@@ -38,6 +38,7 @@ test('recommendTool keyword routing', () => {
     ['bauhaus design school furniture exhibition', 'bauhaus'],
     ['art nouveau hotel poster', 'art-nouveau'],
     ['william morris workshop', 'arts-and-crafts'],
+    ['gothic revival parlor invitation', 'victorian'],
     ['scandinavian botanical pop', 'nordic'],
     ['futurist mechanical poster', 'futurist'],
     ['woodland storybook journal', 'folklore'],
@@ -52,6 +53,9 @@ test('recommendTool keyword routing', () => {
   const book = recommendTool({ description: 'kelmscott press reading page' });
   assert.equal(book.era, 'arts-and-crafts');
   assert.equal(book.dialect, 'book');
+  const parlor = recommendTool({ description: 'victorian parlor reading room' });
+  assert.equal(parlor.era, 'victorian');
+  assert.equal(parlor.dialect, 'parlor');
   const willow = recommendTool({ description: 'morris willow hanging pattern' });
   assert.equal(willow.era, 'arts-and-crafts');
   assert.equal(willow.dialect, 'willow');

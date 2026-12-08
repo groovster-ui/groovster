@@ -51,7 +51,7 @@ test('recipe era ids exist, and the newer families are reachable from a recipe',
       named.add(id);
     }
   }
-  for (const id of ['nordic', 'futurist', 'folklore', 'arts-and-crafts']) {
+  for (const id of ['nordic', 'futurist', 'folklore', 'arts-and-crafts', 'victorian']) {
     assert.ok(named.has(id), `${id} is missing from every recipe`);
   }
 });
