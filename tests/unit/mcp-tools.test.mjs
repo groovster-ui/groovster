@@ -37,6 +37,8 @@ test('recommendTool keyword routing', () => {
     ['editorial grid for a museum', 'swiss'],
     ['bauhaus design school furniture exhibition', 'bauhaus'],
     ['art nouveau hotel poster', 'art-nouveau'],
+    ['william morris workshop', 'arts-and-crafts'],
+    ['gothic revival parlor invitation', 'victorian'],
     ['scandinavian botanical pop', 'nordic'],
     ['futurist mechanical poster', 'futurist'],
     ['woodland storybook journal', 'folklore'],
@@ -49,6 +51,15 @@ test('recommendTool keyword routing', () => {
     const out = recommendTool({ description });
     assert.equal(out.era, era, `expected ${era} for "${description}", got ${out.era}`);
   }
+  const book = recommendTool({ description: 'kelmscott press reading page' });
+  assert.equal(book.era, 'arts-and-crafts');
+  assert.equal(book.dialect, 'book');
+  const parlor = recommendTool({ description: 'victorian parlor reading room' });
+  assert.equal(parlor.era, 'victorian');
+  assert.equal(parlor.dialect, 'parlor');
+  const willow = recommendTool({ description: 'morris willow hanging pattern' });
+  assert.equal(willow.era, 'arts-and-crafts');
+  assert.equal(willow.dialect, 'willow');
 });
 
 test('recommendTool attaches a recipe without changing era routes', () => {
@@ -155,6 +166,8 @@ test('installTool hard widget paths resolve under repo', () => {
   assert.ok(paths.length >= 2, `expected multiple repo paths, got ${JSON.stringify(paths)}`);
   assert.ok(paths.includes('packages/css/dist/era-widgets.css'));
   assert.ok(paths.includes('packages/elements/dist/era-elements.js'));
+  assert.match(joined, /install-app\.mjs/);
+  assert.match(joined, /dist\/fonts/);
   for (const rel of paths) {
     const abs = path.join(REPO, rel);
     assert.ok(fs.existsSync(abs), `missing file for suggested path: ${rel}`);
@@ -178,6 +191,7 @@ test('installTool button paths resolve under repo', () => {
 test('installTool copy + registry targets still work', () => {
   const copy = installTool({ name: 'tabs', target: 'copy' });
   assert.ok(copy.steps.some((s) => s.includes('packages/css/dist/era-widgets.css')));
+  assert.ok(copy.steps.some((s) => s.includes('packages/css/dist/fonts')));
   assert.ok(copy.steps.some((s) => s.includes('packages/elements/dist/era-elements.js')));
   for (const rel of extractRepoPaths(copy.steps)) {
     assert.ok(fs.existsSync(path.join(REPO, rel)), `missing: ${rel}`);

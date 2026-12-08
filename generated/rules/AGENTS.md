@@ -1,13 +1,14 @@
 # Era Widgets — agent notes (generated)
 
-Use **HTML** with `ew-*` classes. Flip eras with `data-era` (art-nouveau|bauhaus|constructivist|deco|folklore|futurist|groovy|mcm-atomic|memphis|neon|neutral|nordic|swiss).
+Use **HTML** with `ew-*` classes. Flip eras with `data-era` (art-nouveau|arts-and-crafts|bauhaus|constructivist|deco|folklore|futurist|groovy|mcm-atomic|memphis|neon|neutral|nordic|swiss|victorian).
 
 Fidelity is **bands only**: `data-fidelity-band="whisper|standard|costume"` (`default`/`signature` deprecated aliases of `standard`).
 **Costume is the default** when the attribute is absent; set whisper/standard to opt down.
 The band may be on the era element or an ancestor.
 
 ```html
-<link rel="stylesheet" href="node_modules/@groovster/css/era-widgets.css" />
+<link rel="stylesheet" href="node_modules/@groovster/css/dist/era-widgets.css" />
+<script src="node_modules/@groovster/elements/dist/era-elements.js"></script>
 <div data-era="deco" data-mode="light">
   <button type="button" class="ew-button">Save</button>
 </div>

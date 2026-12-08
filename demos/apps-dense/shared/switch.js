@@ -1,4 +1,4 @@
-const ERAS = [["art-nouveau","Art Nouveau"],["bauhaus","Bauhaus"],["constructivist","Constructivist"],["deco","Deco"],["folklore","Folklore"],["futurist","Futurist"],["groovy","Groovy"],["mcm-atomic","Atomic"],["memphis","Memphis"],["neon","Neon"],["neutral","Neutral"],["nordic","Nordic"],["swiss","Swiss International"]];
+const ERAS = [["art-nouveau","Art Nouveau"],["arts-and-crafts","Arts & Crafts"],["bauhaus","Bauhaus"],["constructivist","Constructivist"],["deco","Deco"],["folklore","Folklore"],["futurist","Futurist"],["groovy","Groovy"],["mcm-atomic","Atomic"],["memphis","Memphis"],["neon","Neon"],["neutral","Neutral"],["nordic","Nordic"],["swiss","Swiss International"],["victorian","Victorian"]];
 
 const slug = (value) => typeof value === 'string' && /^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(value);
 const root = document.querySelector('[data-groovster-root]');

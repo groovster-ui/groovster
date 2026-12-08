@@ -140,6 +140,7 @@ export function installTool({ name, target } = {}) {
     lines.push(`Registry base: ${REGISTRY_BASE} (override with GROOVSTER_REGISTRY_URL).`);
   } else if (tgt === 'copy' || tgt === 'copy-in') {
     lines.push('Copy packages/css/dist/era-widgets.css into your project.');
+    lines.push('Copy packages/css/dist/fonts with that file. The bundle loads ./fonts/*.woff2.');
     if (script) {
       lines.push(
         'Copy packages/elements/dist/era-elements.js (required bundle for hard widgets) and load via <script src="…/era-elements.js">.'
@@ -150,7 +151,10 @@ export function installTool({ name, target } = {}) {
     }
     lines.push('Use canonical HTML from get_component; set data-era on a root.');
   } else {
-    // Default/npm: packages are unpublished alpha — copy or link from the repo (no pnpm add).
+    // Default/npm: packages are unpublished alpha — pack from the checkout (no registry install).
+    lines.push('From a checkout: node scripts/install-app.mjs --into <project> --example vanilla');
+    lines.push('The command packs the CSS and elements tarballs and installs them in that project. It does not publish and does not install globally.');
+    lines.push('Keep packages/css/dist/fonts beside the stylesheet. The bundle loads ./fonts/*.woff2.');
     lines.push(
       'Packages are unpublished alpha — copy or link from the Groovster repo (no published registry package yet).'
     );
@@ -273,6 +277,11 @@ export function recommendTool({ description } = {}) {
     { test: /(liquid psychedelic|groovy liquid|psychedelic marbling)/, era: 'groovy', fidelityBand: 'standard', dialect: 'liquid' },
     { test: /(new wave typography|postmodern new wave)/, era: 'memphis', fidelityBand: 'standard', dialect: 'new-wave' },
     { test: /(swiss|international|architecture|museum|editorial[- ]grid)/, era: 'swiss', fidelityBand: 'standard', dialect: null },
+    { test: /(victorian parlor|parlor reading)/, era: 'victorian', fidelityBand: 'standard', dialect: 'parlor' },
+    { test: /(victorian|gothic revival)/, era: 'victorian', fidelityBand: 'costume', dialect: null },
+    { test: /(willow pattern|morris willow|hanging willow)/, era: 'arts-and-crafts', fidelityBand: 'costume', dialect: 'willow' },
+    { test: /(kelmscott|craftsman book)/, era: 'arts-and-crafts', fidelityBand: 'standard', dialect: 'book' },
+    { test: /(arts and crafts|arts-and-crafts|william morris)/, era: 'arts-and-crafts', fidelityBand: 'costume', dialect: null },
     { test: /(art nouveau|art-nouveau|whiplash)/, era: 'art-nouveau', fidelityBand: 'standard', dialect: null },
     { test: /(bauhaus|design school|furniture|exhibition)/, era: 'bauhaus', fidelityBand: 'standard', dialect: null },
     { test: /(law|legal|luxury|hotel|editorial|finance|brass|jazz)/, era: 'deco', fidelityBand: 'whisper', dialect: null },

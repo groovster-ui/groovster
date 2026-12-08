@@ -31,6 +31,8 @@
       "art-nouveau",
       "folklore",
       "nordic",
+      "arts-and-crafts",
+      "victorian",
       "constructivist"
     ],
     "avoid": []
@@ -39,7 +41,7 @@
     "page": "costume",
     "forms": "standard",
     "data": "whisper",
-    "notes": "Costume on the masthead. Keep the essay and newsletter controls free of display faces."
+    "notes": "Costume masthead. Keep essay and newsletter controls off display faces."
   },
   "sections": {
     "required": [

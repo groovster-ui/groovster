@@ -50,6 +50,7 @@
   ],
   "eras": [
     "art-nouveau",
+    "arts-and-crafts",
     "bauhaus",
     "constructivist",
     "deco",
@@ -61,7 +62,8 @@
     "neon",
     "neutral",
     "nordic",
-    "swiss"
+    "swiss",
+    "victorian"
   ],
   "recipes": [
     "chat",
@@ -136,6 +138,7 @@
     "generated/llms/dialog.md",
     "generated/llms/empty-state.md",
     "generated/llms/era-art-nouveau.card.txt",
+    "generated/llms/era-arts-and-crafts.card.txt",
     "generated/llms/era-bauhaus.card.txt",
     "generated/llms/era-constructivist.card.txt",
     "generated/llms/era-deco.card.txt",
@@ -148,6 +151,7 @@
     "generated/llms/era-neutral.card.txt",
     "generated/llms/era-nordic.card.txt",
     "generated/llms/era-swiss.card.txt",
+    "generated/llms/era-victorian.card.txt",
     "generated/llms/filter-group.md",
     "generated/llms/icon-button.md",
     "generated/llms/link.md",
@@ -269,6 +273,7 @@
     "packages/css/dist/empty-state.css",
     "packages/css/dist/era-widgets.css",
     "packages/css/dist/eras/art-nouveau.css",
+    "packages/css/dist/eras/arts-and-crafts.css",
     "packages/css/dist/eras/bauhaus.css",
     "packages/css/dist/eras/constructivist.css",
     "packages/css/dist/eras/deco.css",
@@ -281,6 +286,7 @@
     "packages/css/dist/eras/neutral.css",
     "packages/css/dist/eras/nordic.css",
     "packages/css/dist/eras/swiss.css",
+    "packages/css/dist/eras/victorian.css",
     "packages/css/dist/filter-group.css",
     "packages/css/dist/fonts/ArchivoBlack-Regular.woff2",
     "packages/css/dist/fonts/Bellefair-Regular.woff2",
@@ -428,6 +434,7 @@
     "packages/mcp/data/components/tooltip.json",
     "packages/mcp/data/components/typing-indicator.json",
     "packages/mcp/data/eras/art-nouveau/era.spec.json",
+    "packages/mcp/data/eras/arts-and-crafts/era.spec.json",
     "packages/mcp/data/eras/bauhaus/era.spec.json",
     "packages/mcp/data/eras/constructivist/era.spec.json",
     "packages/mcp/data/eras/deco/era.spec.json",
@@ -441,6 +448,7 @@
     "packages/mcp/data/eras/neutral/era.spec.json",
     "packages/mcp/data/eras/nordic/era.spec.json",
     "packages/mcp/data/eras/swiss/era.spec.json",
+    "packages/mcp/data/eras/victorian/era.spec.json",
     "packages/mcp/data/llms/recipe-chat.card.txt",
     "packages/mcp/data/llms/recipe-commerce.card.txt",
     "packages/mcp/data/llms/recipe-dashboard.card.txt",
@@ -463,6 +471,8 @@
     "packages/mcp/data/recipes/streaming.json",
     "packages/mcp/data/tokens/tier1/art-nouveau.dark.tokens.json",
     "packages/mcp/data/tokens/tier1/art-nouveau.light.tokens.json",
+    "packages/mcp/data/tokens/tier1/arts-and-crafts.dark.tokens.json",
+    "packages/mcp/data/tokens/tier1/arts-and-crafts.light.tokens.json",
     "packages/mcp/data/tokens/tier1/bauhaus.dark.tokens.json",
     "packages/mcp/data/tokens/tier1/bauhaus.light.tokens.json",
     "packages/mcp/data/tokens/tier1/constructivist.dark.tokens.json",
@@ -487,8 +497,12 @@
     "packages/mcp/data/tokens/tier1/nordic.light.tokens.json",
     "packages/mcp/data/tokens/tier1/swiss.dark.tokens.json",
     "packages/mcp/data/tokens/tier1/swiss.light.tokens.json",
+    "packages/mcp/data/tokens/tier1/victorian.dark.tokens.json",
+    "packages/mcp/data/tokens/tier1/victorian.light.tokens.json",
     "packages/mcp/data/tokens/tier2/art-nouveau.dark.tokens.json",
     "packages/mcp/data/tokens/tier2/art-nouveau.light.tokens.json",
+    "packages/mcp/data/tokens/tier2/arts-and-crafts.dark.tokens.json",
+    "packages/mcp/data/tokens/tier2/arts-and-crafts.light.tokens.json",
     "packages/mcp/data/tokens/tier2/bauhaus.dark.tokens.json",
     "packages/mcp/data/tokens/tier2/bauhaus.light.tokens.json",
     "packages/mcp/data/tokens/tier2/constructivist.dark.tokens.json",
@@ -513,6 +527,8 @@
     "packages/mcp/data/tokens/tier2/nordic.light.tokens.json",
     "packages/mcp/data/tokens/tier2/swiss.dark.tokens.json",
     "packages/mcp/data/tokens/tier2/swiss.light.tokens.json",
+    "packages/mcp/data/tokens/tier2/victorian.dark.tokens.json",
+    "packages/mcp/data/tokens/tier2/victorian.light.tokens.json",
     "packages/mcp/data/tokens/tier3/components.shared.tokens.json",
     "packages/react/README.md",
     "packages/react/package.json",
@@ -567,6 +583,8 @@
     "packages/tokens/dist/index.json",
     "packages/tokens/dist/tier1/art-nouveau.dark.tokens.json",
     "packages/tokens/dist/tier1/art-nouveau.light.tokens.json",
+    "packages/tokens/dist/tier1/arts-and-crafts.dark.tokens.json",
+    "packages/tokens/dist/tier1/arts-and-crafts.light.tokens.json",
     "packages/tokens/dist/tier1/bauhaus.dark.tokens.json",
     "packages/tokens/dist/tier1/bauhaus.light.tokens.json",
     "packages/tokens/dist/tier1/constructivist.dark.tokens.json",
@@ -591,8 +609,12 @@
     "packages/tokens/dist/tier1/nordic.light.tokens.json",
     "packages/tokens/dist/tier1/swiss.dark.tokens.json",
     "packages/tokens/dist/tier1/swiss.light.tokens.json",
+    "packages/tokens/dist/tier1/victorian.dark.tokens.json",
+    "packages/tokens/dist/tier1/victorian.light.tokens.json",
     "packages/tokens/dist/tier2/art-nouveau.dark.tokens.json",
     "packages/tokens/dist/tier2/art-nouveau.light.tokens.json",
+    "packages/tokens/dist/tier2/arts-and-crafts.dark.tokens.json",
+    "packages/tokens/dist/tier2/arts-and-crafts.light.tokens.json",
     "packages/tokens/dist/tier2/bauhaus.dark.tokens.json",
     "packages/tokens/dist/tier2/bauhaus.light.tokens.json",
     "packages/tokens/dist/tier2/constructivist.dark.tokens.json",
@@ -617,6 +639,8 @@
     "packages/tokens/dist/tier2/nordic.light.tokens.json",
     "packages/tokens/dist/tier2/swiss.dark.tokens.json",
     "packages/tokens/dist/tier2/swiss.light.tokens.json",
+    "packages/tokens/dist/tier2/victorian.dark.tokens.json",
+    "packages/tokens/dist/tier2/victorian.light.tokens.json",
     "packages/tokens/dist/tier3/components.shared.tokens.json",
     "registry/README.md",
     "registry/r/alert.json",
@@ -1125,6 +1149,10 @@
         "chars": 662,
         "budget": "mcp.eraCard"
       },
+      "mcp.eraCard:arts-and-crafts": {
+        "chars": 624,
+        "budget": "mcp.eraCard"
+      },
       "mcp.eraCard:bauhaus": {
         "chars": 477,
         "budget": "mcp.eraCard"
@@ -1173,8 +1201,12 @@
         "chars": 439,
         "budget": "mcp.eraCard"
       },
+      "mcp.eraCard:victorian": {
+        "chars": 579,
+        "budget": "mcp.eraCard"
+      },
       "llms.index": {
-        "chars": 3920,
+        "chars": 4131,
         "budget": "llms.index"
       },
       "llms.recipeCard:chat": {
@@ -1190,7 +1222,7 @@
         "budget": "llms.recipeCard"
       },
       "llms.recipeCard:editorial": {
-        "chars": 2185,
+        "chars": 2198,
         "budget": "llms.recipeCard"
       },
       "llms.recipeCard:event": {
@@ -1198,7 +1230,7 @@
         "budget": "llms.recipeCard"
       },
       "llms.recipeCard:hospitality": {
-        "chars": 2111,
+        "chars": 2139,
         "budget": "llms.recipeCard"
       },
       "llms.recipeCard:mail": {
