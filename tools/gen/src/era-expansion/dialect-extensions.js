@@ -56,21 +56,21 @@ export function groovyDialectCss(id) {
     + '  '+s+' .ew-hero__fan { display: none; }\n'
     + '  '+s+' .ew-card::after { background: none; }\n'
     + '  '+s+' :is(.ew-card,.ew-stat) { border-radius: 30px 14px 30px 14px; }\n'
-    + '  '+s+' :is(.ew-chip,.ew-badge) { border-radius: 18px 5px; }\n'
+    + '  '+s+' :is(.ew-chip,.ew-badge) { border-radius: 18px 5px; letter-spacing: .015em; }\n'
     + '  '+muted(id,'liquid',' .ew-hero__stage')+', '+muted(id,'liquid',' .ew-hero__backdrop')+' { background: none; }\n'
-    + '  '+s+' .ew-card__header { border-radius: 30px 14px; }\n';
+    + '  '+s+' .ew-card__header { border-radius: 30px 14px; border-block-end: 1px solid var(--ew-color-border-subtle); }\n';
 }
 
 export function memphisDialectCss(id) {
   const s=scope(id,'new-wave');
   return palette(s,['#a92d61','#fff7ef'],['#f5a5c4','#282230'])
     + '  '+s+' :is(.ew-card,.ew-stat,.ew-media-card) { border-radius: 0; box-shadow: none; }\n'
-    + '  '+s+' .ew-card__header { border-inline-start: 5px solid var(--ew-color-action-bg); padding-inline-start: 1rem; }\n'
+    + '  '+s+' .ew-card__header { border-inline-start: 5px solid var(--ew-color-action-bg); padding-inline-start: 1rem; letter-spacing: -.025em; }\n'
     + '  '+s+' :is(.ew-hero,.ew-hero__stage)::before, '+s+' :is(.ew-hero,.ew-hero__stage)::after { display: none; }\n'
     + '  '+s+' .ew-hero { background-image: none; border-block-width: 3px; }\n'
     + '  '+s+' .ew-hero__title { font-family: var(--ew-font-body); font-weight: 700; letter-spacing: -.055em; line-height: .95; text-transform: uppercase; font-size: clamp(2.6rem, 6.5vw, 5.6rem); }\n'
     + '  '+s+' .ew-hero__stage { background: '+newWave+' right bottom / min(45%, 360px) auto no-repeat; }\n'
-    + '  '+s+' :is(.ew-chip,.ew-badge) { background: var(--ew-color-bg-surface); color: var(--ew-color-fg-default); box-shadow: none; }\n'
+    + '  '+s+' :is(.ew-chip,.ew-badge) { background: var(--ew-color-bg-surface); color: var(--ew-color-fg-default); box-shadow: none; border-radius: 0; letter-spacing: .045em; }\n'
     + '  '+s+' .ew-table { box-shadow: none; }\n'
     + '  '+muted(id,'new-wave',' .ew-hero__stage')+' { background: none; }\n';
 }
