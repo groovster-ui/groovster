@@ -66,6 +66,16 @@
   min-height: 0;
 }
 
+/* Match the illustrated plate to its native 2:1 composition rather than
+   stretching its solid ink surround across the entire editorial canvas. */
+.ref-app--editorial[data-era="folklore"][data-fidelity-band="costume"] .ew-hero__stage {
+  width: min(100%, 440px);
+  height: auto;
+  aspect-ratio: 2 / 1;
+  align-self: center;
+  background-size: 100% 100%;
+}
+
 .ref-app .ew-nav-rail {
   position: sticky;
   top: 0;
