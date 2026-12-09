@@ -189,6 +189,20 @@ try {
                 failures.push(`quarto folklore ${mode} ${width} illustration plate proportions`);
               }
             }
+            if (app.id === 'waxroom' || app.id === 'vitrine') {
+              const numericIssues = await page.evaluate((id) => {
+                const selector = id === 'waxroom' ? '.ref-player .ew-slider__value' : '.ew-price';
+                const nodes = [...document.querySelectorAll(selector)];
+                const visible = nodes.filter((node) => node.getClientRects().length);
+                if (!visible.length) return ['missing numeric fixtures'];
+                return visible.filter((node) => {
+                  const css = getComputedStyle(node);
+                  return !css.fontVariantNumeric.includes('tabular-nums') ||
+                    !css.fontVariantNumeric.includes('lining-nums');
+                }).map((node) => node.id || node.textContent.trim());
+              }, app.id);
+              if (numericIssues.length) failures.push(`${app.id} ${era} ${mode} ${band} ${width} numeric typography: ${numericIssues.join(', ')}`);
+            }
             const found = await overflow(page);
             if (found.length) failures.push(`${app.id} ${era} ${mode} ${band} ${width} ${found.join('; ')}`);
             if (band === 'costume' && (mode === 'dark' || mode === 'light')) await shot(page, app.id, era, mode, band, width);
