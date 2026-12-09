@@ -4,7 +4,7 @@
   .ew-table {
     /* anatomy: root */
   }
-  .ew-table { width: 100%; max-width: 100%; border-collapse: collapse; font: inherit; }
+  .ew-table { width: 100%; max-width: 100%; border-collapse: collapse; font: inherit; font-variant-numeric: lining-nums tabular-nums; }
   .ew-table caption { text-align: start; font-weight: 700; padding: 8px 0; }
   .ew-table th, .ew-table td { min-width: 0; padding: 8px; text-align: start; border-bottom: 1px solid var(--ew-color-border-subtle); overflow-wrap: anywhere; }
   .ew-table th { font-weight: 700; }
