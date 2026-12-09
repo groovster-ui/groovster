@@ -1,0 +1,76 @@
+name: Complete catalog responsive evidence (isolated audit)
+on:
+  push:
+    branches: [audit/catalog-responsive-evidence-20261209]
+    paths: ['.github/workflows/catalog-responsive-evidence.yml']
+permissions:
+  contents: write
+jobs:
+  capture:
+    runs-on: ubuntu-latest
+    timeout-minutes: 50
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm exec playwright install --with-deps chromium
+      - name: Scan every catalog demo at eight viewports
+        run: |
+          node --input-type=module <<'JS'
+          import fs from 'node:fs';
+          import path from 'node:path';
+          import { chromium } from 'playwright';
+          import { buildCatalog } from './scripts/playground-catalog.mjs';
+          import { serveFixtures } from './tests/helpers/fixture-server.mjs';
+          const catalog=buildCatalog(process.cwd());
+          const server=await serveFixtures(process.cwd(),{directoryIndex:true});
+          const base='http://127.0.0.1:'+server.address().port;
+          const browser=await chromium.launch();
+          const page=await browser.newPage({reducedMotion:'reduce',deviceScaleFactor:1});
+          const widths=[[320,700],[390,844],[430,932],[768,1024],[1024,768],[1440,900],[1920,1080],[844,390]];
+          const out='catalog-responsive-evidence';
+          fs.mkdirSync(out+'/screens',{recursive:true});
+          const results=[];
+          try {
+            for (const demo of catalog.demos) {
+              for (const [width,height] of widths) {
+                const errors=[];
+                const onError=e=>errors.push(String(e.message||e));
+                page.on('pageerror',onError);
+                const row={demo:demo.id,width,height,category:demo.category,errors};
+                try {
+                  await page.setViewportSize({width,height});
+                  const response=await page.goto(base+demo.path,{waitUntil:'load',timeout:20000});
+                  await page.evaluate(()=>document.fonts.ready);
+                  Object.assign(row,await page.evaluate(()=>{
+                    const doc=document.documentElement;
+                    const root=document.querySelector('[data-groovster-root],.ew-root');
+                    return {overflow:Math.max(0,doc.scrollWidth-doc.clientWidth),rootEra:root?.dataset.era||null,mode:root?.dataset.mode||null,brokenImages:[...document.images].filter(i=>i.complete&&!i.naturalWidth).map(i=>i.getAttribute('src')),height:doc.scrollHeight};
+                  }));
+                  row.http=response?.status()||null;
+                  if(width===390||width===1440) {
+                    const stem=demo.id.replace(/[^a-z0-9]+/gi,'-')+'-'+width+'.jpg';
+                    row.screenshot='screens/'+stem;
+                    await page.screenshot({path:path.join(out,row.screenshot),type:'jpeg',quality:75,timeout:15000});
+                  }
+                }catch(e){row.errors.push(String(e))}
+                finally{page.off('pageerror',onError)}
+                results.push(row);
+              }
+              console.log(demo.id);
+            }
+          }finally{await browser.close();server.close()}
+          const report={source:'a0377cc6b2d9b57d9e5a3a459e52dfa0ec6812f3',demos:catalog.demos.length,viewports:widths,expected:catalog.demos.length*widths.length,measured:results.length,results,findings:results.filter(r=>r.overflow>1||r.brokenImages?.length||r.errors.length||r.http>=400)};
+          if(report.measured!==report.expected)throw Error('Incomplete catalog scan');
+          fs.writeFileSync(out+'/report.json',JSON.stringify(report,null,2));
+          console.log('measured',report.measured,'findings',report.findings.length);
+          JS
+      - name: Preserve catalog evidence
+        run: |
+          git add -f catalog-responsive-evidence
+          git -c user.name='groovster-audit[bot]' -c user.email='groovster-audit[bot]@users.noreply.github.com' commit -m 'Capture catalog responsive matrix and first-screen evidence'
+          git push origin HEAD:refs/heads/audit/catalog-responsive-evidence-20261209
