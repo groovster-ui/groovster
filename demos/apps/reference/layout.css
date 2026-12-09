@@ -273,6 +273,29 @@ button.ref-media-button {
   flex: 0 0 auto;
 }
 
+/* Keep playback readings stable as the values change, without replacing
+   the era's typeface or imposing fixed widths on the surrounding controls. */
+.ref-player .ew-slider__value {
+  font-variant-numeric: lining-nums tabular-nums;
+  min-inline-size: 3ch;
+  text-align: end;
+  white-space: nowrap;
+}
+
+.ref-player #transport-clock { min-inline-size: 5ch; }
+
+.ref-app .ew-price {
+  font-variant-numeric: lining-nums tabular-nums;
+  line-height: 1.25;
+}
+
+.ref-app .ew-price__note,
+.ref-app .ew-price__was {
+  font-family: var(--ew-font-body, system-ui, sans-serif);
+  letter-spacing: normal;
+  text-transform: none;
+}
+
 .ref-player__meta { min-width: 0; }
 
 .ref-player__meta p {
