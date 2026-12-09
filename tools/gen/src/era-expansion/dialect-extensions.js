@@ -22,7 +22,8 @@ export function atomicDialectCss(id) {
     + '  '+d+' .ew-dialog h2 { text-transform: none; letter-spacing: -.02em; }\n'
     + '  '+d+' .ew-button { font-family: var(--ew-font-body); text-transform: none; letter-spacing: 0; box-shadow: none; }\n'
     + '  '+d+' .ew-button:not([data-variant="secondary"]):not([data-variant="ghost"]) { background: var(--ew-color-action-bg); }\n'
-    + '  '+mid+' .ew-button { border-radius: 6px; }\n'
+    + '  '+mid+' :is(.ew-button,.ew-icon-button,.ew-chip,.ew-badge) { border-radius: 6px; }\n'
+    + '  '+s+' :is(.ew-button,.ew-icon-button) { border-radius: 18px 8px; }\n'
     + '  '+d+' :is(.ew-card__body,.ew-card__footer) { padding-block-end: var(--ew-card-pad, 16px); }\n';
   return rules
     + '  '+s+' { --ew-structure-surface-radius: 26px; --ew-structure-button-shadow: none; --ew-structure-card-shadow: none; --ew-structure-field-radius: 14px; }\n'
