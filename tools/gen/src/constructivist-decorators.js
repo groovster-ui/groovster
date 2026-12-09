@@ -185,7 +185,7 @@ export function constructivistCss() {
     letter-spacing: -0.03em;
     text-transform: uppercase;
   }
-  ${e} :is(.ew-badge, .ew-chip, .ew-segmented, .ew-toolbar, .ew-code, .ew-pagination__page, .ew-tooltip__tip, .ew-menu__panel, .ew-popover__panel, .ew-sheet, .ew-toast) {
+  ${e} :is(.ew-badge, .ew-chip, .ew-segmented, .ew-toolbar, .ew-code, .ew-pagination__page, .ew-tooltip__tip, .ew-menu__panel, .ew-popover__panel, .ew-sheet, .ew-toast, .ew-segmented__item, .ew-nav-rail__item, .ew-tabs [role="tab"]) {
     border-radius: 0;
   }
   ${e} :is(.ew-badge, .ew-chip) { border: 2px solid var(--ew-color-border-strong); }
