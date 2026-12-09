@@ -493,10 +493,10 @@
   [data-era="groovy"][data-dialect="liquid"] .ew-hero__fan { display: none; }
   [data-era="groovy"][data-dialect="liquid"] .ew-card::after { background: none; }
   [data-era="groovy"][data-dialect="liquid"] :is(.ew-card,.ew-stat) { border-radius: 30px 14px 30px 14px; }
-  [data-era="groovy"][data-dialect="liquid"] :is(.ew-chip,.ew-badge) { border-radius: 18px 5px; }
+  [data-era="groovy"][data-dialect="liquid"] :is(.ew-chip,.ew-badge) { border-radius: 18px 5px; letter-spacing: .015em; }
   [data-era="groovy"]:is([data-fidelity-band="whisper"], [data-fidelity-band="standard"], [data-fidelity-band="default"], [data-fidelity-band="signature"])[data-dialect="liquid"] .ew-hero__stage,
   :is([data-fidelity-band="whisper"], [data-fidelity-band="standard"], [data-fidelity-band="default"], [data-fidelity-band="signature"]) [data-era="groovy"][data-dialect="liquid"] .ew-hero__stage, [data-era="groovy"]:is([data-fidelity-band="whisper"], [data-fidelity-band="standard"], [data-fidelity-band="default"], [data-fidelity-band="signature"])[data-dialect="liquid"] .ew-hero__backdrop,
   :is([data-fidelity-band="whisper"], [data-fidelity-band="standard"], [data-fidelity-band="default"], [data-fidelity-band="signature"]) [data-era="groovy"][data-dialect="liquid"] .ew-hero__backdrop { background: none; }
-  [data-era="groovy"][data-dialect="liquid"] .ew-card__header { border-radius: 30px 14px; }
+  [data-era="groovy"][data-dialect="liquid"] .ew-card__header { border-radius: 30px 14px; border-block-end: 1px solid var(--ew-color-border-subtle); }
 
 }
