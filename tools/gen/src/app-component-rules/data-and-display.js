@@ -26,7 +26,7 @@ export function chipCss(cls) {
 }
 
 export function tableCss(cls) {
-  return `  .${cls} { width: 100%; max-width: 100%; border-collapse: collapse; font: inherit; }
+  return `  .${cls} { width: 100%; max-width: 100%; border-collapse: collapse; font: inherit; font-variant-numeric: lining-nums tabular-nums; }
   .${cls} caption { text-align: start; font-weight: 700; padding: 8px 0; }
   .${cls} th, .${cls} td { min-width: 0; padding: 8px; text-align: start; border-bottom: 1px solid var(--ew-color-border-subtle); overflow-wrap: anywhere; }
   .${cls} th { font-weight: 700; }
@@ -244,7 +244,7 @@ export function chartCss(cls) {
   .${cls}__gauge-value { stroke-width: 10; }
   .${cls}__mark { stroke: var(--ew-color-fg-default); stroke-width: 1.5; }
   .${cls}__tick, .${cls}__label, .${cls}__value { fill: currentColor; }
-  .${cls}__tick { font-size: 11px; }
+  .${cls}__tick { font-size: 11px; font-variant-numeric: lining-nums tabular-nums; }
   .${cls}__label { font-size: 12px; fill: var(--ew-color-fg-default); font-family: var(--ew-font-body, system-ui, sans-serif); }
   .${cls}__value {
     fill: var(--ew-color-fg-default);

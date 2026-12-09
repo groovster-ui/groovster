@@ -4,7 +4,7 @@
   .ew-countdown {
     /* anatomy: root */
   }
-  .ew-countdown { font-variant-numeric: tabular-nums; font-weight: 700; font-family: var(--ew-font-body, system-ui, sans-serif); }
+  .ew-countdown { font-variant-numeric: lining-nums tabular-nums; font-weight: 700; font-family: var(--ew-font-body, system-ui, sans-serif); }
   .ew-countdown[data-urgent="true"] { font-weight: 800; }
   .ew-countdown[data-urgent="true"]::before { content: "\25B6\00a0"; }
   @media (prefers-reduced-motion: reduce) {

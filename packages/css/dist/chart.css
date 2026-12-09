@@ -75,7 +75,7 @@
   .ew-chart__gauge-value { stroke-width: 10; }
   .ew-chart__mark { stroke: var(--ew-color-fg-default); stroke-width: 1.5; }
   .ew-chart__tick, .ew-chart__label, .ew-chart__value { fill: currentColor; }
-  .ew-chart__tick { font-size: 11px; }
+  .ew-chart__tick { font-size: 11px; font-variant-numeric: lining-nums tabular-nums; }
   .ew-chart__label { font-size: 12px; fill: var(--ew-color-fg-default); font-family: var(--ew-font-body, system-ui, sans-serif); }
   .ew-chart__value {
     fill: var(--ew-color-fg-default);
