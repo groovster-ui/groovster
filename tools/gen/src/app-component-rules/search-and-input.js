@@ -84,7 +84,7 @@ export function fileDropCss(cls) {
   .${cls}__label { font-weight: 700; }
   .${cls}__control { width: 100%; min-width: 0; max-width: 100%; font: inherit; font-size: .85rem; color: inherit; }
   .${cls}__control::file-selector-button {
-    margin-inline-end: 8px; min-height: 32px; padding: 5px 10px; font: inherit; font-weight: 600;
+    margin-inline-end: 6px; min-height: 32px; padding: 5px 6px; font: inherit; font-size: .75rem; font-weight: 600;
     border: 1px solid var(--ew-color-border-strong); border-radius: var(--ew-structure-control-radius, 6px);
     background: var(--ew-color-action-bg); color: var(--ew-color-action-fg); cursor: pointer;
   }

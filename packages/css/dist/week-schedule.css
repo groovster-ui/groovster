@@ -15,10 +15,10 @@
   }
   .ew-week { display: grid; gap: 8px; padding: 12px; }
   .ew-week__view, .ew-week__header, .ew-week__scroller { min-width: 0; max-width: 100%; }
-  .ew-week__header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
-  .ew-week__title { flex: 1 1 auto; min-width: 0; margin: 0; font-size: 1rem; font-family: var(--ew-font-body, system-ui, sans-serif); text-align: center; overflow-wrap: anywhere; }
+  .ew-week__header { display: grid; grid-template-columns: auto minmax(0,1fr) auto; align-items: center; gap: 4px; }
+  .ew-week__title { min-width: 0; margin: 0; font-size: .9rem; font-family: var(--ew-font-body, system-ui, sans-serif); text-align: center; overflow-wrap: normal; text-wrap: balance; font-variant-numeric: tabular-nums; }
   .ew-week__nav {
-    min-width: 44px;
+    min-width: 36px;
     min-height: 44px;
     border: 1px solid var(--ew-color-border-strong, currentColor);
     border-radius: var(--ew-structure-control-radius, 8px);
@@ -27,7 +27,7 @@
     font: inherit;
     cursor: pointer;
   }
-  .ew-week__scroller { overflow-x: auto; max-width: 100%; }
+  .ew-week__scroller { overflow-x: auto; max-width: 100%; scroll-snap-type: x proximity; }
   .ew-week__grid { min-width: 0; }
   .ew-week__row { display: grid; grid-template-columns: repeat(7, minmax(4.75rem, 1fr)); gap: 4px; min-width: 34rem; }
   .ew-week__day {
@@ -36,6 +36,7 @@
     gap: 4px;
     min-width: 0;
     min-height: 5.5rem;
+    scroll-snap-align: start;
     padding: 6px;
     border-radius: var(--ew-structure-control-radius, 8px);
     background: color-mix(in oklch, var(--ew-color-fg-default) 4%, transparent);

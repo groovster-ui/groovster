@@ -504,3 +504,42 @@ test('Selection controls retain distinct shapes and dropdown affordances', async
     } finally { await page.close(); }
   });
 });
+
+test('Miami mode colors and week navigation follow the selected skin and container', async () => {
+  await withServer(async (port, browser) => {
+    const page = await browser.newPage({ viewport: { width: 390, height: 844 } });
+    try {
+      await page.goto(`http://127.0.0.1:${port}/demos/recipes/editorial/index.html?embed=1&era=neon&dialect=miami&mode=light&band=costume`, { waitUntil: 'load' });
+      await page.addScriptTag({ url: `http://127.0.0.1:${port}/packages/elements/dist/era-elements.js`, type: 'module' });
+      const colors = await page.evaluate(() => {
+        const root = document.querySelector('[data-groovster-root]');
+        const read = () => ['--ew-color-bg-page','--ew-color-field-bg','--ew-color-fg-default','--ew-color-cyan'].map(name => getComputedStyle(root).getPropertyValue(name).trim());
+        const light = read();
+        root.dataset.mode = 'dark';
+        return { light, dark: read() };
+      });
+      assert.ok(colors.light.every((value, i) => value && value !== colors.dark[i]), 'Miami must have independently themed light and dark colors');
+      await page.evaluate(() => {
+        const root = document.querySelector('[data-groovster-root]');
+        const probe = document.createElement('div');
+        probe.id = 'week-probe';
+        probe.style.width = '220px';
+        probe.innerHTML = '<ew-week class="ew-week" value="2026-12-08" locale="en" week-start="1"><ul class="ew-week__sources"><li class="ew-week__event" data-date="2026-12-08" data-time="09:30">Cut</li></ul></ew-week>';
+        root.append(probe);
+      });
+      await page.waitForSelector('#week-probe .ew-week__header');
+      for (const era of ['neon','deco','groovy','neutral','bauhaus']) {
+        const result = await page.evaluate(era => {
+          const root = document.querySelector('[data-groovster-root]');
+          root.dataset.era = era;
+          if (era !== 'neon') delete root.dataset.dialect;
+          const header = document.querySelector('#week-probe .ew-week__header');
+          const bounds = header.getBoundingClientRect();
+          const nav = [...header.querySelectorAll('.ew-week__nav')].map(el => el.getBoundingClientRect());
+          return { count: nav.length, inside: nav.every(rect => rect.left >= bounds.left - 1 && rect.right <= bounds.right + 1), aligned: nav.length === 2 && Math.abs(nav[0].top - nav[1].top) < 2 };
+        }, era);
+        assert.deepEqual(result, { count: 2, inside: true, aligned: true }, era + ' compact week header');
+      }
+    } finally { await page.close(); }
+  });
+});

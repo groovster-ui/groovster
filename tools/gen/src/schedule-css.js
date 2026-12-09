@@ -175,10 +175,10 @@ function weekCss(cls) {
   return `${surface(cls)}
   .${cls} { display: grid; gap: 8px; padding: 12px; }
   .${cls}__view, .${cls}__header, .${cls}__scroller { min-width: 0; max-width: 100%; }
-  .${cls}__header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
-  .${cls}__title { flex: 1 1 auto; min-width: 0; margin: 0; font-size: 1rem; font-family: var(--ew-font-body, system-ui, sans-serif); text-align: center; overflow-wrap: anywhere; }
+  .${cls}__header { display: grid; grid-template-columns: auto minmax(0,1fr) auto; align-items: center; gap: 4px; }
+  .${cls}__title { min-width: 0; margin: 0; font-size: .9rem; font-family: var(--ew-font-body, system-ui, sans-serif); text-align: center; overflow-wrap: normal; text-wrap: balance; font-variant-numeric: tabular-nums; }
   .${cls}__nav {
-    min-width: 44px;
+    min-width: 36px;
     min-height: 44px;
     border: 1px solid var(--ew-color-border-strong, currentColor);
     border-radius: var(--ew-structure-control-radius, 8px);
@@ -187,7 +187,7 @@ function weekCss(cls) {
     font: inherit;
     cursor: pointer;
   }
-  .${cls}__scroller { overflow-x: auto; max-width: 100%; }
+  .${cls}__scroller { overflow-x: auto; max-width: 100%; scroll-snap-type: x proximity; }
   .${cls}__grid { min-width: 0; }
   .${cls}__row { display: grid; grid-template-columns: repeat(7, minmax(4.75rem, 1fr)); gap: 4px; min-width: 34rem; }
   .${cls}__day {
@@ -196,6 +196,7 @@ function weekCss(cls) {
     gap: 4px;
     min-width: 0;
     min-height: 5.5rem;
+    scroll-snap-align: start;
     padding: 6px;
     border-radius: var(--ew-structure-control-radius, 8px);
     background: color-mix(in oklch, var(--ew-color-fg-default) 4%, transparent);
