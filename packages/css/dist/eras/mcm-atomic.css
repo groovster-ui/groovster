@@ -1202,7 +1202,8 @@
   [data-era="mcm-atomic"]:is([data-dialect="organic"],[data-dialect="mcm"]) .ew-dialog h2 { text-transform: none; letter-spacing: -.02em; }
   [data-era="mcm-atomic"]:is([data-dialect="organic"],[data-dialect="mcm"]) .ew-button { font-family: var(--ew-font-body); text-transform: none; letter-spacing: 0; box-shadow: none; }
   [data-era="mcm-atomic"]:is([data-dialect="organic"],[data-dialect="mcm"]) .ew-button:not([data-variant="secondary"]):not([data-variant="ghost"]) { background: var(--ew-color-action-bg); }
-  [data-era="mcm-atomic"][data-dialect="mcm"] .ew-button { border-radius: 6px; }
+  [data-era="mcm-atomic"][data-dialect="mcm"] :is(.ew-button,.ew-icon-button,.ew-chip,.ew-badge) { border-radius: 6px; }
+  [data-era="mcm-atomic"][data-dialect="organic"] :is(.ew-button,.ew-icon-button) { border-radius: 18px 8px; }
   [data-era="mcm-atomic"]:is([data-dialect="organic"],[data-dialect="mcm"]) :is(.ew-card__body,.ew-card__footer) { padding-block-end: var(--ew-card-pad, 16px); }
   [data-era="mcm-atomic"][data-dialect="organic"] { --ew-structure-surface-radius: 26px; --ew-structure-button-shadow: none; --ew-structure-card-shadow: none; --ew-structure-field-radius: 14px; }
   [data-era="mcm-atomic"][data-dialect="organic"] { --ew-color-action-bg: #41664e; --ew-color-action-fg: #fff9ec; --ew-color-track-on: #41664e; --ew-color-action-hover: color-mix(in oklch, #41664e 90%, var(--ew-color-bg-page)); }
