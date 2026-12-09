@@ -242,6 +242,7 @@ function agendaCss(cls) {
     min-height: 44px;
     padding: 8px 10px;
     border: 1px solid var(--ew-color-border-subtle, currentColor);
+    border-inline-start: 3px solid var(--ew-color-action-bg);
     border-radius: var(--ew-structure-control-radius, 8px);
     background: transparent;
     color: inherit;
@@ -249,7 +250,8 @@ function agendaCss(cls) {
     text-align: start;
     cursor: pointer;
   }
-  .${cls}__item time { font-variant-numeric: tabular-nums; font-weight: 700; }
+  .${cls}__item time { font-variant-numeric: tabular-nums; font-weight: 700; font-size: .85em; white-space: nowrap; }
+  .${cls}__item:hover { background: color-mix(in oklch, var(--ew-color-action-bg) 8%, var(--ew-color-bg-surface)); }
   .${cls}__item:focus-visible { outline: 2px solid var(--ew-color-field-focus, Highlight); outline-offset: 2px; }
   .${cls}__empty {
     padding: 16px;

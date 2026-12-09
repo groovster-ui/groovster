@@ -170,6 +170,8 @@ export function constructivistCss() {
     background-position: left bottom;
   }
   ${e} .ew-dialog { border-top: 10px solid var(--ew-color-action-bg); }
+  ${e} .ew-dialog__header { padding-block-end: 12px; }
+  ${whisper(' .ew-dialog__header')} { padding-block-end: 6px; }
   ${e} :is(.ew-card__header :is(h2, h3, h4), .ew-card__title) {
     font-family: var(--ew-font-body);
     font-weight: 700;

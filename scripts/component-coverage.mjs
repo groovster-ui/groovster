@@ -143,7 +143,7 @@ function pageHtml(base, components, skins, axis) {
     .cell { width: ${axis.width < 500 ? '100%' : '240px'}; box-sizing: border-box; padding: 8px; }
     .cap { margin: 0 0 6px; font: 11px/1.2 ui-sans-serif, sans-serif; }
     .sample { min-width: 0; }
-    dialog.ew-dialog { position: static; inset: auto; margin: 0; max-height: none; }
+    dialog.ew-dialog { position: relative; inset: auto; margin: 0; max-height: none; }
     .ew-toast-region, ew-toast-region { position: static; }
     .ew-tooltip__tip[data-ew-open="true"] { position: static; opacity: 1; }
     .ew-popover__panel[popover] { position: static !important; display: block !important; inset: auto; margin: 0; }
