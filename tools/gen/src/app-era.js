@@ -3,20 +3,6 @@
 export function appEraCss(eraId) {
   const e = `[data-era="${eraId}"]`;
   const open = `${e}:not([data-density="compact"])`;
-  const shared = `
-  ${e} :is(.ew-badge, .ew-chip, .ew-nav-rail__item, .ew-pagination__page, .ew-segmented__item, .ew-search, .ew-table, .ew-list-item, .ew-toolbar, .ew-stat, .ew-meter, .ew-empty-state, .ew-code, .ew-media-card, .ew-split, .ew-sheet, .ew-shelf, .ew-accordion, .ew-tree, .ew-combobox, .ew-number-field, .ew-stepper, .ew-file-drop, .ew-timeline, .ew-progress) {
-    font-family: var(--ew-font-body, system-ui, sans-serif);
-  }
-
-  ${e} .ew-table tbody tr:nth-child(even) { background: color-mix(in oklch, var(--ew-color-fg-default) 5%, transparent); }
-
-  ${e} .ew-nav-rail__item[aria-current="page"], ${e} .ew-list-item[aria-current="true"] { font-weight: 700; box-shadow: inset 3px 0 0 var(--ew-color-action-bg); }
-  ${e} .ew-pagination__page[aria-current="page"] { font-weight: 700; box-shadow: inset 0 -2px 0 var(--ew-color-action-bg); }
-  ${e} .ew-stat { background: var(--ew-color-bg-surface); padding: var(--ew-card-pad, 12px); }
-
-  ${e} .ew-skeleton { background: color-mix(in oklch, var(--ew-color-fg-muted) 18%, var(--ew-color-bg-surface)); }
-  ${e} .ew-empty-state { border: 1px dashed var(--ew-color-border-subtle); }
-`;
   const look = {
     deco: `
   ${e} :is(.ew-chip, .ew-badge, .ew-segmented, .ew-search, .ew-code) { border-radius: 0; }
@@ -70,5 +56,5 @@ export function appEraCss(eraId) {
   ${e} :is(.ew-chip, .ew-media-card, .ew-stat, .ew-search, .ew-code) { box-shadow: 0 1px 2px color-mix(in oklch, black 14%, transparent); }
   ${e} .ew-stat__value { letter-spacing: -0.03em; }`,
   };
-  return `${shared}\n${look[eraId] || ''}`;
+  return look[eraId] || '';
 }
