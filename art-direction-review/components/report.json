@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-09T16:25:29.474Z",
-  "fingerprint": "04fa1dc035c301a7c8ea159ab3952700f3fbbd55c4274ed6feacbbc694f53de1",
+  "generatedAt": "2026-12-09T16:29:23.886Z",
+  "fingerprint": "58cbababc652fcff3495b0aa74a925a265da830db5b49138504df166fb0f3986",
   "eras": [
     "art-nouveau",
     "arts-and-crafts",
@@ -49,12 +49,12 @@
     "victorian/parlor"
   ],
   "components": [
-    "agenda",
-    "button",
-    "dialog",
+    "accordion",
+    "alert",
     "file-drop",
-    "timeline",
-    "toast"
+    "tabs",
+    "text-field",
+    "week-schedule"
   ],
   "axes": [
     {
