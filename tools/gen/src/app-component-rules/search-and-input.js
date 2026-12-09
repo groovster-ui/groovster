@@ -82,7 +82,16 @@ export function fileDropCss(cls) {
     border: 1px dashed var(--ew-color-border-strong); background: var(--ew-color-bg-surface);
   }
   .${cls}__label { font-weight: 700; }
-  .${cls}__control { width: 100%; min-width: 0; max-width: 100%; }
+  .${cls}__control { width: 100%; min-width: 0; max-width: 100%; font: inherit; font-size: .85rem; color: inherit; }
+  .${cls}__control::file-selector-button {
+    margin-inline-end: 8px; min-height: 32px; padding: 5px 10px; font: inherit; font-weight: 600;
+    border: 1px solid var(--ew-color-border-strong); border-radius: var(--ew-structure-control-radius, 6px);
+    background: var(--ew-color-action-bg); color: var(--ew-color-action-fg); cursor: pointer;
+  }
+  .${cls}__control:enabled::file-selector-button:hover { background: var(--ew-color-action-hover, var(--ew-color-action-bg)); }
+  .${cls}__control:focus-visible { outline: 2px solid var(--ew-color-field-focus, Highlight); outline-offset: 3px; }
+  .${cls}__control:disabled::file-selector-button { opacity: .55; cursor: not-allowed; }
+  @media (pointer: coarse) { .${cls}__control::file-selector-button { min-height: 44px; } }
   .${cls}__hint { margin: 0; color: var(--ew-color-fg-muted); }
   .${cls}__files { margin: 0; padding-inline-start: 1.2rem; overflow-wrap: anywhere; }
   .${cls}[data-drag="true"] { outline: 2px solid var(--ew-color-action-bg); outline-offset: 2px; }

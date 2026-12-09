@@ -233,20 +233,6 @@
 }
 @layer decorators {
 
-  [data-era="victorian"] :is(.ew-badge, .ew-chip, .ew-nav-rail__item, .ew-pagination__page, .ew-segmented__item, .ew-search, .ew-table, .ew-list-item, .ew-toolbar, .ew-stat, .ew-meter, .ew-empty-state, .ew-code, .ew-media-card, .ew-split, .ew-sheet, .ew-shelf, .ew-accordion, .ew-tree, .ew-combobox, .ew-number-field, .ew-stepper, .ew-file-drop, .ew-timeline, .ew-progress) {
-    font-family: var(--ew-font-body, system-ui, sans-serif);
-  }
-
-  [data-era="victorian"] .ew-table tbody tr:nth-child(even) { background: color-mix(in oklch, var(--ew-color-fg-default) 5%, transparent); }
-
-  [data-era="victorian"] .ew-nav-rail__item[aria-current="page"], [data-era="victorian"] .ew-list-item[aria-current="true"] { font-weight: 700; box-shadow: inset 3px 0 0 var(--ew-color-action-bg); }
-  [data-era="victorian"] .ew-pagination__page[aria-current="page"] { font-weight: 700; box-shadow: inset 0 -2px 0 var(--ew-color-action-bg); }
-  [data-era="victorian"] .ew-stat { background: var(--ew-color-bg-surface); padding: var(--ew-card-pad, 12px); }
-
-  [data-era="victorian"] .ew-skeleton { background: color-mix(in oklch, var(--ew-color-fg-muted) 18%, var(--ew-color-bg-surface)); }
-  [data-era="victorian"] .ew-empty-state { border: 1px dashed var(--ew-color-border-subtle); }
-
-
   [data-era="victorian"] { --ew-vic-line: #6B4F1E; }
   [data-era="victorian"][data-mode="dark"] { --ew-vic-line: #E6D0A0; }
   [data-era="victorian"] .ew-hero { display: block; min-height: 0; padding: clamp(28px, 5vw, 56px); background: var(--ew-color-bg-page); border: 0; text-align: start; }
