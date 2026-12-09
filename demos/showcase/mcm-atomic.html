@@ -21,13 +21,13 @@
     }
     .card-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
       gap: 28px;
       margin-bottom: 24px;
     }
     .form-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
       gap: 20px;
       max-width: 880px;
       margin: 0 auto 36px;
@@ -40,11 +40,21 @@
     }
     .pricing {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 180px), 1fr));
       gap: 24px;
       text-align: center;
     }
-    .actions { text-align: center; margin-top: 28px; }
+    .section, .card-grid > *, .form-grid > *, .pricing > *, .consent > *, .ew-tabs, .ew-tabs > [role="tabpanel"] { min-width: 0; }
+    .ew-tabs { grid-template-columns: minmax(0, 1fr); }
+    .ew-tabs [role="tablist"] { flex-wrap: wrap; }
+    .ew-wordmark { max-inline-size: 100%; font-size: clamp(36px, 14vw, 160px); }
+    .actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 28px; }
+    @media (max-width: 880px) {
+      .section { padding-inline: clamp(12px, 4vw, 24px); }
+      .ew-section-heading { overflow-wrap: anywhere; }
+      .ew-tabs [role="tab"] { padding-inline: 10px; }
+      .logo-row { flex-wrap: wrap; }
+    }
     .tier-label {
       text-transform: uppercase;
       letter-spacing: 0.14em;
