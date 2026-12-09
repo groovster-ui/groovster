@@ -21,7 +21,7 @@ jobs:
       - run: pnpm check && pnpm perf:check
       - run: pnpm exec playwright install --with-deps chromium
       - name: Check dialect illustration layering and heading composition
-        run: node --test --test-name-pattern='MCM and Organic artwork|De Stijl editorial|Selection controls' tests/unit/visual-geometry.test.mjs
+        run: node --test --test-name-pattern='MCM and Organic artwork|De Stijl editorial|Selection controls|Miami mode colors' tests/unit/visual-geometry.test.mjs
       - name: Check dense page and era visual contracts
         run: node --test tests/unit/phase3-browser.test.mjs tests/unit/modernist-eras.test.mjs tests/unit/pop-art-era.test.mjs tests/unit/groovy-era.test.mjs tests/unit/crafts-era.test.mjs tests/unit/nouveau-era.test.mjs tests/unit/style-expansion-browser.test.mjs
       - name: Capture affected component contact sheets
@@ -30,7 +30,7 @@ jobs:
           import fs from 'node:fs';
           const p='scripts/component-coverage.mjs';
           let s=fs.readFileSync(p,'utf8');
-          s=s.replace('const components = loadComponents(root);', 'const components = loadComponents(root).filter(c => ["agenda","dialog","file-drop","timeline","toast","button"].includes(c.id));');
+          s=s.replace('const components = loadComponents(root);', 'const components = loadComponents(root).filter(c => ["file-drop","week-schedule","tabs","text-field","alert","accordion"].includes(c.id));');
           s=s.replace('for (const axis of axes()) {','for (const axis of axes().filter(a=>a.band==="costume" && !a.density && a.width===1280)) {');
           s=s.replace('path: path.join(dir, `${component.id}.png`)', "path: path.join(dir, component.id + '.jpg'), type: 'jpeg', quality: 80");
           fs.writeFileSync(p,s);

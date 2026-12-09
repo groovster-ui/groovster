@@ -769,8 +769,13 @@ export function neonDecoratorCss() {
     border: 2px solid var(--ew-color-cyan);
     box-shadow: none;
   }
-  [data-era="neon"][data-dialect="miami"][data-mode="light"] { --ew-glow-cyan: none; --ew-glow-magenta: none; }
-  [data-era="neon"][data-dialect="miami"][data-mode="light"] .ew-card[data-variant="raised"] { filter: none; }
+  [data-era="neon"][data-dialect="miami"] {
+    --ew-gradient-hero-dark: linear-gradient(180deg,#193c49,#284b5b 40%,#102a35 78%,#0c2029);
+    --ew-gradient-hero-light: linear-gradient(180deg,#d9f3f2,#fce0ef 58%,#f7d9b9);
+    --ew-glow-cyan: none; --ew-glow-magenta: none;
+  }
+  [data-era="neon"][data-dialect="miami"] :is(.ew-text-field__control,.ew-textarea__control,.ew-select__control,.ew-select__trigger) { box-shadow: none; }
+  [data-era="neon"][data-dialect="miami"] .ew-card[data-variant="raised"] { filter: none; }
 
   /* Tier / pricing */
   [data-era="neon"] .ew-tier-card {
