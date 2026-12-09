@@ -1,0 +1,367 @@
+{
+  "generatedAt": "2026-12-09T16:36:47.830Z",
+  "fingerprint": "74779b1f4b759efb4c3fea7162e06c8c6855954017f1c773ee977fee66d6c68b",
+  "eras": [
+    "art-nouveau",
+    "arts-and-crafts",
+    "bauhaus",
+    "constructivist",
+    "de-stijl",
+    "deco",
+    "folklore",
+    "futurist",
+    "groovy",
+    "mcm-atomic",
+    "memphis",
+    "neon",
+    "neutral",
+    "nordic",
+    "pop-art",
+    "swiss",
+    "victorian"
+  ],
+  "dialects": [
+    "art-nouveau/botanical",
+    "art-nouveau/architectural",
+    "arts-and-crafts/willow",
+    "arts-and-crafts/book",
+    "constructivist/spatial",
+    "constructivist/typographic",
+    "constructivist/montage",
+    "deco/streamline",
+    "deco/riviera",
+    "folklore/woodland",
+    "folklore/cottage",
+    "folklore/traditional",
+    "futurist/mechanical",
+    "futurist/typographic",
+    "futurist/aero",
+    "groovy/liquid",
+    "mcm-atomic/mcm",
+    "mcm-atomic/atomic",
+    "mcm-atomic/organic",
+    "memphis/new-wave",
+    "neon/synthwave",
+    "neon/miami",
+    "nordic/botanical-pop",
+    "nordic/minimal",
+    "nordic/folk",
+    "victorian/parlor"
+  ],
+  "components": [
+    "combobox",
+    "menu",
+    "popover"
+  ],
+  "axes": [
+    {
+      "mode": "light",
+      "band": "whisper",
+      "density": "",
+      "width": 1280
+    },
+    {
+      "mode": "light",
+      "band": "whisper",
+      "density": "",
+      "width": 390
+    },
+    {
+      "mode": "light",
+      "band": "whisper",
+      "density": "compact",
+      "width": 1280
+    },
+    {
+      "mode": "light",
+      "band": "whisper",
+      "density": "compact",
+      "width": 390
+    },
+    {
+      "mode": "light",
+      "band": "standard",
+      "density": "",
+      "width": 1280
+    },
+    {
+      "mode": "light",
+      "band": "standard",
+      "density": "",
+      "width": 390
+    },
+    {
+      "mode": "light",
+      "band": "standard",
+      "density": "compact",
+      "width": 1280
+    },
+    {
+      "mode": "light",
+      "band": "standard",
+      "density": "compact",
+      "width": 390
+    },
+    {
+      "mode": "light",
+      "band": "costume",
+      "density": "",
+      "width": 1280
+    },
+    {
+      "mode": "light",
+      "band": "costume",
+      "density": "",
+      "width": 390
+    },
+    {
+      "mode": "light",
+      "band": "costume",
+      "density": "compact",
+      "width": 1280
+    },
+    {
+      "mode": "light",
+      "band": "costume",
+      "density": "compact",
+      "width": 390
+    },
+    {
+      "mode": "dark",
+      "band": "whisper",
+      "density": "",
+      "width": 1280
+    },
+    {
+      "mode": "dark",
+      "band": "whisper",
+      "density": "",
+      "width": 390
+    },
+    {
+      "mode": "dark",
+      "band": "whisper",
+      "density": "compact",
+      "width": 1280
+    },
+    {
+      "mode": "dark",
+      "band": "whisper",
+      "density": "compact",
+      "width": 390
+    },
+    {
+      "mode": "dark",
+      "band": "standard",
+      "density": "",
+      "width": 1280
+    },
+    {
+      "mode": "dark",
+      "band": "standard",
+      "density": "",
+      "width": 390
+    },
+    {
+      "mode": "dark",
+      "band": "standard",
+      "density": "compact",
+      "width": 1280
+    },
+    {
+      "mode": "dark",
+      "band": "standard",
+      "density": "compact",
+      "width": 390
+    },
+    {
+      "mode": "dark",
+      "band": "costume",
+      "density": "",
+      "width": 1280
+    },
+    {
+      "mode": "dark",
+      "band": "costume",
+      "density": "",
+      "width": 390
+    },
+    {
+      "mode": "dark",
+      "band": "costume",
+      "density": "compact",
+      "width": 1280
+    },
+    {
+      "mode": "dark",
+      "band": "costume",
+      "density": "compact",
+      "width": 390
+    }
+  ],
+  "focusAxes": [
+    {
+      "mode": "light",
+      "band": "whisper",
+      "density": "",
+      "width": 1280
+    },
+    {
+      "mode": "light",
+      "band": "whisper",
+      "density": "",
+      "width": 390
+    },
+    {
+      "mode": "light",
+      "band": "whisper",
+      "density": "compact",
+      "width": 1280
+    },
+    {
+      "mode": "light",
+      "band": "whisper",
+      "density": "compact",
+      "width": 390
+    },
+    {
+      "mode": "light",
+      "band": "standard",
+      "density": "",
+      "width": 1280
+    },
+    {
+      "mode": "light",
+      "band": "standard",
+      "density": "",
+      "width": 390
+    },
+    {
+      "mode": "light",
+      "band": "standard",
+      "density": "compact",
+      "width": 1280
+    },
+    {
+      "mode": "light",
+      "band": "standard",
+      "density": "compact",
+      "width": 390
+    },
+    {
+      "mode": "light",
+      "band": "costume",
+      "density": "",
+      "width": 1280
+    },
+    {
+      "mode": "light",
+      "band": "costume",
+      "density": "",
+      "width": 390
+    },
+    {
+      "mode": "light",
+      "band": "costume",
+      "density": "compact",
+      "width": 1280
+    },
+    {
+      "mode": "light",
+      "band": "costume",
+      "density": "compact",
+      "width": 390
+    },
+    {
+      "mode": "dark",
+      "band": "whisper",
+      "density": "",
+      "width": 1280
+    },
+    {
+      "mode": "dark",
+      "band": "whisper",
+      "density": "",
+      "width": 390
+    },
+    {
+      "mode": "dark",
+      "band": "whisper",
+      "density": "compact",
+      "width": 1280
+    },
+    {
+      "mode": "dark",
+      "band": "whisper",
+      "density": "compact",
+      "width": 390
+    },
+    {
+      "mode": "dark",
+      "band": "standard",
+      "density": "",
+      "width": 1280
+    },
+    {
+      "mode": "dark",
+      "band": "standard",
+      "density": "",
+      "width": 390
+    },
+    {
+      "mode": "dark",
+      "band": "standard",
+      "density": "compact",
+      "width": 1280
+    },
+    {
+      "mode": "dark",
+      "band": "standard",
+      "density": "compact",
+      "width": 390
+    },
+    {
+      "mode": "dark",
+      "band": "costume",
+      "density": "",
+      "width": 1280
+    },
+    {
+      "mode": "dark",
+      "band": "costume",
+      "density": "",
+      "width": 390
+    },
+    {
+      "mode": "dark",
+      "band": "costume",
+      "density": "compact",
+      "width": 1280
+    },
+    {
+      "mode": "dark",
+      "band": "costume",
+      "density": "compact",
+      "width": 390
+    }
+  ],
+  "expanded": true,
+  "grayscale": true,
+  "counts": {
+    "skins": 43,
+    "components": 3,
+    "axes": 24,
+    "cells": 3096,
+    "expected": 3096
+  },
+  "issues": [],
+  "focusMisses": [],
+  "notes": [
+    "Countdown, price, filter group, toast, and split canonical examples were empty and rendered as blank era surfaces. They now include the text and parts their CSS styles.",
+    "A toast authored in HTML is not started on a dismiss timer. Only region.show() sets the timer.",
+    "Slider tracks use appearance:none so the native range no longer reports a scroll width wider than its cell.",
+    "Split columns use auto-fit and stack under 800px, so a narrow container does not overlap the two panes.",
+    "Groovy costume frames sit inside the card. Deco whisper keeps a single brass hairline instead of the costume rules.",
+    "Menu items and select options report no outline under programmatic focus. Their :focus-visible rules remain in the component CSS."
+  ]
+}
