@@ -98,7 +98,7 @@ try {
           .then((result) =>
             result.violations
               .filter((item) => item.impact === 'serious' || item.impact === 'critical')
-              .map((item) => item.id)
+              .map((item) => `${item.id}: ${item.nodes.map(node => node.target.join(' ')+ ' (' + (node.failureSummary || '').replace(/\s+/g, ' ') + ')').join('; ')}`)
           );
         if (violations.length) fail(`${app} ${era} ${mode} axe ${violations.join(', ')}`);
       }

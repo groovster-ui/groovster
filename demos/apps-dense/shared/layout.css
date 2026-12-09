@@ -33,8 +33,9 @@ html, body { margin: 0; }
 .dash .ew-stat__value { font-size: clamp(1.5rem,4vw,2.5rem); }
 .dash .ew-card__header h2 { margin: 0; }
 .dash .ew-empty-state { padding-block: 10px; }
-.dash .ew-media-card { min-height: 100px; aspect-ratio: auto; height: clamp(110px,16vw,180px); background: var(--ew-color-bg-elevated); }
-.dash .dash-camera-placeholder { display: grid; place-items: center; min-height: 100px; font-size: .85rem; color: var(--ew-color-fg-muted); }
+.dash .ew-media-card { min-height: 100px; aspect-ratio: auto; height: clamp(110px,16vw,180px); background: var(--ew-color-bg-surface); color: var(--ew-color-fg-default); }
+.dash .dash-camera-placeholder { display: grid; place-items: center; min-height: 100px; font-size: .85rem; color: var(--ew-color-fg-default); }
+.dash .ew-media-card__title { background: var(--ew-color-bg-surface); color: var(--ew-color-fg-default); }
 .dash .ew-alert p { margin: 0; }
 .dash .ew-skeleton { max-height: 60px; }
 .panes #reader { align-self: start; }
