@@ -1,0 +1,33 @@
+name: Expanded visual acceptance evidence (isolated audit)
+on:
+  push:
+    branches: [audit/acceptance-evidence-20261209]
+    paths: ['.github/workflows/acceptance-evidence.yml']
+permissions:
+  contents: write
+jobs:
+  evidence:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm exec playwright install --with-deps chromium
+      - name: Verify targeted report accounting
+        run: node --test --test-name-pattern='targeted component coverage' tests/unit/component-coverage.test.mjs
+      - name: Measure full canonical matrix and every focus axis
+        run: node scripts/component-coverage.mjs acceptance-evidence/canonical --report-only --all-focus
+      - name: Capture expanded menu, combobox and popover states and grayscale comparison
+        run: node scripts/component-coverage.mjs acceptance-evidence/expanded --components=menu,combobox,popover --expanded --all-focus --grayscale --jpeg
+      - name: Capture all identity comparisons in grayscale
+        run: node scripts/component-coverage.mjs acceptance-evidence/comparison --identity-pair --grayscale --jpeg
+      - name: Preserve actual evidence
+        run: |
+          git add -f acceptance-evidence
+          git -c user.name='groovster-audit[bot]' -c user.email='groovster-audit[bot]@users.noreply.github.com' commit -m 'Capture expanded-state, grayscale and all-axis focus evidence'
+          git push origin HEAD:refs/heads/audit/acceptance-evidence-20261209
