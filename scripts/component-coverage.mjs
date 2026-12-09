@@ -205,9 +205,11 @@ async function focusCheck(page) {
   }, FOCUSABLE);
 }
 
-export async function runCoverage(outDir = path.join(root, 'docs/quality-audit/component-coverage'), { reportOnly = false } = {}) {
+export async function runCoverage(outDir = path.join(root, 'docs/quality-audit/component-coverage'), { reportOnly = false, componentIds, selectedAxes = axes(), allFocus = false, expanded = false, grayscale = false, jpeg = false } = {}) {
   const eras = loadEraCatalog(root);
-  const components = loadComponents(root);
+  const catalog = loadComponents(root);
+  const components = componentIds ? catalog.filter(component => componentIds.includes(component.id)) : catalog;
+  if (!components.length || !selectedAxes.length || (componentIds && components.length !== new Set(componentIds).size)) throw new Error('Invalid or empty coverage selection');
   const skins = skinsFor(eras);
   const server = await serveFixtures(root, { directoryIndex: true });
   const base = `http://127.0.0.1:${server.address().port}`;
@@ -216,7 +218,7 @@ export async function runCoverage(outDir = path.join(root, 'docs/quality-audit/c
   const cells = [];
   const focusMisses = [];
   try {
-    for (const axis of axes()) {
+    for (const axis of selectedAxes) {
       const sheet = SHEETS.find((item) => item.mode === axis.mode && item.band === axis.band && item.density === axis.density && item.width === axis.width);
       const page = await browser.newPage({ viewport: { width: axis.width, height: axis.width < 500 ? 844 : 900 }, deviceScaleFactor: 1, reducedMotion: 'reduce' });
       // The fixture serves local, static assets; wait for load and fonts explicitly.
@@ -224,6 +226,18 @@ export async function runCoverage(outDir = path.join(root, 'docs/quality-audit/c
       await page.evaluate(() => document.fonts.ready);
       await page.addStyleTag({ content: '*,*::before,*::after{animation:none!important;transition:none!important}' });
       await reveal(page);
+      if (expanded) {
+        // Fixture-only exposure: do not claim this exercises the actual open/close behavior.
+        await page.evaluate(() => {
+          for (const panel of document.querySelectorAll('.ew-menu__panel, .ew-combobox__list, .ew-popover__panel')) {
+            panel.hidden = false;
+            panel.removeAttribute('popover');
+            panel.style.position = 'relative';
+            panel.style.marginBlockStart = '6px';
+            panel.closest('ew-menu,ew-popover,.ew-combobox')?.querySelector('[aria-expanded]')?.setAttribute('aria-expanded', 'true');
+          }
+        });
+      }
       const measured = await measure(page);
       for (const row of measured) cells.push({ ...row, viewport: axis.width });
       if (sheet && !reportOnly) {
@@ -231,10 +245,17 @@ export async function runCoverage(outDir = path.join(root, 'docs/quality-audit/c
         fs.mkdirSync(dir, { recursive: true });
         for (const component of components) {
           const block = page.locator(`[data-component-block="${component.id}"]`);
-          await block.screenshot({ path: path.join(dir, `${component.id}.png`) });
+          await block.screenshot(jpeg ? { path: path.join(dir, component.id + '.jpg'), type: 'jpeg', quality: 80 } : { path: path.join(dir, component.id + '.png') });
+          if (grayscale && sheet.name === 'identity') {
+            const grayDir = path.join(outDir, 'sheets', 'grayscale');
+            fs.mkdirSync(grayDir, { recursive: true });
+            await block.evaluate(el => el.style.filter = 'grayscale(1)');
+            await block.screenshot(jpeg ? { path: path.join(grayDir, component.id + '.jpg'), type: 'jpeg', quality: 80 } : { path: path.join(grayDir, component.id + '.png') });
+            await block.evaluate(el => el.style.removeProperty('filter'));
+          }
         }
       }
-      if (sheet?.name === 'identity') focusMisses.push(...await focusCheck(page));
+      if (allFocus || sheet?.name === 'identity') focusMisses.push(...await focusCheck(page));
       await page.close();
       console.log(`measured ${axis.mode} ${axis.band} ${axis.density || 'comfortable'} ${axis.width}`);
     }
@@ -249,13 +270,15 @@ export async function runCoverage(outDir = path.join(root, 'docs/quality-audit/c
     eras: eras.map((era) => era.id),
     dialects: skins.filter((skin) => skin.dialect).map((skin) => `${skin.era}/${skin.dialect}`),
     components: components.map((component) => component.id),
-    axes: axes(),
+    axes: selectedAxes,
+    focusAxes: selectedAxes.filter(axis => allFocus || (axis.mode === 'light' && axis.band === 'costume' && axis.density === '' && axis.width === 1280)),
+    expanded, grayscale,
     counts: {
       skins: skins.length,
       components: components.length,
-      axes: axes().length,
+      axes: selectedAxes.length,
       cells: cells.length,
-      expected: skins.length * components.length * axes().length,
+      expected: skins.length * components.length * selectedAxes.length,
     },
     issues,
     focusMisses,
@@ -268,6 +291,7 @@ export async function runCoverage(outDir = path.join(root, 'docs/quality-audit/c
       'Menu items and select options report no outline under programmatic focus. Their :focus-visible rules remain in the component CSS.',
     ],
   };
+  if (report.counts.cells !== report.counts.expected) throw new Error('Incomplete component coverage matrix');
   fs.writeFileSync(path.join(outDir, 'report.json'), JSON.stringify(report, null, 2));
   console.log(`cells ${report.counts.cells} expected ${report.counts.expected} issues ${issues.length} focus ${focusMisses.length}`);
   return report;
@@ -276,7 +300,9 @@ export async function runCoverage(outDir = path.join(root, 'docs/quality-audit/c
 const isMain = process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url);
 if (isMain) {
   const output = process.argv.slice(2).find((arg) => !arg.startsWith('--'));
-  runCoverage(output ? path.resolve(output) : undefined, { reportOnly: process.argv.includes('--report-only') }).catch((error) => {
+  const ids = process.argv.find(arg => arg.startsWith('--components='))?.slice(13).split(',');
+  const selectedAxes = process.argv.includes('--identity-pair') ? axes().filter(axis => axis.band === 'costume' && !axis.density && axis.width === 1280) : axes();
+  runCoverage(output ? path.resolve(output) : undefined, { reportOnly: process.argv.includes('--report-only'), componentIds: ids, selectedAxes, allFocus: process.argv.includes('--all-focus'), expanded: process.argv.includes('--expanded'), grayscale: process.argv.includes('--grayscale'), jpeg: process.argv.includes('--jpeg') }).catch((error) => {
     console.error(error);
     process.exit(1);
   });

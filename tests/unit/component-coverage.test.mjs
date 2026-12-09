@@ -58,3 +58,17 @@ test('coverage comparison detects new issue types and increased focus misses', (
   const current = { issues: [{ cell: 'a', empty: true, overflow: true }], focusMisses: [{ cell: 'b' }, { cell: 'b' }] };
   assert.deepEqual(coverageRegressions(current, baseline), ['a|overflow', 'b|focus|2']);
 });
+
+test('targeted component coverage reports only the selected axes and components', async () => {
+  const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'groovster-subset-'));
+  try {
+    const selectedAxes = axes().filter(axis => axis.mode === 'dark' && axis.band === 'whisper' && axis.density === '' && axis.width === 390);
+    const report = await runCoverage(tmp, { reportOnly: true, componentIds: ['button'], selectedAxes, allFocus: true });
+    assert.deepEqual(report.axes, selectedAxes);
+    assert.deepEqual(report.focusAxes, selectedAxes);
+    assert.deepEqual(report.components, ['button']);
+    assert.equal(report.counts.cells, report.counts.skins);
+    assert.equal(report.counts.cells, report.counts.expected);
+    await assert.rejects(runCoverage(tmp, { componentIds: ['not-a-component'], selectedAxes }), /Invalid or empty/);
+  } finally { fs.rmSync(tmp, { recursive: true, force: true }); }
+});
