@@ -8,7 +8,7 @@
   "files": [
     {
       "path": "era-widgets/countdown.css",
-      "content": "/* GENERATED FILE — do not edit. Source: spec/. Run: pnpm gen */\n\n@layer components {\n  .ew-countdown {\n    /* anatomy: root */\n  }\n  .ew-countdown { font-variant-numeric: tabular-nums; font-weight: 700; font-family: var(--ew-font-body, system-ui, sans-serif); }\n  .ew-countdown[data-urgent=\"true\"] { font-weight: 800; }\n  .ew-countdown[data-urgent=\"true\"]::before { content: \"\\25B6\\00a0\"; }\n  @media (prefers-reduced-motion: reduce) {\n    .ew-countdown, .ew-countdown *, .ew-countdown *::before, .ew-countdown *::after {\n      transition: none !important;\n      animation: none !important;\n    }\n  }\n}\n",
+      "content": "/* GENERATED FILE — do not edit. Source: spec/. Run: pnpm gen */\n\n@layer components {\n  .ew-countdown {\n    /* anatomy: root */\n  }\n  .ew-countdown { font-variant-numeric: lining-nums tabular-nums; font-weight: 700; font-family: var(--ew-font-body, system-ui, sans-serif); }\n  .ew-countdown[data-urgent=\"true\"] { font-weight: 800; }\n  .ew-countdown[data-urgent=\"true\"]::before { content: \"\\25B6\\00a0\"; }\n  @media (prefers-reduced-motion: reduce) {\n    .ew-countdown, .ew-countdown *, .ew-countdown *::before, .ew-countdown *::after {\n      transition: none !important;\n      animation: none !important;\n    }\n  }\n}\n",
       "type": "registry:file",
       "target": "styles/era-widgets/countdown.css"
     },
