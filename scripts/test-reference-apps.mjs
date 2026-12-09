@@ -10,6 +10,11 @@ const { AxeBuilder } = require('@axe-core/playwright');
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const shots = process.argv.includes('--shots');
+const fullViewports = process.argv.includes('--full-viewports');
+const viewports = fullViewports
+  ? [[320, 720], [390, 844], [430, 932], [768, 1024], [844, 390], [1024, 768], [1440, 900], [1920, 1080]]
+  : [[1280, 900], [390, 844]];
+let measuredCases = 0;
 
 const APPS = [
   {
@@ -48,7 +53,7 @@ async function shot(page, app, era, mode, band, width) {
   if (!shots) return;
   const dir = path.join(root, 'demos/apps', app, 'baselines');
   fs.mkdirSync(dir, { recursive: true });
-  const suffix = width < 800 ? '-390' : '';
+  const suffix = !fullViewports ? (width < 800 ? '-390' : '') : `-${width}x${page.viewportSize().height}`;
   const name = `${app}-${era}-${mode}-${band}${suffix}.jpg`;
   await page.screenshot({ path: path.join(dir, name), type: 'jpeg', quality: 55 });
 }
@@ -174,8 +179,9 @@ try {
             node.dataset.mode = mode;
             node.dataset.fidelityBand = band;
           }, { era, mode, band });
-          for (const width of [1280, 390]) {
-            await page.setViewportSize({ width, height: width === 390 ? 844 : 900 });
+          for (const [width, height] of viewports) {
+            await page.setViewportSize({ width, height });
+            measuredCases++;
             await page.evaluate(() => document.fonts.ready);
             if (app.id === 'quarto' && era === 'folklore' && band === 'costume') {
               const plate = await page.locator('#masthead .ew-hero__stage').boundingBox();
@@ -199,6 +205,10 @@ try {
   await browser.close();
   server.close();
 }
+
+const expectedCases = APPS.reduce((sum, app) => sum + app.eras.length, 0) * 2 * 3 * viewports.length;
+if (measuredCases !== expectedCases) failures.push(`reference coverage ${measuredCases}/${expectedCases}`);
+console.log(`reference viewport coverage: ${measuredCases}/${expectedCases}`);
 
 if (failures.length) {
   for (const failure of failures) console.error(failure);
