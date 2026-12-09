@@ -197,3 +197,41 @@ For each row, record baseline source revision, specific reproduction, severity, 
 - Eleventh batch: PR #73 passed all suites after loading-status semantics and dark placeholder contrast corrections, and merged at `39803abab5b9410847adaa14621815f05dd2d638`. Reviewed 18 additional current-matrix sheets (12 light identity, 6 dark costume) and four revised app screenshots. Styled native file upload with era action tokens, refined timeline and agenda, moved Constructivist/expansion dialog rules away from headings, and removed remaining Atomic stars from MCM/Organic buttons, dialogs and toasts. Consolidated repeated app defaults to preserve hard CSS budget. The large Neon frame on the accordion contact sheet came from an audit-only static-position dialog override; fixed fixture to position relative, and new dialog sheet confirms containment. [Generation, performance and targeted tests passed](https://github.com/groovster-ui/groovster/actions/runs/48348559131); [six revised component sheets inspected](https://github.com/groovster-ui/groovster/tree/3556fbd2f491e8fac520011ee7bde18d2ff063e4/art-direction-review/components/sheets/identity). Remaining: file upload filename truncation at narrow widths, Miami dark palette, week schedule navigation, broader review and full CI. Focus check in existing matrix covers identity axis, not all interaction states.
 
 - Twelfth batch: Miami light and dark palettes corrected, with matching field and accent tokens. Narrow week schedule navigation now uses a three-column header and scroll snapping; native file upload control text fits more comfortably. [Targeted generation and browser tests passed](https://github.com/groovster-ui/groovster/actions/runs/48349361931). [Five dark contact sheets inspected](https://github.com/groovster-ui/groovster/tree/4196576b6bee928a39fe02c7634f1e7493d69991/art-direction-review/components/sheets/dark), covering week schedule, text field, tabs, accordion and file drop across all 43 skins. Miami has a visibly distinct dark palette; week header controls align; escaped Neon frame is gone; file picker text fits. The targeted report measured 516 cases but incorrectly listed 6192 expected because an ad hoc workflow filtered axes without changing report metadata. Do not count this report as a complete matrix. Full CI pending.
+
+## Current reconciliation — 2026-12-09
+
+The original per-item tables above describe the initial baseline. They are not current completion claims. Use this reconciliation and subsequent evidence to track closure. Eight remediation PRs (#67–#74) have merged; #74 passed every required CI suite and merged at `25044d944473d7f519b568566f762943017f8eef`. #75 and #76 remain pending.
+
+| Defect | Current evidence | Remaining acceptance work |
+| --- | --- | --- |
+| V01 | Headline wrapping fixed and De Stijl range test added | Review all architectural heading variants at every required width |
+| V02 | CTA cascade corrected with regression test and merged CI | Confirm all CTA variants in current rendered references |
+| V03 | Atomic and Memphis ornament reduced; MCM/Organic alternatives and calmer surfaces | Inspect all density and fidelity combinations |
+| V04 | Fresh escaped frame traced to static-position audit fixture; corrected and new accordion sheet inspected | Verify actual alert/dialog containment in interactive contexts |
+| V05 | Dense app dashboard restructured; revised desktop/mobile screenshots inspected; #73 merged | Review remaining dashboard/application themes and states |
+| V06 | Compact appearance bar, responsive grids and reduced hero heights; #73 merged | 320/430/768/1024/1920 and landscape review |
+| V07 | Angular controls and selection geometry refined | All component geometries across angular eras |
+| V08 | Stat, calendar, agenda, timeline numerical refinements | Chart, table, countdown and price review |
+| V09 | New dialect artwork and market illustrations, repeated app CSS deduplicated | Full artwork inventory and grayscale evaluation |
+| V10 | Folklore hero height fixed; remaining centered-plate side margins | Composition review and correction |
+| V11 | Futurist hero layering/mobile stage adjusted and inspected | All Futurist dialects in reference applications |
+| V12 | De Stijl palette and native selection geometry refined | Verify link tokens, states and contrast in current references |
+
+| Acceptance gate | Status |
+| --- | --- |
+| Baseline | Recorded; refresh after each integration |
+| Concrete defects | 12 tracked; not all visually closed |
+| Art direction | All 17 families represented; not all 43 skins signed off |
+| Fidelity | Three bands exercised in full canonical matrix; artistic review partial |
+| Typography | Several targeted fixes verified; full state audit incomplete |
+| Artwork | New original SVGs and dialect refinement; inventory incomplete |
+| Applications | Seven dense apps tested at two widths; all 81 catalog demos not yet reviewed |
+| Responsive | Two matrix widths, targeted additional widths; landscape incomplete |
+| Comparative review | Grayscale audit support added in #76; evidence pending |
+| Accessibility | CI green on #74; all-axis focus audit initiated, not complete |
+| Performance | #74 targeted bundle 620578 bytes raw, 93216 gzip, 64023 Brotli; no budget increase or runtime dependency |
+| Visual verification | Canonical 62952/62952 on earlier candidate, zero recorded issues; manual review partial, focus identity-only |
+| Independent review | No defensible 9/10 score yet; full rubric requires evidence |
+| Integration | #67–#74 merged; later PRs and latest main verification pending |
+
+Audit improvements in #76 remove inaccurate subset denominators, assert exact matrix accounting, and provide optional expanded-state, grayscale and all-axis focus capture. Expanded fixture renders are visual evidence, not behavioral tests. [Isolated evidence branch](https://github.com/groovster-ui/groovster/tree/audit/acceptance-evidence-20261209) runs these options. No percentage of the original assignment is inferred from render count alone.
