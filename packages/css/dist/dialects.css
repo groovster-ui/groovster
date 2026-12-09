@@ -23,13 +23,36 @@
     /* default night synthwave — tokens already encode this */
   }
   [data-era="neon"][data-dialect="miami"] {
+    --ew-color-sky: #102a35;
+    --ew-color-panel: #1c3844;
+    --ew-color-magenta: #ff9bc7;
+    --ew-color-cyan: #82e4df;
+    --ew-color-violet: #294653;
+    --ew-color-ink: #f4f5f8;
+    --ew-color-accent-solid: #ff9bc7;
+    --ew-color-accent-fg: #241629;
+    --ew-color-field-bg: #142e39;
+    --ew-color-border-strong: #82e4df;
+    --ew-structure-button-shadow: none;
+    --ew-structure-card-ornament-opacity: 0.1;
+  }
+  [data-era="neon"][data-dialect="miami"][data-mode="light"] {
+    --ew-color-sky: oklch(95% 0.03 230);
+    --ew-color-panel: oklch(90% 0.04 320);
+    --ew-color-magenta: #a52d73;
+    --ew-color-cyan: #236e74;
+    --ew-color-violet: #b47fa8;
+    --ew-color-ink: oklch(22% 0.05 300);
+    --ew-color-accent-solid: #a52d73;
+    --ew-color-accent-fg: #fff;
+    --ew-color-field-bg: #fff9fc;
     --ew-color-bg-page: oklch(95% 0.03 230);
     --ew-color-bg-surface: oklch(90% 0.04 320);
     --ew-color-bg-elevated: oklch(98% 0.02 320);
     --ew-color-fg-default: oklch(22% 0.05 300);
     --ew-color-fg-muted: oklch(40% 0.04 300);
-    --ew-color-action-bg: oklch(55% 0.2 340);
-    --ew-color-action-fg: oklch(98% 0.01 340);
+    --ew-color-action-bg: var(--ew-color-accent-solid);
+    --ew-color-action-fg: var(--ew-color-accent-fg);
     --ew-color-border-strong: oklch(60% 0.16 340);
     --ew-color-border-subtle: oklch(70% 0.08 210);
     --ew-structure-button-shadow: 0 0 0 1px color-mix(in oklch, var(--ew-color-border-subtle) 70%, transparent);
