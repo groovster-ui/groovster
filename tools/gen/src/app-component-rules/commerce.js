@@ -25,7 +25,7 @@ export function productCss(cls) {
 }
 
 export function priceCss(cls) {
-  return `  .${cls} { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px; margin: 0; font-variant-numeric: tabular-nums; font-weight: 800; color: var(--ew-color-action-bg); font-family: var(--ew-font-body, system-ui, sans-serif); }
+  return `  .${cls} { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px; margin: 0; font-variant-numeric: lining-nums tabular-nums; font-weight: 800; color: var(--ew-color-action-bg); font-family: var(--ew-font-body, system-ui, sans-serif); }
   .${cls}__was { color: var(--ew-color-fg-muted); font-weight: 500; text-decoration: line-through; }
   .${cls}__note { color: var(--ew-color-fg-muted); font-size: 0.75rem; font-weight: 600; }`;
 }
@@ -38,7 +38,7 @@ export function ratingCss(cls) {
 }
 
 export function countdownCss(cls) {
-  return `  .${cls} { font-variant-numeric: tabular-nums; font-weight: 700; font-family: var(--ew-font-body, system-ui, sans-serif); }
+  return `  .${cls} { font-variant-numeric: lining-nums tabular-nums; font-weight: 700; font-family: var(--ew-font-body, system-ui, sans-serif); }
   .${cls}[data-urgent="true"] { font-weight: 800; }
   .${cls}[data-urgent="true"]::before { content: "\\25B6\\00a0"; }`;
 }
