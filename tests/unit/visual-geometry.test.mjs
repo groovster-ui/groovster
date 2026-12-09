@@ -562,3 +562,17 @@ test('Atomic showcase fits every audited viewport without horizontal page scroll
     } finally { await page.close(); }
   });
 });
+
+test('Stijlhuis breadcrumb links inherit De Stijl color', async () => {
+  await withServer(async (port, browser) => {
+    const page = await browser.newPage();
+    try {
+      await page.goto(`http://127.0.0.1:${port}/demos/reference/stijlhuis/index.html`, {waitUntil:'load'});
+      for (const mode of ['light','dark']) for (const band of ['whisper','standard','costume']) {
+        await page.evaluate(({mode,band})=>{document.documentElement.dataset.mode=mode;document.documentElement.dataset.fidelityBand=band;},{mode,band});
+        const colors = await page.locator('.ew-breadcrumb a').evaluateAll(links=>links.map(link=>({styled:link.classList.contains('ew-link'),same:getComputedStyle(link).color===getComputedStyle(link.parentElement).color})));
+        assert.ok(colors.length && colors.every(c=>c.styled&&c.same), JSON.stringify({mode,band,colors}));
+      }
+    } finally { await page.close(); }
+  });
+});
