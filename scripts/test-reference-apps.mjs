@@ -177,6 +177,12 @@ try {
           for (const width of [1280, 390]) {
             await page.setViewportSize({ width, height: width === 390 ? 844 : 900 });
             await page.evaluate(() => document.fonts.ready);
+            if (app.id === 'quarto' && era === 'folklore' && band === 'costume') {
+              const plate = await page.locator('#masthead .ew-hero__stage').boundingBox();
+              if (!plate || plate.width > 441 || plate.height < 1 || Math.abs(plate.width / plate.height - 2) > 0.03) {
+                failures.push(`quarto folklore ${mode} ${width} illustration plate proportions`);
+              }
+            }
             const found = await overflow(page);
             if (found.length) failures.push(`${app.id} ${era} ${mode} ${band} ${width} ${found.join('; ')}`);
             if (band === 'costume' && (mode === 'dark' || mode === 'light')) await shot(page, app.id, era, mode, band, width);
