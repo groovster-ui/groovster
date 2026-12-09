@@ -1,0 +1,39 @@
+name: Reference viewport audit
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - '.github/workflows/reference-viewport-audit.yml'
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/reference-viewport-audit.yml'
+permissions:
+  contents: read
+jobs:
+  matrix:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm --filter @groovster/a11y exec playwright install --with-deps chromium
+      - name: Full reference application viewport audit
+        run: |
+          set -o pipefail
+          pnpm test:reference --full-viewports --shots 2>&1 | tee reference-viewport-audit.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: reference-viewport-evidence
+          path: |
+            reference-viewport-audit.log
+            demos/apps/waxroom/baselines/*x*.jpg
+            demos/apps/quarto/baselines/*x*.jpg
+            demos/apps/vitrine/baselines/*x*.jpg
+          if-no-files-found: warn
