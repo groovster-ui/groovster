@@ -543,3 +543,36 @@ test('Miami mode colors and week navigation follow the selected skin and contain
     } finally { await page.close(); }
   });
 });
+
+test('Atomic showcase fits every audited viewport without horizontal page scrolling', async () => {
+  await withServer(async (port, browser) => {
+    const page = await browser.newPage({ reducedMotion: 'reduce' });
+    try {
+      for (const mode of ['light','dark']) for (const [width,height] of [[320,700],[390,844],[430,932],[768,1024],[1024,768],[1440,900],[1920,1080],[844,390]]) {
+        await page.setViewportSize({width,height});
+        await page.goto(`http://127.0.0.1:${port}/demos/showcase/mcm-atomic.html`, {waitUntil:'load'});
+        await page.evaluate(mode => document.documentElement.dataset.mode = mode, mode);
+        await page.evaluate(() => document.fonts.ready);
+        const result = await page.evaluate(() => ({
+          overflow: document.documentElement.scrollWidth-document.documentElement.clientWidth,
+          offenders: [...document.querySelectorAll('body *')].filter(el => el.getBoundingClientRect().right > document.documentElement.clientWidth+1 && getComputedStyle(el).position !== 'absolute').slice(0,10).map(el => ({tag:el.tagName,cls:el.className,right:Math.round(el.getBoundingClientRect().right)}))
+        }));
+        assert.ok(result.overflow <= 1, JSON.stringify({mode,width,height,...result}));
+      }
+    } finally { await page.close(); }
+  });
+});
+
+test('Stijlhuis breadcrumb links inherit De Stijl color', async () => {
+  await withServer(async (port, browser) => {
+    const page = await browser.newPage();
+    try {
+      await page.goto(`http://127.0.0.1:${port}/demos/reference/stijlhuis/index.html`, {waitUntil:'load'});
+      for (const mode of ['light','dark']) for (const band of ['whisper','standard','costume']) {
+        await page.evaluate(({mode,band})=>{document.documentElement.dataset.mode=mode;document.documentElement.dataset.fidelityBand=band;},{mode,band});
+        const colors = await page.locator('.ew-breadcrumb a').evaluateAll(links=>links.map(link=>({styled:link.classList.contains('ew-link'),same:getComputedStyle(link).color===getComputedStyle(link.parentElement).color})));
+        assert.ok(colors.length && colors.every(c=>c.styled&&c.same), JSON.stringify({mode,band,colors}));
+      }
+    } finally { await page.close(); }
+  });
+});
