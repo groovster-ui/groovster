@@ -65,6 +65,8 @@ pnpm build:selective --era deco --components button,date-range --out ../my-app/g
 
 The output contains import-free `groovster.css`, `groovster.js`, the referenced fonts and a manifest. Omit `--components` for a complete single-era pack. Component dependencies are resolved from the specification and canonical markup. The build tool adds no runtime dependency.
 
+To adapt an era to a non-web UI, use the [agent export workflow](docs/agents.md#export-an-era-to-a-non-web-ui) for resolved colors, font references, and a viewport preview.
+
 ## HTML and CSS
 
 Link one stylesheet. Full bundle, or a base file plus the components and eras you use:

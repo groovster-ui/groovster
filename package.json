@@ -55,7 +55,9 @@
     "perf:check": "node scripts/performance-metrics.mjs --check",
     "perf:visual": "node scripts/visual-compare.mjs",
     "audit:source": "node scripts/audit-source.mjs",
-    "build:selective": "node scripts/build-selective.mjs"
+    "build:selective": "node scripts/build-selective.mjs",
+    "export:era": "node scripts/export-era.mjs",
+    "test:era-export": "node --test tests/export/era.test.mjs"
   },
   "license": "MIT",
   "devDependencies": {

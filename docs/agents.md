@@ -47,6 +47,31 @@ Optional. The server is `packages/mcp/src/server.js` over stdio.
 
 Call `recommend` once. The reply includes the era, fidelity, sections, components, layout, and accessibility rules, plus hero HTML when the page is not whisper. Do not open the recipe card after that. Call `get_component` only for a widget you are about to write. Call `list_components` only to find an id. `find_recipe` ranks recipes when you already know the product and want the other hits. Call `validate` with the recipe id when the page is drafted.
 
+## Export an era to a non-web UI
+
+From the checkout, run `pnpm install --frozen-lockfile`, `pnpm gen`, and
+`pnpm exec playwright install chromium`. Discover the exact era, mode, dialect,
+and fidelity IDs before exporting. Use `node scripts/export-era.mjs --list` for
+JSON on stdout without package-manager logging or a browser.
+
+```sh
+pnpm export:era --era deco --mode dark --fidelity standard --viewport 1280x720 --out ../deco-export
+```
+
+Every catalog era is supported. Omit the dialect to keep the era default.
+`theme.json` contains the selected settings, resolved root color tokens (CSS
+and 8-bit sRGB hex, with an alpha byte when needed), font stacks, and matching
+bundled font-face paths relative to the checkout. `preview.png` captures the
+top viewport of the canonical Style Lab without its controls. Existing files
+with those names are replaced. For a compatible system Chromium, set
+`CHROMIUM_PATH` to its executable.
+
+Use the color values and font references to map style roles onto native
+controls; use the PNG as a visual reference, not as the interactive UI.
+Gradients, shadows, and component-local styles aren't flattened into tokens.
+The export doesn't copy fonts or install any native theme. Check the target's
+font formats and licenses before redistributing assets.
+
 ## Limits
 
 Recipes describe composition. They do not add a theme. Payments, accounts, and remote images are out of scope. Fidelity is `whisper`, `standard`, or `costume` on the same element as `data-era`, or on an ancestor.
