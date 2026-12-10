@@ -36,14 +36,14 @@ export function appEraCss(eraId) {
   ${e} :is(.ew-stat__value, .ew-price) { color: var(--ew-color-leaf, var(--ew-color-action-bg)); }
   ${open} .ew-media-card, ${open} .ew-shelf { border-radius: 48% 48% 8px 8px; overflow: hidden; }`,
     bauhaus: `
-  ${e} .ew-badge, ${e} .ew-chip, ${e} .ew-segmented, ${e} .ew-toolbar, ${e} .ew-search { border-radius: 0; }
+  ${e} .ew-badge, ${e} .ew-chip, ${e} .ew-segmented, ${e} .ew-toolbar, ${e} .ew-search, ${e} .ew-segmented__item, ${e} .ew-nav-rail__item, ${e} .ew-pagination__page, ${e} .ew-tabs [role="tab"] { border-radius: 0; }
   ${e} .ew-badge { box-shadow: inset 4px 0 0 var(--ew-color-action-bg); }
   ${e} .ew-price { color: #9E1018; font-weight: 800; }
   ${e}[data-mode="dark"] .ew-price { color: #FF9B94; }
   ${e} .ew-stat__value { font-weight: 800; letter-spacing: -.04em; }
   ${e} .ew-table th { border-bottom: 3px solid var(--ew-color-fg-default); }`,
     swiss: `
-  ${e} :is(.ew-chip, .ew-badge, .ew-segmented, .ew-search, .ew-toolbar, .ew-code, .ew-table) { border-radius: 0; }
+  ${e} :is(.ew-chip, .ew-badge, .ew-segmented, .ew-search, .ew-toolbar, .ew-code, .ew-table, .ew-segmented__item, .ew-nav-rail__item, .ew-pagination__page, .ew-tabs [role="tab"]) { border-radius: 0; }
   ${e} .ew-table th { border-bottom: 2px solid var(--ew-color-fg-default); }
   ${e} .ew-stat { border-block-start: 1px solid var(--ew-color-border-strong); }
   ${e} .ew-stat__value { font-weight: 700; letter-spacing: -.045em; }
