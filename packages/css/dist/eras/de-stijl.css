@@ -308,7 +308,7 @@
     background-size: 8px 72%, 100% 6px, 24% 22%, 46% 10%, 52% 28%, 38% 40%;
     background-position: 36% 0, 0 58%, 70% 76%, 50% 64%, 48% 0, 0 0;
   }
-  [data-era="de-stijl"] :is(.ew-card, .ew-product-card, .ew-media-card, .ew-stat, .ew-sheet, .ew-dialog, .ew-code, .ew-empty-state, .ew-button, .ew-icon-button, .ew-chip, .ew-badge, .ew-segmented, .ew-pagination__page) {
+  [data-era="de-stijl"] :is(.ew-card, .ew-product-card, .ew-media-card, .ew-stat, .ew-sheet, .ew-dialog, .ew-code, .ew-empty-state, .ew-button, .ew-icon-button, .ew-chip, .ew-badge, .ew-segmented, .ew-pagination__page, .ew-segmented__item, .ew-nav-rail__item) {
     border-radius: 0;
   }
   [data-era="de-stijl"] :is(.ew-card, .ew-product-card, .ew-media-card, .ew-dialog, .ew-sheet, .ew-button) { box-shadow: none; }
