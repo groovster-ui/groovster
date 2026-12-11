@@ -14,3 +14,13 @@ All tasks use Art Deco, standard fidelity, fixed representative data and a targe
 Score blind outputs on 1–5 scales: artistic authenticity, composition/attractiveness, consistency, usability, implementation completeness. 1 = major failures, 3 = recognizable and usable but uneven, 5 = coherent, polished and verified. Record independent reviewer scores before adjudication; mark missing evidence unscored, not zero. Record accessibility failures separately. Compare paired treatment/control results by model and target, token totals, elapsed time and implementation effort. Report all failures and uncertainty; do not claim causality beyond this controlled setup.
 
 Run manifest generator: node scripts/design-transfer-eval.mjs > transfer-plan.json. It only generates a plan; it does not invoke models or score outputs. Record actual results separately. Repeat across eras before generalizing.
+
+## Execute and report
+
+```sh
+node scripts/design-transfer-eval.mjs > transfer-plan.json
+node scripts/prepare-design-transfer.mjs --plan transfer-plan.json --out transfer-runs
+node scripts/report-design-transfer.mjs --dir transfer-runs > transfer-report.json
+```
+
+The preparation command creates 30 separate prompt packets and result templates. Give each agent only its prompt and the pinned target documentation and fixture data, not the experiment directory or other arms. Run agents in separate clean workspaces. Copy their actual artifacts into a separate evidence directory, assign opaque review IDs, remove treatment identifiers from reviewer packets, and collect scores independently. After review, enter the scores and evidence paths in each result.json. Set status to completed only for a verified implementation, failed for unsuccessful attempts, and leave not-run for work not attempted. Record the actual model and target version. The report refuses completed entries without artifact references, mismatched versions in pairs and invalid scores; it does not verify artifact content or run models. Missing measurements remain null.
