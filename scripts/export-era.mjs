@@ -3,22 +3,24 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { parseArgs } from 'node:util';
 import { loadEraCatalog } from '../tools/gen/src/era-catalog.js';
+import { loadDesignLanguages, selectDesignLanguage } from './design-language.mjs';
 import { serveFixtures } from '../tests/helpers/fixture-server.mjs';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
-const catalog = loadEraCatalog(root).map(({ id, modes, dialects, fidelity }) => ({
+const eraSpecs = loadEraCatalog(root);
+const catalog = eraSpecs.map(({ id, modes, dialects, fidelity }) => ({
   id, modes, dialects: (dialects ?? []).map((item) => item.id),
   fidelity: fidelity.bands.map((band) => band.id),
 }));
 
 async function main() {
   const { values } = parseArgs({ options: {
-    help: { type: 'boolean' }, list: { type: 'boolean' }, era: { type: 'string' },
+    help: { type: 'boolean' }, 'design-only': { type: 'boolean' }, list: { type: 'boolean' }, era: { type: 'string' },
     mode: { type: 'string' }, dialect: { type: 'string' }, fidelity: { type: 'string', default: 'costume' },
     viewport: { type: 'string', default: '1280x720' }, out: { type: 'string' },
   } });
   if (values.help) {
-    console.log('Usage: pnpm export:era --list\n       pnpm export:era --era ID --out DIR [--mode MODE] [--dialect ID] [--fidelity BAND] [--viewport WIDTHxHEIGHT]');
+    console.log('Usage: pnpm export:era --list\n       pnpm export:era --era ID --out DIR [--mode MODE] [--dialect ID] [--fidelity BAND] [--viewport WIDTHxHEIGHT] [--design-only]');
     return;
   }
   if (values.list) {
@@ -33,6 +35,14 @@ async function main() {
   if (!era.modes.includes(mode)) throw new Error(`Invalid mode for ${era.id}: ${mode}`);
   if (dialect !== undefined && !era.dialects.includes(dialect)) throw new Error(`Invalid dialect for ${era.id}: ${dialect}`);
   if (!era.fidelity.includes(fidelity)) throw new Error(`Invalid fidelity for ${era.id}: ${fidelity}`);
+  const designLanguage = selectDesignLanguage(loadDesignLanguages(root, eraSpecs), eraSpecs.find(item => item.id === era.id), { dialect, fidelity });
+  if (values['design-only']) {
+    const out = path.resolve(values.out);
+    await mkdir(out, { recursive: true });
+    await writeFile(path.join(out, 'design.json'), JSON.stringify({ era: era.id, mode, ...designLanguage }, null, 2) + '\n');
+    console.log(out);
+    return;
+  }
   const match = /^(\d{2,4})x(\d{2,4})$/.exec(values.viewport);
   if (!match || match.slice(1).some((value) => +value < 240 || +value > 4096))
     throw new Error('Viewport must be WIDTHxHEIGHT with both dimensions between 240 and 4096.');
@@ -101,7 +111,7 @@ async function main() {
       await mkdir(out, { recursive: true });
       await writeFile(path.join(out, 'preview.png'), png);
       await writeFile(path.join(out, 'theme.json'), JSON.stringify({
-        version: 1, era: era.id, mode, dialect: dialect ?? null, fidelity, viewport, ...data, preview: 'preview.png',
+        version: 1, era: era.id, mode, dialect: dialect ?? null, fidelity, viewport, designLanguage, ...data, preview: 'preview.png',
       }, null, 2) + '\n');
       console.log(out);
     } finally {

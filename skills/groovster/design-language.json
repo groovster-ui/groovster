@@ -12,87 +12,138 @@
     "art-nouveau": {
       "grammar": "Organic whiplash curves; asymmetrical botanical framing; integrated lettering",
       "visualVocabulary": "Muted jewel tones, flowing linework, elongated silhouettes",
-      "avoid": "Avoid generic floral wallpaper and rigid boxes"
+      "avoid": "Avoid generic floral wallpaper and rigid boxes",
+      "composition": "Frame one focal subject with an asymmetric curved silhouette; keep reading areas quiet.",
+      "good": "A botanical header with flowing border and unadorned readable list.",
+      "bad": "Identical floral frames around every control."
     },
     "arts-and-crafts": {
       "grammar": "Handcrafted geometry; honest materials; repeated botanical motifs",
       "visualVocabulary": "Earth pigments, wood-like textures, sturdy serif typography",
-      "avoid": "Avoid glossy gradients and mass-produced-looking ornament"
+      "avoid": "Avoid glossy gradients and mass-produced-looking ornament",
+      "composition": "Use a repeated handcrafted motif on boundaries and a simple underlying grid.",
+      "good": "A woven border around a calm wood-toned panel.",
+      "bad": "Glossy skeuomorphic controls competing with patterned text."
     },
     "bauhaus": {
       "grammar": "Functional geometry; primary shapes; asymmetrical balance",
       "visualVocabulary": "Sans-serif typography, disciplined grids, restrained primary accents",
-      "avoid": "Avoid decorative flourishes and arbitrary primary-color blocks"
+      "avoid": "Avoid decorative flourishes and arbitrary primary-color blocks",
+      "composition": "Build hierarchy from scale, alignment and functional primary shapes.",
+      "good": "One red action circle balanced by a rectangular content area.",
+      "bad": "Random primary-colored shapes unrelated to tasks."
     },
     "constructivist": {
       "grammar": "Diagonal tension; bold geometric composition; strong directional hierarchy",
       "visualVocabulary": "Red, black, cream; condensed type; photomontage-inspired blocks",
-      "avoid": "Avoid illegible rotations and political iconography by default"
+      "avoid": "Avoid illegible rotations and political iconography by default",
+      "composition": "Use a directional diagonal at the focal region; align operational text horizontally.",
+      "good": "A bold angled title above a clear action list.",
+      "bad": "Rotating labels and buttons at conflicting angles."
     },
     "de-stijl": {
       "grammar": "Orthogonal composition; unequal rectangles; asymmetric equilibrium",
       "visualVocabulary": "Primary accents, white space, black structural lines",
-      "avoid": "Avoid uniform checkerboards and excessive colored surfaces"
+      "avoid": "Avoid uniform checkerboards and excessive colored surfaces",
+      "composition": "Balance unequal rectangular fields using a shared orthogonal grid.",
+      "good": "One primary-color selection field with black rules and white space.",
+      "bad": "Every tile filled with a different saturated primary."
     },
     "deco": {
       "grammar": "Stepped silhouettes; axial symmetry; sunbursts and faceted geometry",
       "visualVocabulary": "High contrast, metallic accents, geometric display lettering",
-      "avoid": "Avoid gold on every surface; reserve ornament for focal points"
+      "avoid": "Avoid gold on every surface; reserve ornament for focal points",
+      "composition": "Anchor the view on a strong axis; use stepped frames selectively and leave room between nested rules.",
+      "good": "A centered ceremonial heading with a stepped frame and quiet readable controls.",
+      "bad": "A sunburst on every card, gold text on gold and ornamental body type."
     },
     "folklore": {
       "grammar": "Rhythmic handcrafted motifs; regional textile-inspired borders",
       "visualVocabulary": "Warm colors, tactile surfaces, illustrative accents",
-      "avoid": "Avoid mixing unrelated cultural motifs without provenance"
+      "avoid": "Avoid mixing unrelated cultural motifs without provenance",
+      "composition": "Choose a coherent motif family; repeat along a single boundary at consistent scale.",
+      "good": "A textile-inspired header with simple content fields.",
+      "bad": "Unrelated motifs from multiple traditions pasted on buttons."
     },
     "futurist": {
       "grammar": "Directional energy; dynamic repetition; streamlined geometry",
       "visualVocabulary": "Forward-leaning composition and controlled contrast",
-      "avoid": "Avoid motion that impairs usability or generic sci-fi clutter"
+      "avoid": "Avoid motion that impairs usability or generic sci-fi clutter",
+      "composition": "Use directional emphasis to guide the eye toward one action; static reading areas remain aligned.",
+      "good": "A streamlined progress indicator with restrained speed-line accents.",
+      "bad": "Moving backgrounds and diagonal text across every panel."
     },
     "groovy": {
       "grammar": "Soft curves; rounded chunky type; flowing psychedelic rhythms",
       "visualVocabulary": "Warm saturated palettes, playful scale, generous breathing room",
-      "avoid": "Avoid low-contrast text and excessive wave patterns"
+      "avoid": "Avoid low-contrast text and excessive wave patterns",
+      "composition": "Use rounded shapes and rhythmic curves at large scale, not behind dense text.",
+      "good": "A warm wavy header and a readable rounded navigation group.",
+      "bad": "Psychedelic patterns under every label."
     },
     "mcm-atomic": {
       "grammar": "Asymmetric balance; boomerangs, starbursts, tapered geometry",
       "visualVocabulary": "Warm neutrals with contrasting atomic accents",
-      "avoid": "Avoid indiscriminate retro icons and novelty fonts"
+      "avoid": "Avoid indiscriminate retro icons and novelty fonts",
+      "composition": "Balance one playful asymmetric accent against a calm modular layout.",
+      "good": "A tapered selection marker with a single atomic motif in the header.",
+      "bad": "Starbursts and boomerangs on every list item."
     },
     "memphis": {
       "grammar": "Playful geometric contrasts; scattered motifs; asymmetric balance",
       "visualVocabulary": "Pastels and bright accents, graphic patterns, bold shapes",
-      "avoid": "Avoid pattern behind dense text or uncontrolled color competition"
+      "avoid": "Avoid pattern behind dense text or uncontrolled color competition",
+      "composition": "Choose one dominant color and one graphic motif family; isolate pattern from content.",
+      "good": "A patterned sidebar accent and plain readable main surface.",
+      "bad": "Dense confetti behind every control and equally loud headings."
     },
     "neon": {
       "grammar": "Luminous accents on dark surfaces; clear silhouettes",
       "visualVocabulary": "Controlled glow, high contrast and sparse highlights",
-      "avoid": "Avoid glowing body text and bloom on every element"
+      "avoid": "Avoid glowing body text and bloom on every element",
+      "composition": "Use dark negative space and a luminous focal outline; reserve glow for emphasis.",
+      "good": "A sharp bright selection outline on a calm dark game list.",
+      "bad": "Glowing paragraphs and indistinguishable neon states."
     },
     "neutral": {
       "grammar": "Quiet hierarchy; consistent spacing; restrained geometry",
       "visualVocabulary": "Legible typography and understated surfaces",
-      "avoid": "Avoid visual monotony and undifferentiated controls"
+      "avoid": "Avoid visual monotony and undifferentiated controls",
+      "composition": "Create hierarchy with spacing, weight and contrast before adding decoration.",
+      "good": "A clear heading, quiet surfaces and an obvious primary action.",
+      "bad": "Identical weight and spacing for all content and actions."
     },
     "nordic": {
       "grammar": "Lightness; functional simplicity; tactile natural materials",
       "visualVocabulary": "Soft neutrals, restrained accents and clean type",
-      "avoid": "Avoid sterile white-on-white or excessive decoration"
+      "avoid": "Avoid sterile white-on-white or excessive decoration",
+      "composition": "Use generous margins, warm texture at large scale and restrained color accents.",
+      "good": "A light panel with a natural accent and clear text contrast.",
+      "bad": "Pale gray labels on white with no visible boundaries."
     },
     "pop-art": {
       "grammar": "Graphic outlines; halftone accents; bold scale contrasts",
       "visualVocabulary": "High saturation, comic-inspired display shapes",
-      "avoid": "Avoid halftones behind body copy and competing focal points"
+      "avoid": "Avoid halftones behind body copy and competing focal points",
+      "composition": "Use a bold outline or halftone accent around one focal region; keep reading surfaces solid.",
+      "good": "A comic-inspired headline with a flat content panel.",
+      "bad": "Halftone patterns under small text and competing speech bubbles."
     },
     "swiss": {
       "grammar": "Modular grid; asymmetric hierarchy; precise alignment",
       "visualVocabulary": "Neutral sans-serif typography, strong whitespace, selective accent",
-      "avoid": "Avoid arbitrary alignment and ornament"
+      "avoid": "Avoid arbitrary alignment and ornament",
+      "composition": "Align content to a modular grid and establish hierarchy through scale and whitespace.",
+      "good": "An asymmetric title aligned to the same grid as a compact list.",
+      "bad": "Centered text mixed with arbitrary left edges and decorative borders."
     },
     "victorian": {
       "grammar": "Layered hierarchy; ornamental framing; historic serif typography",
       "visualVocabulary": "Rich restrained colors, engraved detail, formal proportion",
-      "avoid": "Avoid dense ornament on operational controls and illegible small type"
+      "avoid": "Avoid dense ornament on operational controls and illegible small type",
+      "composition": "Use a formal hierarchy and ornamental outer frame; simplify inner functional regions.",
+      "good": "An engraved title border around a legible serif heading and plain controls.",
+      "bad": "Dense filigree on every field and tiny ornate labels."
     }
   }
 }
