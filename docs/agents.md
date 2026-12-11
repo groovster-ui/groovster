@@ -77,3 +77,13 @@ font formats and licenses before redistributing assets.
 ## Limits
 
 Recipes describe composition. They do not add a theme. Payments, accounts, and remote images are out of scope. Fidelity is `whisper`, `standard`, or `costume` on the same element as `data-era`, or on an ancestor.
+
+## Home Assistant palette adapter
+
+After a full era export, run:
+
+```sh
+node scripts/export-home-assistant.mjs --theme ../deco-export/theme.json --out ../deco-export/groovster.yaml
+```
+
+This maps opaque resolved semantic colors into native Home Assistant theme YAML, with a mode-specific theme and no custom-card dependency. It deliberately leaves status colors unchanged. Copy the YAML into the configured themes directory of a test instance, reload themes using the frontend.reload_themes action, and select the generated theme in the user profile. Roll back by selecting the previous theme. See https://www.home-assistant.io/integrations/frontend/ and https://contributors.home-assistant.io/marketplace/reference/theme-variables/ for supported settings. Geometry, typography and ornament are not fully translated by this palette adapter; inspect actual screens for contrast, state visibility and compatibility. No live Home Assistant installation is implied by generating the file.
