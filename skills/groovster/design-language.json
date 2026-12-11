@@ -1,0 +1,98 @@
+{
+  "version": 1,
+  "scope": "Platform-independent visual guidance; existing era CSS remains the web implementation contract.",
+  "common": {
+    "hierarchy": "One primary focal point per view; secondary controls visually subordinate.",
+    "density": "Reduce ornament as task density rises; preserve readable labels and focus indicators.",
+    "composition": "Align related elements, group by proximity, preserve negative space, avoid competing focal points.",
+    "accessibility": "Honor target accessibility conventions, contrast, keyboard or controller navigation, reduced motion and readable type.",
+    "adaptation": "Map semantic roles to native controls; preserve artistic relationships rather than copying web layout. Document unsupported motifs and fallbacks."
+  },
+  "eras": {
+    "art-nouveau": {
+      "grammar": "Organic whiplash curves; asymmetrical botanical framing; integrated lettering",
+      "visualVocabulary": "Muted jewel tones, flowing linework, elongated silhouettes",
+      "avoid": "Avoid generic floral wallpaper and rigid boxes"
+    },
+    "arts-and-crafts": {
+      "grammar": "Handcrafted geometry; honest materials; repeated botanical motifs",
+      "visualVocabulary": "Earth pigments, wood-like textures, sturdy serif typography",
+      "avoid": "Avoid glossy gradients and mass-produced-looking ornament"
+    },
+    "bauhaus": {
+      "grammar": "Functional geometry; primary shapes; asymmetrical balance",
+      "visualVocabulary": "Sans-serif typography, disciplined grids, restrained primary accents",
+      "avoid": "Avoid decorative flourishes and arbitrary primary-color blocks"
+    },
+    "constructivist": {
+      "grammar": "Diagonal tension; bold geometric composition; strong directional hierarchy",
+      "visualVocabulary": "Red, black, cream; condensed type; photomontage-inspired blocks",
+      "avoid": "Avoid illegible rotations and political iconography by default"
+    },
+    "de-stijl": {
+      "grammar": "Orthogonal composition; unequal rectangles; asymmetric equilibrium",
+      "visualVocabulary": "Primary accents, white space, black structural lines",
+      "avoid": "Avoid uniform checkerboards and excessive colored surfaces"
+    },
+    "deco": {
+      "grammar": "Stepped silhouettes; axial symmetry; sunbursts and faceted geometry",
+      "visualVocabulary": "High contrast, metallic accents, geometric display lettering",
+      "avoid": "Avoid gold on every surface; reserve ornament for focal points"
+    },
+    "folklore": {
+      "grammar": "Rhythmic handcrafted motifs; regional textile-inspired borders",
+      "visualVocabulary": "Warm colors, tactile surfaces, illustrative accents",
+      "avoid": "Avoid mixing unrelated cultural motifs without provenance"
+    },
+    "futurist": {
+      "grammar": "Directional energy; dynamic repetition; streamlined geometry",
+      "visualVocabulary": "Forward-leaning composition and controlled contrast",
+      "avoid": "Avoid motion that impairs usability or generic sci-fi clutter"
+    },
+    "groovy": {
+      "grammar": "Soft curves; rounded chunky type; flowing psychedelic rhythms",
+      "visualVocabulary": "Warm saturated palettes, playful scale, generous breathing room",
+      "avoid": "Avoid low-contrast text and excessive wave patterns"
+    },
+    "mcm-atomic": {
+      "grammar": "Asymmetric balance; boomerangs, starbursts, tapered geometry",
+      "visualVocabulary": "Warm neutrals with contrasting atomic accents",
+      "avoid": "Avoid indiscriminate retro icons and novelty fonts"
+    },
+    "memphis": {
+      "grammar": "Playful geometric contrasts; scattered motifs; asymmetric balance",
+      "visualVocabulary": "Pastels and bright accents, graphic patterns, bold shapes",
+      "avoid": "Avoid pattern behind dense text or uncontrolled color competition"
+    },
+    "neon": {
+      "grammar": "Luminous accents on dark surfaces; clear silhouettes",
+      "visualVocabulary": "Controlled glow, high contrast and sparse highlights",
+      "avoid": "Avoid glowing body text and bloom on every element"
+    },
+    "neutral": {
+      "grammar": "Quiet hierarchy; consistent spacing; restrained geometry",
+      "visualVocabulary": "Legible typography and understated surfaces",
+      "avoid": "Avoid visual monotony and undifferentiated controls"
+    },
+    "nordic": {
+      "grammar": "Lightness; functional simplicity; tactile natural materials",
+      "visualVocabulary": "Soft neutrals, restrained accents and clean type",
+      "avoid": "Avoid sterile white-on-white or excessive decoration"
+    },
+    "pop-art": {
+      "grammar": "Graphic outlines; halftone accents; bold scale contrasts",
+      "visualVocabulary": "High saturation, comic-inspired display shapes",
+      "avoid": "Avoid halftones behind body copy and competing focal points"
+    },
+    "swiss": {
+      "grammar": "Modular grid; asymmetric hierarchy; precise alignment",
+      "visualVocabulary": "Neutral sans-serif typography, strong whitespace, selective accent",
+      "avoid": "Avoid arbitrary alignment and ornament"
+    },
+    "victorian": {
+      "grammar": "Layered hierarchy; ornamental framing; historic serif typography",
+      "visualVocabulary": "Rich restrained colors, engraved detail, formal proportion",
+      "avoid": "Avoid dense ornament on operational controls and illegible small type"
+    }
+  }
+}
