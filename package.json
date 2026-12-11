@@ -16,7 +16,7 @@
     "smoke": "pnpm gen && echo 'Open demos/smoke/index.html (or serve demos/smoke)'",
     "playground:catalog": "node scripts/playground-catalog.mjs",
     "test:playground": "node scripts/playground-browser.mjs",
-    "check": "pnpm gen:check && pnpm contrast",
+    "check": "pnpm gen:check && pnpm test:design-language && pnpm contrast",
     "lint": "eslint .",
     "eval": "pnpm --filter @groovster/eval eval",
     "eval:baseline": "pnpm --filter @groovster/eval baseline",
@@ -57,7 +57,8 @@
     "audit:source": "node scripts/audit-source.mjs",
     "build:selective": "node scripts/build-selective.mjs",
     "export:era": "node scripts/export-era.mjs",
-    "test:era-export": "node --test tests/export/era.test.mjs"
+    "test:era-export": "node --test tests/export/era.test.mjs",
+    "test:design-language": "node --test tests/unit/design-language.test.mjs"
   },
   "license": "MIT",
   "devDependencies": {
