@@ -58,6 +58,8 @@ JSON on stdout without package-manager logging or a browser.
 pnpm export:era --era deco --mode dark --fidelity standard --viewport 1280x720 --out ../deco-export
 ```
 
+For artistic guidance alone, run `node scripts/export-era.mjs --era deco --dialect streamline --fidelity standard --design-only --out ../deco-export`. This writes `design.json` without launching Chromium or requiring generated CSS. Full exports also include the same guidance under `theme.json.designLanguage`, composed from the canonical era identity, axes, selected dialect and fidelity rules plus portable composition examples. Dialect and fidelity rules take precedence over generic era motifs.
+
 Every catalog era is supported. Omit the dialect to keep the era default.
 `theme.json` contains the selected settings, resolved root color tokens (CSS
 and 8-bit sRGB hex, with an alpha byte when needed), font stacks, and matching
