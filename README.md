@@ -1,6 +1,8 @@
 # Groovster
 
-CSS-first, spec-first UI skins for coding agents. Eras change geometry, typography, ornament, elevation, and surface — not only color. The canonical interface is HTML and CSS. React and MCP are optional layers over that contract.
+Agent-native design languages for visual interfaces, with a CSS-first web implementation. Eras change geometry, typography, ornament, elevation, and surface — not only color. HTML and CSS remain the canonical web interface. React and MCP are optional layers over that web contract.
+
+The [portable design language](skills/groovster/design-language.json) describes artistic grammar independently of implementation. The [cross-platform workflow](skills/groovster/platforms.md) guides agents adapting it to native themes and dashboards. Cross-platform quality is a hypothesis to test using the [controlled evaluation protocol](docs/design-transfer-evaluation.md), not a demonstrated benchmark result.
 
 **Working title:** Era Widgets. **Never:** Forma UI.
 
