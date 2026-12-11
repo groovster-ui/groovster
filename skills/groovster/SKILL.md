@@ -1,7 +1,8 @@
 ---
 name: groovster
 description: >-
-  Builds distinctive, responsive, accessible websites with Groovster era skins
+  Applies Groovster design languages to websites, desktop themes, gaming frontends,
+  dashboards and other visual interfaces. Builds responsive websites with era skins
   and website recipes. Use when the user asks for a website, landing page,
   magazine, festival, shop, hotel, booking flow, dashboard, chat, or a visual
   era such as art deco, De Stijl, synthwave, Memphis, mid-century, groovy, Nordic,
@@ -9,7 +10,11 @@ description: >-
   an account, API key, or frontend framework.
 ---
 
-# Groovster websites
+# Groovster design languages
+
+For non-web targets, read `platforms.md` and only the common rules and selected era in `design-language.json`. Inspect the target theme API; do not copy web markup into native applications. For web targets, follow the existing workflow below and use the design-language rules to review composition.
+
+## Website workflow
 
 Groovster skins HTML. Do not add React, Tailwind, or a component library. One HTML tree serves every era. Set `data-era`, `data-mode`, and `data-fidelity-band` on a root.
 
