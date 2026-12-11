@@ -58,7 +58,7 @@
     "build:selective": "node scripts/build-selective.mjs",
     "export:era": "node scripts/export-era.mjs",
     "test:era-export": "node --test tests/export/era.test.mjs",
-    "test:design-language": "node --test tests/unit/design-language.test.mjs"
+    "test:design-language": "node --test tests/unit/design-language.test.mjs tests/unit/design-transfer.test.mjs"
   },
   "license": "MIT",
   "devDependencies": {
