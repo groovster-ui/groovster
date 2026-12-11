@@ -34,6 +34,9 @@ test('exports each catalog era with resolved colors, fonts and an exact viewport
     assert.equal(exported.mode, mode);
     assert.equal(exported.dialect, dialect ?? null);
     assert.equal(exported.fidelity, 'standard');
+    assert.equal(exported.designLanguage.fidelity.id, 'standard');
+    assert.equal(exported.designLanguage.dialect?.id, dialect);
+    assert.ok(exported.designLanguage.guidance.composition);
     assert.match(exported.colors['--ew-color-bg-page'].srgb, /^#[a-f0-9]{6}$/);
     assert.ok(exported.fonts['--ew-font-body']);
     assert.ok(exported.fontFaces.length);
@@ -47,4 +50,16 @@ test('exports each catalog era with resolved colors, fonts and an exact viewport
       assert.equal(exported.colors['--ew-color-action-bg'].srgb, '#ff2a6d');
     }
   }
+});
+
+test('exports portable design without a browser', async (t) => {
+  const out = await mkdtemp(path.join(os.tmpdir(), 'groovster-design-'));
+  t.after(() => rm(out, { recursive: true, force: true }));
+  await run('--era', 'deco', '--dialect', 'streamline', '--fidelity', 'standard', '--design-only', '--out', out);
+  const data = JSON.parse(await readFile(path.join(out, 'design.json')));
+  assert.equal(data.era, 'deco');
+  assert.equal(data.dialect.id, 'streamline');
+  assert.equal(data.fidelity.id, 'standard');
+  assert.ok(data.guidance.good);
+  await assert.rejects(access(path.join(out, 'preview.png')), { code: 'ENOENT' });
 });
