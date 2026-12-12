@@ -27,6 +27,18 @@ dialect overrides and unsupported color expressions are not resolved.
 
 Give the resulting design.json to your agent together with your task. For example: "Reskin this existing React application using this Art Deco design language. Preserve the current components, routes, behavior and accessibility. Use the existing theme provider. Render and inspect the result."
 
+## Independent design core
+
+Create a standalone, dependency-free copy with only the artistic knowledge and its consumption tools:
+
+```sh
+node scripts/pack-design-core.mjs --out ../groovster-core
+cd ../groovster-core
+node scripts/export-design-context.mjs --list
+```
+
+The destination must be new. The bundle is derived from canonical sources and excludes web packages, demos, component references, build tools and font binaries. It includes font names and provenance references. No package manager installation is required.
+
 ## Core architecture
 
 | Source | Responsibility |
@@ -34,6 +46,8 @@ Give the resulting design.json to your agent together with your task. For exampl
 | spec/eras and spec/tokens | Canonical era metadata and semantic tokens |
 | skills/groovster/design-language.json | Portable composition and artistic guidance |
 | skills/groovster/SKILL.md | Autonomous application and verification workflow |
+| design/catalog.mjs | Canonical era discovery independent of the web generator |
+| scripts/pack-design-core.mjs | Standalone design-only distribution |
 | scripts/design-language.mjs | Select and combine the relevant design knowledge |
 | docs/design-transfer-evaluation.md | Controlled cross-platform evaluation protocol |
 
