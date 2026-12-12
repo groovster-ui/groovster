@@ -7,6 +7,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { installSkill } from '../../scripts/install-skill.mjs';
 import { resolveBaseTokens } from '../../scripts/portable-tokens.mjs';
+import { packDesignCore } from '../../scripts/pack-design-core.mjs';
 
 const root = fileURLToPath(new URL('../../', import.meta.url));
 const run = (...args) => JSON.parse(execFileSync(process.execPath, ['scripts/export-design-context.mjs', ...args], { cwd: root, encoding: 'utf8' }));
@@ -61,4 +62,18 @@ test('context profiles are deterministic and distinguish base tokens from dialec
   assert.ok(comprehensive.platformAdaptation && comprehensive.validationWorkflow);
   assert.ok(JSON.stringify(compact).length < JSON.stringify(standard).length);
   assert.ok(JSON.stringify(standard).length < JSON.stringify(comprehensive).length);
+});
+
+test('standalone bundle exports the same compact knowledge without legacy infrastructure', t => {
+  const dir = mkdtempSync(path.join(os.tmpdir(), 'groovster-portable-'));
+  t.after(() => rmSync(dir, { recursive: true, force: true }));
+  const bundle = packDesignCore(path.join(dir, 'core'));
+  const portable = (...args) => JSON.parse(execFileSync(process.execPath, ['scripts/export-design-context.mjs', ...args], { cwd: bundle, encoding: 'utf8' }));
+  assert.deepEqual(portable('--list'), run('--list'));
+  const args = ['--era', 'deco', '--dialect', 'streamline', '--profile', 'compact'];
+  assert.deepEqual(portable(...args), run(...args));
+  for (const name of ['node_modules', 'packages', 'tools', 'demos', 'registry', 'playground', 'package.json', 'skills/groovster/references']) {
+    assert.ok(!existsSync(path.join(bundle, name)), 'unexpected legacy content: ' + name);
+  }
+  assert.throws(() => packDesignCore(bundle), /EEXIST/);
 });
