@@ -19,7 +19,7 @@ test('published CSS ships one font tree under dist', () => {
 });
 
 test('HTML docs use the dist paths that exist in the packages', () => {
-  for (const rel of ['README.md', 'packages/css/README.md', 'docs/getting-started.md', 'docs/agents.md', 'generated/rules/AGENTS.md']) {
+  for (const rel of ['docs/legacy-web.md', 'packages/css/README.md', 'docs/getting-started.md', 'docs/agents.md', 'generated/rules/AGENTS.md']) {
     const text = read(rel);
     assert.match(text, /node_modules\/@groovster\/css\/dist\/era-widgets\.css/, rel);
     assert.doesNotMatch(text, /href="node_modules\/@groovster\/css\/era-widgets\.css"/, rel);
