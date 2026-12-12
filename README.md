@@ -15,7 +15,7 @@ Groovster does not require a component library, frontend framework, runtime pack
 Read the skill and only the selected era. Or, with Node 20+ and no package installation, run:
 
 ```sh
-node scripts/export-era.mjs --era deco --fidelity standard --design-only --out ./design
+node scripts/export-design-context.mjs --era deco --fidelity standard > design.json
 ```
 
 Give the resulting design.json to your agent together with your task. For example: "Reskin this existing React application using this Art Deco design language. Preserve the current components, routes, behavior and accessibility. Use the existing theme provider. Render and inspect the result."
