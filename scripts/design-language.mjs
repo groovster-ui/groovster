@@ -1,6 +1,6 @@
 import fs from 'node:fs';
 import path from 'node:path';
-import { loadEraCatalog } from '../tools/gen/src/era-catalog.js';
+import { loadEraCatalog } from '../design/catalog.mjs';
 
 export function loadDesignLanguages(root, catalog = loadEraCatalog(root)) {
   const source = JSON.parse(fs.readFileSync(path.join(root, 'skills/groovster/design-language.json'), 'utf8'));
