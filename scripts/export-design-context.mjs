@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { parseArgs } from 'node:util';
 import { fileURLToPath } from 'node:url';
-import { loadEraCatalog } from '../tools/gen/src/era-catalog.js';
+import { loadEraCatalog } from '../design/catalog.mjs';
 import { loadDesignLanguages, selectDesignLanguage } from './design-language.mjs';
 import { resolveBaseTokens } from './portable-tokens.mjs';
 
