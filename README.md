@@ -18,6 +18,13 @@ Read the skill and only the selected era. Or, with Node 20+ and no package insta
 node scripts/export-design-context.mjs --era deco --fidelity standard > design.json
 ```
 
+Use `--list` to discover eras, dialects, modes and fidelity bands. Select
+`--profile compact` for compact JSON without the raw token trees,
+`--profile standard` (default) for canonical raw tokens plus portable semantic
+values, or `--profile comprehensive` for additional platform and validation
+guidance. Portable semantic values are explicitly base-era/mode values; selected
+dialect overrides and unsupported color expressions are not resolved.
+
 Give the resulting design.json to your agent together with your task. For example: "Reskin this existing React application using this Art Deco design language. Preserve the current components, routes, behavior and accessibility. Use the existing theme provider. Render and inspect the result."
 
 ## Core architecture
