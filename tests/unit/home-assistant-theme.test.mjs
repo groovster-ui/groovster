@@ -12,7 +12,7 @@ const theme = { version: 1, era: 'deco', mode: 'dark', fidelity: 'standard',
   colors: Object.fromEntries(Object.entries(roles).map(([key, srgb]) => ['--ew-color-' + key, {srgb}])) };
 test('native HA theme maps semantic roles and retains status colors', () => {
   const yaml = homeAssistantTheme(theme);
-  assert.match(yaml, /Groovster-deco-standard-dark:\n  modes:\n    dark:/);
+  assert.match(yaml, /Groovster-deco-standard-dark:\n {2}modes:\n {4}dark:/);
   assert.match(yaml, /primary-color: "#D4AF37"/);
   assert.match(yaml, /ha-card-background: "#16130F"/);
   assert.doesNotMatch(yaml, /error-color:|success-color:/);
