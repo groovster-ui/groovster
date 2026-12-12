@@ -26,7 +26,7 @@ existing controls merely to apply an era.
 3. Read only the common rules and selected era in `design-language.json`.
    If available, use the selected `design.json` context export for canonical
    axes, dialect descriptions, fonts and constraints. Read `platforms.md`
-   only for platform adaptation. Do not load the entire component catalog.
+   only for platform adaptation. If a dialect is selected, read its entry under `dialects`: its overrides and prohibitions supersede conflicting parent-era guidance. Never interpret base tokens as resolved dialect values. Do not load the entire component catalog.
 4. Translate artistic relationships into the target's existing semantic
    roles. Set palette, display/body type, edge geometry, elevation, spacing,
    focal ornament and interaction states. Establish a coherent hierarchy

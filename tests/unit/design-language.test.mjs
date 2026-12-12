@@ -14,6 +14,11 @@ test('portable design languages cover canonical eras, bands and dialects', () =>
         const result = selectDesignLanguage(source, era, { dialect, fidelity: band.id });
         assert.equal(result.fidelity.description, band.description);
         assert.equal(result.dialect?.id, dialect);
+        assert.ok(result.guidance.artDirection.historicalCharacter && result.guidance.artDirection.composition);
+        if (dialect) {
+          assert.deepEqual(result.dialect.guidance, source.dialects[era.id][dialect]);
+          assert.ok(result.dialect.guidance.inherits && result.dialect.guidance.overrides && result.dialect.guidance.prohibits);
+        }
         assert.deepEqual(result.axes, era.axes);
         assert.deepEqual(result.neverDo, era.neverDo);
         assert.ok(result.guidance.good && result.guidance.bad);

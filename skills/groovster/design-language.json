@@ -2,11 +2,14 @@
   "version": 1,
   "scope": "Platform-independent visual guidance; existing era CSS remains the web implementation contract.",
   "common": {
-    "hierarchy": "One primary focal point per view; secondary controls visually subordinate.",
-    "density": "Reduce ornament as task density rises; preserve readable labels and focus indicators.",
-    "composition": "Align related elements, group by proximity, preserve negative space, avoid competing focal points.",
-    "accessibility": "Honor target accessibility conventions, contrast, keyboard or controller navigation, reduced motion and readable type.",
-    "adaptation": "Map semantic roles to native controls; preserve artistic relationships rather than copying web layout. Document unsupported motifs and fallbacks."
+    "hierarchy": "Choose one focal point for each view based on the user's primary task. Establish a clear title, primary action and subordinate groups through scale, weight, contrast and position; avoid making every heading or control equally conspicuous.",
+    "density": "Match visual density to task frequency and information volume. Keep related controls close, separate groups with larger intervals, and reserve ornament for low-density framing. Preserve readable labels, touch targets and focus indicators.",
+    "composition": "Establish a shared alignment system and a stable reading order before decorating. Group by proximity, keep deliberate negative space, balance visually heavy forms against quiet areas, and let the selected era dictate symmetry or asymmetry rather than applying a generic card grid.",
+    "accessibility": "Honor target accessibility conventions; validate actual foreground/background contrast, keyboard or controller navigation, touch targets, reduced motion, zoom and readable text. Convey status and selection with more than color alone.",
+    "adaptation": "Map semantic roles to native controls. Preserve artistic relationships rather than copying web markup. Identify unsupported primitives and document simpler fallbacks. Protect existing behavior, data, navigation and interactions.",
+    "rhythm": "Repeat a consistent spacing interval, alignment or motif to connect related areas; vary scale at one focal moment. Avoid repeating elaborate decoration on every item.",
+    "restraint": "Separate functional surfaces from expressive framing. Add decoration only when it reinforces artistic identity, hierarchy or a meaningful boundary. Remove it if it competes with text, focus, status or interaction.",
+    "validation": "Compare rendered before/after views at representative target sizes and densities. Check hierarchy first, then era-specific geometry, type, palette, ornament and material. Correct the weakest visible relationship and rerender; verify real interaction and accessibility."
   },
   "eras": {
     "art-nouveau": {
@@ -15,7 +18,14 @@
       "avoid": "Avoid generic floral wallpaper and rigid boxes",
       "composition": "Frame one focal subject with an asymmetric curved silhouette; keep reading areas quiet.",
       "good": "A botanical header with flowing border and unadorned readable list.",
-      "bad": "Identical floral frames around every control."
+      "bad": "Identical floral frames around every control.",
+      "artDirection": {
+        "historicalCharacter": "Fin-de-siècle graphic and architectural ornament: line and lettering form one flowing composition. Distinguish it from Victorian rectangular framing and Arts and Crafts mirrored block-print.",
+        "composition": "Use a long tapered curve to lead from title to subject, with unequal visual mass and open space on the opposite side. The framing should look drawn for the composition, not pasted on.",
+        "typeAndColor": "Pair a ceremonial high-contrast serif title and restrained italic line with readable humanist text. Parchment/lead-green surfaces support a small madder, peacock or brass accent; test actual contrast.",
+        "geometryAndMaterial": "Use sinuous curves and a double hairline only around large framing surfaces. Keep controls geometrically simple and nearly flat; use botanical forms as silhouettes, not busy photographic backgrounds.",
+        "densityAndStates": "At compact density retain palette and type, then one fine curved boundary. In expressive contexts allow a single plant or arch to become the focal shape. Keep transitions quiet and organic; retain native focus and error cues."
+      }
     },
     "arts-and-crafts": {
       "grammar": "Handcrafted geometry; honest materials; repeated botanical motifs",
@@ -23,7 +33,14 @@
       "avoid": "Avoid glossy gradients and mass-produced-looking ornament",
       "composition": "Use a repeated handcrafted motif on boundaries and a simple underlying grid.",
       "good": "A woven border around a calm wood-toned panel.",
-      "bad": "Glossy skeuomorphic controls competing with patterned text."
+      "bad": "Glossy skeuomorphic controls competing with patterned text.",
+      "artDirection": {
+        "historicalCharacter": "Late nineteenth-century design reform emphasized honest materials, skilled making and coherent pattern. Unlike Art Nouveau's asymmetric whiplash, favor repeatable, balanced block-print rhythm.",
+        "composition": "Treat the view as a printed page or textile-framed field. Reserve repeated foliage for margins or a frieze; use a rectangular reading grid within it.",
+        "typeAndColor": "Book-like serif headings, humanist reading text and modest type contrast. Ink, parchment, indigo and muted earth pigments; use one strong action color rather than many spot colors.",
+        "geometryAndMaterial": "Square corners, flat surfaces, fine double rules and mirrored repeated motifs. Texture should resemble a printed or woven material at a plausible scale, never glossy simulation.",
+        "densityAndStates": "Whisper preserves flat ink, square geometry and a single rule; costume expands the patterned boundary. Keep operational rows unpatterned and status states distinct."
+      }
     },
     "bauhaus": {
       "grammar": "Functional geometry; primary shapes; asymmetrical balance",
@@ -31,7 +48,14 @@
       "avoid": "Avoid decorative flourishes and arbitrary primary-color blocks",
       "composition": "Build hierarchy from scale, alignment and functional primary shapes.",
       "good": "One red action circle balanced by a rectangular content area.",
-      "bad": "Random primary-colored shapes unrelated to tasks."
+      "bad": "Random primary-colored shapes unrelated to tasks.",
+      "artDirection": {
+        "historicalCharacter": "Early twentieth-century modernism united art, craft and functional design; basic geometric forms should express structure. Unlike De Stijl, circles and triangles are legitimate; unlike Memphis, geometry is disciplined.",
+        "composition": "Place a dominant title or primary action against a shared axis; balance a circle or triangle against a larger rectangular plane. A shape should organize space or point attention, not decorate every item.",
+        "typeAndColor": "Use geometric sans display and direct readable text, with scale rather than embellishment. Choose a neutral paper/ink ground and one dominant primary accent; reserve other primaries for secondary composition.",
+        "geometryAndMaterial": "Flat planes, crisp boundaries, structural geometry; depth from overlapping solid planes rather than shadows. Use geometric icon silhouettes only where their meaning is clear.",
+        "densityAndStates": "At dense sizes suppress decorative shapes but keep strong alignment and readable labels. On larger canvases crop a geometric form against an edge; keep movement functional."
+      }
     },
     "constructivist": {
       "grammar": "Diagonal tension; bold geometric composition; strong directional hierarchy",
@@ -39,7 +63,14 @@
       "avoid": "Avoid illegible rotations and political iconography by default",
       "composition": "Use a directional diagonal at the focal region; align operational text horizontally.",
       "good": "A bold angled title above a clear action list.",
-      "bad": "Rotating labels and buttons at conflicting angles."
+      "bad": "Rotating labels and buttons at conflicting angles.",
+      "artDirection": {
+        "historicalCharacter": "Early twentieth-century avant-garde graphic construction uses opposing scale, diagonals and photomontage-like spatial tension. Apply visual principles without political propaganda or appropriating slogans.",
+        "composition": "Use one dominant oblique beam or strong typographic block balanced by a reserved void. Keep data and operational text horizontal and aligned to a stable spine.",
+        "typeAndColor": "Condensed or bold block titles, tracked short labels, readable body. Printer's red, ink and paper are unequal masses; reserve red for a meaningful emphasis rather than filling every panel.",
+        "geometryAndMaterial": "Flat overlapping planes, one circular aperture or crossing bar; vary line weight intentionally. No soft blur or ornamental motion; use original geometric artwork where appropriate.",
+        "densityAndStates": "At high density keep the diagonal in a header or transition boundary and use a compact aligned list. At full fidelity expand the focal composition, not the number of competing angles."
+      }
     },
     "de-stijl": {
       "grammar": "Orthogonal composition; unequal rectangles; asymmetric equilibrium",
@@ -47,7 +78,14 @@
       "avoid": "Avoid uniform checkerboards and excessive colored surfaces",
       "composition": "Balance unequal rectangular fields using a shared orthogonal grid.",
       "good": "One primary-color selection field with black rules and white space.",
-      "bad": "Every tile filled with a different saturated primary."
+      "bad": "Every tile filled with a different saturated primary.",
+      "artDirection": {
+        "historicalCharacter": "Dutch abstract modernism sought equilibrium through orthogonal planes and unequal proportions. Unlike Bauhaus, avoid circles and triangles; unlike checkerboard grids, leave corners open and vary line weight.",
+        "composition": "Build an asymmetric arrangement of unequal rectangles around a shared vertical/horizontal structure. Balance one colored plane against a much larger quiet field.",
+        "typeAndColor": "Use concise geometric display text and readable body aligned to the same grid. Neutral paper and ink dominate; limit saturated primaries to deliberate planes or selection.",
+        "geometryAndMaterial": "Keep rectangles square and surfaces flat. Lines articulate selected boundaries without boxing every region. Depth is expressed by plane and line rather than shadow.",
+        "densityAndStates": "In dense views thin structural rules and reserve color for selection. On larger views expand open corners and unequal planes. Use immediate, clear state changes."
+      }
     },
     "deco": {
       "grammar": "Stepped silhouettes; axial symmetry; sunbursts and faceted geometry",
@@ -55,7 +93,14 @@
       "avoid": "Avoid gold on every surface; reserve ornament for focal points",
       "composition": "Anchor the view on a strong axis; use stepped frames selectively and leave room between nested rules.",
       "good": "A centered ceremonial heading with a stepped frame and quiet readable controls.",
-      "bad": "A sunburst on every card, gold text on gold and ornamental body type."
+      "bad": "A sunburst on every card, gold text on gold and ornamental body type.",
+      "artDirection": {
+        "historicalCharacter": "Interwar decorative modernism uses architecture, luxury materials and precise geometry. Distinguish ceremonial vertical Deco from horizontal, rounded Streamline Moderne and Victorian historical filigree.",
+        "composition": "Create a strong central or vertical axis, one dominant title or focal plane, and proportioned subordinate groups. Use nesting and stepped geometry only where they reinforce that axis.",
+        "typeAndColor": "Pair restrained geometric display lettering with highly readable body. Ivory/ink or lacquer/brass form the ground; metallic hues are edge accents and must not replace readable foreground contrast.",
+        "geometryAndMaterial": "Use hard terraced depth, stepped or chamfered edges and one nested frame or fan. Treat borders as architecture; do not add gold lines to every control.",
+        "densityAndStates": "In dense interfaces retain geometry, typography and a fine brass accent. Costume permits a ceremonial frame or fan at one focal area, not multiple repeated motifs. Motion is measured and linear."
+      }
     },
     "folklore": {
       "grammar": "Rhythmic handcrafted motifs; regional textile-inspired borders",
@@ -63,7 +108,14 @@
       "avoid": "Avoid mixing unrelated cultural motifs without provenance",
       "composition": "Choose a coherent motif family; repeat along a single boundary at consistent scale.",
       "good": "A textile-inspired header with simple content fields.",
-      "bad": "Unrelated motifs from multiple traditions pasted on buttons."
+      "bad": "Unrelated motifs from multiple traditions pasted on buttons.",
+      "artDirection": {
+        "historicalCharacter": "A contemporary folk-inspired storybook language, not one universal historical tradition. Use coherent, provenance-aware regional motifs; distinguish it from Arts and Crafts' strict mirrored block-print structure.",
+        "composition": "Establish a narrative focal illustration or title and a simple readable field. Repeat one family of natural shapes on a margin; use gentle asymmetry or paired forms depending on dialect.",
+        "typeAndColor": "Warm old-style serif title and readable humanist body. Natural pigments, parchment and twilight tones; preserve an obvious action/selection contrast.",
+        "geometryAndMaterial": "Use fine ink contours, hand-cut silhouettes and restrained tactile material. Keep irregularity in framing or illustration, not in control hit targets.",
+        "densityAndStates": "At high density retain warmth and contour only. On spacious views use one storybook scene or rhythmic border. Keep gentle transitions and do not rely on decorative imagery for status."
+      }
     },
     "futurist": {
       "grammar": "Directional energy; dynamic repetition; streamlined geometry",
@@ -71,7 +123,14 @@
       "avoid": "Avoid motion that impairs usability or generic sci-fi clutter",
       "composition": "Use directional emphasis to guide the eye toward one action; static reading areas remain aligned.",
       "good": "A streamlined progress indicator with restrained speed-line accents.",
-      "bad": "Moving backgrounds and diagonal text across every panel."
+      "bad": "Moving backgrounds and diagonal text across every panel.",
+      "artDirection": {
+        "historicalCharacter": "Early twentieth-century dynamic graphic experiments emphasized movement, speed and mechanical rhythm. This language uses formal abstraction, not historical political messaging; distinguish from Constructivism's opposing beam and void.",
+        "composition": "Guide attention with one direction of movement, parallel lines or a wedge leading to a focal block. Counterbalance the direction with stable horizontal reading areas.",
+        "typeAndColor": "Condensed uppercase title, readable neutral body. Machine enamel, ink and paper form a strong contrast, with a small directional accent; maintain meaningful status roles.",
+        "geometryAndMaterial": "Square operational controls, angled framing edges and hard directional offsets. Use angular pictograms and measured repeated marks rather than generic science-fiction HUD clutter.",
+        "densityAndStates": "Keep motion optional and short, never animate reading areas. For dense technical views use a compact grid and one directional marker; on expressive views allow a broader kinetic composition."
+      }
     },
     "groovy": {
       "grammar": "Soft curves; rounded chunky type; flowing psychedelic rhythms",
@@ -79,7 +138,14 @@
       "avoid": "Avoid low-contrast text and excessive wave patterns",
       "composition": "Use rounded shapes and rhythmic curves at large scale, not behind dense text.",
       "good": "A warm wavy header and a readable rounded navigation group.",
-      "bad": "Psychedelic patterns under every label."
+      "bad": "Psychedelic patterns under every label.",
+      "artDirection": {
+        "historicalCharacter": "Late-1960s and early-1970s psychedelic print and flower-power graphics combine organic lettering and interlocking contours. Distinguish from mid-century atomic geometry and Memphis confetti.",
+        "composition": "Use a large flowing band or sculpted cartouche to hold one focal title; counterbalance with quiet cream/plum content. Let contours follow a shared direction rather than fill every gap.",
+        "typeAndColor": "Use a chunky display face only for short title text; readable rounded body remains simple. Warm saturated inks work as bounded neighboring shapes rather than text over complex gradients.",
+        "geometryAndMaterial": "Flat nested contours, asymmetric organic boundaries and a single flower-power stem or wave family. Maintain clean, consistent functional control geometry.",
+        "densityAndStates": "At compact density keep warm contrast and rounded group shapes. Full fidelity may extend a contour around a focal field; do not animate patterns or obscure focus indicators."
+      }
     },
     "mcm-atomic": {
       "grammar": "Asymmetric balance; boomerangs, starbursts, tapered geometry",
@@ -87,7 +153,14 @@
       "avoid": "Avoid indiscriminate retro icons and novelty fonts",
       "composition": "Balance one playful asymmetric accent against a calm modular layout.",
       "good": "A tapered selection marker with a single atomic motif in the header.",
-      "bad": "Starbursts and boomerangs on every list item."
+      "bad": "Starbursts and boomerangs on every list item.",
+      "artDirection": {
+        "historicalCharacter": "Mid-century modern and Googie-inspired design favor warm materials, tapered geometry and optimistic asymmetric forms. Distinguish restrained residential MCM from exuberant atomic signage.",
+        "composition": "Use one large asymmetric organic or tapered shape balanced by a calm modular field. Treat a starburst, orbit or boomerang as a focal punctuation, not wallpaper.",
+        "typeAndColor": "Pair geometric caps with script used only as a brief accent. Warm neutral material and muted teal/coral spot colors should have a clear hierarchy.",
+        "geometryAndMaterial": "Use organic radii, charcoal outlines, sparse hard print offsets or low lift. Keep natural texture at framing scale; avoid novelty icons on every control.",
+        "densityAndStates": "Compact surfaces keep legible geometric shapes and a single accent. At higher fidelity use a kidney, boomerang or orbit selectively. Transitions may feel light without interrupting tasks."
+      }
     },
     "memphis": {
       "grammar": "Playful geometric contrasts; scattered motifs; asymmetric balance",
@@ -95,7 +168,14 @@
       "avoid": "Avoid pattern behind dense text or uncontrolled color competition",
       "composition": "Choose one dominant color and one graphic motif family; isolate pattern from content.",
       "good": "A patterned sidebar accent and plain readable main surface.",
-      "bad": "Dense confetti behind every control and equally loud headings."
+      "bad": "Dense confetti behind every control and equally loud headings.",
+      "artDirection": {
+        "historicalCharacter": "1980s postmodern Memphis design juxtaposes deliberately contrasting graphic shapes and patterns. Unlike disciplined Bauhaus, playful tension is intentional, but it still needs a dominant composition.",
+        "composition": "Choose one dominant field, an offset graphic focal area and one counterweight. Pattern belongs in a boundary or isolated plane; don't distribute equal visual noise.",
+        "typeAndColor": "Use bold geometric display type, readable friendly body and strong color contrast. Pastel/cream grounds support one saturated dominant hue and a small contrasting accent.",
+        "geometryAndMaterial": "Use asymmetric shapes, graphic outlines, terrazzo or squiggle at one scale. Hard offsets are graphic layers, not realism. Functional controls remain visually distinct.",
+        "densityAndStates": "Dense views reduce pattern to a selection or framing accent. Larger views may combine one pattern and tilted block, never multiple competing patterns. Keep reduced-motion alternatives."
+      }
     },
     "neon": {
       "grammar": "Luminous accents on dark surfaces; clear silhouettes",
@@ -103,7 +183,14 @@
       "avoid": "Avoid glowing body text and bloom on every element",
       "composition": "Use dark negative space and a luminous focal outline; reserve glow for emphasis.",
       "good": "A sharp bright selection outline on a calm dark game list.",
-      "bad": "Glowing paragraphs and indistinguishable neon states."
+      "bad": "Glowing paragraphs and indistinguishable neon states.",
+      "artDirection": {
+        "historicalCharacter": "Retro-futurist synthwave and Miami-inspired graphic language uses luminous tubes, horizon and chrome references. Distinguish from Futurist print geometry: light and silhouette are central.",
+        "composition": "Set a dark or pastel-dusk field with generous negative space and one luminous focal edge. Align data and navigation in stable panels; keep horizon art in background framing.",
+        "typeAndColor": "Use chrome/display lettering only at large size, geometric headings and readable UI body. Cyan and magenta should serve distinct roles; avoid equal saturation on every surface.",
+        "geometryAndMaterial": "Angled corner cuts, crisp solid bezels and sparse cosmetic bloom. Preserve visible edges without glow; keep scanlines and perspective grids away from small text.",
+        "densityAndStates": "For dense views use solid high-contrast surfaces and one selection outline. On expressive views use a horizon or striped sun once. Avoid flashing or RGB split where motion is reduced."
+      }
     },
     "neutral": {
       "grammar": "Quiet hierarchy; consistent spacing; restrained geometry",
@@ -111,7 +198,14 @@
       "avoid": "Avoid visual monotony and undifferentiated controls",
       "composition": "Create hierarchy with spacing, weight and contrast before adding decoration.",
       "good": "A clear heading, quiet surfaces and an obvious primary action.",
-      "bad": "Identical weight and spacing for all content and actions."
+      "bad": "Identical weight and spacing for all content and actions.",
+      "artDirection": {
+        "historicalCharacter": "A contemporary functional baseline rather than a historical movement. Its identity comes from clear information hierarchy and quiet form, not a stylistic absence of decisions.",
+        "composition": "Establish consistent alignment, spacing and a clear focal task. Use one high-emphasis action and quieter secondary actions; separate groups with spacing before adding boundaries.",
+        "typeAndColor": "Use a readable sans hierarchy and restrained tonal palette. Maintain meaningful accent, focus, warning and error colors; avoid low-contrast gray-on-gray.",
+        "geometryAndMaterial": "Use modest radii, fine lines and subdued tonal or elevation differences. Do not use decorative motifs; keep icon weight consistent.",
+        "densityAndStates": "At high density reduce margins before reducing legibility. Preserve distinct hover, active, selected, disabled and focus states; motion serves feedback only."
+      }
     },
     "nordic": {
       "grammar": "Lightness; functional simplicity; tactile natural materials",
@@ -119,7 +213,14 @@
       "avoid": "Avoid sterile white-on-white or excessive decoration",
       "composition": "Use generous margins, warm texture at large scale and restrained color accents.",
       "good": "A light panel with a natural accent and clear text contrast.",
-      "bad": "Pale gray labels on white with no visible boundaries."
+      "bad": "Pale gray labels on white with no visible boundaries.",
+      "artDirection": {
+        "historicalCharacter": "Scandinavian modernism favors functional clarity, tactile natural materials and approachable organic accents. Unlike Swiss modernism, warmth and soft silhouettes are welcome.",
+        "composition": "Compose with generous quiet fields and a few large organic accents. Use alignment to create order; preserve enough whitespace around a natural silhouette for it to read.",
+        "typeAndColor": "Use geometric display type and humanist body with muted natural neutrals or a saturated botanical spot ink. Keep text contrast strong even on light matte surfaces.",
+        "geometryAndMaterial": "Matte paper, fine dark contours and subtle rounded rectangles. Use cut-paper leaves at large scale or a small rhythmic border, not glossy decoration.",
+        "densityAndStates": "Compact layouts retain warm material and modest rounding. Expressive views can use one oversized leaf or flower silhouette; quiet motion and readable status states remain."
+      }
     },
     "pop-art": {
       "grammar": "Graphic outlines; halftone accents; bold scale contrasts",
@@ -127,7 +228,14 @@
       "avoid": "Avoid halftones behind body copy and competing focal points",
       "composition": "Use a bold outline or halftone accent around one focal region; keep reading surfaces solid.",
       "good": "A comic-inspired headline with a flat content panel.",
-      "bad": "Halftone patterns under small text and competing speech bubbles."
+      "bad": "Halftone patterns under small text and competing speech bubbles.",
+      "artDirection": {
+        "historicalCharacter": "Mid-century commercial print and Pop Art use mass-media scale, process color and graphic keylines. Distinguish from Memphis' abstract confetti: print registration, halftones and bold editorial hierarchy matter.",
+        "composition": "Use one poster-like headline or image crop, then clearly aligned supporting content. A single process-color plane or halftone field creates contrast with solid reading areas.",
+        "typeAndColor": "Use chunky poster display type sparingly, readable body and a controlled primary/process palette. Strong ink outlines can separate forms without lowering text contrast.",
+        "geometryAndMaterial": "Use hard rectangles, uniform keylines and limited registration offsets; reserve halftone and printer marks for focal graphics, never behind small text.",
+        "densityAndStates": "At dense sizes keep outlines and one color accent without halftone. Larger surfaces permit a print-style graphic or cropped image; short functional press states only."
+      }
     },
     "swiss": {
       "grammar": "Modular grid; asymmetric hierarchy; precise alignment",
@@ -135,7 +243,14 @@
       "avoid": "Avoid arbitrary alignment and ornament",
       "composition": "Align content to a modular grid and establish hierarchy through scale and whitespace.",
       "good": "An asymmetric title aligned to the same grid as a compact list.",
-      "bad": "Centered text mixed with arbitrary left edges and decorative borders."
+      "bad": "Centered text mixed with arbitrary left edges and decorative borders.",
+      "artDirection": {
+        "historicalCharacter": "International Typographic Style emphasizes modular grids, asymmetric typography and objective communication. Unlike Bauhaus, typographic alignment dominates over illustrative primary shapes.",
+        "composition": "Choose a modular baseline and left-aligned title, define columns by information need, and use unequal but related text scales. Empty space and precise alignment produce hierarchy.",
+        "typeAndColor": "Use legible sans type, strong ink/paper contrast and one structural red emphasis. Keep body line lengths appropriate; avoid arbitrary centered headings or decorative display fonts.",
+        "geometryAndMaterial": "Flat rectangular planes, hairlines only where structurally necessary and no ornamental shadows. Imagery should be cropped and aligned to the grid.",
+        "densityAndStates": "For dense views maintain baseline rhythm and a compact hierarchy; larger views may use a dominant title with a deliberate void. Keep state changes immediate and functional."
+      }
     },
     "victorian": {
       "grammar": "Layered hierarchy; ornamental framing; historic serif typography",
@@ -143,7 +258,175 @@
       "avoid": "Avoid dense ornament on operational controls and illegible small type",
       "composition": "Use a formal hierarchy and ornamental outer frame; simplify inner functional regions.",
       "good": "An engraved title border around a legible serif heading and plain controls.",
-      "bad": "Dense filigree on every field and tiny ornate labels."
+      "bad": "Dense filigree on every field and tiny ornate labels.",
+      "artDirection": {
+        "historicalCharacter": "Nineteenth-century ornamental print and formal interiors inspire a restrained framed page. Unlike Arts and Crafts, the emphasis is formal hierarchy and corner detail rather than continuous textile rhythm.",
+        "composition": "Create a proportioned outer frame and a dominant formal title, then aligned reading groups inside it. Leave space between the ornamental boundary and text.",
+        "typeAndColor": "Use a historical serif display and readable body, with ivory/ink and controlled oxblood or forest accents. Keep metallic/gilt hues off small text.",
+        "geometryAndMaterial": "Square geometry, flat printed fields, double gilt rules and four corner blocks at high fidelity. Avoid dense filigree, repeated tiles and artificial glossy material.",
+        "densityAndStates": "Whisper keeps a fine rule and type; standard adds quiet formal margins; costume allows a ceremonial frame. Dense controls remain simple and use clear focus/status cues."
+      }
+    }
+  },
+  "dialects": {
+    "art-nouveau": {
+      "botanical": {
+        "inherits": "Flowing line, quiet reading fields, integrated title and natural forms.",
+        "overrides": "Use poster composition: a single iris/peacock halo, asymmetric plant silhouette, madder and gold on parchment; high-contrast roman display with italic kicker.",
+        "prohibits": "Rigid iron arch as the dominant shape or repeated flowers on controls."
+      },
+      "architectural": {
+        "inherits": "Tapered organic lines, restrained typography, simple operational controls.",
+        "overrides": "Use sinuous iron stems to frame a hooded arch; glass-green field and Bellefair signage. Make the large framing silhouette architectural rather than floral.",
+        "prohibits": "Dominant iris/peacock halo, dense floral wallpaper or ornate labels."
+      }
+    },
+    "arts-and-crafts": {
+      "willow": {
+        "inherits": "Square controls, flat printed fields and mirrored repeat.",
+        "overrides": "Hang a repeating willow motif along one cloth boundary; indigo anchors the primary action. Preserve book-like reading order.",
+        "prohibits": "Glossy material, asymmetric whiplash, unrelated floral families."
+      },
+      "book": {
+        "inherits": "Square controls, parchment/ink and honest material.",
+        "overrides": "Reduce textile framing to a double rule, small printed device and book margins. Let text carry the hierarchy.",
+        "prohibits": "Cloth background, large repeated friezes or crowded ornamental fields."
+      }
+    },
+    "bauhaus": {},
+    "constructivist": {
+      "spatial": {
+        "inherits": "Flat paper/ink/red, asymmetric balance and horizontal body text.",
+        "overrides": "Build the focal region from one diagonal beam crossed by one bar and a circular aperture; reserve a large void.",
+        "prohibits": "Multiple crossing diagonals, rotating functional text or ornamental shadows."
+      },
+      "typographic": {
+        "inherits": "Flat planes, ink rules and reserved void.",
+        "overrides": "Remove illustrative geometry; use a strong typographic spine, a short bar and heavy block title as the primary composition.",
+        "prohibits": "Large pictorial montage or additional decorative beams competing with text."
+      },
+      "montage": {
+        "inherits": "Flat print planes, contrast and asymmetric structure.",
+        "overrides": "Use a hatched area and a circular crop containing original geometric fragments, with quiet supporting text.",
+        "prohibits": "Photographs or slogans as defaults, unlicensed art or dense imagery behind controls."
+      }
+    },
+    "de-stijl": {},
+    "deco": {
+      "streamline": {
+        "inherits": "Controlled contrast, geometric display/body distinction and restrained metallic accents.",
+        "overrides": "Replace vertical steps with horizontal speed lines, rounded chrome forms and pill controls. Use softer lift and an elongated silhouette.",
+        "prohibits": "Stepped corners, ceremonial fans and repeated vertical nested frames; these belong to base Deco."
+      },
+      "riviera": {
+        "inherits": "Geometric typography, flat architectural composition and controlled ornament.",
+        "overrides": "Use broad horizontal travel-poster bands and Mediterranean spot inks; favor sunlit planes and a single architectural focal illustration.",
+        "prohibits": "Dark lacquer and heavy brass as universal defaults; metallic ornament on every surface."
+      }
+    },
+    "folklore": {
+      "woodland": {
+        "inherits": "Warm storybook lettering, readable fields, fine ink contours.",
+        "overrides": "Use a twilight silhouette, sparse stars and leaf sprigs as one focal scene; keep interactive regions solid.",
+        "prohibits": "Repeating celestial motifs behind small text or unrelated regional symbols."
+      },
+      "cottage": {
+        "inherits": "Natural pigments, simple controls, hand-cut motifs.",
+        "overrides": "Use warm domestic paper and small repeated florals in a boundary; favor an intimate, low-key hierarchy.",
+        "prohibits": "Oversized dark woodland scenes or dense wallpaper behind labels."
+      },
+      "traditional": {
+        "inherits": "Warm materials, coherent motif family and clear functional states.",
+        "overrides": "Balance paired natural forms around a stable axis and repeat a botanical border rhythm. Record motif provenance when culturally specific.",
+        "prohibits": "Mixing unrelated regional motifs or asymmetric scene illustration as the default."
+      }
+    },
+    "futurist": {
+      "mechanical": {
+        "inherits": "Directional composition, high contrast and horizontal reading areas.",
+        "overrides": "Use heavy ink and machined panel edges with a concentrated speed wedge; retain technical grid.",
+        "prohibits": "Soft organic forms, gratuitous animation or generic sci-fi HUD decoration."
+      },
+      "typographic": {
+        "inherits": "Directional hierarchy, compact text grid and strong ink.",
+        "overrides": "Let asymmetrically weighted titles and rules carry the direction, with very few illustrated motifs.",
+        "prohibits": "Multiple speed-wedge graphics competing with the title."
+      },
+      "aero": {
+        "inherits": "Directional rhythm, strong readable contrast and functional transitions.",
+        "overrides": "Favor long horizontal speed lines and softened framing corners; make the silhouette continuous and streamlined.",
+        "prohibits": "Heavy mechanical blocks or dense jagged diagonals."
+      }
+    },
+    "groovy": {
+      "liquid": {
+        "inherits": "Warm saturated inks, flowing rhythm and readable body type.",
+        "overrides": "Use extended chromatic contours and interlocking waves as the focal framing rather than discrete flower graphics.",
+        "prohibits": "Repeated individual flower-power motifs, busy color waves behind small text."
+      }
+    },
+    "mcm-atomic": {
+      "mcm": {
+        "inherits": "Optimistic asymmetry, clear display/body distinction and warm matte material.",
+        "overrides": "Soften organic radii, use wood-like neutral fields and one subdued spot color; keep motifs incidental.",
+        "prohibits": "Dense starbursts and aggressively sharp geometry."
+      },
+      "atomic": {
+        "inherits": "Mid-century geometric lettering, clear control hierarchy and asymmetry.",
+        "overrides": "Use sharper tapered forms, teal–coral contrast, and one orbit or starburst focal punctuation.",
+        "prohibits": "Uniform warm wood as the only identity, novelty decoration on each control."
+      },
+      "organic": {
+        "inherits": "Functional modular layout, warm material and readable type.",
+        "overrides": "Use one architectural curve or natural kidney-like boundary, quiet warm surfaces and subtle geometry.",
+        "prohibits": "Large atomic signage and repeated high-saturation motifs."
+      }
+    },
+    "memphis": {
+      "new-wave": {
+        "inherits": "Postmodern contrast, asymmetry and clear operational controls.",
+        "overrides": "Shift emphasis to editorial typography, asymmetric structural rules and one bold offset plane; reduce confetti.",
+        "prohibits": "Dense terrazzo or squiggles as the dominant visual field."
+      }
+    },
+    "neon": {
+      "synthwave": {
+        "inherits": "Crisp silhouettes, geometric type, reserved glow and readable states.",
+        "overrides": "Use dark violet negative space, magenta/cyan with distinct roles, and a sparse horizon or tube outline.",
+        "prohibits": "Pastel daytime field as the default or glow as the sole contrast mechanism."
+      },
+      "miami": {
+        "inherits": "Geometric display and readable body, selective illuminated accents.",
+        "overrides": "Use pastel aqua/pink daytime or dusk fields with darker text, softer bloom and a single horizon graphic.",
+        "prohibits": "Treating dark synthwave contrast as mandatory; low-contrast neon text on pastels."
+      }
+    },
+    "neutral": {},
+    "nordic": {
+      "botanical-pop": {
+        "inherits": "Matte material, functional simplicity and readable hierarchy.",
+        "overrides": "Use oversized irregular cut-paper foliage with saturated spot inks; balance one silhouette against generous quiet space.",
+        "prohibits": "Tiny repeated flower stickers on every control."
+      },
+      "minimal": {
+        "inherits": "Functional simplicity, warm quiet material and clear readable states.",
+        "overrides": "Reduce ornament almost entirely; use warm tonal separation, generous alignment and one restrained accent.",
+        "prohibits": "Oversized saturated leaf silhouettes as default chrome."
+      },
+      "folk": {
+        "inherits": "Natural material, warm typography and functional controls.",
+        "overrides": "Use a small rhythmic leaf border with warmer earth pigments and paired natural forms.",
+        "prohibits": "Large Botanical Pop silhouettes or unproven cultural motif mixtures."
+      }
+    },
+    "pop-art": {},
+    "swiss": {},
+    "victorian": {
+      "parlor": {
+        "inherits": "Historical serif, square geometry, quiet reading and fine printed rules.",
+        "overrides": "Move the focal title to a left-aligned reading page with a forest action accent; omit ceremonial corner blocks.",
+        "prohibits": "Centered ceremonial frame, gilt corner blocks or dense ornamental controls."
+      }
     }
   }
 }
