@@ -94,7 +94,7 @@ function totals(parts) {
 }
 
 function skillParts(recipe) {
-  const skill = part('skills/groovster/SKILL.md');
+  const skill = part('benchmarks/agent-efficiency/legacy-skill.md');
   const cardPath = `skills/groovster/references/${recipe.id}.md`;
   const card = part(cardPath);
   const parts = [skill];
