@@ -267,5 +267,166 @@
         "densityAndStates": "Whisper keeps a fine rule and type; standard adds quiet formal margins; costume allows a ceremonial frame. Dense controls remain simple and use clear focus/status cues."
       }
     }
+  },
+  "dialects": {
+    "art-nouveau": {
+      "botanical": {
+        "inherits": "Flowing line, quiet reading fields, integrated title and natural forms.",
+        "overrides": "Use poster composition: a single iris/peacock halo, asymmetric plant silhouette, madder and gold on parchment; high-contrast roman display with italic kicker.",
+        "prohibits": "Rigid iron arch as the dominant shape or repeated flowers on controls."
+      },
+      "architectural": {
+        "inherits": "Tapered organic lines, restrained typography, simple operational controls.",
+        "overrides": "Use sinuous iron stems to frame a hooded arch; glass-green field and Bellefair signage. Make the large framing silhouette architectural rather than floral.",
+        "prohibits": "Dominant iris/peacock halo, dense floral wallpaper or ornate labels."
+      }
+    },
+    "arts-and-crafts": {
+      "willow": {
+        "inherits": "Square controls, flat printed fields and mirrored repeat.",
+        "overrides": "Hang a repeating willow motif along one cloth boundary; indigo anchors the primary action. Preserve book-like reading order.",
+        "prohibits": "Glossy material, asymmetric whiplash, unrelated floral families."
+      },
+      "book": {
+        "inherits": "Square controls, parchment/ink and honest material.",
+        "overrides": "Reduce textile framing to a double rule, small printed device and book margins. Let text carry the hierarchy.",
+        "prohibits": "Cloth background, large repeated friezes or crowded ornamental fields."
+      }
+    },
+    "bauhaus": {},
+    "constructivist": {
+      "spatial": {
+        "inherits": "Flat paper/ink/red, asymmetric balance and horizontal body text.",
+        "overrides": "Build the focal region from one diagonal beam crossed by one bar and a circular aperture; reserve a large void.",
+        "prohibits": "Multiple crossing diagonals, rotating functional text or ornamental shadows."
+      },
+      "typographic": {
+        "inherits": "Flat planes, ink rules and reserved void.",
+        "overrides": "Remove illustrative geometry; use a strong typographic spine, a short bar and heavy block title as the primary composition.",
+        "prohibits": "Large pictorial montage or additional decorative beams competing with text."
+      },
+      "montage": {
+        "inherits": "Flat print planes, contrast and asymmetric structure.",
+        "overrides": "Use a hatched area and a circular crop containing original geometric fragments, with quiet supporting text.",
+        "prohibits": "Photographs or slogans as defaults, unlicensed art or dense imagery behind controls."
+      }
+    },
+    "de-stijl": {},
+    "deco": {
+      "streamline": {
+        "inherits": "Controlled contrast, geometric display/body distinction and restrained metallic accents.",
+        "overrides": "Replace vertical steps with horizontal speed lines, rounded chrome forms and pill controls. Use softer lift and an elongated silhouette.",
+        "prohibits": "Stepped corners, ceremonial fans and repeated vertical nested frames; these belong to base Deco."
+      },
+      "riviera": {
+        "inherits": "Geometric typography, flat architectural composition and controlled ornament.",
+        "overrides": "Use broad horizontal travel-poster bands and Mediterranean spot inks; favor sunlit planes and a single architectural focal illustration.",
+        "prohibits": "Dark lacquer and heavy brass as universal defaults; metallic ornament on every surface."
+      }
+    },
+    "folklore": {
+      "woodland": {
+        "inherits": "Warm storybook lettering, readable fields, fine ink contours.",
+        "overrides": "Use a twilight silhouette, sparse stars and leaf sprigs as one focal scene; keep interactive regions solid.",
+        "prohibits": "Repeating celestial motifs behind small text or unrelated regional symbols."
+      },
+      "cottage": {
+        "inherits": "Natural pigments, simple controls, hand-cut motifs.",
+        "overrides": "Use warm domestic paper and small repeated florals in a boundary; favor an intimate, low-key hierarchy.",
+        "prohibits": "Oversized dark woodland scenes or dense wallpaper behind labels."
+      },
+      "traditional": {
+        "inherits": "Warm materials, coherent motif family and clear functional states.",
+        "overrides": "Balance paired natural forms around a stable axis and repeat a botanical border rhythm. Record motif provenance when culturally specific.",
+        "prohibits": "Mixing unrelated regional motifs or asymmetric scene illustration as the default."
+      }
+    },
+    "futurist": {
+      "mechanical": {
+        "inherits": "Directional composition, high contrast and horizontal reading areas.",
+        "overrides": "Use heavy ink and machined panel edges with a concentrated speed wedge; retain technical grid.",
+        "prohibits": "Soft organic forms, gratuitous animation or generic sci-fi HUD decoration."
+      },
+      "typographic": {
+        "inherits": "Directional hierarchy, compact text grid and strong ink.",
+        "overrides": "Let asymmetrically weighted titles and rules carry the direction, with very few illustrated motifs.",
+        "prohibits": "Multiple speed-wedge graphics competing with the title."
+      },
+      "aero": {
+        "inherits": "Directional rhythm, strong readable contrast and functional transitions.",
+        "overrides": "Favor long horizontal speed lines and softened framing corners; make the silhouette continuous and streamlined.",
+        "prohibits": "Heavy mechanical blocks or dense jagged diagonals."
+      }
+    },
+    "groovy": {
+      "liquid": {
+        "inherits": "Warm saturated inks, flowing rhythm and readable body type.",
+        "overrides": "Use extended chromatic contours and interlocking waves as the focal framing rather than discrete flower graphics.",
+        "prohibits": "Repeated individual flower-power motifs, busy color waves behind small text."
+      }
+    },
+    "mcm-atomic": {
+      "mcm": {
+        "inherits": "Optimistic asymmetry, clear display/body distinction and warm matte material.",
+        "overrides": "Soften organic radii, use wood-like neutral fields and one subdued spot color; keep motifs incidental.",
+        "prohibits": "Dense starbursts and aggressively sharp geometry."
+      },
+      "atomic": {
+        "inherits": "Mid-century geometric lettering, clear control hierarchy and asymmetry.",
+        "overrides": "Use sharper tapered forms, teal–coral contrast, and one orbit or starburst focal punctuation.",
+        "prohibits": "Uniform warm wood as the only identity, novelty decoration on each control."
+      },
+      "organic": {
+        "inherits": "Functional modular layout, warm material and readable type.",
+        "overrides": "Use one architectural curve or natural kidney-like boundary, quiet warm surfaces and subtle geometry.",
+        "prohibits": "Large atomic signage and repeated high-saturation motifs."
+      }
+    },
+    "memphis": {
+      "new-wave": {
+        "inherits": "Postmodern contrast, asymmetry and clear operational controls.",
+        "overrides": "Shift emphasis to editorial typography, asymmetric structural rules and one bold offset plane; reduce confetti.",
+        "prohibits": "Dense terrazzo or squiggles as the dominant visual field."
+      }
+    },
+    "neon": {
+      "synthwave": {
+        "inherits": "Crisp silhouettes, geometric type, reserved glow and readable states.",
+        "overrides": "Use dark violet negative space, magenta/cyan with distinct roles, and a sparse horizon or tube outline.",
+        "prohibits": "Pastel daytime field as the default or glow as the sole contrast mechanism."
+      },
+      "miami": {
+        "inherits": "Geometric display and readable body, selective illuminated accents.",
+        "overrides": "Use pastel aqua/pink daytime or dusk fields with darker text, softer bloom and a single horizon graphic.",
+        "prohibits": "Treating dark synthwave contrast as mandatory; low-contrast neon text on pastels."
+      }
+    },
+    "neutral": {},
+    "nordic": {
+      "botanical-pop": {
+        "inherits": "Matte material, functional simplicity and readable hierarchy.",
+        "overrides": "Use oversized irregular cut-paper foliage with saturated spot inks; balance one silhouette against generous quiet space.",
+        "prohibits": "Tiny repeated flower stickers on every control."
+      },
+      "minimal": {
+        "inherits": "Functional simplicity, warm quiet material and clear readable states.",
+        "overrides": "Reduce ornament almost entirely; use warm tonal separation, generous alignment and one restrained accent.",
+        "prohibits": "Oversized saturated leaf silhouettes as default chrome."
+      },
+      "folk": {
+        "inherits": "Natural material, warm typography and functional controls.",
+        "overrides": "Use a small rhythmic leaf border with warmer earth pigments and paired natural forms.",
+        "prohibits": "Large Botanical Pop silhouettes or unproven cultural motif mixtures."
+      }
+    },
+    "pop-art": {},
+    "swiss": {},
+    "victorian": {
+      "parlor": {
+        "inherits": "Historical serif, square geometry, quiet reading and fine printed rules.",
+        "overrides": "Move the focal title to a left-aligned reading page with a forest action accent; omit ceremonial corner blocks.",
+        "prohibits": "Centered ceremonial frame, gilt corner blocks or dense ornamental controls."
+      }
+    }
   }
 }
