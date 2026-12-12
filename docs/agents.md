@@ -1,5 +1,9 @@
 # Using Groovster from an agent
 
+## Primary workflow: autonomous reskinning
+
+Use the design-only skill and selected context. Neither requires pnpm, React or a Groovster runtime. Run `node /path/to/groovster/scripts/install-skill.mjs` from the target project, then `node /path/to/groovster/scripts/export-design-context.mjs --era deco --fidelity standard > design.json`. Ask the agent to preserve the existing UI stack, components and behavior. The subsequent web recipes, component packages and MCP tools are optional legacy references. Use `--legacy` with the standalone skill installer only if those recipe references are required.
+
 Groovster does not require an account, an API key, or a hosted compiler. Copy files from this repository.
 
 ## Skill

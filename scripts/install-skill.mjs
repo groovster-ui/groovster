@@ -11,7 +11,7 @@ export const PLATFORM_DIRS = {
   codex: ".agents/skills/groovster",
 };
 
-export function installSkill(destRoot, platforms = ["cursor", "claude", "codex"]) {
+export function installSkill(destRoot, platforms = ["cursor", "claude", "codex"], { legacy = true } = {}) {
   const sourceReal = fs.realpathSync(SKILL_SOURCE);
   const installed = [];
   for (const name of platforms) {
@@ -24,7 +24,7 @@ export function installSkill(destRoot, platforms = ["cursor", "claude", "codex"]
     }
     fs.rmSync(dest, { recursive: true, force: true });
     fs.mkdirSync(path.dirname(dest), { recursive: true });
-    fs.cpSync(SKILL_SOURCE, dest, { recursive: true });
+    fs.cpSync(SKILL_SOURCE, dest, { recursive: true, filter: (src) => legacy || path.relative(SKILL_SOURCE, src).split(path.sep)[0] !== "references" });
     installed.push({ platform: name, dest, skipped: false });
   }
   return installed;
@@ -32,9 +32,10 @@ export function installSkill(destRoot, platforms = ["cursor", "claude", "codex"]
 
 const invoked = process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url);
 if (invoked) {
-  const args = process.argv.slice(2).filter((arg) => arg !== "--all");
+  const legacy = process.argv.includes("--legacy");
+  const args = process.argv.slice(2).filter((arg) => !["--all", "--legacy"].includes(arg));
   const platforms = args.length ? args : ["cursor", "claude", "codex"];
-  for (const item of installSkill(process.cwd(), platforms)) {
+  for (const item of installSkill(process.cwd(), platforms, { legacy })) {
     console.log(item.skipped ? `already linked ${item.platform}` : `copied ${item.platform} -> ${item.dest}`);
   }
 }

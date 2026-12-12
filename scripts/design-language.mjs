@@ -27,6 +27,7 @@ export function selectDesignLanguage(source, era, { dialect, fidelity }) {
     common: source.common,
     guidance: source.eras[era.id],
     identity: era.identity,
+    fonts: era.fonts,
     axes: era.axes,
     neverDo: era.neverDo,
     fidelity: { id: band.id, description: band.description },
