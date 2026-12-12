@@ -13,18 +13,18 @@ function read(rel) {
   return fs.readFileSync(path.join(REPO, rel), 'utf8');
 }
 
-test('agent-facing catalogs follow spec/eras, spec/components, and spec/recipes', () => {
+test('legacy web reference catalogs follow spec/eras, spec/components, and spec/recipes', () => {
   const eras = listEraIds(REPO);
   const components = fs.readdirSync(path.join(REPO, 'spec/components')).filter((name) => name.endsWith('.json'));
   const recipes = fs.readdirSync(path.join(REPO, 'spec/recipes')).filter((name) => name.endsWith('.json')).map((name) => name.slice(0, -5)).sort();
-  const skill = read('skills/groovster/SKILL.md');
+  const skill = read('benchmarks/agent-efficiency/legacy-skill.md');
   const eraLine = skill.split('\n').find((line) => line.startsWith('Eras:'));
   assert.ok(eraLine, 'skill is missing the Eras line');
   for (const id of eras) assert.match(eraLine, new RegExp(`\`${id}\``));
   const recipeLine = skill.split('\n').find((line) => line.includes('Pick one recipe:'));
   for (const id of recipes) assert.match(recipeLine, new RegExp(`\`${id}\``));
 
-  const readme = read('README.md');
+  const readme = read('docs/legacy-web.md');
   assert.match(readme, new RegExp(`\\(${components.length}\\)`));
   assert.match(readme, new RegExp(`\\(${recipes.length}\\)`));
   assert.doesNotMatch(readme, /Twenty-one components/);
