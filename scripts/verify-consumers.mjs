@@ -193,31 +193,25 @@ async function checkPage(dir, { tabs, bundle }) {
   }
 }
 
-function recipeIds(skill) {
-  const line = skill.split('\n').find((entry) => entry.includes('Pick one recipe'));
-  if (!line) throw new Error('installed skill has no recipe step');
-  return [...line.matchAll(/`([^`]+)`/g)].map((match) => match[1]);
-}
-
-function eraIds(skill) {
-  const line = skill.split('\n').find((entry) => entry.startsWith('Eras:'));
-  if (!line) throw new Error('installed skill has no era line');
-  return [...line.matchAll(/`([^`]+)`/g)].map((match) => match[1]);
-}
-
 function assertSkill(dir, platform, cssEras) {
   const dest = path.join(dir, PLATFORM_DIRS[platform]);
   const skill = fs.readFileSync(path.join(dest, 'SKILL.md'), 'utf8');
   if (!skill.startsWith('---\nname: groovster\n')) throw new Error(`${platform} skill frontmatter`);
-  if (!skill.includes('dist/era-elements.js')) throw new Error(`${platform} skill omits the dist script path`);
+  if (!skill.includes("Keep the target's") || !skill.includes('design-language.json')) {
+    throw new Error(`${platform} skill omits the portable design workflow`);
+  }
   const real = fs.realpathSync(dest);
   if (!real.startsWith(`${fs.realpathSync(dir)}${path.sep}`)) throw new Error(`${platform} skill still points at the checkout`);
-  for (const id of recipeIds(skill)) {
-    if (!fs.existsSync(path.join(dest, 'references', `${id}.md`))) throw new Error(`${platform} missing references/${id}.md`);
+  const design = JSON.parse(fs.readFileSync(path.join(dest, 'design-language.json'), 'utf8'));
+  if (!fs.existsSync(path.join(dest, 'platforms.md'))) throw new Error(`${platform} missing platform guidance`);
+  const actual = Object.keys(design.eras ?? {}).sort();
+  if (JSON.stringify(actual) !== JSON.stringify([...cssEras].sort())) {
+    throw new Error(`${platform} design era coverage differs from packed CSS`);
   }
-  if (!fs.existsSync(path.join(dest, 'references/llms/button.md'))) throw new Error(`${platform} missing button notes`);
-  for (const id of eraIds(skill)) {
-    if (!cssEras.includes(id)) throw new Error(`${platform} skill names era ${id}, which is not in the packed CSS`);
+  // This is the legacy app installer: references are optional for the core
+  // skill, but if bundled here they must be usable.
+  if (fs.existsSync(path.join(dest, 'references'))) {
+    if (!fs.existsSync(path.join(dest, 'references/llms/button.md'))) throw new Error(`${platform} missing legacy button notes`);
   }
 }
 
