@@ -21,7 +21,7 @@ if (values.list) {
   // Dialect-specific colors may differ; the agent must respect selected dialect guidance.
   const tokens = Object.fromEntries([1,2].map(tier => [`tier${tier}`, JSON.parse(readFileSync(new URL(`../spec/tokens/tier${tier}/${era.id}.${mode}.tokens.json`, import.meta.url), 'utf8'))]));
   const semanticTokens = resolveBaseTokens(tokens.tier1, tokens.tier2);
-  const tokenNote = 'Base era/mode tokens only. Dialect overrides are not resolved; selected dialect descriptions take precedence over conflicting base guidance. Unsupported expressions are not portable values.';
+  const tokenNote = 'Base era/mode tokens only. Dialect overrides are not resolved; selected dialect descriptions take precedence over conflicting base guidance. Literal OKLCH colors may be converted to 8-bit sRGB with clipping disclosed; unsupported expressions are not portable values.';
   const context = { era: era.id, mode, ...design, profile: values.profile, semanticTokens, tokenNote };
   if (values.profile !== 'compact') context.tokens = tokens;
   if (values.profile === 'comprehensive') {
