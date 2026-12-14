@@ -27,7 +27,7 @@ jobs:
         run: |
           set -o pipefail
           pnpm test:reference --full-viewports --shots 2>&1 | tee reference-viewport-audit.log
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         if: always()
         with:
           name: reference-viewport-evidence
